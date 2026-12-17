@@ -1,0 +1,2630 @@
+{
+ "date": "2026-12-17",
+ "checkpoint": 164,
+ "document": "6f0b9734bdedad70eb185384ec3c5b4c-71",
+ "master": "dexterous_hand_master.sc",
+ "body_count": 46,
+ "total_volume_mm3": 148268.57999252304,
+ "palm_frame": {
+  "volume_mm3": 77591.83553633603,
+  "bbox": {
+   "min": [
+    -49.5,
+    -31.5,
+    0
+   ],
+   "max": [
+    44.984720898361935,
+    31.5,
+    102
+   ]
+  },
+  "faces": 271,
+  "closed": true
+ },
+ "pose_measurements": {
+  "hand_pose1_open": {
+   "interference_count": 0,
+   "interference_checked": 46
+  },
+  "hand_pose2_pinch": {
+   "interference_count": 0,
+   "interference_checked": 46,
+   "clearance_mm": {
+    "thumb_pad_index_pad": 3.624353383444293,
+    "thumb_distal_index_distal": 9.852426860256697
+   }
+  },
+  "hand_pose3_grasp": {
+   "interference_count": 0,
+   "interference_checked": 46,
+   "clearance_mm": {
+    "thumb_distal_index_distal": 10.705874423838013,
+    "thumb_distal_middle_distal": 24.25156134700281,
+    "thumb_pad_index_distal": 15.714092788772922,
+    "thumb_pad_middle_distal": 30.87655523003088,
+    "thumb_distal_ring_distal": 34.40451320908819,
+    "thumb_distal_pinky_distal": 48.16258372871229
+   }
+  }
+ },
+ "feature_count": 498,
+ "features_with_warning_or_error": [
+  {
+   "id": 47,
+   "type": "CombineFeature",
+   "name": "actuator_1_join_rear_eye",
+   "warning": "Combine Join keeps the 2 separate pieces of `actuator_1_barrel` in one body"
+  },
+  {
+   "id": 60,
+   "type": "CombineFeature",
+   "name": "actuator_2_join_rear_eye",
+   "warning": "Combine Join keeps the 2 separate pieces of `actuator_2_barrel` in one body"
+  },
+  {
+   "id": 73,
+   "type": "CombineFeature",
+   "name": "actuator_3_join_rear_eye",
+   "warning": "Combine Join keeps the 2 separate pieces of `actuator_3_barrel` in one body"
+  },
+  {
+   "id": 86,
+   "type": "CombineFeature",
+   "name": "actuator_4_join_rear_eye",
+   "warning": "Combine Join keeps the 2 separate pieces of `actuator_4_barrel` in one body"
+  },
+  {
+   "id": 153,
+   "type": "CombineFeature",
+   "name": "index_pins_join",
+   "warning": "Combine Join keeps the 8 separate pieces of `index_pins` in one body"
+  },
+  {
+   "id": 214,
+   "type": "CombineFeature",
+   "name": "middle_pins_join",
+   "warning": "Combine Join keeps the 8 separate pieces of `middle_pins` in one body"
+  },
+  {
+   "id": 267,
+   "type": "CombineFeature",
+   "name": "ring_pins_join",
+   "warning": "Combine Join keeps the 8 separate pieces of `ring_pins` in one body"
+  },
+  {
+   "id": 320,
+   "type": "CombineFeature",
+   "name": "pinky_pins_join",
+   "warning": "Combine Join keeps the 8 separate pieces of `pinky_pins` in one body"
+  },
+  {
+   "id": 356,
+   "type": "CombineFeature",
+   "name": "RejoinRailEarsAfterBay",
+   "warning": "Combine Join keeps the 5 separate pieces of `palm_frame` in one body"
+  },
+  {
+   "id": 378,
+   "type": "CombineFeature",
+   "name": "actuator_pins_join",
+   "warning": "Combine Join keeps the 4 separate pieces of `actuator_pins` in one body"
+  },
+  {
+   "id": 490,
+   "type": "SphereFeature",
+   "name": "actuator_5_socket_cavity",
+   "warning": "the cut leaves a closed cavity inside `actuator_5_rod` that opens on no face, taking 50.97 mm\u00b3 (extend the tool through the face to open it)"
+  },
+  {
+   "id": 576,
+   "type": "CombineFeature",
+   "name": "thumb_pins_join",
+   "warning": "Combine Join keeps the 5 separate pieces of `thumb_pins` in one body"
+  }
+ ],
+ "features": [
+  {
+   "id": 1,
+   "type": "Sketch",
+   "name": "PalmOuterSmooth"
+  },
+  {
+   "id": 2,
+   "type": "ExtrudeFeature",
+   "name": "PalmBody"
+  },
+  {
+   "id": 3,
+   "type": "Sketch",
+   "name": "PalmCentralBay"
+  },
+  {
+   "id": 4,
+   "type": "ExtrudeFeature",
+   "name": "PalmCentralBay"
+  },
+  {
+   "id": 5,
+   "type": "Sketch",
+   "name": "PalmSideWindowsRight"
+  },
+  {
+   "id": 6,
+   "type": "ExtrudeFeature",
+   "name": "PalmSideWindowsRight"
+  },
+  {
+   "id": 7,
+   "type": "Sketch",
+   "name": "PalmSideWindowsLeft"
+  },
+  {
+   "id": 8,
+   "type": "ExtrudeFeature",
+   "name": "PalmSideWindowsLeft"
+  },
+  {
+   "id": 9,
+   "type": "CylinderFeature",
+   "name": "WristFlange"
+  },
+  {
+   "id": 10,
+   "type": "BoxFeature",
+   "name": "LowerActuatorRail"
+  },
+  {
+   "id": 11,
+   "type": "CylinderFeature",
+   "name": "RailEar1L"
+  },
+  {
+   "id": 12,
+   "type": "CylinderFeature",
+   "name": "RailEar1R"
+  },
+  {
+   "id": 13,
+   "type": "CylinderFeature",
+   "name": "RailEar2L"
+  },
+  {
+   "id": 14,
+   "type": "CylinderFeature",
+   "name": "RailEar2R"
+  },
+  {
+   "id": 15,
+   "type": "CylinderFeature",
+   "name": "RailEar3L"
+  },
+  {
+   "id": 16,
+   "type": "CylinderFeature",
+   "name": "RailEar3R"
+  },
+  {
+   "id": 17,
+   "type": "CylinderFeature",
+   "name": "RailEar4L"
+  },
+  {
+   "id": 18,
+   "type": "CylinderFeature",
+   "name": "RailEar4R"
+  },
+  {
+   "id": 19,
+   "type": "CombineFeature",
+   "name": "JoinPalmSubparts"
+  },
+  {
+   "id": 20,
+   "type": "CylinderFeature",
+   "name": "WristBoreThrough"
+  },
+  {
+   "id": 21,
+   "type": "CylinderFeature",
+   "name": "RailPinBore1"
+  },
+  {
+   "id": 22,
+   "type": "CylinderFeature",
+   "name": "RailPinBore2"
+  },
+  {
+   "id": 23,
+   "type": "CylinderFeature",
+   "name": "RailPinBore3"
+  },
+  {
+   "id": 24,
+   "type": "CylinderFeature",
+   "name": "RailPinBore4"
+  },
+  {
+   "id": 25,
+   "type": "BoxFeature",
+   "name": "Knuckle_index"
+  },
+  {
+   "id": 26,
+   "type": "BoxFeature",
+   "name": "Knuckle_middle"
+  },
+  {
+   "id": 27,
+   "type": "BoxFeature",
+   "name": "Knuckle_ring"
+  },
+  {
+   "id": 28,
+   "type": "BoxFeature",
+   "name": "Knuckle_pinky"
+  },
+  {
+   "id": 29,
+   "type": "CombineFeature",
+   "name": "JoinKnuckles"
+  },
+  {
+   "id": 30,
+   "type": "BoxFeature",
+   "name": "index_clevis_slot"
+  },
+  {
+   "id": 31,
+   "type": "BoxFeature",
+   "name": "middle_clevis_slot"
+  },
+  {
+   "id": 32,
+   "type": "BoxFeature",
+   "name": "ring_clevis_slot"
+  },
+  {
+   "id": 33,
+   "type": "BoxFeature",
+   "name": "pinky_clevis_slot"
+  },
+  {
+   "id": 34,
+   "type": "CylinderFeature",
+   "name": "index_mcp_bore"
+  },
+  {
+   "id": 35,
+   "type": "CylinderFeature",
+   "name": "index_anchor_bore"
+  },
+  {
+   "id": 36,
+   "type": "CylinderFeature",
+   "name": "middle_mcp_bore"
+  },
+  {
+   "id": 37,
+   "type": "CylinderFeature",
+   "name": "middle_anchor_bore"
+  },
+  {
+   "id": 38,
+   "type": "CylinderFeature",
+   "name": "ring_mcp_bore"
+  },
+  {
+   "id": 39,
+   "type": "CylinderFeature",
+   "name": "ring_anchor_bore"
+  },
+  {
+   "id": 40,
+   "type": "CylinderFeature",
+   "name": "pinky_mcp_bore"
+  },
+  {
+   "id": 41,
+   "type": "CylinderFeature",
+   "name": "pinky_anchor_bore"
+  },
+  {
+   "id": 42,
+   "type": "CylinderFeature",
+   "name": "ThumbCMCBoss"
+  },
+  {
+   "id": 43,
+   "type": "CombineFeature",
+   "name": "JoinCMCBoss"
+  },
+  {
+   "id": 44,
+   "type": "CylinderFeature",
+   "name": "ThumbCMCBore"
+  },
+  {
+   "id": 45,
+   "type": "CylinderFeature",
+   "name": "actuator_1_barrel_main"
+  },
+  {
+   "id": 46,
+   "type": "CylinderFeature",
+   "name": "actuator_1_rear_eye"
+  },
+  {
+   "id": 47,
+   "type": "CombineFeature",
+   "name": "actuator_1_join_rear_eye",
+   "warning": "Combine Join keeps the 2 separate pieces of `actuator_1_barrel` in one body"
+  },
+  {
+   "id": 48,
+   "type": "CylinderFeature",
+   "name": "actuator_1_rear_bore"
+  },
+  {
+   "id": 49,
+   "type": "CylinderFeature",
+   "name": "actuator_1_rod_main"
+  },
+  {
+   "id": 50,
+   "type": "BoxFeature",
+   "name": "a1_ear_l"
+  },
+  {
+   "id": 51,
+   "type": "BoxFeature",
+   "name": "a1_ear_r"
+  },
+  {
+   "id": 52,
+   "type": "BoxFeature",
+   "name": "a1_bridge"
+  },
+  {
+   "id": 53,
+   "type": "MoveFeature",
+   "name": "a1_ear_l_place"
+  },
+  {
+   "id": 54,
+   "type": "MoveFeature",
+   "name": "a1_ear_r_place"
+  },
+  {
+   "id": 55,
+   "type": "MoveFeature",
+   "name": "a1_bridge_place"
+  },
+  {
+   "id": 56,
+   "type": "CombineFeature",
+   "name": "actuator_1_join_fork"
+  },
+  {
+   "id": 57,
+   "type": "CylinderFeature",
+   "name": "actuator_1_fork_bore"
+  },
+  {
+   "id": 58,
+   "type": "CylinderFeature",
+   "name": "actuator_2_barrel_main"
+  },
+  {
+   "id": 59,
+   "type": "CylinderFeature",
+   "name": "actuator_2_rear_eye"
+  },
+  {
+   "id": 60,
+   "type": "CombineFeature",
+   "name": "actuator_2_join_rear_eye",
+   "warning": "Combine Join keeps the 2 separate pieces of `actuator_2_barrel` in one body"
+  },
+  {
+   "id": 61,
+   "type": "CylinderFeature",
+   "name": "actuator_2_rear_bore"
+  },
+  {
+   "id": 62,
+   "type": "CylinderFeature",
+   "name": "actuator_2_rod_main"
+  },
+  {
+   "id": 63,
+   "type": "BoxFeature",
+   "name": "a2_ear_l"
+  },
+  {
+   "id": 64,
+   "type": "BoxFeature",
+   "name": "a2_ear_r"
+  },
+  {
+   "id": 65,
+   "type": "BoxFeature",
+   "name": "a2_bridge"
+  },
+  {
+   "id": 66,
+   "type": "MoveFeature",
+   "name": "a2_ear_l_place"
+  },
+  {
+   "id": 67,
+   "type": "MoveFeature",
+   "name": "a2_ear_r_place"
+  },
+  {
+   "id": 68,
+   "type": "MoveFeature",
+   "name": "a2_bridge_place"
+  },
+  {
+   "id": 69,
+   "type": "CombineFeature",
+   "name": "actuator_2_join_fork"
+  },
+  {
+   "id": 70,
+   "type": "CylinderFeature",
+   "name": "actuator_2_fork_bore"
+  },
+  {
+   "id": 71,
+   "type": "CylinderFeature",
+   "name": "actuator_3_barrel_main"
+  },
+  {
+   "id": 72,
+   "type": "CylinderFeature",
+   "name": "actuator_3_rear_eye"
+  },
+  {
+   "id": 73,
+   "type": "CombineFeature",
+   "name": "actuator_3_join_rear_eye",
+   "warning": "Combine Join keeps the 2 separate pieces of `actuator_3_barrel` in one body"
+  },
+  {
+   "id": 74,
+   "type": "CylinderFeature",
+   "name": "actuator_3_rear_bore"
+  },
+  {
+   "id": 75,
+   "type": "CylinderFeature",
+   "name": "actuator_3_rod_main"
+  },
+  {
+   "id": 76,
+   "type": "BoxFeature",
+   "name": "a3_ear_l"
+  },
+  {
+   "id": 77,
+   "type": "BoxFeature",
+   "name": "a3_ear_r"
+  },
+  {
+   "id": 78,
+   "type": "BoxFeature",
+   "name": "a3_bridge"
+  },
+  {
+   "id": 79,
+   "type": "MoveFeature",
+   "name": "a3_ear_l_place"
+  },
+  {
+   "id": 80,
+   "type": "MoveFeature",
+   "name": "a3_ear_r_place"
+  },
+  {
+   "id": 81,
+   "type": "MoveFeature",
+   "name": "a3_bridge_place"
+  },
+  {
+   "id": 82,
+   "type": "CombineFeature",
+   "name": "actuator_3_join_fork"
+  },
+  {
+   "id": 83,
+   "type": "CylinderFeature",
+   "name": "actuator_3_fork_bore"
+  },
+  {
+   "id": 84,
+   "type": "CylinderFeature",
+   "name": "actuator_4_barrel_main"
+  },
+  {
+   "id": 85,
+   "type": "CylinderFeature",
+   "name": "actuator_4_rear_eye"
+  },
+  {
+   "id": 86,
+   "type": "CombineFeature",
+   "name": "actuator_4_join_rear_eye",
+   "warning": "Combine Join keeps the 2 separate pieces of `actuator_4_barrel` in one body"
+  },
+  {
+   "id": 87,
+   "type": "CylinderFeature",
+   "name": "actuator_4_rear_bore"
+  },
+  {
+   "id": 88,
+   "type": "CylinderFeature",
+   "name": "actuator_4_rod_main"
+  },
+  {
+   "id": 89,
+   "type": "BoxFeature",
+   "name": "a4_ear_l"
+  },
+  {
+   "id": 90,
+   "type": "BoxFeature",
+   "name": "a4_ear_r"
+  },
+  {
+   "id": 91,
+   "type": "BoxFeature",
+   "name": "a4_bridge"
+  },
+  {
+   "id": 92,
+   "type": "MoveFeature",
+   "name": "a4_ear_l_place"
+  },
+  {
+   "id": 93,
+   "type": "MoveFeature",
+   "name": "a4_ear_r_place"
+  },
+  {
+   "id": 94,
+   "type": "MoveFeature",
+   "name": "a4_bridge_place"
+  },
+  {
+   "id": 95,
+   "type": "CombineFeature",
+   "name": "actuator_4_join_fork"
+  },
+  {
+   "id": 96,
+   "type": "CylinderFeature",
+   "name": "actuator_4_fork_bore"
+  },
+  {
+   "id": 97,
+   "type": "BoxFeature",
+   "name": "index_link1_ear_relief"
+  },
+  {
+   "id": 98,
+   "type": "BoxFeature",
+   "name": "middle_link1_ear_relief"
+  },
+  {
+   "id": 99,
+   "type": "BoxFeature",
+   "name": "ring_link1_ear_relief"
+  },
+  {
+   "id": 100,
+   "type": "BoxFeature",
+   "name": "pinky_link1_ear_relief"
+  },
+  {
+   "id": 101,
+   "type": "BoxFeature",
+   "name": "index_proximal_tongue"
+  },
+  {
+   "id": 102,
+   "type": "BoxFeature",
+   "name": "index_proximal_main"
+  },
+  {
+   "id": 103,
+   "type": "BoxFeature",
+   "name": "index_proximal_forkblock"
+  },
+  {
+   "id": 104,
+   "type": "BoxFeature",
+   "name": "index_proximal_horn_tongue"
+  },
+  {
+   "id": 105,
+   "type": "CombineFeature",
+   "name": "index_proximal_join"
+  },
+  {
+   "id": 106,
+   "type": "BoxFeature",
+   "name": "index_proximal_pip_slot"
+  },
+  {
+   "id": 107,
+   "type": "CylinderFeature",
+   "name": "index_proximal_mcp_bore"
+  },
+  {
+   "id": 108,
+   "type": "CylinderFeature",
+   "name": "index_proximal_pip_bore"
+  },
+  {
+   "id": 109,
+   "type": "CylinderFeature",
+   "name": "index_proximal_horn_bore"
+  },
+  {
+   "id": 110,
+   "type": "BoxFeature",
+   "name": "index_proximal_dorsal_channel"
+  },
+  {
+   "id": 111,
+   "type": "BoxFeature",
+   "name": "index_proximal_side_pocket"
+  },
+  {
+   "id": 112,
+   "type": "BoxFeature",
+   "name": "index_middle_tongue"
+  },
+  {
+   "id": 113,
+   "type": "BoxFeature",
+   "name": "index_middle_shaft"
+  },
+  {
+   "id": 114,
+   "type": "BoxFeature",
+   "name": "index_middle_link1_lobe"
+  },
+  {
+   "id": 115,
+   "type": "CombineFeature",
+   "name": "index_middle_join"
+  },
+  {
+   "id": 116,
+   "type": "BoxFeature",
+   "name": "index_middle_dip_slot"
+  },
+  {
+   "id": 117,
+   "type": "CylinderFeature",
+   "name": "index_middle_pip_bore"
+  },
+  {
+   "id": 118,
+   "type": "CylinderFeature",
+   "name": "index_middle_dip_bore"
+  },
+  {
+   "id": 119,
+   "type": "CylinderFeature",
+   "name": "index_middle_link1_bore"
+  },
+  {
+   "id": 120,
+   "type": "BoxFeature",
+   "name": "index_middle_dorsal_channel"
+  },
+  {
+   "id": 121,
+   "type": "BoxFeature",
+   "name": "index_middle_side_pocket"
+  },
+  {
+   "id": 122,
+   "type": "BoxFeature",
+   "name": "index_distal_tongue"
+  },
+  {
+   "id": 123,
+   "type": "BoxFeature",
+   "name": "index_distal_main"
+  },
+  {
+   "id": 124,
+   "type": "BoxFeature",
+   "name": "index_distal_link2_lobe"
+  },
+  {
+   "id": 125,
+   "type": "CombineFeature",
+   "name": "index_distal_join"
+  },
+  {
+   "id": 126,
+   "type": "CylinderFeature",
+   "name": "index_distal_dip_bore"
+  },
+  {
+   "id": 127,
+   "type": "CylinderFeature",
+   "name": "index_distal_link2_bore"
+  },
+  {
+   "id": 128,
+   "type": "BoxFeature",
+   "name": "index_distal_tactile_cradle"
+  },
+  {
+   "id": 129,
+   "type": "BoxFeature",
+   "name": "index_distal_dorsal_channel"
+  },
+  {
+   "id": 130,
+   "type": "BoxFeature",
+   "name": "index_pad_body"
+  },
+  {
+   "id": 131,
+   "type": "Sketch",
+   "name": "IndexLink1Profile"
+  },
+  {
+   "id": 132,
+   "type": "ExtrudeFeature",
+   "name": "index_link1_body"
+  },
+  {
+   "id": 133,
+   "type": "CylinderFeature",
+   "name": "index_link1_bore_A"
+  },
+  {
+   "id": 134,
+   "type": "CylinderFeature",
+   "name": "index_link1_bore_E"
+  },
+  {
+   "id": 135,
+   "type": "Sketch",
+   "name": "IndexLink2Profile"
+  },
+  {
+   "id": 136,
+   "type": "ExtrudeFeature",
+   "name": "index_link2_body"
+  },
+  {
+   "id": 137,
+   "type": "CylinderFeature",
+   "name": "index_link2_bore_B"
+  },
+  {
+   "id": 138,
+   "type": "CylinderFeature",
+   "name": "index_link2_bore_E"
+  },
+  {
+   "id": 139,
+   "type": "MoveFeature",
+   "name": "index_proximal_place"
+  },
+  {
+   "id": 140,
+   "type": "MoveFeature",
+   "name": "index_middle_place"
+  },
+  {
+   "id": 141,
+   "type": "MoveFeature",
+   "name": "index_distal_place"
+  },
+  {
+   "id": 142,
+   "type": "MoveFeature",
+   "name": "index_pad_place"
+  },
+  {
+   "id": 143,
+   "type": "MoveFeature",
+   "name": "index_link1_place"
+  },
+  {
+   "id": 144,
+   "type": "MoveFeature",
+   "name": "index_link2_place"
+  },
+  {
+   "id": 145,
+   "type": "CylinderFeature",
+   "name": "index_pins"
+  },
+  {
+   "id": 146,
+   "type": "CylinderFeature",
+   "name": "index_pin_tmp2"
+  },
+  {
+   "id": 147,
+   "type": "CylinderFeature",
+   "name": "index_pin_tmp3"
+  },
+  {
+   "id": 148,
+   "type": "CylinderFeature",
+   "name": "index_pin_tmp4"
+  },
+  {
+   "id": 149,
+   "type": "CylinderFeature",
+   "name": "index_pin_tmp5"
+  },
+  {
+   "id": 150,
+   "type": "CylinderFeature",
+   "name": "index_pin_tmp6"
+  },
+  {
+   "id": 151,
+   "type": "CylinderFeature",
+   "name": "index_pin_tmp7"
+  },
+  {
+   "id": 152,
+   "type": "CylinderFeature",
+   "name": "index_pin_tmp8"
+  },
+  {
+   "id": 153,
+   "type": "CombineFeature",
+   "name": "index_pins_join",
+   "warning": "Combine Join keeps the 8 separate pieces of `index_pins` in one body"
+  },
+  {
+   "id": 154,
+   "type": "CylinderFeature",
+   "name": "actuator_1_neck"
+  },
+  {
+   "id": 155,
+   "type": "CombineFeature",
+   "name": "actuator_1_join_neck"
+  },
+  {
+   "id": 156,
+   "type": "CylinderFeature",
+   "name": "actuator_2_neck"
+  },
+  {
+   "id": 157,
+   "type": "CombineFeature",
+   "name": "actuator_2_join_neck"
+  },
+  {
+   "id": 158,
+   "type": "CylinderFeature",
+   "name": "actuator_3_neck"
+  },
+  {
+   "id": 159,
+   "type": "CombineFeature",
+   "name": "actuator_3_join_neck"
+  },
+  {
+   "id": 160,
+   "type": "CylinderFeature",
+   "name": "actuator_4_neck"
+  },
+  {
+   "id": 161,
+   "type": "CombineFeature",
+   "name": "actuator_4_join_neck"
+  },
+  {
+   "id": 162,
+   "type": "BoxFeature",
+   "name": "middle_proximal_tongue"
+  },
+  {
+   "id": 163,
+   "type": "BoxFeature",
+   "name": "middle_proximal_main"
+  },
+  {
+   "id": 164,
+   "type": "BoxFeature",
+   "name": "middle_proximal_forkblock"
+  },
+  {
+   "id": 165,
+   "type": "BoxFeature",
+   "name": "middle_proximal_horn_tongue"
+  },
+  {
+   "id": 166,
+   "type": "CombineFeature",
+   "name": "middle_proximal_join"
+  },
+  {
+   "id": 167,
+   "type": "BoxFeature",
+   "name": "middle_proximal_pip_slot"
+  },
+  {
+   "id": 168,
+   "type": "CylinderFeature",
+   "name": "middle_proximal_mcp_bore"
+  },
+  {
+   "id": 169,
+   "type": "CylinderFeature",
+   "name": "middle_proximal_pip_bore"
+  },
+  {
+   "id": 170,
+   "type": "CylinderFeature",
+   "name": "middle_proximal_horn_bore"
+  },
+  {
+   "id": 171,
+   "type": "BoxFeature",
+   "name": "middle_proximal_dorsal_channel"
+  },
+  {
+   "id": 172,
+   "type": "BoxFeature",
+   "name": "middle_proximal_side_pocket"
+  },
+  {
+   "id": 173,
+   "type": "BoxFeature",
+   "name": "middle_middle_tongue"
+  },
+  {
+   "id": 174,
+   "type": "BoxFeature",
+   "name": "middle_middle_shaft"
+  },
+  {
+   "id": 175,
+   "type": "BoxFeature",
+   "name": "middle_middle_link1_lobe"
+  },
+  {
+   "id": 176,
+   "type": "CombineFeature",
+   "name": "middle_middle_join"
+  },
+  {
+   "id": 177,
+   "type": "BoxFeature",
+   "name": "middle_middle_dip_slot"
+  },
+  {
+   "id": 178,
+   "type": "CylinderFeature",
+   "name": "middle_middle_pip_bore"
+  },
+  {
+   "id": 179,
+   "type": "CylinderFeature",
+   "name": "middle_middle_dip_bore"
+  },
+  {
+   "id": 180,
+   "type": "CylinderFeature",
+   "name": "middle_middle_link1_bore"
+  },
+  {
+   "id": 181,
+   "type": "BoxFeature",
+   "name": "middle_middle_dorsal_channel"
+  },
+  {
+   "id": 182,
+   "type": "BoxFeature",
+   "name": "middle_middle_side_pocket"
+  },
+  {
+   "id": 183,
+   "type": "BoxFeature",
+   "name": "middle_distal_tongue"
+  },
+  {
+   "id": 184,
+   "type": "BoxFeature",
+   "name": "middle_distal_main"
+  },
+  {
+   "id": 185,
+   "type": "BoxFeature",
+   "name": "middle_distal_link2_lobe"
+  },
+  {
+   "id": 186,
+   "type": "CombineFeature",
+   "name": "middle_distal_join"
+  },
+  {
+   "id": 187,
+   "type": "CylinderFeature",
+   "name": "middle_distal_dip_bore"
+  },
+  {
+   "id": 188,
+   "type": "CylinderFeature",
+   "name": "middle_distal_link2_bore"
+  },
+  {
+   "id": 189,
+   "type": "BoxFeature",
+   "name": "middle_distal_tactile_cradle"
+  },
+  {
+   "id": 190,
+   "type": "BoxFeature",
+   "name": "middle_distal_dorsal_channel"
+  },
+  {
+   "id": 191,
+   "type": "BoxFeature",
+   "name": "middle_pad_body"
+  },
+  {
+   "id": 192,
+   "type": "Sketch",
+   "name": "MiddleLink1Profile"
+  },
+  {
+   "id": 193,
+   "type": "ExtrudeFeature",
+   "name": "middle_link1_body"
+  },
+  {
+   "id": 194,
+   "type": "CylinderFeature",
+   "name": "middle_link1_bore_A"
+  },
+  {
+   "id": 195,
+   "type": "CylinderFeature",
+   "name": "middle_link1_bore_E"
+  },
+  {
+   "id": 196,
+   "type": "Sketch",
+   "name": "MiddleLink2Profile"
+  },
+  {
+   "id": 197,
+   "type": "ExtrudeFeature",
+   "name": "middle_link2_body"
+  },
+  {
+   "id": 198,
+   "type": "CylinderFeature",
+   "name": "middle_link2_bore_B"
+  },
+  {
+   "id": 199,
+   "type": "CylinderFeature",
+   "name": "middle_link2_bore_E"
+  },
+  {
+   "id": 200,
+   "type": "MoveFeature",
+   "name": "middle_proximal_place"
+  },
+  {
+   "id": 201,
+   "type": "MoveFeature",
+   "name": "middle_middle_place"
+  },
+  {
+   "id": 202,
+   "type": "MoveFeature",
+   "name": "middle_distal_place"
+  },
+  {
+   "id": 203,
+   "type": "MoveFeature",
+   "name": "middle_pad_place"
+  },
+  {
+   "id": 204,
+   "type": "MoveFeature",
+   "name": "middle_link1_place"
+  },
+  {
+   "id": 205,
+   "type": "MoveFeature",
+   "name": "middle_link2_place"
+  },
+  {
+   "id": 206,
+   "type": "CylinderFeature",
+   "name": "middle_pins"
+  },
+  {
+   "id": 207,
+   "type": "CylinderFeature",
+   "name": "middle_pin_tmp2"
+  },
+  {
+   "id": 208,
+   "type": "CylinderFeature",
+   "name": "middle_pin_tmp3"
+  },
+  {
+   "id": 209,
+   "type": "CylinderFeature",
+   "name": "middle_pin_tmp4"
+  },
+  {
+   "id": 210,
+   "type": "CylinderFeature",
+   "name": "middle_pin_tmp5"
+  },
+  {
+   "id": 211,
+   "type": "CylinderFeature",
+   "name": "middle_pin_tmp6"
+  },
+  {
+   "id": 212,
+   "type": "CylinderFeature",
+   "name": "middle_pin_tmp7"
+  },
+  {
+   "id": 213,
+   "type": "CylinderFeature",
+   "name": "middle_pin_tmp8"
+  },
+  {
+   "id": 214,
+   "type": "CombineFeature",
+   "name": "middle_pins_join",
+   "warning": "Combine Join keeps the 8 separate pieces of `middle_pins` in one body"
+  },
+  {
+   "id": 215,
+   "type": "BoxFeature",
+   "name": "ring_proximal_tongue"
+  },
+  {
+   "id": 216,
+   "type": "BoxFeature",
+   "name": "ring_proximal_main"
+  },
+  {
+   "id": 217,
+   "type": "BoxFeature",
+   "name": "ring_proximal_forkblock"
+  },
+  {
+   "id": 218,
+   "type": "BoxFeature",
+   "name": "ring_proximal_horn_tongue"
+  },
+  {
+   "id": 219,
+   "type": "CombineFeature",
+   "name": "ring_proximal_join"
+  },
+  {
+   "id": 220,
+   "type": "BoxFeature",
+   "name": "ring_proximal_pip_slot"
+  },
+  {
+   "id": 221,
+   "type": "CylinderFeature",
+   "name": "ring_proximal_mcp_bore"
+  },
+  {
+   "id": 222,
+   "type": "CylinderFeature",
+   "name": "ring_proximal_pip_bore"
+  },
+  {
+   "id": 223,
+   "type": "CylinderFeature",
+   "name": "ring_proximal_horn_bore"
+  },
+  {
+   "id": 224,
+   "type": "BoxFeature",
+   "name": "ring_proximal_dorsal_channel"
+  },
+  {
+   "id": 225,
+   "type": "BoxFeature",
+   "name": "ring_proximal_side_pocket"
+  },
+  {
+   "id": 226,
+   "type": "BoxFeature",
+   "name": "ring_middle_tongue"
+  },
+  {
+   "id": 227,
+   "type": "BoxFeature",
+   "name": "ring_middle_shaft"
+  },
+  {
+   "id": 228,
+   "type": "BoxFeature",
+   "name": "ring_middle_link1_lobe"
+  },
+  {
+   "id": 229,
+   "type": "CombineFeature",
+   "name": "ring_middle_join"
+  },
+  {
+   "id": 230,
+   "type": "BoxFeature",
+   "name": "ring_middle_dip_slot"
+  },
+  {
+   "id": 231,
+   "type": "CylinderFeature",
+   "name": "ring_middle_pip_bore"
+  },
+  {
+   "id": 232,
+   "type": "CylinderFeature",
+   "name": "ring_middle_dip_bore"
+  },
+  {
+   "id": 233,
+   "type": "CylinderFeature",
+   "name": "ring_middle_link1_bore"
+  },
+  {
+   "id": 234,
+   "type": "BoxFeature",
+   "name": "ring_middle_dorsal_channel"
+  },
+  {
+   "id": 235,
+   "type": "BoxFeature",
+   "name": "ring_middle_side_pocket"
+  },
+  {
+   "id": 236,
+   "type": "BoxFeature",
+   "name": "ring_distal_tongue"
+  },
+  {
+   "id": 237,
+   "type": "BoxFeature",
+   "name": "ring_distal_main"
+  },
+  {
+   "id": 238,
+   "type": "BoxFeature",
+   "name": "ring_distal_link2_lobe"
+  },
+  {
+   "id": 239,
+   "type": "CombineFeature",
+   "name": "ring_distal_join"
+  },
+  {
+   "id": 240,
+   "type": "CylinderFeature",
+   "name": "ring_distal_dip_bore"
+  },
+  {
+   "id": 241,
+   "type": "CylinderFeature",
+   "name": "ring_distal_link2_bore"
+  },
+  {
+   "id": 242,
+   "type": "BoxFeature",
+   "name": "ring_distal_tactile_cradle"
+  },
+  {
+   "id": 243,
+   "type": "BoxFeature",
+   "name": "ring_distal_dorsal_channel"
+  },
+  {
+   "id": 244,
+   "type": "BoxFeature",
+   "name": "ring_pad_body"
+  },
+  {
+   "id": 245,
+   "type": "Sketch",
+   "name": "RingLink1Profile"
+  },
+  {
+   "id": 246,
+   "type": "ExtrudeFeature",
+   "name": "ring_link1_body"
+  },
+  {
+   "id": 247,
+   "type": "CylinderFeature",
+   "name": "ring_link1_bore_A"
+  },
+  {
+   "id": 248,
+   "type": "CylinderFeature",
+   "name": "ring_link1_bore_E"
+  },
+  {
+   "id": 249,
+   "type": "Sketch",
+   "name": "RingLink2Profile"
+  },
+  {
+   "id": 250,
+   "type": "ExtrudeFeature",
+   "name": "ring_link2_body"
+  },
+  {
+   "id": 251,
+   "type": "CylinderFeature",
+   "name": "ring_link2_bore_B"
+  },
+  {
+   "id": 252,
+   "type": "CylinderFeature",
+   "name": "ring_link2_bore_E"
+  },
+  {
+   "id": 253,
+   "type": "MoveFeature",
+   "name": "ring_proximal_place"
+  },
+  {
+   "id": 254,
+   "type": "MoveFeature",
+   "name": "ring_middle_place"
+  },
+  {
+   "id": 255,
+   "type": "MoveFeature",
+   "name": "ring_distal_place"
+  },
+  {
+   "id": 256,
+   "type": "MoveFeature",
+   "name": "ring_pad_place"
+  },
+  {
+   "id": 257,
+   "type": "MoveFeature",
+   "name": "ring_link1_place"
+  },
+  {
+   "id": 258,
+   "type": "MoveFeature",
+   "name": "ring_link2_place"
+  },
+  {
+   "id": 259,
+   "type": "CylinderFeature",
+   "name": "ring_pins"
+  },
+  {
+   "id": 260,
+   "type": "CylinderFeature",
+   "name": "ring_pin_tmp2"
+  },
+  {
+   "id": 261,
+   "type": "CylinderFeature",
+   "name": "ring_pin_tmp3"
+  },
+  {
+   "id": 262,
+   "type": "CylinderFeature",
+   "name": "ring_pin_tmp4"
+  },
+  {
+   "id": 263,
+   "type": "CylinderFeature",
+   "name": "ring_pin_tmp5"
+  },
+  {
+   "id": 264,
+   "type": "CylinderFeature",
+   "name": "ring_pin_tmp6"
+  },
+  {
+   "id": 265,
+   "type": "CylinderFeature",
+   "name": "ring_pin_tmp7"
+  },
+  {
+   "id": 266,
+   "type": "CylinderFeature",
+   "name": "ring_pin_tmp8"
+  },
+  {
+   "id": 267,
+   "type": "CombineFeature",
+   "name": "ring_pins_join",
+   "warning": "Combine Join keeps the 8 separate pieces of `ring_pins` in one body"
+  },
+  {
+   "id": 268,
+   "type": "BoxFeature",
+   "name": "pinky_proximal_tongue"
+  },
+  {
+   "id": 269,
+   "type": "BoxFeature",
+   "name": "pinky_proximal_main"
+  },
+  {
+   "id": 270,
+   "type": "BoxFeature",
+   "name": "pinky_proximal_forkblock"
+  },
+  {
+   "id": 271,
+   "type": "BoxFeature",
+   "name": "pinky_proximal_horn_tongue"
+  },
+  {
+   "id": 272,
+   "type": "CombineFeature",
+   "name": "pinky_proximal_join"
+  },
+  {
+   "id": 273,
+   "type": "BoxFeature",
+   "name": "pinky_proximal_pip_slot"
+  },
+  {
+   "id": 274,
+   "type": "CylinderFeature",
+   "name": "pinky_proximal_mcp_bore"
+  },
+  {
+   "id": 275,
+   "type": "CylinderFeature",
+   "name": "pinky_proximal_pip_bore"
+  },
+  {
+   "id": 276,
+   "type": "CylinderFeature",
+   "name": "pinky_proximal_horn_bore"
+  },
+  {
+   "id": 277,
+   "type": "BoxFeature",
+   "name": "pinky_proximal_dorsal_channel"
+  },
+  {
+   "id": 278,
+   "type": "BoxFeature",
+   "name": "pinky_proximal_side_pocket"
+  },
+  {
+   "id": 279,
+   "type": "BoxFeature",
+   "name": "pinky_middle_tongue"
+  },
+  {
+   "id": 280,
+   "type": "BoxFeature",
+   "name": "pinky_middle_shaft"
+  },
+  {
+   "id": 281,
+   "type": "BoxFeature",
+   "name": "pinky_middle_link1_lobe"
+  },
+  {
+   "id": 282,
+   "type": "CombineFeature",
+   "name": "pinky_middle_join"
+  },
+  {
+   "id": 283,
+   "type": "BoxFeature",
+   "name": "pinky_middle_dip_slot"
+  },
+  {
+   "id": 284,
+   "type": "CylinderFeature",
+   "name": "pinky_middle_pip_bore"
+  },
+  {
+   "id": 285,
+   "type": "CylinderFeature",
+   "name": "pinky_middle_dip_bore"
+  },
+  {
+   "id": 286,
+   "type": "CylinderFeature",
+   "name": "pinky_middle_link1_bore"
+  },
+  {
+   "id": 287,
+   "type": "BoxFeature",
+   "name": "pinky_middle_dorsal_channel"
+  },
+  {
+   "id": 288,
+   "type": "BoxFeature",
+   "name": "pinky_middle_side_pocket"
+  },
+  {
+   "id": 289,
+   "type": "BoxFeature",
+   "name": "pinky_distal_tongue"
+  },
+  {
+   "id": 290,
+   "type": "BoxFeature",
+   "name": "pinky_distal_main"
+  },
+  {
+   "id": 291,
+   "type": "BoxFeature",
+   "name": "pinky_distal_link2_lobe"
+  },
+  {
+   "id": 292,
+   "type": "CombineFeature",
+   "name": "pinky_distal_join"
+  },
+  {
+   "id": 293,
+   "type": "CylinderFeature",
+   "name": "pinky_distal_dip_bore"
+  },
+  {
+   "id": 294,
+   "type": "CylinderFeature",
+   "name": "pinky_distal_link2_bore"
+  },
+  {
+   "id": 295,
+   "type": "BoxFeature",
+   "name": "pinky_distal_tactile_cradle"
+  },
+  {
+   "id": 296,
+   "type": "BoxFeature",
+   "name": "pinky_distal_dorsal_channel"
+  },
+  {
+   "id": 297,
+   "type": "BoxFeature",
+   "name": "pinky_pad_body"
+  },
+  {
+   "id": 298,
+   "type": "Sketch",
+   "name": "PinkyLink1Profile"
+  },
+  {
+   "id": 299,
+   "type": "ExtrudeFeature",
+   "name": "pinky_link1_body"
+  },
+  {
+   "id": 300,
+   "type": "CylinderFeature",
+   "name": "pinky_link1_bore_A"
+  },
+  {
+   "id": 301,
+   "type": "CylinderFeature",
+   "name": "pinky_link1_bore_E"
+  },
+  {
+   "id": 302,
+   "type": "Sketch",
+   "name": "PinkyLink2Profile"
+  },
+  {
+   "id": 303,
+   "type": "ExtrudeFeature",
+   "name": "pinky_link2_body"
+  },
+  {
+   "id": 304,
+   "type": "CylinderFeature",
+   "name": "pinky_link2_bore_B"
+  },
+  {
+   "id": 305,
+   "type": "CylinderFeature",
+   "name": "pinky_link2_bore_E"
+  },
+  {
+   "id": 306,
+   "type": "MoveFeature",
+   "name": "pinky_proximal_place"
+  },
+  {
+   "id": 307,
+   "type": "MoveFeature",
+   "name": "pinky_middle_place"
+  },
+  {
+   "id": 308,
+   "type": "MoveFeature",
+   "name": "pinky_distal_place"
+  },
+  {
+   "id": 309,
+   "type": "MoveFeature",
+   "name": "pinky_pad_place"
+  },
+  {
+   "id": 310,
+   "type": "MoveFeature",
+   "name": "pinky_link1_place"
+  },
+  {
+   "id": 311,
+   "type": "MoveFeature",
+   "name": "pinky_link2_place"
+  },
+  {
+   "id": 312,
+   "type": "CylinderFeature",
+   "name": "pinky_pins"
+  },
+  {
+   "id": 313,
+   "type": "CylinderFeature",
+   "name": "pinky_pin_tmp2"
+  },
+  {
+   "id": 314,
+   "type": "CylinderFeature",
+   "name": "pinky_pin_tmp3"
+  },
+  {
+   "id": 315,
+   "type": "CylinderFeature",
+   "name": "pinky_pin_tmp4"
+  },
+  {
+   "id": 316,
+   "type": "CylinderFeature",
+   "name": "pinky_pin_tmp5"
+  },
+  {
+   "id": 317,
+   "type": "CylinderFeature",
+   "name": "pinky_pin_tmp6"
+  },
+  {
+   "id": 318,
+   "type": "CylinderFeature",
+   "name": "pinky_pin_tmp7"
+  },
+  {
+   "id": 319,
+   "type": "CylinderFeature",
+   "name": "pinky_pin_tmp8"
+  },
+  {
+   "id": 320,
+   "type": "CombineFeature",
+   "name": "pinky_pins_join",
+   "warning": "Combine Join keeps the 8 separate pieces of `pinky_pins` in one body"
+  },
+  {
+   "id": 321,
+   "type": "CombineFeature",
+   "name": "index_prox_link1_clear"
+  },
+  {
+   "id": 322,
+   "type": "CombineFeature",
+   "name": "index_prox_link2_clear"
+  },
+  {
+   "id": 323,
+   "type": "CombineFeature",
+   "name": "index_prox_mid_clear"
+  },
+  {
+   "id": 324,
+   "type": "CombineFeature",
+   "name": "index_dist_mid_clear"
+  },
+  {
+   "id": 325,
+   "type": "CombineFeature",
+   "name": "middle_prox_link1_clear"
+  },
+  {
+   "id": 326,
+   "type": "CombineFeature",
+   "name": "middle_prox_link2_clear"
+  },
+  {
+   "id": 327,
+   "type": "CombineFeature",
+   "name": "middle_prox_mid_clear"
+  },
+  {
+   "id": 328,
+   "type": "CombineFeature",
+   "name": "middle_dist_mid_clear"
+  },
+  {
+   "id": 329,
+   "type": "CombineFeature",
+   "name": "ring_prox_link1_clear"
+  },
+  {
+   "id": 330,
+   "type": "CombineFeature",
+   "name": "ring_prox_link2_clear"
+  },
+  {
+   "id": 331,
+   "type": "CombineFeature",
+   "name": "ring_prox_mid_clear"
+  },
+  {
+   "id": 332,
+   "type": "CombineFeature",
+   "name": "ring_dist_mid_clear"
+  },
+  {
+   "id": 333,
+   "type": "CombineFeature",
+   "name": "pinky_prox_link1_clear"
+  },
+  {
+   "id": 334,
+   "type": "CombineFeature",
+   "name": "pinky_prox_link2_clear"
+  },
+  {
+   "id": 335,
+   "type": "CombineFeature",
+   "name": "pinky_prox_mid_clear"
+  },
+  {
+   "id": 336,
+   "type": "CombineFeature",
+   "name": "pinky_dist_mid_clear"
+  },
+  {
+   "id": 337,
+   "type": "CombineFeature",
+   "name": "index_prox_pins_clear"
+  },
+  {
+   "id": 338,
+   "type": "CylinderFeature",
+   "name": "index_mid_link2E_clear"
+  },
+  {
+   "id": 339,
+   "type": "CombineFeature",
+   "name": "middle_prox_pins_clear"
+  },
+  {
+   "id": 340,
+   "type": "CylinderFeature",
+   "name": "middle_mid_link2E_clear"
+  },
+  {
+   "id": 341,
+   "type": "CombineFeature",
+   "name": "ring_prox_pins_clear"
+  },
+  {
+   "id": 342,
+   "type": "CylinderFeature",
+   "name": "ring_mid_link2E_clear"
+  },
+  {
+   "id": 343,
+   "type": "CombineFeature",
+   "name": "pinky_prox_pins_clear"
+  },
+  {
+   "id": 344,
+   "type": "CylinderFeature",
+   "name": "pinky_mid_link2E_clear"
+  },
+  {
+   "id": 345,
+   "type": "CylinderFeature",
+   "name": "palm_act_1_barrel_channel"
+  },
+  {
+   "id": 346,
+   "type": "CylinderFeature",
+   "name": "palm_act_1_rod_channel"
+  },
+  {
+   "id": 347,
+   "type": "BoxFeature",
+   "name": "PalmLowerBayOpening"
+  },
+  {
+   "id": 348,
+   "type": "CylinderFeature",
+   "name": "NewRailEar1L"
+  },
+  {
+   "id": 349,
+   "type": "CylinderFeature",
+   "name": "NewRailEar1R"
+  },
+  {
+   "id": 350,
+   "type": "CylinderFeature",
+   "name": "NewRailEar2L"
+  },
+  {
+   "id": 351,
+   "type": "CylinderFeature",
+   "name": "NewRailEar2R"
+  },
+  {
+   "id": 352,
+   "type": "CylinderFeature",
+   "name": "NewRailEar3L"
+  },
+  {
+   "id": 353,
+   "type": "CylinderFeature",
+   "name": "NewRailEar3R"
+  },
+  {
+   "id": 354,
+   "type": "CylinderFeature",
+   "name": "NewRailEar4L"
+  },
+  {
+   "id": 355,
+   "type": "CylinderFeature",
+   "name": "NewRailEar4R"
+  },
+  {
+   "id": 356,
+   "type": "CombineFeature",
+   "name": "RejoinRailEarsAfterBay",
+   "warning": "Combine Join keeps the 5 separate pieces of `palm_frame` in one body"
+  },
+  {
+   "id": 357,
+   "type": "CylinderFeature",
+   "name": "NewRailPinBore1"
+  },
+  {
+   "id": 358,
+   "type": "CylinderFeature",
+   "name": "NewRailPinBore2"
+  },
+  {
+   "id": 359,
+   "type": "CylinderFeature",
+   "name": "NewRailPinBore3"
+  },
+  {
+   "id": 360,
+   "type": "CylinderFeature",
+   "name": "NewRailPinBore4"
+  },
+  {
+   "id": 361,
+   "type": "CylinderFeature",
+   "name": "palm_act_1_barrel_channel"
+  },
+  {
+   "id": 362,
+   "type": "CylinderFeature",
+   "name": "palm_act_1_rod_channel"
+  },
+  {
+   "id": 363,
+   "type": "CylinderFeature",
+   "name": "palm_act_2_barrel_channel"
+  },
+  {
+   "id": 364,
+   "type": "CylinderFeature",
+   "name": "palm_act_2_rod_channel"
+  },
+  {
+   "id": 365,
+   "type": "CylinderFeature",
+   "name": "palm_act_3_barrel_channel"
+  },
+  {
+   "id": 366,
+   "type": "CylinderFeature",
+   "name": "palm_act_3_rod_channel"
+  },
+  {
+   "id": 367,
+   "type": "CylinderFeature",
+   "name": "palm_act_4_barrel_channel"
+  },
+  {
+   "id": 368,
+   "type": "CylinderFeature",
+   "name": "palm_act_4_rod_channel"
+  },
+  {
+   "id": 369,
+   "type": "CombineFeature",
+   "name": "palm_act1_rod_clearance"
+  },
+  {
+   "id": 370,
+   "type": "CombineFeature",
+   "name": "palm_act2_rod_clearance"
+  },
+  {
+   "id": 371,
+   "type": "CombineFeature",
+   "name": "palm_act3_rod_clearance"
+  },
+  {
+   "id": 372,
+   "type": "CombineFeature",
+   "name": "palm_act4_rod_clearance"
+  },
+  {
+   "id": 373,
+   "type": "CombineFeature",
+   "name": "palm_pinky_clearance"
+  },
+  {
+   "id": 374,
+   "type": "CylinderFeature",
+   "name": "actuator_pins"
+  },
+  {
+   "id": 375,
+   "type": "CylinderFeature",
+   "name": "act_pin_tmp2"
+  },
+  {
+   "id": 376,
+   "type": "CylinderFeature",
+   "name": "act_pin_tmp3"
+  },
+  {
+   "id": 377,
+   "type": "CylinderFeature",
+   "name": "act_pin_tmp4"
+  },
+  {
+   "id": 378,
+   "type": "CombineFeature",
+   "name": "actuator_pins_join",
+   "warning": "Combine Join keeps the 4 separate pieces of `actuator_pins` in one body"
+  },
+  {
+   "id": 379,
+   "type": "CylinderFeature",
+   "name": "actuator_1_rear_bore_final"
+  },
+  {
+   "id": 380,
+   "type": "CylinderFeature",
+   "name": "actuator_2_rear_bore_final"
+  },
+  {
+   "id": 381,
+   "type": "CylinderFeature",
+   "name": "actuator_3_rear_bore_final"
+  },
+  {
+   "id": 382,
+   "type": "CylinderFeature",
+   "name": "actuator_4_rear_bore_final"
+  },
+  {
+   "id": 383,
+   "type": "CylinderFeature",
+   "name": "PalmCMCCounterbore"
+  },
+  {
+   "id": 384,
+   "type": "BoxFeature",
+   "name": "PalmThenarRelief"
+  },
+  {
+   "id": 385,
+   "type": "BoxFeature",
+   "name": "PalmThenarReliefLow"
+  },
+  {
+   "id": 386,
+   "type": "BoxFeature",
+   "name": "palm_ped_1L"
+  },
+  {
+   "id": 387,
+   "type": "BoxFeature",
+   "name": "palm_ped_1R"
+  },
+  {
+   "id": 388,
+   "type": "BoxFeature",
+   "name": "palm_ped_2L"
+  },
+  {
+   "id": 389,
+   "type": "BoxFeature",
+   "name": "palm_ped_2R"
+  },
+  {
+   "id": 390,
+   "type": "BoxFeature",
+   "name": "palm_ped_3L"
+  },
+  {
+   "id": 391,
+   "type": "BoxFeature",
+   "name": "palm_ped_3R"
+  },
+  {
+   "id": 392,
+   "type": "BoxFeature",
+   "name": "palm_ped_4L"
+  },
+  {
+   "id": 393,
+   "type": "BoxFeature",
+   "name": "palm_ped_4R"
+  },
+  {
+   "id": 394,
+   "type": "BoxFeature",
+   "name": "PalmBossWeb"
+  },
+  {
+   "id": 395,
+   "type": "CombineFeature",
+   "name": "PalmRefuseLumps"
+  },
+  {
+   "id": 483,
+   "type": "CylinderFeature",
+   "name": "actuator_5_barrel_main"
+  },
+  {
+   "id": 484,
+   "type": "CylinderFeature",
+   "name": "actuator_5_rear_eye"
+  },
+  {
+   "id": 485,
+   "type": "SphereFeature",
+   "name": "actuator_5_rear_socket"
+  },
+  {
+   "id": 486,
+   "type": "CombineFeature",
+   "name": "actuator_5_join_eye"
+  },
+  {
+   "id": 487,
+   "type": "CylinderFeature",
+   "name": "actuator_5_rod_main"
+  },
+  {
+   "id": 488,
+   "type": "SphereFeature",
+   "name": "actuator_5_socket"
+  },
+  {
+   "id": 489,
+   "type": "CombineFeature",
+   "name": "actuator_5_join_socket"
+  },
+  {
+   "id": 490,
+   "type": "SphereFeature",
+   "name": "actuator_5_socket_cavity",
+   "warning": "the cut leaves a closed cavity inside `actuator_5_rod` that opens on no face, taking 50.97 mm\u00b3 (extend the tool through the face to open it)"
+  },
+  {
+   "id": 491,
+   "type": "CylinderFeature",
+   "name": "actuator_5_socket_relief"
+  },
+  {
+   "id": 492,
+   "type": "CylinderFeature",
+   "name": "palm_act5_post"
+  },
+  {
+   "id": 493,
+   "type": "SphereFeature",
+   "name": "palm_act5_ball"
+  },
+  {
+   "id": 495,
+   "type": "CombineFeature",
+   "name": "palm_act5_clearance"
+  },
+  {
+   "id": 498,
+   "type": "CylinderFeature",
+   "name": "actuator_5_eye_relief"
+  },
+  {
+   "id": 499,
+   "type": "CombineFeature",
+   "name": "palm_act5_mount3"
+  },
+  {
+   "id": 505,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_rotor"
+  },
+  {
+   "id": 506,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_ear_p"
+  },
+  {
+   "id": 507,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_ear_m"
+  },
+  {
+   "id": 508,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_bridge"
+  },
+  {
+   "id": 509,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_web_m4"
+  },
+  {
+   "id": 510,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_web_p4"
+  },
+  {
+   "id": 511,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_A_boss"
+  },
+  {
+   "id": 512,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_A_strut"
+  },
+  {
+   "id": 513,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_arm"
+  },
+  {
+   "id": 514,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_horn_tab"
+  },
+  {
+   "id": 515,
+   "type": "SphereFeature",
+   "name": "thumb_yoke_horn_ball"
+  },
+  {
+   "id": 516,
+   "type": "CombineFeature",
+   "name": "thumb_cmc_yoke_join"
+  },
+  {
+   "id": 517,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_cmc_bore"
+  },
+  {
+   "id": 518,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_pinA_bore"
+  },
+  {
+   "id": 519,
+   "type": "CylinderFeature",
+   "name": "thumb_yoke_mcp_bore"
+  },
+  {
+   "id": 520,
+   "type": "MoveFeature",
+   "name": "thumb_cmc_yoke_place"
+  },
+  {
+   "id": 521,
+   "type": "BoxFeature",
+   "name": "thumb_proximal_tongue"
+  },
+  {
+   "id": 522,
+   "type": "BoxFeature",
+   "name": "thumb_proximal_main"
+  },
+  {
+   "id": 523,
+   "type": "BoxFeature",
+   "name": "thumb_proximal_forkblock"
+  },
+  {
+   "id": 524,
+   "type": "CombineFeature",
+   "name": "thumb_proximal_join"
+  },
+  {
+   "id": 525,
+   "type": "BoxFeature",
+   "name": "thumb_proximal_distal_slot"
+  },
+  {
+   "id": 526,
+   "type": "CylinderFeature",
+   "name": "thumb_proximal_mcp_bore"
+  },
+  {
+   "id": 527,
+   "type": "CylinderFeature",
+   "name": "thumb_proximal_dip_bore"
+  },
+  {
+   "id": 528,
+   "type": "BoxFeature",
+   "name": "thumb_proximal_dorsal_channel"
+  },
+  {
+   "id": 529,
+   "type": "BoxFeature",
+   "name": "thumb_proximal_side_pocket"
+  },
+  {
+   "id": 530,
+   "type": "BoxFeature",
+   "name": "thumb_prox_lobe_pocket_cut"
+  },
+  {
+   "id": 531,
+   "type": "MoveFeature",
+   "name": "thumb_prox_lobe_pocket_place"
+  },
+  {
+   "id": 532,
+   "type": "CombineFeature",
+   "name": "thumb_prox_lobe_pocket"
+  },
+  {
+   "id": 533,
+   "type": "MoveFeature",
+   "name": "thumb_proximal_flex"
+  },
+  {
+   "id": 534,
+   "type": "MoveFeature",
+   "name": "thumb_proximal_qbase"
+  },
+  {
+   "id": 535,
+   "type": "MoveFeature",
+   "name": "thumb_proximal_cmc"
+  },
+  {
+   "id": 536,
+   "type": "BoxFeature",
+   "name": "thumb_distal_tongue"
+  },
+  {
+   "id": 537,
+   "type": "BoxFeature",
+   "name": "thumb_distal_main"
+  },
+  {
+   "id": 538,
+   "type": "BoxFeature",
+   "name": "thumb_distal_link1_lobe"
+  },
+  {
+   "id": 539,
+   "type": "CombineFeature",
+   "name": "thumb_distal_join"
+  },
+  {
+   "id": 540,
+   "type": "CylinderFeature",
+   "name": "thumb_distal_dip_bore"
+  },
+  {
+   "id": 541,
+   "type": "CylinderFeature",
+   "name": "thumb_distal_link1_bore"
+  },
+  {
+   "id": 542,
+   "type": "BoxFeature",
+   "name": "thumb_distal_dorsal_channel"
+  },
+  {
+   "id": 543,
+   "type": "BoxFeature",
+   "name": "thumb_cradle_cutter"
+  },
+  {
+   "id": 544,
+   "type": "MoveFeature",
+   "name": "thumb_cradle_cutter_place"
+  },
+  {
+   "id": 545,
+   "type": "CombineFeature",
+   "name": "thumb_distal_tilted_cradle"
+  },
+  {
+   "id": 582,
+   "type": "BoxFeature",
+   "name": "thumb_distal_palmar_trim_cut"
+  },
+  {
+   "id": 583,
+   "type": "MoveFeature",
+   "name": "thumb_distal_palmar_trim_place"
+  },
+  {
+   "id": 584,
+   "type": "CombineFeature",
+   "name": "thumb_distal_palmar_trim"
+  },
+  {
+   "id": 546,
+   "type": "BoxFeature",
+   "name": "thumb_pad_body"
+  },
+  {
+   "id": 547,
+   "type": "MoveFeature",
+   "name": "thumb_pad_tilt"
+  },
+  {
+   "id": 548,
+   "type": "MoveFeature",
+   "name": "thumb_distal_flex"
+  },
+  {
+   "id": 549,
+   "type": "MoveFeature",
+   "name": "thumb_distal_qbase"
+  },
+  {
+   "id": 550,
+   "type": "MoveFeature",
+   "name": "thumb_distal_cmc"
+  },
+  {
+   "id": 551,
+   "type": "MoveFeature",
+   "name": "thumb_pad_flex"
+  },
+  {
+   "id": 552,
+   "type": "MoveFeature",
+   "name": "thumb_pad_qbase"
+  },
+  {
+   "id": 553,
+   "type": "MoveFeature",
+   "name": "thumb_pad_cmc"
+  },
+  {
+   "id": 554,
+   "type": "Sketch",
+   "name": "ThumbLink1Profile"
+  },
+  {
+   "id": 555,
+   "type": "ExtrudeFeature",
+   "name": "thumb_link1_body"
+  },
+  {
+   "id": 556,
+   "type": "CylinderFeature",
+   "name": "thumb_link1_bore_A"
+  },
+  {
+   "id": 557,
+   "type": "CylinderFeature",
+   "name": "thumb_link1_bore_E"
+  },
+  {
+   "id": 558,
+   "type": "MoveFeature",
+   "name": "thumb_link1_construct"
+  },
+  {
+   "id": 559,
+   "type": "MoveFeature",
+   "name": "thumb_link1_qbase"
+  },
+  {
+   "id": 560,
+   "type": "MoveFeature",
+   "name": "thumb_link1_cmc"
+  },
+  {
+   "id": 561,
+   "type": "CylinderFeature",
+   "name": "thumb_pin_mcp"
+  },
+  {
+   "id": 562,
+   "type": "MoveFeature",
+   "name": "thumb_pin_mcp_qbase"
+  },
+  {
+   "id": 563,
+   "type": "MoveFeature",
+   "name": "thumb_pin_mcp_cmc"
+  },
+  {
+   "id": 564,
+   "type": "CylinderFeature",
+   "name": "thumb_pin_dip"
+  },
+  {
+   "id": 565,
+   "type": "MoveFeature",
+   "name": "thumb_pin_dip_qbase"
+  },
+  {
+   "id": 566,
+   "type": "MoveFeature",
+   "name": "thumb_pin_dip_cmc"
+  },
+  {
+   "id": 567,
+   "type": "CylinderFeature",
+   "name": "thumb_pin_A"
+  },
+  {
+   "id": 568,
+   "type": "MoveFeature",
+   "name": "thumb_pin_A_qbase"
+  },
+  {
+   "id": 569,
+   "type": "MoveFeature",
+   "name": "thumb_pin_A_cmc"
+  },
+  {
+   "id": 570,
+   "type": "CylinderFeature",
+   "name": "thumb_pin_E"
+  },
+  {
+   "id": 571,
+   "type": "MoveFeature",
+   "name": "thumb_pin_E_qbase"
+  },
+  {
+   "id": 572,
+   "type": "MoveFeature",
+   "name": "thumb_pin_E_cmc"
+  },
+  {
+   "id": 573,
+   "type": "CylinderFeature",
+   "name": "thumb_pin_cmc_head"
+  },
+  {
+   "id": 574,
+   "type": "CylinderFeature",
+   "name": "thumb_pin_cmc_shaft"
+  },
+  {
+   "id": 575,
+   "type": "CombineFeature",
+   "name": "thumb_pin_cmc_join"
+  },
+  {
+   "id": 576,
+   "type": "CombineFeature",
+   "name": "thumb_pins_join",
+   "warning": "Combine Join keeps the 5 separate pieces of `thumb_pins` in one body"
+  },
+  {
+   "id": 577,
+   "type": "CombineFeature",
+   "name": "palm_index_dyn_clearance"
+  },
+  {
+   "id": 578,
+   "type": "CombineFeature",
+   "name": "palm_middle_dyn_clearance"
+  },
+  {
+   "id": 579,
+   "type": "CombineFeature",
+   "name": "palm_ring_dyn_clearance"
+  },
+  {
+   "id": 580,
+   "type": "CombineFeature",
+   "name": "palm_pinky_dyn_clearance"
+  },
+  {
+   "id": 581,
+   "type": "CombineFeature",
+   "name": "palm_thumb_dyn_clearance"
+  },
+  {
+   "id": 585,
+   "type": "CombineFeature",
+   "name": "act1_a5rod_clearance"
+  },
+  {
+   "id": 592,
+   "type": "CombineFeature",
+   "name": "index_pad_mid_clearance"
+  },
+  {
+   "id": 593,
+   "type": "CombineFeature",
+   "name": "middle_pad_mid_clearance"
+  },
+  {
+   "id": 594,
+   "type": "CombineFeature",
+   "name": "ring_pad_mid_clearance"
+  },
+  {
+   "id": 595,
+   "type": "CombineFeature",
+   "name": "pinky_pad_mid_clearance"
+  },
+  {
+   "id": 596,
+   "type": "CombineFeature",
+   "name": "actuator_1_barrel_rod_clearance"
+  },
+  {
+   "id": 597,
+   "type": "CombineFeature",
+   "name": "actuator_2_barrel_rod_clearance"
+  },
+  {
+   "id": 598,
+   "type": "CombineFeature",
+   "name": "actuator_3_barrel_rod_clearance"
+  },
+  {
+   "id": 599,
+   "type": "CombineFeature",
+   "name": "actuator_4_barrel_rod_clearance"
+  }
+ ]
+}

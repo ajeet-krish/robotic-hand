@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-17",
+ "session": "repair pass 1",
+ "status": "in_progress",
+ "checkpoint": 164,
+ "phases": {
+  "1_baseline": "complete (audit/timeline_baseline.json)",
+  "2_palm": "complete (Option A): window cuts 6 and 8 suppressed, side walls solid, verified single connected shell, 0 interference all 3 poses",
+  "3_thumb_cmc": "not started",
+  "4_finishing": "not started",
+  "5_pose3_lighting": "not started",
+  "6_export": "not started",
+  "7_docs": "not started"
+ },
+ "measured": {
+  "palm_frame_shells_before": 1,
+  "palm_frame_shells_after_suppress": 1,
+  "palm_frame_volume_mm3_before": 77591.83553633603,
+  "palm_frame_volume_mm3_after_suppress": 87171.1341965039,
+  "body_count": 46,
+  "pose1_interference": 0,
+  "pose2_interference": 0,
+  "pose2_thumb_pad_index_pad_gap_mm": 3.624353383444293,
+  "pose2_thumb_distal_index_distal_gap_mm": 9.852426860256697,
+  "pose3_interference": 0,
+  "pose3_thumb_distal_index_distal_mm": 10.705874423838013,
+  "pose3_thumb_distal_middle_distal_mm": 24.25156134700281,
+  "pose3_thumb_pad_index_distal_mm": 15.714092788772922,
+  "pose3_thumb_pad_middle_distal_mm": 30.87655523003088,
+  "pose2_interference_after_palm": 0,
+  "pose3_interference_after_palm": 0
+ },
+ "findings": [
+  "palm_frame is one connected closed shell (STEP and STL both report 1 component), not 5 disconnected lumps; the feature 356 warning is historical",
+  "The breaches are geometric: the side-window ovals (sketches 5 and 7, dof 10, no driving dimensions) cut through the outer contour: at x=+37 the oval z 32..52 sits below the column material starting at z=36.9; at x=-36 a hole y 5.7..8.3 z 86.7..89.5 has 0.8 mm rim and at x=-40 a hole breaks the radial wall",
+  "Suppressing features 6 and 8 removed the breaches with no new feature errors: palm volume rose 9579.30 mm3, 46 bodies, 0 interference pose 1, 0.6 s STL confirms 1 connected component",
+  "Window sketches are not parametrically dimensioned, so shrinking them requires sketch curve edits; the safe policy is either re-cut smaller ovals or accept the deleted pocket per user answer",
+  "Pose 2 pinch gap is 3.62 mm (documented ~4.0); Pose 3 clearances are 10.71 mm (index) and 24.25 mm (middle), both already above the 4.0 mm threshold so no pose tune is needed unless contouring changes it"
+ ],
+ "pending_decision": [],
+ "decision_option_A": "user chose Option A: accept deleted weight-relief pockets"
+}
