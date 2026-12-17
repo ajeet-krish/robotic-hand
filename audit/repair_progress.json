@@ -6,7 +6,7 @@
  "phases": {
   "1_baseline": "complete (audit/timeline_baseline.json)",
   "2_palm": "complete (Option A): window cuts 6 and 8 suppressed, side walls solid, verified single connected shell, 0 interference all 3 poses",
-  "3_thumb_cmc": "not started",
+  "3_thumb_cmc": "partial: 4 thumb-drive bodies deleted (46 to 42); CMC housing (14x22) placed on radial wall at (-46,-6,74) axis -X, R4 from automated placement search; 14x18x5 boss joined to palm_frame (feature 604); housing material Anodized 7075 Dark Gray; body count 43; 0 interference all 3 poses; clearance palm 0.942, thumb_proximal min 3.374 (pose1); clevis yoke not built",
   "4_finishing": "not started",
   "5_pose3_lighting": "not started",
   "6_export": "not started",
@@ -38,5 +38,107 @@
   "Pose 2 pinch gap is 3.62 mm (documented ~4.0); Pose 3 clearances are 10.71 mm (index) and 24.25 mm (middle), both already above the 4.0 mm threshold so no pose tune is needed unless contouring changes it"
  ],
  "pending_decision": [],
- "decision_option_A": "user chose Option A: accept deleted weight-relief pockets"
+ "decision_option_A": "user chose Option A: accept deleted weight-relief pockets",
+ "phase3a": {
+  "checkpoint": 171,
+  "deleted_body_count": [
+   46,
+   42
+  ],
+  "redefined": [
+   581,
+   576
+  ],
+  "deleted_feature_count": 43,
+  "measured": {
+   "body_count": 42,
+   "total_volume_mm3": 155677.18485617512,
+   "errors": 0,
+   "warnings": 11,
+   "thumb_pins_pieces": 3
+  },
+  "trial_housing": {
+   "feature": 600,
+   "status": "deleted after interference check",
+   "interference_mm3": {
+    "thumb_proximal": 36.364767949356676,
+    "thumb_pins": 56.52040142425957
+   },
+   "palm_min_distance_mm": 0.1144198927394403
+  }
+ },
+ "working_state": "app temp .sc saved at phase 3a; repo master still at commit afe9367 (phase 2 state)",
+ "phase3b_placement_attempts": [
+  {
+   "cand": "coaxial t 8..30",
+   "result": "interferes thumb_proximal 36.4 mm3, thumb_pins 56.5 mm3"
+  },
+  {
+   "cand": "coaxial t -14..8",
+   "result": "interferes palm_frame 630.2 mm3, thumb_pins 162.9 mm3"
+  },
+  {
+   "cand": "coaxial t 0..22 blocked: palm to t 15.6, CMC pin to t 12.6, thumb_proximal from t 17.8"
+  }
+ ],
+ "phase3b_status": "blocked on placement: a 22 mm coaxial barrel cannot fit on the CMC axis; need orientation/seat decision",
+ "phase3b": {
+  "housing": {
+   "feature": 602,
+   "base": [
+    -46,
+    -6,
+    74
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "radius": 7.0,
+   "height": 22.0,
+   "material": "Anodized 7075 Dark Gray"
+  },
+  "boss": {
+   "feature": 603,
+   "joined_feature": 604,
+   "base": [
+    -41,
+    -6,
+    74
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "radius": 9.0,
+   "height": 5.0
+  },
+  "verified": {
+   "pose1_interference": 0,
+   "pose2_interference": 0,
+   "pose3_interference": 0,
+   "bodies": 43,
+   "errors": 0,
+   "warnings": 11,
+   "clearance_pose1": {
+    "palm_frame": 0.942,
+    "thumb_proximal": 3.374,
+    "thumb_distal": 7.026,
+    "thumb_pins": 9.212,
+    "thumb_pad": 16.125
+   },
+   "clearance_pose2": {
+    "thumb_proximal": 10.523,
+    "thumb_pins": 14.245,
+    "thumb_distal": 15.956
+   },
+   "clearance_pose3": {
+    "thumb_proximal": 12.762,
+    "thumb_pins": 15.517
+   }
+  },
+  "remaining": "clevis yoke for thumb_proximal (driven by thumb chain) not built"
+ }
 }
