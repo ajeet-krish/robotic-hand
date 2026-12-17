@@ -262,8 +262,14 @@
   ],
   "not_done": [
    "proud pin flush",
-   "render lighting fill/ambient",
-   "full pose 2/3 clearance re-measure in docs"
-  ]
+   "render lighting fill/ambient (render.lights.add refused: choose CPU or GPU ray tracing before editing lights)"
+  ],
+  "final_clearances": {
+   "pose2_pinch_gap_mm": 3.624,
+   "pose2_thumb_distal_index_distal_mm": 10.019,
+   "pose3_thumb_distal_index_distal_mm": 13.258,
+   "pose3_thumb_distal_middle_distal_mm": 25.064,
+   "pose3_thumb_pad_index_distal_mm": 17.149
+  }
  }
 }
