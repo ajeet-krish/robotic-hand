@@ -139,6 +139,32 @@
     "thumb_pins": 15.517
    }
   },
-  "remaining": "clevis yoke for thumb_proximal (driven by thumb chain) not built"
+  "remaining": "clevis yoke for thumb_proximal (driven by thumb chain) not built",
+  "yoke_analysis": {
+   "pin_axis": {
+    "origin": [
+     -62.74,
+     23.75,
+     47.45
+    ],
+    "axis": [
+     0.727,
+     -0.651,
+     -0.216
+    ],
+    "length": 11.1,
+    "radius": 1.5
+   },
+   "proximal_bore_t_span": [
+    2.54,
+    8.54
+   ],
+   "proximal_material_t_span": [
+    0.95,
+    13.55
+   ],
+   "finding": "the bore ends at t 8.54 and proximal material closes behind it, so a two-ear clevis cannot sandwich the hub; only the t 0..2.2 exposed pin end is free. Proximal occupies the 60 to 120 degree sector around the pin. A single-ear eye at t 0..2.2 r<=5 is clear.",
+   "status": "yoke not built; needs a single-eye or offset-fork design decision"
+  }
  }
 }
