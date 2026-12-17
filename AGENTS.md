@@ -3,9 +3,11 @@
 ## Quick Commands
 
 There is no local build system. Model work happens in SolidCraft through the MCP tools.
-- Master design: dexterous_hand_master.sc (pose 1 open).
-- STEP exports: hand_pose1_open.step, hand_pose2_pinch.step, hand_pose3_grasp.step.
-- Renders: 1600x1200 PNG per pose (palmar, dorsal, side) plus index_linkage_tactile_closeup.png.
+- Master design: dexterous_hand_master.sc at repo root (pose 1 open saved).
+- Regenerate command batches: `bash scripts/rebuild_all.sh` (applying them still requires the SolidCraft MCP tools).
+- STEP exports: exports/hand_pose1_open/, exports/hand_pose2_pinch/, exports/hand_pose3_grasp/.
+- Renders: screenshots/<pose>/, 1600x1200 PNG (palmar, dorsal, side) plus index_linkage_tactile_closeup.png.
+- JSON checks: `python3 -m json.tool audit/verification.json > /dev/null` and `python3 -m json.tool build/build_eval.json > /dev/null`.
 
 ## Conventions
 
@@ -19,10 +21,17 @@ There is no local build system. Model work happens in SolidCraft through the MCP
 
 ## Project Map
 
-- dexterous_hand_master.sc: SolidCraft master (parametric, pose 1 saved).
-- hand_pose*.step, *.png: exported deliverables.
-- scripts/: generator and analysis helpers for the V2 rebuild (thumb kinematics, finger kinematics, actuator_5 search, thumb builders).
-- backups/: legacy gt_wing backup.
+- README.md: portfolio overview with Demo screenshots, pose comparison table, materials, and verification.
+- dexterous_hand_master.sc: SolidCraft master (parametric, V2 rebuild, pose 1 saved).
+- docs/pose_comparison.md: pose parameter table, pinch and grasp evidence, materials, verification, known deviations.
+- docs/decisions.md: V2 decisions (palmar-base thumb kinematics, compact actuator 5 mount, dynamic clearance cuts, fillet omission).
+- audit/verification.json: machine-readable body counts, pose parameters, interference results, and artifact paths.
+- build/build_eval.json: compact measured metrics for the master and the three poses.
+- build/gt_wing_master_clean_backup.sc: legacy backup from unrelated earlier work, not part of this design.
+- exports/<pose>/: STEP export per pose (about 4.26, 4.47, 4.44 MB).
+- screenshots/<pose>/: 1600x1200 renders per pose.
+- scripts/: generator and analysis helpers plus rebuild_all.sh (thumb kinematics, finger kinematics, actuator 5 search).
+- variants/README.md: the three poses are parameter states in one master, not separate .sc variants.
 
 ## Design Notes (V2 rebuild)
 
@@ -42,4 +51,8 @@ There is no local build system. Model work happens in SolidCraft through the MCP
 
 ## Deep Docs
 
-- docs/architecture.md, docs/decisions.md (not yet written for this repo).
+- README.md: project overview, Demo screenshots, pose comparison, materials, verification, references.
+- docs/pose_comparison.md: pose parameters, pinch and grasp evidence, materials, verification, deviations.
+- docs/decisions.md: key V2 design decisions with rationale and consequences.
+- audit/verification.json and build/build_eval.json: machine-readable verification and measured metrics.
+- variants/README.md: pose strategy (one master, three parameter states) and the legacy build backup note.

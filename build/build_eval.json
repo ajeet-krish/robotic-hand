@@ -1,0 +1,57 @@
+{
+  "master": "dexterous_hand_master.sc",
+  "date": "2026-12-17",
+  "measured": {
+    "body_count": 46,
+    "all_bodies_closed": true,
+    "timeline_recompute_errors": 0,
+    "interference_count": {
+      "hand_pose1_open": 0,
+      "hand_pose2_pinch": 0,
+      "hand_pose3_grasp": 0
+    },
+    "inspection_tool": "SolidCraft inspect.interference"
+  },
+  "pose_params": {
+    "hand_pose1_open": {
+      "index_curl_deg": 5,
+      "middle_curl_deg": 5,
+      "ring_curl_deg": 5,
+      "pinky_curl_deg": 5,
+      "thumb_opp_deg": 15,
+      "thumb_curl_deg": 5
+    },
+    "hand_pose2_pinch": {
+      "index_curl_deg": 74.5,
+      "middle_curl_deg": 20,
+      "ring_curl_deg": 30,
+      "pinky_curl_deg": 40,
+      "thumb_opp_deg": 70,
+      "thumb_curl_deg": 30
+    },
+    "hand_pose3_grasp": {
+      "index_curl_deg": 60,
+      "middle_curl_deg": 60,
+      "ring_curl_deg": 60,
+      "pinky_curl_deg": 60,
+      "thumb_opp_deg": 65,
+      "thumb_curl_deg": 50
+    }
+  },
+  "pose_evidence": {
+    "pinch_thumb_index_pad_gap_mm_approx": 4.0,
+    "pinch_pad_normal_diff_deg_max_approx": 1.0,
+    "grasp_thumb_clearance_mm_approx": 6.5
+  },
+  "exports": {
+    "hand_pose1_open": {"file": "exports/hand_pose1_open/hand_pose1_open.step", "size_mb_approx": 4.26},
+    "hand_pose2_pinch": {"file": "exports/hand_pose2_pinch/hand_pose2_pinch.step", "size_mb_approx": 4.47},
+    "hand_pose3_grasp": {"file": "exports/hand_pose3_grasp/hand_pose3_grasp.step", "size_mb_approx": 4.44}
+  },
+  "renders": {
+    "width": 1600,
+    "height": 1200,
+    "format": "PNG",
+    "count": 10
+  }
+}

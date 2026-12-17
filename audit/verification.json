@@ -1,0 +1,181 @@
+{
+  "project": "Humanoid Dexterous Hand",
+  "date": "2026-12-17",
+  "units": {
+    "length": "mm",
+    "angle": "deg",
+    "file_size": "MB"
+  },
+  "master": {
+    "file": "dexterous_hand_master.sc",
+    "revision": "V2 rebuild",
+    "saved_pose": "hand_pose1_open",
+    "body_count": 46,
+    "all_bodies_closed": true,
+    "timeline_recompute_errors": 0,
+    "coordinate_frame": {
+      "origin": "wrist flange bottom at Z = 0",
+      "plus_z": "distal",
+      "plus_y": "palmar",
+      "plus_x": "ulnar"
+    }
+  },
+  "key_parameters": {
+    "wrist_flange_od": 63,
+    "wrist_bcd": 50,
+    "wrist_bolt_d": 6.5,
+    "wrist_bore_d": 16,
+    "wrist_flange_t": 10,
+    "palm_width": 88,
+    "palm_thickness": 28,
+    "palm_height": 96,
+    "finger_pitch_x": 19.5,
+    "finger_width": 14,
+    "link_bar_t": 2.2,
+    "link_bar_w": 5.5,
+    "pin_d": 3,
+    "joint_clearance": 0.25,
+    "prox_len_base": 44,
+    "mid_len_base": 28,
+    "dist_len_base": 24,
+    "finger_scales": {"index": 0.94, "middle": 1.0, "ring": 0.95, "pinky": 0.78},
+    "finger_mcp_x": {"index": -29.25, "middle": -9.75, "ring": 9.75, "pinky": 29.25},
+    "finger_mcp_z": {"index": 92, "middle": 96, "ring": 93, "pinky": 86},
+    "cmc_axis_beta_deg": 44.8
+  },
+  "thumb_kinematics": {
+    "cmc_center_C_mm": [-44, 6, 36],
+    "pad_offset_d_mm": [-14.7, 14.14, 10.25],
+    "pad_euler_Q_deg": [7.33, 12.46, -41.84],
+    "pad_tilt_deg": 48,
+    "pad_local_center_mm": {"Y": 6.55, "Z": 12.13},
+    "thumb_link1_x_offset_mm": -6.9
+  },
+  "actuator_5": {
+    "barrel_diameter_mm": 6.8,
+    "barrel_length_mm": 8,
+    "post_position_mm": [-11.25, -9.5, 24],
+    "pushrod_diameter_mm": 4,
+    "horn_ball_position_mm": [-37.5, 18.92, 33.03],
+    "mount": "vertical ball-joint post internal to the lower bay with a dynamic palm clearance slot",
+    "actuators_1_to_4": "integral lower rail with clevis ears and flush pins"
+  },
+  "poses": {
+    "hand_pose1_open": {
+      "params": {
+        "index_curl_deg": 5,
+        "middle_curl_deg": 5,
+        "ring_curl_deg": 5,
+        "pinky_curl_deg": 5,
+        "thumb_opp_deg": 15,
+        "thumb_curl_deg": 5
+      },
+      "interference_count": 0,
+      "inspection_tool": "SolidCraft inspect.interference",
+      "saved_in_master": true,
+      "step": "exports/hand_pose1_open/hand_pose1_open.step",
+      "step_size_mb_approx": 4.26,
+      "screenshots": [
+        "screenshots/hand_pose1_open/hand_pose1_palmar_iso.png",
+        "screenshots/hand_pose1_open/hand_pose1_dorsal_iso.png",
+        "screenshots/hand_pose1_open/hand_pose1_side_yz.png",
+        "screenshots/hand_pose1_open/index_linkage_tactile_closeup.png"
+      ]
+    },
+    "hand_pose2_pinch": {
+      "params": {
+        "index_curl_deg": 74.5,
+        "middle_curl_deg": 20,
+        "ring_curl_deg": 30,
+        "pinky_curl_deg": 40,
+        "thumb_opp_deg": 70,
+        "thumb_curl_deg": 30
+      },
+      "interference_count": 0,
+      "inspection_tool": "SolidCraft inspect.interference",
+      "saved_in_master": false,
+      "evidence": {
+        "thumb_index_pad_gap_mm_approx": 4.0,
+        "thumb_index_pad_normal_diff_deg_max_approx": 1.0
+      },
+      "step": "exports/hand_pose2_pinch/hand_pose2_pinch.step",
+      "step_size_mb_approx": 4.47,
+      "screenshots": [
+        "screenshots/hand_pose2_pinch/hand_pose2_palmar_iso.png",
+        "screenshots/hand_pose2_pinch/hand_pose2_dorsal_iso.png",
+        "screenshots/hand_pose2_pinch/hand_pose2_side_yz.png"
+      ]
+    },
+    "hand_pose3_grasp": {
+      "params": {
+        "index_curl_deg": 60,
+        "middle_curl_deg": 60,
+        "ring_curl_deg": 60,
+        "pinky_curl_deg": 60,
+        "thumb_opp_deg": 65,
+        "thumb_curl_deg": 50
+      },
+      "interference_count": 0,
+      "inspection_tool": "SolidCraft inspect.interference",
+      "saved_in_master": false,
+      "evidence": {
+        "thumb_to_index_middle_clearance_mm_approx": 6.5
+      },
+      "step": "exports/hand_pose3_grasp/hand_pose3_grasp.step",
+      "step_size_mb_approx": 4.44,
+      "screenshots": [
+        "screenshots/hand_pose3_grasp/hand_pose3_palmar_iso.png",
+        "screenshots/hand_pose3_grasp/hand_pose3_dorsal_iso.png",
+        "screenshots/hand_pose3_grasp/hand_pose3_side_yz.png"
+      ]
+    }
+  },
+  "materials": {
+    "Al 7075-T6 Satin": [
+      "palm_frame",
+      "thumb_proximal",
+      "thumb_distal",
+      "index/middle/ring/pinky proximal, middle, and distal phalanges"
+    ],
+    "Anodized 7075 Dark Gray": [
+      "thumb_link1",
+      "thumb_cmc_yoke",
+      "actuator_5_barrel",
+      "index/middle/ring/pinky link1 and link2 bars",
+      "actuator_1 through actuator_4 barrels"
+    ],
+    "17-4PH Steel": [
+      "thumb_pins",
+      "actuator_pins",
+      "actuator_5_rod",
+      "all finger pins",
+      "actuator_1 through actuator_4 rods"
+    ],
+    "Silicone Elastomer": [
+      "thumb_pad",
+      "index/middle/ring/pinky tactile pads"
+    ]
+  },
+  "renders": {
+    "resolution": "1600 x 1200",
+    "format": "PNG",
+    "views_per_pose": ["palmar", "dorsal", "side"]
+  },
+  "known_deviations": [
+    "R3 pocket fillets, R4 fingertip domes, and 0.8 mm chamfers not applied because of recompute stability risk",
+    "palm thenar relief and dynamic cut pockets remain sharp edged",
+    "no 2D engineering drawings produced"
+  ],
+  "artifacts": {
+    "master": "dexterous_hand_master.sc",
+    "readme": "README.md",
+    "docs": [
+      "docs/pose_comparison.md",
+      "docs/decisions.md"
+    ],
+    "build_eval": "build/build_eval.json",
+    "variants_note": "variants/README.md",
+    "rebuild_script": "scripts/rebuild_all.sh",
+    "legacy_backup": "build/gt_wing_master_clean_backup.sc"
+  }
+}
