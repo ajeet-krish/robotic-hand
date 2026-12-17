@@ -7,7 +7,7 @@
   "1_baseline": "complete (audit/timeline_baseline.json)",
   "2_palm": "complete (Option A): window cuts 6 and 8 suppressed, side walls solid, verified single connected shell, 0 interference all 3 poses",
   "3_thumb_cmc": "done (except drive-link realism): 4 bodies deleted 46 to 42; CMC housing 14x22 at (-46,-6,74) axis -X plus joined palm boss (feature 604); cmc_clevis_yoke single-eye + arm built (features 605-609) and rotates with thumb_opp_rot about CMC axis; Anodized 7075 Dark Gray; 44 bodies; 0 interference all 3 poses",
-  "4_finishing": "partial: R4.5 distal tip fillets applied to 5 distals (index 610, middle 611, ring 612, pinky 613, thumb 614 two long edges only); 0.8 chamfers and pin flush not done",
+  "4_finishing": "partial: R4.5 tips on 5 distals; 0.8 chamfers on 11 of 14 phalanges (3 not chamferable: index_proximal, ring_proximal, pinky_distal reverted); pin flush not done",
   "5_pose3_lighting": "not started",
   "6_export": "not started",
   "7_docs": "not started"
@@ -286,6 +286,35 @@
    "errors": 0,
    "warnings": 11,
    "pose1_interference": 0
+  },
+  "chamfers": {
+   "applied": {
+    "index_distal": 0.75,
+    "middle_distal": 0.74,
+    "ring_distal": 0.74,
+    "index_middle": 0.8,
+    "middle_proximal": 0.74,
+    "middle_middle": 0.8,
+    "ring_middle": 0.8,
+    "pinky_proximal": 0.74,
+    "pinky_middle": 0.8,
+    "thumb_proximal": 0.8,
+    "thumb_distal": 0.8
+   },
+   "failed_no_change": {
+    "index_proximal": "kernel: largest distance that fits is 0.0655 mm",
+    "ring_proximal": "kernel: largest distance that fits is 0.018 mm"
+   },
+   "reverted": {
+    "pinky_distal": "0.8 chamfer deleted (feature 618) after it created 6.762 mm3 interference with pinky_pad"
+   },
+   "edge_rule": "4 longest edges per body, radius fallback to kernel-reported fit minus 0.01",
+   "verified": {
+    "bodies": 44,
+    "errors": 0,
+    "warnings": 16,
+    "interference": 0
+   }
   }
  }
 }
