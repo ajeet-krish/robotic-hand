@@ -7,7 +7,7 @@
   "1_baseline": "complete (audit/timeline_baseline.json)",
   "2_palm": "complete (Option A): window cuts 6 and 8 suppressed, side walls solid, verified single connected shell, 0 interference all 3 poses",
   "3_thumb_cmc": "done (except drive-link realism): 4 bodies deleted 46 to 42; CMC housing 14x22 at (-46,-6,74) axis -X plus joined palm boss (feature 604); cmc_clevis_yoke single-eye + arm built (features 605-609) and rotates with thumb_opp_rot about CMC axis; Anodized 7075 Dark Gray; 44 bodies; 0 interference all 3 poses",
-  "4_finishing": "not started",
+  "4_finishing": "partial: R4.5 distal tip fillets applied to 5 distals (index 610, middle 611, ring 612, pinky 613, thumb 614 two long edges only); 0.8 chamfers and pin flush not done",
   "5_pose3_lighting": "not started",
   "6_export": "not started",
   "7_docs": "not started"
@@ -231,6 +231,61 @@
     "errors": 0,
     "warnings": 11
    }
+  }
+ },
+ "phase4": {
+  "tip_fillets": {
+   "index_distal": {
+    "feature": 610,
+    "r": 4.5
+   },
+   "middle_distal": {
+    "feature": 611,
+    "r": 4.5
+   },
+   "ring_distal": {
+    "feature": 612,
+    "r": 4.5
+   },
+   "pinky_distal": {
+    "feature": 613,
+    "r": 4.5
+   },
+   "thumb_distal": {
+    "feature": 614,
+    "r": 4.5,
+    "note": "only the two 16.15 mm long tip edges; full 8-edge loop and R>4.5 rejected by kernel (R3.5/3.0/2.5 on all 8 edges also failed)"
+   }
+  },
+  "volumes_before_after": {
+   "index_distal": [
+    2633.695,
+    2466
+   ],
+   "middle_distal": [
+    2828.83,
+    2661
+   ],
+   "ring_distal": [
+    2666.18,
+    2499
+   ],
+   "pinky_distal": [
+    2113.61,
+    1946
+   ],
+   "thumb_distal": [
+    2222.87,
+    2083
+   ]
+  },
+  "chamfers_0p8": "not done",
+  "pin_flush": "not done",
+  "verified": {
+   "bodies": 44,
+   "errors": 0,
+   "warnings": 11,
+   "pose1_interference": 0
   }
  }
 }
