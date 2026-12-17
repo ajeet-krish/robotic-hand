@@ -6,7 +6,7 @@
  "phases": {
   "1_baseline": "complete (audit/timeline_baseline.json)",
   "2_palm": "complete (Option A): window cuts 6 and 8 suppressed, side walls solid, verified single connected shell, 0 interference all 3 poses",
-  "3_thumb_cmc": "partial: 4 thumb-drive bodies deleted (46 to 42); CMC housing (14x22) placed on radial wall at (-46,-6,74) axis -X, R4 from automated placement search; 14x18x5 boss joined to palm_frame (feature 604); housing material Anodized 7075 Dark Gray; body count 43; 0 interference all 3 poses; clearance palm 0.942, thumb_proximal min 3.374 (pose1); clevis yoke not built",
+  "3_thumb_cmc": "done (except drive-link realism): 4 bodies deleted 46 to 42; CMC housing 14x22 at (-46,-6,74) axis -X plus joined palm boss (feature 604); cmc_clevis_yoke single-eye + arm built (features 605-609) and rotates with thumb_opp_rot about CMC axis; Anodized 7075 Dark Gray; 44 bodies; 0 interference all 3 poses",
   "4_finishing": "not started",
   "5_pose3_lighting": "not started",
   "6_export": "not started",
@@ -165,6 +165,72 @@
    ],
    "finding": "the bore ends at t 8.54 and proximal material closes behind it, so a two-ear clevis cannot sandwich the hub; only the t 0..2.2 exposed pin end is free. Proximal occupies the 60 to 120 degree sector around the pin. A single-ear eye at t 0..2.2 r<=5 is clear.",
    "status": "yoke not built; needs a single-eye or offset-fork design decision"
+  },
+  "yoke": {
+   "name": "cmc_clevis_yoke",
+   "features": {
+    "eye": 605,
+    "arm": 606,
+    "join": 607,
+    "bore": 608,
+    "place": 609
+   },
+   "eye": {
+    "base": [
+     -62.7374,
+     23.7549,
+     47.4475
+    ],
+    "axis": [
+     0.7275,
+     -0.6513,
+     -0.2158
+    ],
+    "radius": 5.0,
+    "height": 2.2
+   },
+   "arm": {
+    "base": [
+     -64.6054,
+     20.0584,
+     47.2101
+    ],
+    "axis": [
+     -0.6671,
+     -0.745,
+     0
+    ],
+    "radius": 1.2,
+    "height": 12.0
+   },
+   "bore": {
+    "radius": 1.6
+   },
+   "move": {
+    "axis": [
+     0,
+     0.70463421,
+     0.709570737
+    ],
+    "origin": [
+     -44,
+     6,
+     36
+    ],
+    "angle": "thumb_opp_rot"
+   },
+   "clearance_pose1": {
+    "pin": 0.1,
+    "thumb_proximal": 0.25
+   },
+   "verified": {
+    "interference_pose1": 0,
+    "interference_pose2": 0,
+    "interference_pose3": 0,
+    "bodies": 44,
+    "errors": 0,
+    "warnings": 11
+   }
   }
  }
 }
