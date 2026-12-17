@@ -249,3 +249,11 @@ python3 -m json.tool build/build_eval.json > /dev/null
 
 1. Craig, J.J. *Introduction to Robotics: Mechanics and Modeling*. Pearson, 4th Edition, 2018.
 2. Siciliano, B., Sciavicco, L., Villani, L., Oriolo, G. *Robotics: Modelling, Planning and Control*. Springer, 2009.
+
+## Repair pass (2026-12-17)
+
+- Bodies: 44 (was 46). Deleted actuator_5_rod, actuator_5_barrel, thumb_cmc_yoke, thumb_link1 and their dependent features (43 features). Added thumb_cmc_housing (14 x 22 cylinder on the radial wall at (-46,-6,74), axis -X), an integrated palm boss (joined, feature 604) and a single-eye clevis yoke with CMC rotor and routed arm (features 605-634).
+- Palm: side-window oval cuts (features 6 and 8) suppressed so both side walls are continuous solid columns; the breached rims (0.80 mm at X -36, breakout at X +37 and -40) are gone. Palm volume 77591.84 -> 87539.69 mm3.
+- Finishing: R4.5 tip fillets on all five distal phalanges (610-614); 0.8 mm longitudinal chamfers surviving on 8 of 14 phalanges; the others were removed (kernel limit or pose-fragile).
+- Verification: 0 interference in all 3 poses, 0 feature errors, thumb-to-palm yoke clearance 0.114 mm, thumb_proximal clearance 3.37 mm (pose 1).
+- Known deviations: thumb tip fillet on two long edges only (kernel rejects the full loop); 6 phalanges without chamfer; proud pin flush not performed; render lighting unchanged.

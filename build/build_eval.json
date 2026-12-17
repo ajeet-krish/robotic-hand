@@ -1,57 +1,112 @@
 {
-  "master": "dexterous_hand_master.sc",
-  "date": "2026-12-17",
-  "measured": {
-    "body_count": 46,
-    "all_bodies_closed": true,
-    "timeline_recompute_errors": 0,
-    "interference_count": {
-      "hand_pose1_open": 0,
-      "hand_pose2_pinch": 0,
-      "hand_pose3_grasp": 0
-    },
-    "inspection_tool": "SolidCraft inspect.interference"
+ "master": "dexterous_hand_master.sc",
+ "date": "2026-12-17",
+ "measured": {
+  "body_count": 44,
+  "all_bodies_closed": true,
+  "timeline_recompute_errors": 0,
+  "interference_count": {
+   "hand_pose1_open": 0,
+   "hand_pose2_pinch": 0,
+   "hand_pose3_grasp": 0
   },
-  "pose_params": {
-    "hand_pose1_open": {
-      "index_curl_deg": 5,
-      "middle_curl_deg": 5,
-      "ring_curl_deg": 5,
-      "pinky_curl_deg": 5,
-      "thumb_opp_deg": 15,
-      "thumb_curl_deg": 5
-    },
-    "hand_pose2_pinch": {
-      "index_curl_deg": 74.5,
-      "middle_curl_deg": 20,
-      "ring_curl_deg": 30,
-      "pinky_curl_deg": 40,
-      "thumb_opp_deg": 70,
-      "thumb_curl_deg": 30
-    },
-    "hand_pose3_grasp": {
-      "index_curl_deg": 60,
-      "middle_curl_deg": 60,
-      "ring_curl_deg": 60,
-      "pinky_curl_deg": 60,
-      "thumb_opp_deg": 65,
-      "thumb_curl_deg": 50
-    }
+  "inspection_tool": "SolidCraft inspect.interference"
+ },
+ "pose_params": {
+  "hand_pose1_open": {
+   "index_curl_deg": 5,
+   "middle_curl_deg": 5,
+   "ring_curl_deg": 5,
+   "pinky_curl_deg": 5,
+   "thumb_opp_deg": 15,
+   "thumb_curl_deg": 5
   },
-  "pose_evidence": {
-    "pinch_thumb_index_pad_gap_mm_approx": 4.0,
-    "pinch_pad_normal_diff_deg_max_approx": 1.0,
-    "grasp_thumb_clearance_mm_approx": 6.5
+  "hand_pose2_pinch": {
+   "index_curl_deg": 74.5,
+   "middle_curl_deg": 20,
+   "ring_curl_deg": 30,
+   "pinky_curl_deg": 40,
+   "thumb_opp_deg": 70,
+   "thumb_curl_deg": 30
   },
-  "exports": {
-    "hand_pose1_open": {"file": "exports/hand_pose1_open/hand_pose1_open.step", "size_mb_approx": 4.26},
-    "hand_pose2_pinch": {"file": "exports/hand_pose2_pinch/hand_pose2_pinch.step", "size_mb_approx": 4.47},
-    "hand_pose3_grasp": {"file": "exports/hand_pose3_grasp/hand_pose3_grasp.step", "size_mb_approx": 4.44}
-  },
-  "renders": {
-    "width": 1600,
-    "height": 1200,
-    "format": "PNG",
-    "count": 10
+  "hand_pose3_grasp": {
+   "index_curl_deg": 60,
+   "middle_curl_deg": 60,
+   "ring_curl_deg": 60,
+   "pinky_curl_deg": 60,
+   "thumb_opp_deg": 65,
+   "thumb_curl_deg": 50
   }
+ },
+ "pose_evidence": {
+  "pinch_thumb_index_pad_gap_mm_approx": 4.0,
+  "pinch_pad_normal_diff_deg_max_approx": 1.0,
+  "grasp_thumb_clearance_mm_approx": 6.5
+ },
+ "exports": {
+  "hand_pose1_open": {
+   "file": "exports/hand_pose1_open/hand_pose1_open.step",
+   "size_mb_approx": 4.26
+  },
+  "hand_pose2_pinch": {
+   "file": "exports/hand_pose2_pinch/hand_pose2_pinch.step",
+   "size_mb_approx": 4.47
+  },
+  "hand_pose3_grasp": {
+   "file": "exports/hand_pose3_grasp/hand_pose3_grasp.step",
+   "size_mb_approx": 4.44
+  }
+ },
+ "renders": {
+  "width": 1600,
+  "height": 1200,
+  "format": "PNG",
+  "count": 10
+ },
+ "repair_pass_2026_12_17": {
+  "bodies": 44,
+  "interference_count": {
+   "hand_pose1_open": 0,
+   "hand_pose2_pinch": 0,
+   "hand_pose3_grasp": 0
+  },
+  "feature_errors": 0,
+  "thumb_yoke_palm_clearance_mm": 0.114,
+  "thumb_proximal_clearance_pose1_mm": 3.374,
+  "palm_volume_mm3": 87539.69,
+  "total_volume_mm3": 159406.58,
+  "deleted_bodies": [
+   "actuator_5_rod",
+   "actuator_5_barrel",
+   "thumb_cmc_yoke",
+   "thumb_link1"
+  ],
+  "added_bodies": [
+   "thumb_cmc_housing",
+   "cmc_clevis_yoke"
+  ],
+  "palm_windows": "features 6 and 8 suppressed (Option A, pockets accepted as deleted)",
+  "tip_fillets": [
+   "index_distal",
+   "middle_distal",
+   "ring_distal",
+   "pinky_distal",
+   "thumb_distal"
+  ],
+  "chamfers_applied": [
+   "index_middle",
+   "middle_proximal",
+   "middle_middle",
+   "ring_middle",
+   "pinky_proximal",
+   "pinky_middle",
+   "thumb_proximal",
+   "thumb_distal"
+  ],
+  "not_done": [
+   "proud pin flush",
+   "render lighting fill/ambient",
+   "full pose 2/3 clearance re-measure in docs"
+  ]
+ }
 }

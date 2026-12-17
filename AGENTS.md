@@ -56,3 +56,8 @@ There is no local build system. Model work happens in SolidCraft through the MCP
 - docs/decisions.md: key V2 design decisions with rationale and consequences.
 - audit/verification.json and build/build_eval.json: machine-readable verification and measured metrics.
 - variants/README.md: pose strategy (one master, three parameter states) and the legacy build backup note.
+
+## Repair pass 2026-12-17
+
+- 44 bodies, 0 interference in 3 poses, 0 feature errors.
+- Repair details in docs/decisions.md section 7 and audit/repair_progress.json.
