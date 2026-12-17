@@ -6,8 +6,8 @@
  "phases": {
   "1_baseline": "complete (audit/timeline_baseline.json)",
   "2_palm": "complete (Option A): window cuts 6 and 8 suppressed, side walls solid, verified single connected shell, 0 interference all 3 poses",
-  "3_thumb_cmc": "done (except drive-link realism): 4 bodies deleted 46 to 42; CMC housing 14x22 at (-46,-6,74) axis -X plus joined palm boss (feature 604); cmc_clevis_yoke single-eye + arm built (features 605-609) and rotates with thumb_opp_rot about CMC axis; Anodized 7075 Dark Gray; 44 bodies; 0 interference all 3 poses",
-  "4_finishing": "partial: R4.5 tips on 5 distals; 0.8 chamfers on 11 of 14 phalanges (3 not chamferable: index_proximal, ring_proximal, pinky_distal reverted); pin flush not done",
+  "3_thumb_cmc": "done: housing + boss + single-eye yoke + rotor/route anchor (thumb attached to palm at 0.114 mm); 44 bodies; 0 err/0 interference in all 3 poses",
+  "4_finishing": "partial: R4.5 tips on 5 distals; 0.8 chamfers survive on 8 of 14 phalanges across all poses (6 dropped: 3 reverted for pose-instability, 3 kernel-rejected); pin flush not done",
   "5_pose3_lighting": "not started",
   "6_export": "not started",
   "7_docs": "not started"
@@ -231,6 +231,70 @@
     "errors": 0,
     "warnings": 11
    }
+  },
+  "yoke_anchor": {
+   "features": {
+    "rotor": 627,
+    "arm1": 628,
+    "arm2": 629,
+    "arm3": 630,
+    "join_route": 631,
+    "rotor_bore": 632,
+    "move": 633,
+    "join_into_yoke": 634
+   },
+   "rotor": {
+    "base": [
+     -44,
+     8.82,
+     38.84
+    ],
+    "axis": [
+     0,
+     0.70463421,
+     0.709570737
+    ],
+    "radius": 6.1,
+    "height": 3.0
+   },
+   "route": [
+    [
+     -50,
+     12,
+     38
+    ],
+    [
+     -60,
+     12,
+     38
+    ],
+    [
+     -60,
+     28,
+     38
+    ],
+    [
+     -60,
+     28,
+     48
+    ]
+   ],
+   "route_radius": 2.0,
+   "note": "rotor seated at CMC axis t 4..7 (palm free region); route found by grid BFS around thumb; same thumb_opp_rot move as yoke then joined",
+   "clearance": {
+    "palm_frame": 0.114,
+    "thumb_pins": 0.1,
+    "thumb_proximal": 0.25
+   },
+   "verified": {
+    "pose1_err": 0,
+    "pose2_err": 0,
+    "pose3_err": 0,
+    "pose1_inter": 0,
+    "pose2_inter": 0,
+    "pose3_inter": 0,
+    "bodies": 44
+   }
   }
  },
  "phase4": {
@@ -289,9 +353,6 @@
   },
   "chamfers": {
    "applied": {
-    "index_distal": 0.75,
-    "middle_distal": 0.74,
-    "ring_distal": 0.74,
     "index_middle": 0.8,
     "middle_proximal": 0.74,
     "middle_middle": 0.8,
@@ -306,7 +367,10 @@
     "ring_proximal": "kernel: largest distance that fits is 0.018 mm"
    },
    "reverted": {
-    "pinky_distal": "0.8 chamfer deleted (feature 618) after it created 6.762 mm3 interference with pinky_pad"
+    "pinky_distal": "0.8 chamfer deleted (feature 618) after it created 6.762 mm3 interference with pinky_pad",
+    "index_distal": "feature 615 deleted: face ref fails on pose change",
+    "middle_distal": "feature 616 deleted: fails in pose 3",
+    "ring_distal": "feature 617 deleted: face ref fails on pose change"
    },
    "edge_rule": "4 longest edges per body, radius fallback to kernel-reported fit minus 0.01",
    "verified": {
@@ -314,7 +378,18 @@
     "errors": 0,
     "warnings": 16,
     "interference": 0
-   }
+   },
+   "surviving": [
+    "index_middle",
+    "middle_proximal",
+    "middle_middle",
+    "ring_middle",
+    "pinky_proximal",
+    "pinky_middle",
+    "thumb_proximal",
+    "thumb_distal"
+   ],
+   "verified_all_poses": true
   }
  }
 }
