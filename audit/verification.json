@@ -8,350 +8,120 @@
  },
  "master": {
   "file": "dexterous_hand_master.sc",
-  "revision": "V2 clean rebuild 2026-12-17",
+  "revision": "V5 thumb inner pad + orthogonal 2-DOF CMC rebuild 2026-12-17",
   "saved_pose": "hand_pose1_open",
   "body_count": 45,
   "all_bodies_closed": true,
   "timeline_recompute_errors": 0,
-  "timeline_warnings": "non-manifold join warnings only (pins and actuator barrels kept as multi-shell bodies)",
+  "locked_scope": [
+   "4 fingers",
+   "actuator_1..actuator_4",
+   "palm outer perimeter and window frame",
+   "planar thumb IP clevis and inner tactile pad concept"
+  ],
   "coordinate_frame": {
-   "origin": "wrist flange bottom at Z = 0",
+   "origin": "wrist flange bottom Z=0",
    "plus_z": "distal",
    "plus_y": "palmar",
    "plus_x": "ulnar"
   }
  },
  "palm_frame": {
-  "construction": "one closed solid perimeter frame, full 28 mm Y depth, solid Z=10-24 bridge, single arched through-window",
-  "wrist_flange_od_mm": 63,
-  "wrist_bcd_mm": 50,
-  "wrist_bolt_d_mm": 6.5,
-  "wrist_bore_d_mm": 16,
-  "wrist_flange_t_mm": 10,
-  "m6_hole_clocking_deg": [
-   45,
-   135,
-   225,
-   315
-  ],
-  "nominal_rail_width_mm": 9.7,
-  "nominal_bridge_thickness_mm": 14,
-  "nominal_arch_crown_mm": 11.5,
-  "radial_pad": {
-   "face_center_mm": [
+  "construction": "one closed solid perimeter frame, 28 mm Y thickness",
+  "window_walls": "flat and unbroken next to actuator_1; no boss cylinder or oval hole breakthrough",
+  "thumb_clearance_cut": "PalmClearanceThumb suppressed because thumb relocated outside palm; palm window walls remain original",
+  "boss": {
+   "seat_center_mm": [
     -44,
-    4,
-    36
+    14,
+    27.0297
    ],
-   "diameter_mm": 22,
-   "thickness_into_palm_mm": 6,
-   "axis1": [
-    -0.6710100717,
-    0.5735764364,
-    0.4698463104
-   ]
+   "outer_axis": [
+    0,
+    1,
+    0
+   ],
+   "mount_pad_diameter_mm": 20.0,
+   "spotface_diameter_mm": 20.0,
+   "boss_root_depth_into_palm_mm": 2.5,
+   "boss_root_y_range_mm": [
+    11.5,
+    14.0
+   ],
+   "note": "root stays within 28 mm Y wall; no protrusion past dorsal or palmar root planes; outer housing runs outward palmar y=14 to 28"
   },
   "volumes_mm3": {
-   "hand_pose1_open": 104360.31,
-   "hand_pose2_pinch": 103931.69,
-   "hand_pose3_grasp": 103719.42
+   "hand_pose1_open": 104654.7,
+   "hand_pose2_pinch": 104226.11,
+   "hand_pose3_grasp": 104013.7
   },
-  "boss_seat_blend": {
-   "feature": "CMCMountPad",
-   "diameter_mm": 22,
-   "root_extension_deeper_along_boss_axis_mm": 2.0,
-   "total_length_mm": 8.0,
-   "note": "root now spans axial -8 mm to housing seat at C"
-  }
+  "closed_all_poses": true
  },
- "thumb_cmc": {
-  "type": "direct 2-axis serial rotary stack",
-  "axis1_sequential_tilt": "55 deg from +Z toward -X then 35 deg toward +Y",
-  "axis1_unit": [
-   -0.6710100717,
-   0.5735764364,
-   0.4698463104
+ "thumb_cmc_redesign": {
+  "type": "re-aimed palmar-radial seat with orthogonal 2-DOF rotary stack",
+  "seat_center_mm": [
+   -44,
+   14,
+   27.0297
   ],
-  "axis2_unit": [
-   0.5735764364,
-   0.0,
-   0.8191520443
+  "outer_axis": [
+   0,
+   1,
+   0
   ],
+  "inner_hinge_axis_world": [
+   1,
+   0,
+   0
+  ],
+  "axes_orthogonal": true,
+  "pivot_offset_along_outer_axis_mm": 25.7524253,
+  "pivot_world_mm": [
+   -44,
+   39.7524253,
+   27.0297
+  ],
+  "hinge_rest_offset_deg": 90.4260022,
+  "opposition_offset_deg": 82.4297182,
   "housing": {
    "diameter_mm": 20,
    "length_mm": 14,
-   "rim_chamfer_mm": 1.0,
-   "seated_at": [
-    -44,
-    4,
-    36
+   "palmar_extent_y_mm": [
+    14,
+    28
    ]
   },
   "yoke": {
-   "rotor_diameter_mm": 18,
-   "rotor_thickness_mm": 3.5,
-   "axial_clearance_to_housing_mm": 0.25,
-   "fork_axial_offset_mm": 24,
-   "base_clevis_side_clearance_mm": 0.25
-  },
-  "link1": {
-   "type": "pose-driven two-pin link",
-   "section_mm": [
-    5.5,
-    2.2
+   "rotor_thickness_mm": 3.0,
+   "rotor_z_extent_local_mm": [
+    14.25,
+    17.25
    ],
-   "pose1_pin_center_distance_mm": 46.11856678732483,
-   "pose1_psi_deg": 18.1385,
-   "anchor_yoke_local_yz_mm": [
-    -4,
-    -3
+   "riser_span_local_mm": [
+    16.5,
+    25.7524
    ],
-   "distal_ear_yz_design_mm": [
-    6.25,
-    8
-   ]
-  }
- },
- "poses": {
-  "hand_pose1_open": {
-   "params": {
-    "index_curl_deg": 5,
-    "middle_curl_deg": 5,
-    "ring_curl_deg": 5,
-    "pinky_curl_deg": 5,
-    "thumb_opp_deg": 15,
-    "thumb_curl_deg": 5
-   },
-   "interference_count": 0,
-   "body_count": 45,
-   "palm_body_count": 1,
-   "errors": 0,
-   "saved_in_master": true,
-   "clearances_mm": {
-    "thumb_proximal_to_palm": 11.4431,
-    "thumb_distal_to_palm": 41.4614,
-    "housing_to_palm_pad": 0.0,
-    "yoke_to_housing_axial": 0.25
-   },
-   "file": "exports/hand_pose1_open/hand_pose1_open.step",
-   "size_mb": 3.89,
-   "screenshots": [
-    "screenshots/hand_pose1_open/hand_pose1_dorsal_iso.png",
-    "screenshots/hand_pose1_open/hand_pose1_fingertip_closeup.png",
-    "screenshots/hand_pose1_open/hand_pose1_palmar_iso.png",
-    "screenshots/hand_pose1_open/hand_pose1_side_yz.png",
-    "screenshots/hand_pose1_open/hand_pose1_thumb_cmc_closeup.png",
-    "screenshots/hand_pose1_open/index_linkage_tactile_closeup.png"
+   "pivot_bore_diameter_mm": 3.0,
+   "anchor_ear_offset_local_yz_mm": [
+    -4.0,
+    -3.0
    ],
-   "file_size_mb": 3.86
+   "closed_single_shell": true,
+   "volume_mm3": 1241.37
   },
-  "hand_pose2_pinch": {
-   "params": {
-    "index_curl_deg": 74.5,
-    "middle_curl_deg": 20,
-    "ring_curl_deg": 30,
-    "pinky_curl_deg": 40,
-    "thumb_opp_deg": 75.625,
-    "thumb_curl_deg": 70.321
-   },
-   "interference_count": 0,
-   "body_count": 45,
-   "errors": 0,
-   "saved_in_master": false,
-   "evidence": {
-    "thumb_index_pad_gap_mm": 4.0717,
-    "pad_face_normals_anti_parallel_deg": 0.000395,
-    "pad_face_center_offset_in_plane_mm": 0.454,
-    "index_pad_to_thumb_distal_mm": 2.065,
-    "pad_cant_deg": -52.0
-   },
-   "file": "exports/hand_pose2_pinch/hand_pose2_pinch.step",
-   "size_mb": 4.09,
-   "screenshots": [
-    "screenshots/hand_pose2_pinch/hand_pose2_dorsal_iso.png",
-    "screenshots/hand_pose2_pinch/hand_pose2_fingertip_closeup.png",
-    "screenshots/hand_pose2_pinch/hand_pose2_palmar_iso.png",
-    "screenshots/hand_pose2_pinch/hand_pose2_pinch_closeup.png",
-    "screenshots/hand_pose2_pinch/hand_pose2_side_yz.png",
-    "screenshots/hand_pose2_pinch/hand_pose2_thumb_cmc_closeup.png"
-   ],
-   "file_size_mb": 4.05
-  },
-  "hand_pose3_grasp": {
-   "params": {
-    "index_curl_deg": 60,
-    "middle_curl_deg": 60,
-    "ring_curl_deg": 60,
-    "pinky_curl_deg": 60,
-    "thumb_opp_deg": 65,
-    "thumb_curl_deg": 55
-   },
-   "interference_count": 0,
-   "body_count": 45,
-   "palm_body_count": 1,
-   "errors": 0,
-   "saved_in_master": false,
-   "evidence": {
-    "thumb_distal_to_index_pad_mm": 6.809,
-    "thumb_distal_to_middle_pad_mm": 22.4752
-   },
-   "file": "exports/hand_pose3_grasp/hand_pose3_grasp.step",
-   "size_mb": 4.03,
-   "screenshots": [
-    "screenshots/hand_pose3_grasp/hand_pose3_dorsal_iso.png",
-    "screenshots/hand_pose3_grasp/hand_pose3_fingertip_closeup.png",
-    "screenshots/hand_pose3_grasp/hand_pose3_palmar_iso.png",
-    "screenshots/hand_pose3_grasp/hand_pose3_side_yz.png",
-    "screenshots/hand_pose3_grasp/hand_pose3_thumb_cmc_closeup.png"
-   ],
-   "file_size_mb": 3.99
-  }
- },
- "ring_pip_pin": {
-  "finger": "ring",
-  "outer_end_flush_mm": 0.0,
-  "inner_end_trimmed_extent_x_mm": [
-   6.6,
-   14.75
-  ],
-  "inner_recession_from_fork_face_mm": 1.85,
-  "note": "existing repair-pass trim retained; fingers locked"
- },
- "materials": {
-  "Al 7075-T6 Satin": {
-   "hex": "#C8CDD4",
-   "applied_to": [
-    "palm_frame",
-    "thumb_proximal",
-    "thumb_distal",
-    "thumb_cmc_yoke",
-    "index/middle/ring/pinky proximal, middle, distal"
-   ]
-  },
-  "Anodized 7075 Dark Gray": {
-   "hex": "#40464E",
-   "applied_to": [
-    "thumb_cmc_housing",
-    "thumb_link1",
-    "finger link1/link2 bars",
-    "actuator_1..4_barrels"
-   ]
-  },
-  "17-4PH Steel": {
-   "hex": "#8A94A3",
-   "applied_to": [
-    "thumb_pins",
-    "actuator_pins",
-    "finger pins",
-    "actuator_1..4_rods"
-   ]
-  },
-  "Silicone Elastomer": {
-   "hex": "#3A404A",
-   "applied_to": [
-    "thumb_pad",
-    "index/middle/ring/pinky pads"
-   ]
-  }
- },
- "renders": {
-  "resolution": "1600 x 1200",
-  "format": "PNG",
-  "count": 17,
-  "files": [
-   "screenshots/hand_pose1_dorsal_iso.png",
-   "screenshots/hand_pose1_fingertip_closeup.png",
-   "screenshots/hand_pose1_palmar_iso.png",
-   "screenshots/hand_pose1_side_yz.png",
-   "screenshots/hand_pose1_thumb_cmc_closeup.png",
-   "screenshots/index_linkage_tactile_closeup.png",
-   "screenshots/hand_pose2_dorsal_iso.png",
-   "screenshots/hand_pose2_fingertip_closeup.png",
-   "screenshots/hand_pose2_palmar_iso.png",
-   "screenshots/hand_pose2_pinch_closeup.png",
-   "screenshots/hand_pose2_side_yz.png",
-   "screenshots/hand_pose2_thumb_cmc_closeup.png",
-   "screenshots/hand_pose3_dorsal_iso.png",
-   "screenshots/hand_pose3_fingertip_closeup.png",
-   "screenshots/hand_pose3_palmar_iso.png",
-   "screenshots/hand_pose3_side_yz.png",
-   "screenshots/hand_pose3_thumb_cmc_closeup.png"
-  ],
-  "lighting": "SolidCraft snapshot studio shading, no grid or axes"
- },
- "step_exports": {
-  "hand_pose1_open": {
-   "file": "exports/hand_pose1_open/hand_pose1_open.step",
-   "size_mb": 3.86
-  },
-  "hand_pose2_pinch": {
-   "file": "exports/hand_pose2_pinch/hand_pose2_pinch.step",
-   "size_mb": 4.05
-  },
-  "hand_pose3_grasp": {
-   "file": "exports/hand_pose3_grasp/hand_pose3_grasp.step",
-   "size_mb": 3.99
-  }
- },
- "verification": {
-  "tools": [
-   "SolidCraft MCP inspect.interference",
-   "SolidCraft MCP inspect.clearance",
-   "SolidCraft MCP body_topology",
-   "SolidCraft MCP measure",
-   "SolidCraft MCP inspect.holes",
-   "solidcraft-cli eval"
-  ],
-  "notes": [
-   "All 45 bodies closed in each pose; palm_frame is one closed body in each pose; 0 pairwise volume overlaps in all 3 poses.",
-   "Thumb proximal/distal/pad/links/pins rebuilt in unified local frame; strict zero-twist pad was canted -52 deg about u_prox by approved deviation to achieve exact parallel pose 2 pinch gap 4.07 mm.",
-   "Boss root extended 2.0 mm deeper along boss axis; palm_frame remains one closed solid.",
-   "Pose 3 tuned to thumb_opp 65 deg, thumb_curl 55 deg: thumb_distal to index_pad 6.81 mm, to middle_pad 22.48 mm; 0 interference.",
-   "Finger PIP pins verified only; ring inner end remains trimmed 1.85 mm from the existing locked repair pass."
-  ]
- },
- "artifacts": {
-  "master": "dexterous_hand_master.sc",
-  "build_eval": "build/build_eval.json",
-  "exports": "exports/hand_pose1_open, exports/hand_pose2_pinch, exports/hand_pose3_grasp",
-  "renders": "screenshots/hand_pose1_open, screenshots/hand_pose2_pinch, screenshots/hand_pose3_grasp"
- },
- "pose_snapshots": {
-  "hand_pose1_open": {
-   "body_count": 45,
-   "all_bodies_closed": true,
-   "palm_body_count": 1,
-   "palm_closed": true,
-   "palm_volume_mm3": 104360.31
-  },
-  "hand_pose2_pinch": {
-   "body_count": 45,
-   "all_bodies_closed": true,
-   "palm_body_count": 1,
-   "palm_closed": true,
-   "palm_volume_mm3": 103931.69
-  },
-  "hand_pose3_grasp": {
-   "body_count": 45,
-   "all_bodies_closed": true,
-   "palm_body_count": 1,
-   "palm_closed": true,
-   "palm_volume_mm3": 103719.42
-  }
+  "motion": "outer opposition rotates about world +Y through seat; inner flexion hinge world X is orthogonal and carries the planar IP chain"
  },
  "thumb_v4": {
   "local_frame": {
-   "origin": "center of yoke flexion pin bore, yoke-local (0,0,24)",
-   "u_hinge": "+X yoke-local (exact flexion pin axis, world [0.5735764364,0,0.8191520443] at pose 1)",
-   "u_prox": "+Z yoke-local at thumb_curl_deg=0 (world [-0.6710100717,0.5735764364,0.4698463104])",
-   "u_palmar": "u_hinge x u_prox = -Y yoke-local (world [-0.4698463104,-0.8191520440,0.3289899283] at pose 1)"
+   "u_hinge": "world X after CMC base orientation",
+   "u_prox": "proximal distal axis at thumb_curl_deg=0 before hinge offset",
+   "u_palmar": "inner local +Y face selected for tactile pad"
   },
   "proximal": {
    "length_joint_to_joint_mm": 34.0,
    "width_along_u_hinge_mm": 15.0,
    "depth_along_u_palmar_mm": 13.0,
    "base_tongue_width_mm": 8.0,
-   "yoke_gap_mm": 8.5,
    "side_gap_mm": 0.25,
    "ip_fork_slot_width_mm": 7.5,
    "ip_pivot_at_u_prox_mm": 34.0,
@@ -362,106 +132,335 @@
    "width_along_u_hinge_mm": 14.5,
    "depth_along_u_palmar_mm": 12.5,
    "base_tongue_width_mm": 7.0,
-   "fork_side_clearance_mm": 0.25,
-   "ip_rotation_ratio_to_curl": 0.75,
+   "ip_ratio_to_curl": 0.75,
    "tip_fillet_radius_mm": 4.5,
    "pocket_dimensions_mm": [
-    11.5,
     14.0,
-    2.5
+    11.5,
+    2.0
    ],
-   "pocket_cant_about_u_prox_deg": -52.0,
-   "coupling_ear_offset_yz_mm": [
-    6.25,
-    8.0
-   ]
+   "pocket_normal_local": [
+    0,
+    1,
+    0
+   ],
+   "pocket_cant_deg": 0.0,
+   "pocket_footprint_x_mm": [
+    -6.775,
+    7.225
+   ],
+   "pocket_floor_y_mm": 4.25,
+   "clearance_to_ip_ear_x_mm": 0.025
   },
   "pad": {
    "dimensions_mm": [
     13.7,
     11.2,
-    3.8
+    3.3
    ],
-   "volume_mm3": 583.07,
-   "cant_about_u_prox_deg": -52.0,
-   "proud_of_canted_seat_plane_mm": 1.3,
-   "lateral_protrusion_past_distal_face_mm": 2.917,
+   "volume_mm3": 506.352,
+   "normal_local": [
+    0,
+    1,
+    0
+   ],
+   "cant_deg": 0.0,
+   "seat_floor_y_mm": 4.25,
+   "outer_y_mm": 7.55,
+   "protrusion_proud_mm": 1.3,
+   "lateral_protrusion_mm": 0.0,
    "dorsal_protrusion_mm": 0.0,
-   "palmar_bbox_extension_past_original_face_mm": 3.796,
-   "note": "approved cant deviation for pose 2 pinch; pad shares distal local frame and cant with pocket"
+   "clearance_to_thumb_link1_mm": 2.625,
+   "clearance_to_thumb_pins_mm": 0.4366
   },
   "ip_pin": {
    "diameter_mm": 3.0,
    "length_mm": 15.0,
-   "flush_both_sides_mm": 0.0
+   "flush_mm": 0.0
   }
  },
  "pin_flush": {
   "thumb_cmc_pin": {
-   "outer_face_x_mm": 7.25,
-   "pin_extent_x_mm": [
+   "extent_local_x_mm": [
     -7.25,
     7.25
    ],
+   "outer_face_x_mm": 7.25,
    "protrusion_mm": 0.0
   },
   "thumb_ip_pin": {
-   "outer_face_x_mm": 7.5,
-   "pin_extent_x_mm": [
+   "extent_local_x_mm": [
     -7.5,
     7.5
    ],
+   "outer_face_x_mm": 7.5,
    "protrusion_mm": 0.0
   },
-  "thumb_link_anchor_pin": {
+  "thumb_link_pins": {
    "link_outer_face_x_mm": -11.45,
    "ear_inner_face_x_mm": -6.8,
-   "pin_extent_x_mm": [
-    -11.45,
-    -6.8
-   ],
-   "protrusion_mm": 0.0
-  },
-  "thumb_distal_ear_pin": {
-   "link_outer_face_x_mm": -11.45,
-   "ear_inner_face_x_mm": -6.8,
-   "pin_extent_x_mm": [
-    -11.45,
-    -6.8
-   ],
    "protrusion_mm": 0.0
   },
   "finger_pip_pins": {
    "index": {
-    "extent_rel_finger_x_mm": [
-     -5.0,
-     5.0
+    "extent_rel_x_mm": [
+     -5,
+     5
     ],
     "protrusion_mm": 0.0
    },
    "middle": {
-    "extent_rel_finger_x_mm": [
-     -5.0,
-     5.0
+    "extent_rel_x_mm": [
+     -5,
+     5
     ],
     "protrusion_mm": 0.0
    },
    "ring": {
-    "extent_rel_finger_x_mm": [
+    "extent_rel_x_mm": [
      -3.15,
-     5.0
+     5
     ],
     "protrusion_mm": 0.0,
-    "inner_end_recessed_mm": 1.85
+    "inner_end_recessed_existing_repair_mm": 1.85
    },
    "pinky": {
-    "extent_rel_finger_x_mm": [
-     -5.0,
-     5.0
+    "extent_rel_x_mm": [
+     -5,
+     5
     ],
     "protrusion_mm": 0.0
    }
   },
-  "tolerance_mm": "0.0 to +0.2; all locked finger PIP pins pass at 0.0 except ring inner end existing trim"
+  "tolerance_mm": "0.0 to +0.2; all locked finger PIP pins verified, ring inner end retained from locked repair"
+ },
+ "poses": {
+  "hand_pose1_open": {
+   "params": {
+    "index_curl_deg": 5,
+    "middle_curl_deg": 5,
+    "ring_curl_deg": 5,
+    "pinky_curl_deg": 5,
+    "thumb_opp_deg": 80,
+    "thumb_curl_deg": 5
+   },
+   "interference_count": 0,
+   "body_count": 45,
+   "palm_body_count": 1,
+   "all_closed": true,
+   "errors": 0,
+   "saved_in_master": true,
+   "clearances_mm": {
+    "thumb_proximal_to_palm": 20.071,
+    "thumb_distal_to_palm": 22.66,
+    "thumb_pad_to_palm": 34.1,
+    "housing_to_palm": 0.0,
+    "yoke_to_housing_axial": 0.25,
+    "proximal_to_distal": 0.25
+   },
+   "file": "exports/hand_pose1_open/hand_pose1_open.step",
+   "size_mb": 3.77,
+   "screenshots": [
+    "screenshots/hand_pose1_open/hand_pose1_dorsal_iso.png",
+    "screenshots/hand_pose1_open/hand_pose1_fingertip_closeup.png",
+    "screenshots/hand_pose1_open/hand_pose1_palmar_iso.png",
+    "screenshots/hand_pose1_open/hand_pose1_side_yz.png",
+    "screenshots/hand_pose1_open/hand_pose1_thumb_cmc_closeup.png",
+    "screenshots/hand_pose1_open/index_linkage_tactile_closeup.png"
+   ]
+  },
+  "hand_pose2_pinch": {
+   "params": {
+    "index_curl_deg": 72,
+    "middle_curl_deg": 20,
+    "ring_curl_deg": 30,
+    "pinky_curl_deg": 40,
+    "thumb_opp_deg": 65,
+    "thumb_curl_deg": 0.4259935485
+   },
+   "interference_count": 0,
+   "body_count": 45,
+   "palm_body_count": 1,
+   "all_closed": true,
+   "errors": 0,
+   "saved_in_master": false,
+   "evidence": {
+    "thumb_index_pad_gap_mm": 3.99984,
+    "pad_face_normal_error_deg": 0.10031,
+    "pad_face_center_offset_mm": 0.09175,
+    "index_pad_to_thumb_pad_clearance_mm": 3.988,
+    "index_pad_to_thumb_distal_clearance_mm": 3.874,
+    "index_distal_to_thumb_distal_clearance_mm": 4.474,
+    "zero_contact": true,
+    "index_curl_reduced_from_deg": 74.5
+   },
+   "file": "exports/hand_pose2_pinch/hand_pose2_pinch.step",
+   "size_mb": 3.96,
+   "screenshots": [
+    "screenshots/hand_pose2_pinch/hand_pose2_dorsal_iso.png",
+    "screenshots/hand_pose2_pinch/hand_pose2_fingertip_closeup.png",
+    "screenshots/hand_pose2_pinch/hand_pose2_palmar_iso.png",
+    "screenshots/hand_pose2_pinch/hand_pose2_pinch_closeup.png",
+    "screenshots/hand_pose2_pinch/hand_pose2_side_yz.png",
+    "screenshots/hand_pose2_pinch/hand_pose2_thumb_cmc_closeup.png"
+   ]
+  },
+  "hand_pose3_grasp": {
+   "params": {
+    "index_curl_deg": 60,
+    "middle_curl_deg": 60,
+    "ring_curl_deg": 60,
+    "pinky_curl_deg": 60,
+    "thumb_opp_deg": 45,
+    "thumb_curl_deg": -10
+   },
+   "interference_count": 0,
+   "body_count": 45,
+   "palm_body_count": 1,
+   "all_closed": true,
+   "errors": 0,
+   "saved_in_master": false,
+   "evidence": {
+    "grasp_cylinder_center_four_pad_centroid_mm": [
+     -0.07,
+     60.62,
+     90.86
+    ],
+    "inner_pad_normal_alignment_to_centroid_dot": 0.86398,
+    "inner_pad_normal_angle_to_centroid_deg": 30.26,
+    "index_pad_to_thumb_distal_mm": 28.561,
+    "index_pad_to_thumb_pad_mm": 30.597,
+    "middle_pad_to_thumb_pad_mm": 35.193,
+    "middle_distal_to_thumb_pad_mm": 36.693,
+    "min_required_clearance_mm": 5.0,
+    "min_measured_clearance_mm": 28.561
+   },
+   "file": "exports/hand_pose3_grasp/hand_pose3_grasp.step",
+   "size_mb": 3.91,
+   "screenshots": [
+    "screenshots/hand_pose3_grasp/hand_pose3_dorsal_iso.png",
+    "screenshots/hand_pose3_grasp/hand_pose3_fingertip_closeup.png",
+    "screenshots/hand_pose3_grasp/hand_pose3_palmar_iso.png",
+    "screenshots/hand_pose3_grasp/hand_pose3_side_yz.png",
+    "screenshots/hand_pose3_grasp/hand_pose3_thumb_cmc_closeup.png"
+   ]
+  }
+ },
+ "renders": {
+  "resolution": "1600 x 1200",
+  "format": "PNG",
+  "count": 17,
+  "framing": "full assembly bounding box plus 12% each side fitted uniformly; limiting axis margins about 9.6-10.0% of frame (about 12% of bbox); no clipping",
+  "full_view_margins_percent_frame": {
+   "pose1_palmar": {
+    "L": 32.2,
+    "R": 31.9,
+    "T": 10.0,
+    "B": 10.0
+   },
+   "pose1_dorsal": {
+    "L": 33.1,
+    "R": 33.1,
+    "T": 9.6,
+    "B": 10.0
+   },
+   "pose1_side": {
+    "L": 36.6,
+    "R": 36.6,
+    "T": 10.0,
+    "B": 9.6
+   },
+   "pose2_palmar": {
+    "L": 31.2,
+    "R": 31.6,
+    "T": 9.6,
+    "B": 9.6
+   },
+   "pose2_dorsal": {
+    "L": 33.1,
+    "R": 33.1,
+    "T": 9.6,
+    "B": 9.6
+   },
+   "pose2_side": {
+    "L": 33.8,
+    "R": 33.8,
+    "T": 9.6,
+    "B": 9.6
+   },
+   "pose3_palmar": {
+    "L": 23.8,
+    "R": 23.8,
+    "T": 9.6,
+    "B": 9.6
+   },
+   "pose3_dorsal": {
+    "L": 27.8,
+    "R": 27.5,
+    "T": 9.6,
+    "B": 9.6
+   },
+   "pose3_side": {
+    "L": 25.0,
+    "R": 25.0,
+    "T": 9.2,
+    "B": 9.6
+   }
+  },
+  "files": [
+   "screenshots/hand_pose1_open/hand_pose1_dorsal_iso.png",
+   "screenshots/hand_pose1_open/hand_pose1_fingertip_closeup.png",
+   "screenshots/hand_pose1_open/hand_pose1_palmar_iso.png",
+   "screenshots/hand_pose1_open/hand_pose1_side_yz.png",
+   "screenshots/hand_pose1_open/hand_pose1_thumb_cmc_closeup.png",
+   "screenshots/hand_pose1_open/index_linkage_tactile_closeup.png",
+   "screenshots/hand_pose2_pinch/hand_pose2_dorsal_iso.png",
+   "screenshots/hand_pose2_pinch/hand_pose2_fingertip_closeup.png",
+   "screenshots/hand_pose2_pinch/hand_pose2_palmar_iso.png",
+   "screenshots/hand_pose2_pinch/hand_pose2_pinch_closeup.png",
+   "screenshots/hand_pose2_pinch/hand_pose2_side_yz.png",
+   "screenshots/hand_pose2_pinch/hand_pose2_thumb_cmc_closeup.png",
+   "screenshots/hand_pose3_grasp/hand_pose3_dorsal_iso.png",
+   "screenshots/hand_pose3_grasp/hand_pose3_fingertip_closeup.png",
+   "screenshots/hand_pose3_grasp/hand_pose3_palmar_iso.png",
+   "screenshots/hand_pose3_grasp/hand_pose3_side_yz.png",
+   "screenshots/hand_pose3_grasp/hand_pose3_thumb_cmc_closeup.png"
+  ]
+ },
+ "step_exports": {
+  "hand_pose1_open": {
+   "file": "exports/hand_pose1_open/hand_pose1_open.step",
+   "size_mb": 3.77
+  },
+  "hand_pose2_pinch": {
+   "file": "exports/hand_pose2_pinch/hand_pose2_pinch.step",
+   "size_mb": 3.96
+  },
+  "hand_pose3_grasp": {
+   "file": "exports/hand_pose3_grasp/hand_pose3_grasp.step",
+   "size_mb": 3.91
+  }
+ },
+ "verification": {
+  "tools": [
+   "SolidCraft MCP/CLI inspect.interference",
+   "SolidCraft CLI inspect.clearance",
+   "SolidCraft CLI export-snapshot topology / eval",
+   "solidcraft-cli eval"
+  ],
+  "notes": [
+   "All 45 bodies closed in every pose; palm_frame single closed body in every pose; total volume interferences 0 in all 3 poses.",
+   "Palm window walls remain flat and unbroken; boss root \u00d820 limited to 2.5 mm depth inside solid palmar-radial wall; PalClearanceThumb suppressed after thumb relocated outside palm.",
+   "Inner +Y square pad installed with pocket 14.0 x 11.5 x 2.0 mm and pad 13.7 x 11.2 x 3.3 mm, protrusion 1.3 mm, no lateral or dorsal overhang; clearances to thumb_link1 2.625 mm and thumb pins 0.437 mm.",
+   "CMC re-aimed to palmar-radial corner (-44,14,27.0297) with outer axis +Y, orthogonal inner hinge world X, pivot offset 25.7524 mm, hinge rest offset 90.426 deg; yoke closed single shell.",
+   "Pose 2 uses reduced index_curl_deg 72 with residual pad face normal error 0.10 deg, gap 3.9998 mm, face center offset 0.0918 mm, zero contact.",
+   "Pose 3 uses thumb_curl_deg -10 backed off past zero with inner pad aimed at four-pad centroid (dot 0.864) and minimum index/middle fingertip clearance 28.56 mm."
+  ]
+ },
+ "artifacts": {
+  "master": "dexterous_hand_master.sc",
+  "build_eval": "build/build_eval.json",
+  "exports": "exports/hand_pose1_open, exports/hand_pose2_pinch, exports/hand_pose3_grasp",
+  "renders": "screenshots/hand_pose1_open, screenshots/hand_pose2_pinch, screenshots/hand_pose3_grasp"
  }
 }
