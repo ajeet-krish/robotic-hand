@@ -1,0 +1,1557 @@
+{
+  "tests": 104,
+  "failures": 0,
+  "disabled": 0,
+  "errors": 0,
+  "timestamp": "2026-12-18T23:15:42Z",
+  "time": "0.961s",
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "BarElementTest",
+      "tests": 2,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "StiffnessMatrix",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 46,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "BarElementTest"
+        },
+        {
+          "name": "Symmetry",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 70,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "BarElementTest"
+        }
+      ]
+    },
+    {
+      "name": "Q4ElementTest",
+      "tests": 4,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "ShapeFunctionsPartitionOfUnity",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 87,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "Q4ElementTest"
+        },
+        {
+          "name": "JacobianUnitSquare",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 101,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "Q4ElementTest"
+        },
+        {
+          "name": "StiffnessSymmetry",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 116,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "Q4ElementTest"
+        },
+        {
+          "name": "NegativeJacobianDetection",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 551,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "Q4ElementTest"
+        }
+      ]
+    },
+    {
+      "name": "SparseMatrixTest",
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "COOtoCSR",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 136,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "SparseMatrixTest"
+        },
+        {
+          "name": "MatrixVectorProduct",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 153,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "SparseMatrixTest"
+        },
+        {
+          "name": "DuplicateEntries",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 168,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "SparseMatrixTest"
+        }
+      ]
+    },
+    {
+      "name": "CholeskyTest",
+      "tests": 2,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "SolveIdentity",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 183,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "CholeskyTest"
+        },
+        {
+          "name": "SolveDiagonal",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 198,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "CholeskyTest"
+        }
+      ]
+    },
+    {
+      "name": "CGTest",
+      "tests": 2,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "ConvergenceOnDiagonal",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 212,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "CGTest"
+        },
+        {
+          "name": "ConvergenceOnFEASystem",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 368,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "CGTest"
+        }
+      ]
+    },
+    {
+      "name": "MeshTest",
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "StructuredQuadNodeCount",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 234,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "MeshTest"
+        },
+        {
+          "name": "StructuredQuadCoordinates",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 241,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "MeshTest"
+        },
+        {
+          "name": "ElementConnectivity",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 255,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "MeshTest"
+        }
+      ]
+    },
+    {
+      "name": "PatchTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "ConstantStressRecovery",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 268,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "PatchTest"
+        }
+      ]
+    },
+    {
+      "name": "EnergyBalanceTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "CantileverEnergyBalance",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 312,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "EnergyBalanceTest"
+        }
+      ]
+    },
+    {
+      "name": "SolverComparisonTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "CholeskyVsCG",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 339,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "SolverComparisonTest"
+        }
+      ]
+    },
+    {
+      "name": "Q8ElementTest",
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.007s",
+      "testsuite": [
+        {
+          "name": "PatchTest",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 393,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "Q8ElementTest"
+        },
+        {
+          "name": "ShapeFunctions",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 442,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "Q8ElementTest"
+        },
+        {
+          "name": "CantileverComparison",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 481,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.007s",
+          "classname": "Q8ElementTest"
+        }
+      ]
+    },
+    {
+      "name": "H8ElementTest",
+      "tests": 4,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "ShapeFunctionsPartitionOfUnity",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 568,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "H8ElementTest"
+        },
+        {
+          "name": "JacobianUnitCube",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 582,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "H8ElementTest"
+        },
+        {
+          "name": "StiffnessSymmetry",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 598,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "H8ElementTest"
+        },
+        {
+          "name": "StiffnessSingularRigidBody",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 615,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "H8ElementTest"
+        }
+      ]
+    },
+    {
+      "name": "T4ElementTest",
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "ShapeFunctionsPartitionOfUnity",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 644,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "T4ElementTest"
+        },
+        {
+          "name": "Volume",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 658,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "T4ElementTest"
+        },
+        {
+          "name": "StiffnessSymmetry",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 669,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "T4ElementTest"
+        }
+      ]
+    },
+    {
+      "name": "HexMeshTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "Generation",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 685,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "HexMeshTest"
+        }
+      ]
+    },
+    {
+      "name": "TetMeshTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "GenerationFromHex",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 705,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "TetMeshTest"
+        }
+      ]
+    },
+    {
+      "name": "H8CantileverTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.006s",
+      "testsuite": [
+        {
+          "name": "TipDeflection",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 716,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.006s",
+          "classname": "H8CantileverTest"
+        }
+      ]
+    },
+    {
+      "name": "PreconditionerTest",
+      "tests": 5,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "JacobiReducesIterations",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 788,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "PreconditionerTest"
+        },
+        {
+          "name": "IncompleteCholeskySetup",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 812,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "PreconditionerTest"
+        },
+        {
+          "name": "SSORSetup",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 841,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "PreconditionerTest"
+        },
+        {
+          "name": "BlockJacobiSetup",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 864,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "PreconditionerTest"
+        },
+        {
+          "name": "IC0ConvergesSameSolution",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 889,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "PreconditionerTest"
+        }
+      ]
+    },
+    {
+      "name": "ShearingLockingTest",
+      "tests": 5,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "SRIStiffnessSymmetry",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 939,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ShearingLockingTest"
+        },
+        {
+          "name": "BBarStiffnessSymmetry",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 962,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ShearingLockingTest"
+        },
+        {
+          "name": "SRICantileverBending",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 981,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ShearingLockingTest"
+        },
+        {
+          "name": "BBarCantileverBending",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1035,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ShearingLockingTest"
+        },
+        {
+          "name": "SRIPatchTest",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1079,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ShearingLockingTest"
+        }
+      ]
+    },
+    {
+      "name": "ContactTest",
+      "tests": 6,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "GapFunction",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1135,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ContactTest"
+        },
+        {
+          "name": "BoundarySurfaceCreation",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1155,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ContactTest"
+        },
+        {
+          "name": "ContactDetection",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1167,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ContactTest"
+        },
+        {
+          "name": "ContactDetectionWithPenetration",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1185,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ContactTest"
+        },
+        {
+          "name": "ForceAssembly",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1203,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ContactTest"
+        },
+        {
+          "name": "HertzSetup",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1225,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ContactTest"
+        }
+      ]
+    },
+    {
+      "name": "NonlinearTest",
+      "tests": 4,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "DeformationGradient",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1257,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "NonlinearTest"
+        },
+        {
+          "name": "GreenLagrangeStrain",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1281,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "NonlinearTest"
+        },
+        {
+          "name": "InternalForces",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1299,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "NonlinearTest"
+        },
+        {
+          "name": "NewtonRaphsonLinear",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1322,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "NonlinearTest"
+        }
+      ]
+    },
+    {
+      "name": "DynamicsTest",
+      "tests": 6,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.001s",
+      "testsuite": [
+        {
+          "name": "ConsistentMassMatrix",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1377,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "DynamicsTest"
+        },
+        {
+          "name": "LumpedMassMatrix",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1417,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "DynamicsTest"
+        },
+        {
+          "name": "GlobalMassAssembly",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1452,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "DynamicsTest"
+        },
+        {
+          "name": "NewmarkSpringMass",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1470,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "DynamicsTest"
+        },
+        {
+          "name": "ModalAnalysis",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1523,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "DynamicsTest"
+        },
+        {
+          "name": "SlenderCantileverModalValidation",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1558,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "DynamicsTest"
+        }
+      ]
+    },
+    {
+      "name": "ThermalSolver",
+      "tests": 7,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "Q4ThermalConductivityMatrix",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1601,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ThermalSolver"
+        },
+        {
+          "name": "UniformTemperatureField",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1631,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ThermalSolver"
+        },
+        {
+          "name": "LinearTemperatureGradient",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1658,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ThermalSolver"
+        },
+        {
+          "name": "SymmetryCheck",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1698,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ThermalSolver"
+        },
+        {
+          "name": "PositiveDefiniteness",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1727,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ThermalSolver"
+        },
+        {
+          "name": "HeatGeneration",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1758,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ThermalSolver"
+        },
+        {
+          "name": "RobinBoundaryCondition",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1817,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ThermalSolver"
+        }
+      ]
+    },
+    {
+      "name": "ArchitectureTest",
+      "tests": 4,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.003s",
+      "testsuite": [
+        {
+          "name": "SymmetricEliminationExactBC",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1872,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ArchitectureTest"
+        },
+        {
+          "name": "EigenSparseLDLTMatchesCholesky",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1903,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.001s",
+          "classname": "ArchitectureTest"
+        },
+        {
+          "name": "VTKExportValidXML",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 1952,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.001s",
+          "classname": "ArchitectureTest"
+        },
+        {
+          "name": "SolverConfigNoGlobals",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2000,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ArchitectureTest"
+        }
+      ]
+    },
+    {
+      "name": "T10ElementTest",
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.011s",
+      "testsuite": [
+        {
+          "name": "PatchTest3D",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2035,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.002s",
+          "classname": "T10ElementTest"
+        },
+        {
+          "name": "CantileverBeamAccuracy",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2061,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.007s",
+          "classname": "T10ElementTest"
+        },
+        {
+          "name": "SurfacePressureAndBodyForce",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2103,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.001s",
+          "classname": "T10ElementTest"
+        }
+      ]
+    },
+    {
+      "name": "T10ThermalTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.001s",
+      "testsuite": [
+        {
+          "name": "ConductionConvectionAndThermoelastic",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2162,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.001s",
+          "classname": "T10ThermalTest"
+        }
+      ]
+    },
+    {
+      "name": "GmshIOTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.442s",
+      "testsuite": [
+        {
+          "name": "ImportMsh41T10Cube",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2203,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.442s",
+          "classname": "GmshIOTest"
+        }
+      ]
+    },
+    {
+      "name": "Modal3D",
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.075s",
+      "testsuite": [
+        {
+          "name": "T10CantileverFirstMode",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2306,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.033s",
+          "classname": "Modal3D"
+        },
+        {
+          "name": "PointMassLowersFrequency",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2337,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.037s",
+          "classname": "Modal3D"
+        },
+        {
+          "name": "TieSpringStiffensStructure",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2363,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.003s",
+          "classname": "Modal3D"
+        }
+      ]
+    },
+    {
+      "name": "Thermal3D",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "RadiationGrayBodyEquilibrium",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2391,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "Thermal3D"
+        }
+      ]
+    },
+    {
+      "name": "GmshIO",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.002s",
+      "testsuite": [
+        {
+          "name": "MultiMaterialVolumeSets",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2466,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.002s",
+          "classname": "GmshIO"
+        }
+      ]
+    },
+    {
+      "name": "BucklingTest",
+      "tests": 2,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.004s",
+      "testsuite": [
+        {
+          "name": "EulerCantileverColumnQ4",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2516,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "BucklingTest"
+        },
+        {
+          "name": "T10Column3D",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2562,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.004s",
+          "classname": "BucklingTest"
+        }
+      ]
+    },
+    {
+      "name": "PlasticityTest",
+      "tests": 2,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.003s",
+      "testsuite": [
+        {
+          "name": "ReturnMapElasticAndYield",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2591,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "PlasticityTest"
+        },
+        {
+          "name": "T10ElastoplasticUniaxialBar",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2610,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.003s",
+          "classname": "PlasticityTest"
+        }
+      ]
+    },
+    {
+      "name": "Thermal3DTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.002s",
+      "testsuite": [
+        {
+          "name": "TransientLumpedCooling",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2651,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.002s",
+          "classname": "Thermal3DTest"
+        }
+      ]
+    },
+    {
+      "name": "RuntimeTest",
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.002s",
+      "testsuite": [
+        {
+          "name": "ThreadCapIsApplied",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2703,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "RuntimeTest"
+        },
+        {
+          "name": "CGCancellationThrows",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2719,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "RuntimeTest"
+        },
+        {
+          "name": "DeadlineAndMemoryBudgetInterrupt",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2743,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.002s",
+          "classname": "RuntimeTest"
+        }
+      ]
+    },
+    {
+      "name": "PreconditionerFixesTest",
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.006s",
+      "testsuite": [
+        {
+          "name": "IC0MatchesDenseCholeskyOnTridiagonal",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2766,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "PreconditionerFixesTest"
+        },
+        {
+          "name": "BlockJacobiMatchesDenseBlocks",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2797,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "PreconditionerFixesTest"
+        },
+        {
+          "name": "IC0ApplyIsLinearComplexity",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2841,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.006s",
+          "classname": "PreconditionerFixesTest"
+        }
+      ]
+    },
+    {
+      "name": "ResourceEstimateTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "CountsDofsTripletsAndRanksSolvers",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2862,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "ResourceEstimateTest"
+        }
+      ]
+    },
+    {
+      "name": "JsonTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "RoundTripAndErrors",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2889,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "JsonTest"
+        }
+      ]
+    },
+    {
+      "name": "JobContractTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "LoadsResolvesPathsAndValidates",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2908,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "JobContractTest"
+        }
+      ]
+    },
+    {
+      "name": "MeshJsonTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "LoadsObjectFormatFromWriteMeshJson",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 2983,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "MeshJsonTest"
+        }
+      ]
+    },
+    {
+      "name": "RegistryTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "CompleteAndGeneratesMcpTools",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 3158,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "RegistryTest"
+        }
+      ]
+    },
+    {
+      "name": "HashTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "KnownSha256AndFieldOrder",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 3196,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "HashTest"
+        }
+      ]
+    },
+    {
+      "name": "LoaderHonestyTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "SkipsUnsupportedGmshElementsAndFailsValidation",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 3212,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "LoaderHonestyTest"
+        }
+      ]
+    },
+    {
+      "name": "VerificationTest",
+      "tests": 2,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.001s",
+      "testsuite": [
+        {
+          "name": "StaticPassesAndFailsClosed",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 3247,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.001s",
+          "classname": "VerificationTest"
+        },
+        {
+          "name": "FullyConstrainedAndSingularModelsFailClosed",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 3346,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "VerificationTest"
+        }
+      ]
+    },
+    {
+      "name": "ExplanationAndReportTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.002s",
+      "testsuite": [
+        {
+          "name": "CoversQuestionsAndRendersFromResultAlone",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 3425,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.002s",
+          "classname": "ExplanationAndReportTest"
+        }
+      ]
+    },
+    {
+      "name": "DriftTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "DetectsChangedJobMeshAndSchema",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 3535,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "DriftTest"
+        }
+      ]
+    },
+    {
+      "name": "McpTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "ToolsGeneratedFromRegistryAndErrorsStructured",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 3576,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0s",
+          "classname": "McpTest"
+        }
+      ]
+    },
+    {
+      "name": "PlotsTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.056s",
+      "testsuite": [
+        {
+          "name": "StandardSetHasMetadataAndFiles",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 3596,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.056s",
+          "classname": "PlotsTest"
+        }
+      ]
+    },
+    {
+      "name": "CliEndToEndTest",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-18T23:15:42Z",
+      "time": "0.32s",
+      "testsuite": [
+        {
+          "name": "VerifiedRunIsDeterministicAndVerificationFailureIsFailClosed",
+          "file": "\/Users\/ajeet\/Projects\/crucible-fea\/tests\/fea_test.cpp",
+          "line": 3636,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-18T23:15:42Z",
+          "time": "0.32s",
+          "classname": "CliEndToEndTest"
+        }
+      ]
+    }
+  ]
+}

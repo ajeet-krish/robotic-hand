@@ -61,3 +61,18 @@ There is no local build system. Model work happens in SolidCraft through the MCP
 
 - 44 bodies, 0 interference in 3 poses, 0 feature errors.
 - Repair details in docs/decisions.md section 7 and audit/repair_progress.json.
+
+## Finite element analysis
+
+Use CrucibleFEA for FEA jobs. The CLI is installed at `~/.local/bin/crucible`.
+Read `/Users/ajeet/Projects/crucible-fea/SKILL.md` and
+`/Users/ajeet/Projects/crucible-fea/docs/agent-usage.md` before running
+simulations. Product repo: https://github.com/ajeet-krish/crucible-fea
+
+Workflow: `capabilities` -> `inspect <mesh>` -> write a schema v1 `job.json`
+(SI units only) -> `validate` -> `plan` -> `run` -> `result <run_dir> --summary`
+-> `report <run_dir>`. Check `verdict` before relaying any number. Exit code 8
+with `verification_failed` means no verified claim; read
+`result.json.verification.checks` and apply the remedies.
+Do not read solver source or logs to invent job fields; use the schema,
+`capabilities` and available physical set names from `inspect`.

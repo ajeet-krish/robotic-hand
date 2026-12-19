@@ -1,0 +1,623 @@
+{
+  "pose": "pose1_open",
+  "level": "medium",
+  "step": "exports/hand_pose1_open/hand_pose1_open.step",
+  "mesh_file": "analysis/meshes/hand_pose1_open_medium.msh",
+  "units": "SI meters in .msh; component coords in mm in this metadata",
+  "structural_parts": 74,
+  "excluded_pads": [
+    "index_pad",
+    "middle_pad",
+    "pinky_pad",
+    "ring_pad",
+    "thumb_pad"
+  ],
+  "node_count": 138050,
+  "tet10_count": 66545,
+  "dof_count": 414150,
+  "gmsh_generate_s": 1.02,
+  "total_build_s": 4.1,
+  "mesh_size_factor": 1.2,
+  "components": [
+    {
+      "name": "actuator_1_barrel",
+      "nodes": 2351,
+      "tet10": 1201,
+      "mesh_volume_mm3": 4631.6678,
+      "cad_occ_volume_mm3": 4808.8426,
+      "min_det6_mm6": 0.21081482482506259
+    },
+    {
+      "name": "actuator_1_rod",
+      "nodes": 2663,
+      "tet10": 1267,
+      "mesh_volume_mm3": 419.0891,
+      "cad_occ_volume_mm3": 433.1347,
+      "min_det6_mm6": 0.049324248651493395
+    },
+    {
+      "name": "actuator_2_barrel",
+      "nodes": 2338,
+      "tet10": 1192,
+      "mesh_volume_mm3": 4633.4002,
+      "cad_occ_volume_mm3": 4808.842,
+      "min_det6_mm6": 0.35224975654768964
+    },
+    {
+      "name": "actuator_2_rod",
+      "nodes": 2956,
+      "tet10": 1432,
+      "mesh_volume_mm3": 433.333,
+      "cad_occ_volume_mm3": 445.2889,
+      "min_det6_mm6": 0.03729408154971698
+    },
+    {
+      "name": "actuator_3_barrel",
+      "nodes": 2380,
+      "tet10": 1209,
+      "mesh_volume_mm3": 4636.9365,
+      "cad_occ_volume_mm3": 4808.8461,
+      "min_det6_mm6": 0.21383568592848565
+    },
+    {
+      "name": "actuator_3_rod",
+      "nodes": 2734,
+      "tet10": 1320,
+      "mesh_volume_mm3": 405.275,
+      "cad_occ_volume_mm3": 417.5399,
+      "min_det6_mm6": 0.04884901350661919
+    },
+    {
+      "name": "actuator_4_barrel",
+      "nodes": 2411,
+      "tet10": 1233,
+      "mesh_volume_mm3": 4636.7319,
+      "cad_occ_volume_mm3": 4808.8683,
+      "min_det6_mm6": 0.37411796685755616
+    },
+    {
+      "name": "actuator_4_rod",
+      "nodes": 2529,
+      "tet10": 1218,
+      "mesh_volume_mm3": 312.9742,
+      "cad_occ_volume_mm3": 318.3101,
+      "min_det6_mm6": 0.0423272497389691
+    },
+    {
+      "name": "actuator_pins_1",
+      "nodes": 514,
+      "tet10": 228,
+      "mesh_volume_mm3": 61.9455,
+      "cad_occ_volume_mm3": 67.1515,
+      "min_det6_mm6": 0.5961985311548529
+    },
+    {
+      "name": "actuator_pins_2",
+      "nodes": 514,
+      "tet10": 228,
+      "mesh_volume_mm3": 61.9455,
+      "cad_occ_volume_mm3": 67.1515,
+      "min_det6_mm6": 0.6217559352859723
+    },
+    {
+      "name": "actuator_pins_3",
+      "nodes": 514,
+      "tet10": 228,
+      "mesh_volume_mm3": 61.9455,
+      "cad_occ_volume_mm3": 67.1515,
+      "min_det6_mm6": 0.5961985311548568
+    },
+    {
+      "name": "actuator_pins_4",
+      "nodes": 514,
+      "tet10": 228,
+      "mesh_volume_mm3": 61.9455,
+      "cad_occ_volume_mm3": 67.1515,
+      "min_det6_mm6": 0.5887107403500387
+    },
+    {
+      "name": "index_distal",
+      "nodes": 2983,
+      "tet10": 1484,
+      "mesh_volume_mm3": 2456.3383,
+      "cad_occ_volume_mm3": 2466.1727,
+      "min_det6_mm6": 0.014447831547307693
+    },
+    {
+      "name": "index_link1",
+      "nodes": 2152,
+      "tet10": 967,
+      "mesh_volume_mm3": 483.3219,
+      "cad_occ_volume_mm3": 481.9455,
+      "min_det6_mm6": 0.48833352960333765
+    },
+    {
+      "name": "index_link2",
+      "nodes": 1665,
+      "tet10": 753,
+      "mesh_volume_mm3": 316.583,
+      "cad_occ_volume_mm3": 315.2066,
+      "min_det6_mm6": 0.36067316329278093
+    },
+    {
+      "name": "index_middle",
+      "nodes": 3379,
+      "tet10": 1645,
+      "mesh_volume_mm3": 2321.1914,
+      "cad_occ_volume_mm3": 2307.833,
+      "min_det6_mm6": 1.4462051833787482e-05
+    },
+    {
+      "name": "index_pins_1",
+      "nodes": 288,
+      "tet10": 125,
+      "mesh_volume_mm3": 26.3861,
+      "cad_occ_volume_mm3": 28.2743,
+      "min_det6_mm6": 0.6451340393445231
+    },
+    {
+      "name": "index_pins_2",
+      "nodes": 824,
+      "tet10": 378,
+      "mesh_volume_mm3": 101.1671,
+      "cad_occ_volume_mm3": 109.563,
+      "min_det6_mm6": 0.444684827003362
+    },
+    {
+      "name": "index_pins_3",
+      "nodes": 432,
+      "tet10": 193,
+      "mesh_volume_mm3": 45.8414,
+      "cad_occ_volume_mm3": 49.4801,
+      "min_det6_mm6": 0.370056594734941
+    },
+    {
+      "name": "index_pins_4",
+      "nodes": 367,
+      "tet10": 160,
+      "mesh_volume_mm3": 38.9329,
+      "cad_occ_volume_mm3": 42.0581,
+      "min_det6_mm6": 0.6389781217477613
+    },
+    {
+      "name": "index_pins_5",
+      "nodes": 225,
+      "tet10": 94,
+      "mesh_volume_mm3": 20.2585,
+      "cad_occ_volume_mm3": 21.9126,
+      "min_det6_mm6": 0.5508233661445718
+    },
+    {
+      "name": "index_pins_6",
+      "nodes": 590,
+      "tet10": 262,
+      "mesh_volume_mm3": 65.9082,
+      "cad_occ_volume_mm3": 70.6858,
+      "min_det6_mm6": 0.35131232239344456
+    },
+    {
+      "name": "index_pins_7",
+      "nodes": 427,
+      "tet10": 191,
+      "mesh_volume_mm3": 45.3475,
+      "cad_occ_volume_mm3": 48.7732,
+      "min_det6_mm6": 0.23133108416528989
+    },
+    {
+      "name": "index_pins_8",
+      "nodes": 670,
+      "tet10": 305,
+      "mesh_volume_mm3": 75.1195,
+      "cad_occ_volume_mm3": 80.5819,
+      "min_det6_mm6": 0.27908315345923085
+    },
+    {
+      "name": "index_proximal",
+      "nodes": 4232,
+      "tet10": 2015,
+      "mesh_volume_mm3": 3395.2606,
+      "cad_occ_volume_mm3": 3382.0964,
+      "min_det6_mm6": 0.0005328125891337514
+    },
+    {
+      "name": "middle_distal",
+      "nodes": 3013,
+      "tet10": 1489,
+      "mesh_volume_mm3": 2649.9307,
+      "cad_occ_volume_mm3": 2661.309,
+      "min_det6_mm6": 0.013868021981070879
+    },
+    {
+      "name": "middle_link1",
+      "nodes": 2343,
+      "tet10": 1059,
+      "mesh_volume_mm3": 516.6312,
+      "cad_occ_volume_mm3": 515.2548,
+      "min_det6_mm6": 0.3810124583331398
+    },
+    {
+      "name": "middle_link2",
+      "nodes": 1681,
+      "tet10": 757,
+      "mesh_volume_mm3": 335.486,
+      "cad_occ_volume_mm3": 334.1097,
+      "min_det6_mm6": 0.4883335296033549
+    },
+    {
+      "name": "middle_middle",
+      "nodes": 3478,
+      "tet10": 1689,
+      "mesh_volume_mm3": 2443.9399,
+      "cad_occ_volume_mm3": 2430.7093,
+      "min_det6_mm6": 0.1280244508204773
+    },
+    {
+      "name": "middle_pins_1",
+      "nodes": 290,
+      "tet10": 127,
+      "mesh_volume_mm3": 26.3861,
+      "cad_occ_volume_mm3": 28.2743,
+      "min_det6_mm6": 0.45332417490959936
+    },
+    {
+      "name": "middle_pins_3",
+      "nodes": 432,
+      "tet10": 193,
+      "mesh_volume_mm3": 45.8405,
+      "cad_occ_volume_mm3": 49.4801,
+      "min_det6_mm6": 0.3770431469464026
+    },
+    {
+      "name": "middle_pins_4",
+      "nodes": 367,
+      "tet10": 160,
+      "mesh_volume_mm3": 38.9329,
+      "cad_occ_volume_mm3": 42.0581,
+      "min_det6_mm6": 0.6263929907650181
+    },
+    {
+      "name": "middle_pins_5",
+      "nodes": 225,
+      "tet10": 94,
+      "mesh_volume_mm3": 20.2585,
+      "cad_occ_volume_mm3": 21.9126,
+      "min_det6_mm6": 0.6657071134504426
+    },
+    {
+      "name": "middle_pins_6",
+      "nodes": 591,
+      "tet10": 263,
+      "mesh_volume_mm3": 65.9082,
+      "cad_occ_volume_mm3": 70.6858,
+      "min_det6_mm6": 0.3513123223933889
+    },
+    {
+      "name": "middle_pins_7",
+      "nodes": 429,
+      "tet10": 193,
+      "mesh_volume_mm3": 45.3325,
+      "cad_occ_volume_mm3": 48.7732,
+      "min_det6_mm6": 0.22415593661549343
+    },
+    {
+      "name": "middle_pins_8",
+      "nodes": 666,
+      "tet10": 301,
+      "mesh_volume_mm3": 75.1503,
+      "cad_occ_volume_mm3": 80.5819,
+      "min_det6_mm6": 0.3988902040254
+    },
+    {
+      "name": "middle_proximal",
+      "nodes": 4473,
+      "tet10": 2168,
+      "mesh_volume_mm3": 3564.62,
+      "cad_occ_volume_mm3": 3551.9225,
+      "min_det6_mm6": 0.008907579679906439
+    },
+    {
+      "name": "pinky_distal",
+      "nodes": 2767,
+      "tet10": 1366,
+      "mesh_volume_mm3": 1937.5322,
+      "cad_occ_volume_mm3": 1946.0894,
+      "min_det6_mm6": 0.00386357207323343
+    },
+    {
+      "name": "pinky_link1",
+      "nodes": 1836,
+      "tet10": 822,
+      "mesh_volume_mm3": 394.5676,
+      "cad_occ_volume_mm3": 393.1912,
+      "min_det6_mm6": 0.3037054273497444
+    },
+    {
+      "name": "pinky_link2",
+      "nodes": 1410,
+      "tet10": 633,
+      "mesh_volume_mm3": 266.1748,
+      "cad_occ_volume_mm3": 264.7984,
+      "min_det6_mm6": 0.48833352960332993
+    },
+    {
+      "name": "pinky_middle",
+      "nodes": 3145,
+      "tet10": 1542,
+      "mesh_volume_mm3": 1978.8911,
+      "cad_occ_volume_mm3": 1964.0938,
+      "min_det6_mm6": 0.18819384260200972
+    },
+    {
+      "name": "pinky_pins_1",
+      "nodes": 288,
+      "tet10": 125,
+      "mesh_volume_mm3": 26.3858,
+      "cad_occ_volume_mm3": 28.2743,
+      "min_det6_mm6": 0.6630209051526533
+    },
+    {
+      "name": "pinky_pins_2",
+      "nodes": 797,
+      "tet10": 355,
+      "mesh_volume_mm3": 101.1388,
+      "cad_occ_volume_mm3": 109.563,
+      "min_det6_mm6": 0.6016296162353685
+    },
+    {
+      "name": "pinky_pins_3",
+      "nodes": 432,
+      "tet10": 193,
+      "mesh_volume_mm3": 45.8396,
+      "cad_occ_volume_mm3": 49.4801,
+      "min_det6_mm6": 0.3770430452245539
+    },
+    {
+      "name": "pinky_pins_4",
+      "nodes": 367,
+      "tet10": 160,
+      "mesh_volume_mm3": 38.9329,
+      "cad_occ_volume_mm3": 42.0581,
+      "min_det6_mm6": 0.5960905564926493
+    },
+    {
+      "name": "pinky_pins_5",
+      "nodes": 225,
+      "tet10": 94,
+      "mesh_volume_mm3": 20.2588,
+      "cad_occ_volume_mm3": 21.9126,
+      "min_det6_mm6": 0.585085372942415
+    },
+    {
+      "name": "pinky_pins_6",
+      "nodes": 590,
+      "tet10": 262,
+      "mesh_volume_mm3": 65.9082,
+      "cad_occ_volume_mm3": 70.6858,
+      "min_det6_mm6": 0.35130900664651854
+    },
+    {
+      "name": "pinky_pins_7",
+      "nodes": 427,
+      "tet10": 191,
+      "mesh_volume_mm3": 45.3475,
+      "cad_occ_volume_mm3": 48.7732,
+      "min_det6_mm6": 0.2313310841652029
+    },
+    {
+      "name": "pinky_pins_8",
+      "nodes": 667,
+      "tet10": 302,
+      "mesh_volume_mm3": 75.1457,
+      "cad_occ_volume_mm3": 80.5819,
+      "min_det6_mm6": 0.4030837735983898
+    },
+    {
+      "name": "pinky_proximal",
+      "nodes": 3949,
+      "tet10": 1903,
+      "mesh_volume_mm3": 2883.9663,
+      "cad_occ_volume_mm3": 2870.1446,
+      "min_det6_mm6": 0.010763286638966182
+    },
+    {
+      "name": "ring_distal",
+      "nodes": 2998,
+      "tet10": 1498,
+      "mesh_volume_mm3": 2488.5209,
+      "cad_occ_volume_mm3": 2498.6527,
+      "min_det6_mm6": 0.015222037923383436
+    },
+    {
+      "name": "ring_link1",
+      "nodes": 2196,
+      "tet10": 990,
+      "mesh_volume_mm3": 488.8821,
+      "cad_occ_volume_mm3": 487.5057,
+      "min_det6_mm6": 0.48833352960330506
+    },
+    {
+      "name": "ring_link2",
+      "nodes": 1617,
+      "tet10": 726,
+      "mesh_volume_mm3": 319.7335,
+      "cad_occ_volume_mm3": 318.3571,
+      "min_det6_mm6": 0.4883335296033105
+    },
+    {
+      "name": "ring_middle",
+      "nodes": 3394,
+      "tet10": 1652,
+      "mesh_volume_mm3": 2341.0471,
+      "cad_occ_volume_mm3": 2328.4545,
+      "min_det6_mm6": 0.012842837015149466
+    },
+    {
+      "name": "ring_pins_1",
+      "nodes": 289,
+      "tet10": 126,
+      "mesh_volume_mm3": 26.3861,
+      "cad_occ_volume_mm3": 28.2743,
+      "min_det6_mm6": 0.6451340393443932
+    },
+    {
+      "name": "ring_pins_2",
+      "nodes": 802,
+      "tet10": 364,
+      "mesh_volume_mm3": 101.1498,
+      "cad_occ_volume_mm3": 109.563,
+      "min_det6_mm6": 0.44085609776111767
+    },
+    {
+      "name": "ring_pins_3",
+      "nodes": 432,
+      "tet10": 193,
+      "mesh_volume_mm3": 45.8414,
+      "cad_occ_volume_mm3": 49.4801,
+      "min_det6_mm6": 0.37005659473486197
+    },
+    {
+      "name": "ring_pins_4",
+      "nodes": 367,
+      "tet10": 160,
+      "mesh_volume_mm3": 38.9329,
+      "cad_occ_volume_mm3": 42.0581,
+      "min_det6_mm6": 0.5960905564926482
+    },
+    {
+      "name": "ring_pins_5",
+      "nodes": 225,
+      "tet10": 94,
+      "mesh_volume_mm3": 20.2588,
+      "cad_occ_volume_mm3": 21.9126,
+      "min_det6_mm6": 0.5850853729424232
+    },
+    {
+      "name": "ring_pins_6",
+      "nodes": 478,
+      "tet10": 212,
+      "mesh_volume_mm3": 53.527,
+      "cad_occ_volume_mm3": 57.609,
+      "min_det6_mm6": 0.3026247211386818
+    },
+    {
+      "name": "ring_pins_7",
+      "nodes": 427,
+      "tet10": 191,
+      "mesh_volume_mm3": 45.3475,
+      "cad_occ_volume_mm3": 48.7732,
+      "min_det6_mm6": 0.23133113916461
+    },
+    {
+      "name": "ring_pins_8",
+      "nodes": 652,
+      "tet10": 292,
+      "mesh_volume_mm3": 75.07,
+      "cad_occ_volume_mm3": 80.5819,
+      "min_det6_mm6": 0.29537048710546654
+    },
+    {
+      "name": "ring_proximal",
+      "nodes": 4217,
+      "tet10": 2006,
+      "mesh_volume_mm3": 3426.7308,
+      "cad_occ_volume_mm3": 3413.3525,
+      "min_det6_mm6": 3.8665980017210846e-05
+    },
+    {
+      "name": "thumb_cmc_housing",
+      "nodes": 1644,
+      "tet10": 880,
+      "mesh_volume_mm3": 4317.8472,
+      "cad_occ_volume_mm3": 4367.861,
+      "min_det6_mm6": 4.282301087414306
+    },
+    {
+      "name": "thumb_cmc_yoke",
+      "nodes": 4248,
+      "tet10": 2127,
+      "mesh_volume_mm3": 1238.0661,
+      "cad_occ_volume_mm3": 1241.371,
+      "min_det6_mm6": 0.25462787375951046
+    },
+    {
+      "name": "thumb_distal",
+      "nodes": 2919,
+      "tet10": 1520,
+      "mesh_volume_mm3": 3820.2916,
+      "cad_occ_volume_mm3": 3848.7063,
+      "min_det6_mm6": 0.03625000000001356
+    },
+    {
+      "name": "thumb_link1",
+      "nodes": 2316,
+      "tet10": 1047,
+      "mesh_volume_mm3": 494.2235,
+      "cad_occ_volume_mm3": 492.6931,
+      "min_det6_mm6": 0.25794460213473575
+    },
+    {
+      "name": "thumb_pins_1",
+      "nodes": 852,
+      "tet10": 391,
+      "mesh_volume_mm3": 95.5512,
+      "cad_occ_volume_mm3": 102.4945,
+      "min_det6_mm6": 0.3138982211059569
+    },
+    {
+      "name": "thumb_pins_2",
+      "nodes": 314,
+      "tet10": 136,
+      "mesh_volume_mm3": 30.5502,
+      "cad_occ_volume_mm3": 32.8689,
+      "min_det6_mm6": 0.6438387727487548
+    },
+    {
+      "name": "thumb_pins_3",
+      "nodes": 850,
+      "tet10": 391,
+      "mesh_volume_mm3": 98.5947,
+      "cad_occ_volume_mm3": 106.0288,
+      "min_det6_mm6": 0.18386312924446055
+    },
+    {
+      "name": "thumb_pins_4",
+      "nodes": 308,
+      "tet10": 133,
+      "mesh_volume_mm3": 30.5241,
+      "cad_occ_volume_mm3": 32.8689,
+      "min_det6_mm6": 0.6438387727481163
+    },
+    {
+      "name": "thumb_proximal",
+      "nodes": 3365,
+      "tet10": 1688,
+      "mesh_volume_mm3": 4956.6623,
+      "cad_occ_volume_mm3": 4954.4893,
+      "min_det6_mm6": 0.29740681522098356
+    },
+    {
+      "name": "middle_pins_2",
+      "nodes": 812,
+      "tet10": 368,
+      "mesh_volume_mm3": 101.1688,
+      "cad_occ_volume_mm3": 109.563,
+      "min_det6_mm6": 0.44431129414965215
+    },
+    {
+      "name": "palm_frame",
+      "nodes": 26788,
+      "tet10": 13363,
+      "mesh_volume_mm3": 104922.1093,
+      "cad_occ_volume_mm3": 104654.7,
+      "min_det6_mm6": 3.2183939239100417e-06,
+      "palm_repair": {
+        "surface_size_mm": 5.0,
+        "tetgen_switches": "p",
+        "surface_nodes_raw": 4459,
+        "surface_faces_raw": 9030,
+        "surface_nodes_repaired": 4445,
+        "surface_faces_repaired": 8994
+      }
+    }
+  ]
+}
