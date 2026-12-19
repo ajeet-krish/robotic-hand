@@ -258,27 +258,41 @@ def plot_component_fos():
     colors = [BLUE, EMERALD, VERMILION]
     x = np.arange(len(groups))
     w = 0.25
+    cap = 100.0
     fig, ax = plt.subplots(figsize=(9.6, 4.6))
     for i, (cname, vals) in enumerate(data.items()):
+        shown = [min(v, cap) for v in vals]
         bars = ax.bar(
             x + (i - 1) * w,
-            vals,
+            shown,
             width=w,
             color=colors[i],
             edgecolor="#1A1A18",
             linewidth=0.5,
             label=cname,
         )
-        for b, v in zip(bars, vals):
-            ax.text(
-                b.get_x() + b.get_width() / 2,
-                v * 1.12,
-                f"{v:.2f}" if v < 1000 else f"{v:.0f}",
-                ha="center",
-                va="bottom",
-                fontsize=6.7,
-                rotation=90,
-            )
+        for j, (b, v, sv) in enumerate(zip(bars, vals, shown)):
+            if v > cap:
+                label = f">{cap:.0f} (12,688; unloaded)" if j == 1 else f">{cap:.0f} ({v:,.0f})"
+                ax.text(
+                    b.get_x() + b.get_width() + 0.03,
+                    82.0,
+                    label,
+                    ha="left",
+                    va="center",
+                    fontsize=6.5,
+                    color=SLATE,
+                )
+            else:
+                ax.text(
+                    b.get_x() + b.get_width() / 2,
+                    sv * 1.12,
+                    f"{v:.2f}",
+                    ha="center",
+                    va="bottom",
+                    fontsize=6.7,
+                    rotation=90,
+                )
     ax.set_xticks(x)
     ax.set_xticklabels(labels, rotation=18, ha="right")
     ax.set_ylabel("Minimum yield factor of safety (Sy / sigma_vm, peak element)")
@@ -286,11 +300,13 @@ def plot_component_fos():
         "Material-specific minimum yield factor of safety across structural load cases"
     )
     ax.set_yscale("log")
-    ax.set_ylim(1.0, max(max(v) for v in data.values()) * 4.5)
+    ax.set_ylim(1.0, cap)
+    ax.set_yticks([1, 2, 5, 10, 20, 50, 100])
+    ax.set_yticklabels(["1", "2", "5", "10", "20", "50", "100"])
     ax.axhline(2.0, color=VERMILION, linestyle="--", linewidth=1.2,
                label="SF = 2.0 design target")
     ax.grid(True, axis="y", which="major")
-    ax.legend(loc="upper left", ncol=1)
+    ax.legend(loc="upper right", ncol=1)
     fig.subplots_adjust(left=0.10, right=0.99, bottom=0.22, top=0.92)
     out = FIG / "01_component_safety_factors.png"
     fig.savefig(out)
@@ -562,7 +578,7 @@ def plot_stiffness_curves():
     ax.set_xlabel("Applied load (N)")
     ax.set_ylabel("Index fingertip / pad deflection (mm)")
     ax.set_title("Linear-elastic stiffness compliance curves, 0 to 50 N")
-    ax.set_xlim(0, 50)
+    ax.set_xlim(0, 52)
     ax.set_ylim(0, 0.85)
     ax.grid(True)
     ax.legend(loc="upper left")
@@ -611,9 +627,13 @@ def plot_palm_cmc_contours():
         for col, ax in enumerate(axes[row]):
             comp = ["palm_frame", "palm_frame", "thumb_cmc_yoke"][col]
             cpeak = meta["component_stress"][comp]
-            ax.text(0.5, -0.02,
-                    f"{comp}: integration-point peak {cpeak['peak_elem_vm_MPa']:.1f} MPa, "
-                    f"nodal-averaged peak {cpeak['peak_nodal_vm_MPa']:.1f} MPa",
+            caption = (
+                f"{comp}: integration-point peak {cpeak['peak_elem_vm_MPa']:.1f} MPa, "
+                f"nodal-averaged peak {cpeak['peak_nodal_vm_MPa']:.1f} MPa"
+            )
+            if col == 1:
+                caption += "\nsame color scale as left panel"
+            ax.text(0.5, -0.02, caption,
                     transform=ax.transAxes, ha="center", va="top", fontsize=7.0, color=SLATE)
         add_cbar(fig, sm1, axes[row, 0], "palm_frame von Mises (MPa)",
                  orientation="horizontal", fraction=0.05, pad=0.12)
@@ -621,7 +641,7 @@ def plot_palm_cmc_contours():
                  orientation="horizontal", fraction=0.05, pad=0.12)
     fig.suptitle("Palm and CMC yoke exterior surface von Mises contours: 40 N pinch and 100 N grasp",
                  fontsize=12, y=0.995)
-    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.11, top=0.93, hspace=0.42, wspace=0.18)
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.11, top=0.93, hspace=0.46, wspace=0.18)
     out = FIG / "04_palm_cmc_stress_contours.png"
     fig.savefig(out)
     plt.close(fig)
@@ -726,12 +746,15 @@ def plot_modal():
         maxmag = float(np.max(mag))
         scale = 16.0 / max(maxmag, 1e-12)  # deformation target 16 mm
         pts_def = coords + scale * phi
+        mag_norm = mag / maxmag
         sm = render_surface(
             ax,
             pts_def,
             tris_all,
-            mag,
+            mag_norm,
             "viridis",
+            vmin=0.0,
+            vmax=1.0,
             azim=-55,
             elev=22,
             shade=False,

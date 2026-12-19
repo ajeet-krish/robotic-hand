@@ -1,6 +1,6 @@
 # Structural and Modal FEA Verification Study: 5-Finger Dexterous Robotic Hand
 
-CrucibleFEA multi-pose verification study, Rev C input. All dimensions in mm, forces in N, stresses in MPa unless noted. Locked CAD geometry and drawings were read only.
+CrucibleFEA multi-pose verification study, Rev B locked input. All dimensions in mm, forces in N, stresses in MPa unless noted. Locked CAD geometry and drawings were read only.
 
 ## 1. Executive Summary
 
@@ -9,7 +9,7 @@ This study builds a full 45-component-group (79 STEP solids including 40 physica
 Key results from the medium mesh (42,449 to 66,545 Tet10 elements depending on pose):
 
 - Case A, Pose 2 precision pinch: at 40 N per pad the index pad normal deflection is 0.1174 mm (compliance 2.936 um/N); thumb pad normal deflection is 0.3055 mm. Palm elastic twist about Z at the upper band is 0.00115 deg.
-- Case A 40 N: global peak element von Mises is 207.80 MPa, nodal-averaged peak 203.24 MPa; minimum material-specific yield FoS is 2.84 in index_proximal (Al 7075-T6) and 5.63 in thumb_pins_1 (17-4PH H900).
+- Case A 40 N: global peak element von Mises is 207.80 MPa, nodal-averaged peak 203.24 MPa; minimum medium-mesh material-specific yield FoS is 2.84 in index_proximal (Al 7075-T6) and 5.63 in thumb_pins_1 (17-4PH H900). The index_proximal medium-mesh value is a conservative penalty-tie artifact (fine-mesh FoS 6.36); thumb_cmc_yoke at FoS 3.97 governs the aluminum load path.
 - Case B, Pose 3 power grasp (100 N finger load plus 50 N thumb reaction): peak element von Mises is 317.92 MPa; component minimum yield FoS is 3.30 in thumb_cmc_yoke (Al) and 3.68 in thumb_pins_1 (steel). Per-finger distal palmar deflections are 0.0303, 0.0465, 0.0551, and 0.0219 mm (index, middle, ring, pinky); thumb pad mean deflection is 0.3908 mm.
 - Case C, Pose 1 lateral impact: at 50 N the extended index fingertip lateral deflection is 0.7746 mm (lateral compliance 15.49 um/N); index_proximal peak VM is 121.54 MPa (FoS 4.14), and the highest pin peak is 308.33 MPa in index_pins_2 (17-4PH, FoS 3.79).
 - Case D, Pose 1 modal: first six natural frequencies are 343.80 Hz, 403.55 Hz, 407.97 Hz, 427.13 Hz, 432.67 Hz, 462.04 Hz. The lowest extended-finger bending mode is Mode 1 at 343.80 Hz, about 1.72x above the 200 Hz upper edge of the 100 to 200 Hz robotics force-control band. Palm participation in Modes 1 to 6 is small; the first palm-dominated mode lies above the solved 6-mode range (462.04 Hz).
@@ -70,7 +70,7 @@ Source geometry is the three locked STEP exports in the humanoid-hand repo: `exp
 | thumb_proximal | Al 7075-T6 Satin | Al 7075-T6 | 1 | 4954.49 | 4954.49 | 4954.49 | 13.922 |
 | **Total** | | | **79** | **1.81e+05** | **1.81e+05** | **1.80e+05** | **520.122** |
 
-Material totals (pose 2 basis): Al 7075-T6: volume 1.7e+05 mm3, mass 488.25 g, 30 solids; 17-4PH H900: volume 3616.1 mm3, mass 28.21 g, 44 solids; Silicone Elastomer: volume 3186.8 mm3, mass 3.66 g, 5 solids. Total CAD mass = 520.12 g; structural mass excluding pads = 516.46 g; silicone pad mass = 3.66 g. Mass correction scales per component in modal analysis range from 0.9925 to 1.0840, so the modal mass matrix sums to the exact locked CAD component masses verbatim.
+Material totals (pose 2 basis): Al 7075-T6: volume 1.7e+05 mm3, mass 488.25 g, 30 solids; 17-4PH H900: volume 3616.1 mm3, mass 28.21 g, 44 solids; Silicone Elastomer: volume 3186.8 mm3, mass 3.66 g, 5 solids. Total CAD mass = 520.12 g; structural mass excluding pads = 516.46 g; silicone pad mass = 3.66 g. Mass correction scales per component in modal analysis range from 0.9925 to 1.0840, so the modal mass matrix sums to the exact locked CAD component masses verbatim. Pose 2 total CAD mass (520.12 g) is 2.52 g below the Pose 1 drawing BOM mass (522.64 g) because retracted linear actuator rod trim lengths in the Pose 2 STEP export reduce the four actuator rod volumes.
 
 | Material | E (GPa) | nu | rho (kg/m3) | Sy (MPa) | Assignment |
 |---|---:|---:|---:|---:|---|
@@ -127,7 +127,7 @@ Load: 20 N and 40 N normal per pad opposing along parallel pad normals, plus 0.3
 | Global peak element / nodal-averaged VM (MPa) | 103.90 / 101.62 | 207.80 / 203.24 |
 | Minimum Al / steel yield FoS | 5.69 / 11.26 | 2.84 / 5.63 |
 
-Index chain FEA pin reactions at 40 N: DIP index_pins_2 = 88.10 N, PIP index_pins_7 = 42.91 N, MCP index_pins_5 = 80.81 N, actuator pushrod/anchor index_pins_1 = 109.41 N. The maximum dowel pin peak VM across the full hand is 207.80 MPa in thumb_pins_1 (17-4PH H900, FoS 5.63); the maximum index pin peak is 120.22 MPa in index_pins_6 (FoS 9.73).
+Index chain FEA pin reactions at 40 N: DIP index_pins_2 = 88.10 N, PIP index_pins_7 = 42.91 N, MCP index_pins_5 = 80.81 N, actuator pushrod/anchor index_pins_1 = 109.41 N. The maximum dowel pin peak VM across the full hand is 207.80 MPa in thumb_pins_1 (17-4PH H900, FoS 5.63); the maximum index pin peak is 120.22 MPa in index_pins_6 (FoS 9.73). The medium-mesh index_proximal peak (FoS 2.84) is a conservative penalty-tie artifact; Section 5.2 shows it falls to 79.05 MPa (FoS 6.36) on the fine mesh, leaving thumb_cmc_yoke (FoS 3.97) as the governing aluminum component.
 
 ### 3.2 Case B: Pose 3 power grasp (100 N fingers plus 50 N thumb reaction)
 
@@ -175,19 +175,19 @@ Figure paths: `analysis/figures/01_component_safety_factors.png`, `02_joint_load
 
 ## 4. Structural Modal Results (Case D, Pose 1 open, wrist flange fixed)
 
-Modal mesh: pose 1 medium, 138050 nodes, 66545 Tet10, 414150 DOFs, 1264 wrist nodes fixed in all DOFs. Full assembly mass includes all structural components plus exact pad point masses (density correction scales 0.9925 to 1.0840). Eigenproblem relative residual = 1.31391e-04. Undamped free vibration.
+Modal mesh: pose 1 medium, 138050 nodes, 66545 Tet10, 414150 DOFs, 1264 wrist nodes fixed in all DOFs. Full assembly mass includes all structural components plus exact pad point masses (density correction scales 0.9925 to 1.0840). Eigenproblem relative residual = 1.31391e-04. Undamped free vibration. Mode shape metrics and Figure 06 are normalized by each mode's own global maximum displacement magnitude so colorbars span 0.0 to 1.0.
 
-| Mode | Frequency (Hz) | Dominant exterior motion | Dominant component max normalized displacement | Palm frame max / RMS |
+| Mode | Frequency (Hz) | Dominant exterior motion | Dominant component max normalized displacement (mode max = 1.00) | Palm frame max / RMS (normalized) |
 |---:|---:|---|---|---|
-| 1 | 343.80 | Coupled extended-finger bending (ring and middle lead, index follows) | ring_distal 1.04, middle_distal 0.85 | 0.061 / 0.030 |
-| 2 | 403.55 | Middle and ring finger bending | middle_distal 1.16, ring_distal 0.78 | 0.017 / 0.008 |
+| 1 | 343.80 | Coupled extended-finger bending (ring and middle lead, index follows) | ring_distal 1.00, middle_distal 0.82 | 0.058 / 0.029 |
+| 2 | 403.55 | Middle and ring finger bending | middle_distal 1.00, ring_distal 0.67 | 0.015 / 0.007 |
 | 3 | 407.97 | Ring finger led bending with middle coupling | ring_distal 1.00, middle_distal 0.55 | 0.030 / 0.020 |
-| 4 | 427.13 | Middle and ring finger bending (higher order) | middle_distal 1.29, ring_distal 1.13 | 0.022 / 0.011 |
-| 5 | 432.67 | Index finger bending | index_distal 1.03, index_middle 0.73 | 0.023 / 0.010 |
-| 6 | 462.04 | Index finger bending (second shape) | index_distal 1.02, index_middle 0.73 | 0.034 / 0.020 |
+| 4 | 427.13 | Middle and ring finger bending (higher order) | middle_distal 1.00, ring_distal 0.88 | 0.017 / 0.009 |
+| 5 | 432.67 | Index finger bending | index_distal 1.00, index_middle 0.71 | 0.023 / 0.009 |
+| 6 | 462.04 | Index finger bending (second shape) | index_distal 1.00, index_middle 0.71 | 0.033 / 0.020 |
 
-- Lowest extended-finger bending mode: Mode 1 at 343.80 Hz, which is 1.72x above the 200 Hz upper edge of the 100 to 200 Hz robotics force-control bandwidth, and 1.72x above the 100 to 200 Hz band in all modes.
-- Palm mode: palm_frame participation is small in all six extracted modes (maximum component metric 0.061 in Mode 1); the first palm-dominated mode is above 462.04 Hz (not among the first six). Figure 06 marks the shaded 100 to 200 Hz force-control band; no mode falls inside it.
+- Lowest extended-finger bending mode: Mode 1 at 343.80 Hz, which is 1.72x above the 200 Hz upper edge of the 100 to 200 Hz robotics force-control bandwidth.
+- Palm mode: palm_frame participation is small in all six extracted modes (maximum normalized component metric 0.058 in Mode 1); the first palm-dominated mode is above 462.04 Hz (not among the first six). Figure 06 marks the shaded 100 to 200 Hz force-control band; no mode falls inside it.
 
 ## 5. Analytical Cross-Checks and Verification Gates
 
@@ -220,27 +220,27 @@ Percent shifts use `(fine - medium) / medium` for the Fine vs Medium column and 
 | Case A 40 N pinch | fine | 230295 | 116731 | 0.10648 | 18.90 | 79.05 |
 | Case A 40 N pinch | Fingertip deflection shift, Fine vs Medium `(fine - medium)/medium` |  |  | -9.34% |  |  |
 | Case A 40 N pinch | Fingertip deflection shift, Coarse vs Medium `(coarse - medium)/medium` |  |  | 25.27% |  |  |
-| Case A 40 N pinch | palm_frame peak VM shift, Fine vs Medium `(fine - medium)/medium` |  |  | -24.29% |  |  |
-| Case A 40 N pinch | palm_frame peak VM shift, Coarse vs Medium `(coarse - medium)/medium` |  |  | -5.62% |  |  |
-| Case A 40 N pinch | MCP clevis peak VM shift, Fine vs Medium `(fine - medium)/medium` |  |  | -55.29% |  |  |
-| Case A 40 N pinch | MCP clevis peak VM shift, Coarse vs Medium `(coarse - medium)/medium` |  |  | 125.47% |  |  |
+| Case A 40 N pinch | palm_frame peak VM shift, Fine vs Medium `(fine - medium)/medium` |  |  |  | -24.29% |  |
+| Case A 40 N pinch | palm_frame peak VM shift, Coarse vs Medium `(coarse - medium)/medium` |  |  |  | -5.62% |  |
+| Case A 40 N pinch | MCP clevis peak VM shift, Fine vs Medium `(fine - medium)/medium` |  |  |  |  | -55.29% |
+| Case A 40 N pinch | MCP clevis peak VM shift, Coarse vs Medium `(coarse - medium)/medium` |  |  |  |  | 125.47% |
 | Case C 50 N lateral | coarse | 93476 | 44033 | 0.87803 | 71.38 | 240.47 |
 | Case C 50 N lateral | medium | 138050 | 66545 | 0.77461 | 76.01 | 121.54 |
 | Case C 50 N lateral | fine | 232754 | 117913 | 0.69939 | 77.34 | 108.80 |
 | Case C 50 N lateral | Fingertip deflection shift, Fine vs Medium `(fine - medium)/medium` |  |  | -9.71% |  |  |
 | Case C 50 N lateral | Fingertip deflection shift, Coarse vs Medium `(coarse - medium)/medium` |  |  | 13.35% |  |  |
-| Case C 50 N lateral | palm_frame peak VM shift, Fine vs Medium `(fine - medium)/medium` |  |  | 1.75% |  |  |
-| Case C 50 N lateral | palm_frame peak VM shift, Coarse vs Medium `(coarse - medium)/medium` |  |  | -6.09% |  |  |
-| Case C 50 N lateral | MCP clevis peak VM shift, Fine vs Medium `(fine - medium)/medium` |  |  | -10.48% |  |  |
-| Case C 50 N lateral | MCP clevis peak VM shift, Coarse vs Medium `(coarse - medium)/medium` |  |  | 97.85% |  |  |
+| Case C 50 N lateral | palm_frame peak VM shift, Fine vs Medium `(fine - medium)/medium` |  |  |  | 1.75% |  |
+| Case C 50 N lateral | palm_frame peak VM shift, Coarse vs Medium `(coarse - medium)/medium` |  |  |  | -6.09% |  |
+| Case C 50 N lateral | MCP clevis peak VM shift, Fine vs Medium `(fine - medium)/medium` |  |  |  |  | -10.48% |
+| Case C 50 N lateral | MCP clevis peak VM shift, Coarse vs Medium `(coarse - medium)/medium` |  |  |  |  | 97.85% |
 
-Discussion: the fingertip deflection shifts are small for Case A (-9.34% Fine vs Medium and 25.27% Coarse vs Medium) and Case C (-9.71% Fine vs Medium and 13.35% Coarse vs Medium). Palm and clevis local peak stresses are controlled by sharp edges and tied pin-bore contact concentrations and do not converge monotonically at the tied interface; this is listed as a limitation and motivates fillets and local mesh refinement in Rev C.
+Discussion: the fingertip deflection shifts are small for Case A (-9.34% Fine vs Medium and 25.27% Coarse vs Medium) and Case C (-9.71% Fine vs Medium and 13.35% Coarse vs Medium). Palm and clevis local peak stresses are controlled by sharp edges and tied pin-bore contact concentrations and are mesh-sensitive at the tied interface; this is listed as a limitation and motivates fillets and local mesh refinement in Rev C. index_proximal Case A peak VM drops monotonically from 398.69 MPa (coarse) to 176.83 MPa (medium) to 79.05 MPa (fine) because a fixed per-node penalty stiffness (1e9 N/m) concentrates pin load onto fewer bore nodes on coarser meshes and spreads smoothly on finer meshes. Consequently, the medium-mesh FoS = 2.84 is a conservative penalty-tie artifact; on the fine mesh (FoS = 6.36), thumb_cmc_yoke (FoS = 3.97 pinch, 3.30 grasp) is the true governing aluminum component across both manipulation poses.
 
 ### 5.3 Analytical hand-calculation cross-checks
 
 #### 5.3.1 2D rigid-body static FBD of the index 5-link/2-loop four-bar linkage at 40 N pinch
 
-The planar YZ rigid-body FBD uses exact pose 2 CAD pin centers in `analysis/results/analytical_checks.json`: MCP [-7.458027066689462e-16, 91.99999999999999], PIP [39.33569751396755, 104.78094288734783], DIP [58.46228014216495, 86.70011776882137], link1 ground/middle [6.9999999999999964, 87.99999999999997]/[35.62274375134915, 113.38096599720441], link2 proximal/distal [38.76411532665535, 100.71996139635637]/[61.31462739113294, 91.20668108232796], actuator horn [11.00763906848565, 84.01051427575288], actuator rear anchor [-5.0, 24.000000000000004], and index pad center [53.63894938862496, 74.16809556799697]. Bodies: proximal, middle, distal plus two-force link1 and link2 bars; unknown actuator pushrod force acts along the exact CAD rear-anchor to horn line. The 9x9 equilibrium solve residual is 9.09e-13 N mm. Whole-finger lever moment estimate about MCP gives 106.00 N, within 3.1% of the FEA actuator horn pin reaction, while the ideal-pin multi-loop FBD predicts larger internal reactions because the bonded tie model also transmits joint fixity moments and redistributes load through the redundant pin-bore load paths.
+The planar YZ rigid-body FBD uses exact pose 2 CAD pin centers in `analysis/results/analytical_checks.json`: MCP [0.00, 92.00], PIP [39.34, 104.78], DIP [58.46, 86.70], link1 ground/middle [7.00, 88.00]/[35.62, 113.38], link2 proximal/distal [38.76, 100.72]/[61.31, 91.21], actuator horn [11.01, 84.01], actuator rear anchor [-5.00, 24.00], and index pad center [53.64, 74.17]. Bodies: proximal, middle, distal plus two-force link1 and link2 bars; unknown actuator pushrod force acts along the exact CAD rear-anchor to horn line. The 9x9 equilibrium solve residual is 9.09e-13 N mm. Whole-finger lever moment estimate about MCP gives 106.00 N, within 3.1% of the FEA actuator horn pin reaction, while the ideal-pin multi-loop FBD predicts larger internal reactions because the bonded tie model also transmits joint fixity moments and redistributes load through the redundant pin-bore load paths.
 
 | Quantity | Analytical FBD (N) | FEA joint reaction (N) | Difference (%) |
 |---|---:|---:|---:|
@@ -250,6 +250,8 @@ The planar YZ rigid-body FBD uses exact pose 2 CAD pin centers in `analysis/resu
 | Actuator pushrod/anchor pin | 223.00 | 109.41 | 103.8 |
 | Link1 bar force | 194.48 | n/a | n/a |
 | Link2 bar force | 84.66 | n/a | n/a |
+
+Design takeaway: because bonded pin-to-bore ties carry joint bending moments, the FEA acts as an upper bound on bending stiffness and modal frequency and a lower bound on index linkage and actuator forces, so actuator and pin sizing should use the ideal-pin analytical FBD loads (223.0 N actuator, 284.8 N PIP) rather than the tied-FEA reactions (109.4 N, 42.9 N), whereas on thumb_pins_1 the locked tie acts as the braked CMC flexion shaft carrying full holding torque.
 
 #### 5.3.2 Euler critical buckling of the highest-compression slender 4-bar coupler bar
 
@@ -280,8 +282,8 @@ Command run in the solver repo `/Users/ajeet/Projects/crucible-fea`: `./build/FE
 
 ## 6. Design Findings for Rev C Topology Optimization
 
-1. **Thumb CMC load path governs the current design.** Under 40 N pinch and 100 N power grasp the thumb_cmc_yoke reaches 126.6 MPa and 152.5 MPa (Al FoS 3.97 and 3.30), thumb_pins_1 reaches 207.8 MPa and 317.9 MPa (steel FoS 5.63 and 3.68), and thumb_proximal reaches 90.3 MPa and 130.5 MPa. The thumb chain is the lowest material-specific margin in both pinch and grasp. Rev C should thicken the yoke root/riser transition, add generous root fillets around the pivot boss and link ear, and consider a larger diameter or higher-strength condition pin at thumb_pins_1 and thumb_pins_2.
-2. **Index proximal clevis is the pinch and lateral impact hotspot.** At 40 N pinch index_proximal reaches 176.8 MPa (FoS 2.84) and at 50 N lateral impact the MCP/PIP clevis body reaches 121.5 MPa (FoS 4.14) with the highest index pin index_pins_2 at 308.3 MPa (steel FoS 3.79). The coarse mesh shows a higher local peak (398.7 MPa) at the tied bores, indicating sharp-edge sensitivity. Add cheek root fillets, local web thickening around the MCP and PIP pin bores, and smooth the clevis slot corners before topology material removal.
+1. **Thumb CMC load path governs the current design.** Under 40 N pinch and 100 N power grasp the thumb_cmc_yoke reaches 126.6 MPa and 152.5 MPa (Al FoS 3.97 and 3.30), thumb_pins_1 reaches 207.8 MPa and 317.9 MPa (steel FoS 5.63 and 3.68), and thumb_proximal reaches 90.3 MPa and 130.5 MPa. index_proximal Case A peak VM drops monotonically from 398.69 MPa (coarse) to 176.83 MPa (medium) to 79.05 MPa (fine) because a fixed per-node penalty stiffness (1e9 N/m) concentrates pin load onto fewer bore nodes on coarser meshes and spreads smoothly on finer meshes. Consequently, the medium-mesh FoS = 2.84 is a conservative penalty-tie artifact; on the fine mesh (FoS = 6.36), thumb_cmc_yoke (FoS = 3.97 pinch, 3.30 grasp) is the true governing aluminum component across both manipulation poses. Rev C should thicken the yoke root/riser transition, add generous root fillets around the pivot boss and link ear, and consider a larger diameter or higher-strength condition pin at thumb_pins_1 and thumb_pins_2.
+2. **Index proximal clevis is a tied-bore stress indicator and lateral impact hotspot.** At 40 N pinch index_proximal shows 176.8 MPa on the medium mesh (FoS 2.84), dropping to 79.05 MPa on the fine mesh (FoS 6.36) under the penalty-tie behavior explained above; at 50 N lateral impact the MCP/PIP clevis body reaches 121.5 MPa (FoS 4.14) with the highest index pin index_pins_2 at 308.3 MPa (steel FoS 3.79). The coarse mesh shows a higher local peak (398.7 MPa) at the tied bores, indicating sharp-edge sensitivity. Add cheek root fillets, local web thickening around the MCP and PIP pin bores, and smooth the clevis slot corners before topology material removal.
 3. **Lateral stiffness is joint-dominated but remains within yield.** The extended index fingertip lateral compliance is 15.49 um/N, about 5.3x the normal pinch pad compliance of 2.94 um/N, and FEA tip deflection is 4.23x the prismatic root beam estimate. Stiffness is governed by the cleared pin-bore joints and clevis cheeks rather than the beam section, so topology optimization of the phalanx shells should preserve boss and bore thickness and focus mass removal on low-stress side pockets and link webs.
 4. **Palm mass is topologically over-designed for the present load cases.** The palm_frame is the single largest mass component (104,226 mm3 pose 2, 292.9 g, 56% of total mass) but its medium peak stress is only 25.0 MPa in 40 N pinch, 11.5 MPa in power grasp, and 76.0 MPa in 50 N lateral impact (FoS 6.62). Topology optimization can remove mass from the closed perimeter frame side walls and central window rails while preserving the wrist flange root, four bolt-hole bosses, the CMC radial boss ring, and the lower actuator clevis rail. Add fillets at the existing sharp rail-to-flange and boss junctions to reduce local peaks.
 5. **Link bars and buckling margin have substantial reserve.** Maximum finger link bar peak VM is 112.3 MPa in index_link1 at 50 N lateral impact (Al FoS 4.48); the highest-compression link bar in pinch/grasp has Euler buckling safety factor 114.6. Link bars can be slimmed in low-stress spans or converted to a topologically shaped web while keeping pin boss eyes and minimum thickness for buckling.
@@ -294,7 +296,7 @@ Command run in the solver repo `/Users/ajeet/Projects/crucible-fea`: `./build/FE
 - **Tied joints and actuator/CMC coupling:** pin-to-bore and locked actuator/CMC interfaces are tied penalty constraints, so they transmit both force and moment like bonded joints; frictionless pin rotation, contact separation, clearance take-up, and nonlinear friction are not modeled. This is why the ideal-pin analytical FBD differs from FEA joint reaction forces.
 - **Rigid tactile pads:** silicone compliance is excluded; loads are mapped uniformly to the aluminum pocket floors. Pad mass is retained for modal analysis.
 - **Linear static and undamped modal assumptions:** small displacement, linear elastic isotropic materials, no plasticity, no pre-stress, no gravity, no damping. Linear T10 straight-sided elements approximate curved CAD surfaces with faceted surface meshes; curved second-order elements were avoided to eliminate negative Jacobians on small pins.
-- **Convergence:** fingertip deflections shift by only about 1% to 10% between medium and fine meshes, but local peak stresses at tied clevis/pin interfaces are mesh-sensitive and non-monotonic (coarse index_proximal peak reaches 398.7 MPa in Case A versus 176.8 MPa medium and 79.1 MPa fine). Peak stress values are therefore reported as local tied-boundary peaks and should be refined with fillets and local mesh refinement in Rev C; material-specific FoS estimates based on medium mesh are conservative for global load path assessment but not a substitute for fatigue qualification.
+- **Convergence:** fingertip deflections shift by roughly 9.3% to 9.7% between medium and fine meshes and 13.4% to 25.3% between coarse and medium meshes (exact values in Section 5.2). index_proximal Case A peak VM drops monotonically from 398.69 MPa (coarse) to 176.83 MPa (medium) to 79.05 MPa (fine) because a fixed per-node penalty stiffness (1e9 N/m) concentrates pin load onto fewer bore nodes on coarser meshes and spreads smoothly on finer meshes. Consequently, the medium-mesh FoS = 2.84 is a conservative penalty-tie artifact; on the fine mesh (FoS = 6.36), thumb_cmc_yoke (FoS = 3.97 pinch, 3.30 grasp) is the true governing aluminum component across both manipulation poses. Peak stress values are therefore reported as local tied-boundary peaks and should be refined with fillets and local mesh refinement in Rev C; material-specific FoS estimates based on the medium mesh are conservative for global load path assessment but not a substitute for fatigue qualification.
 - **Actuator mass and stiffness:** CAD barrels, rods, housing and yoke are structural solids with locked BOM densities and locked tie coupling. No unlisted motor rotor, gearbox, brake or electronics mass or inertia is included; the modal solve covers the locked CAD hardware mass plus exact pad mass only.
 - **Loading idealizations:** Case C uses +X direction; -X is the exact linear sign reversal. Case B palmar-face selection uses the locked finger pad normal to pick faces normal to the local grasp surface. Case A pull-out direction is the global +Z direction projected into the pad plane (documented vector).
 

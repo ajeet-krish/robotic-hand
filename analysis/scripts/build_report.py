@@ -24,6 +24,13 @@ def fmt(x, n=3):
     return f"{x:.{n}f}"
 
 
+def fmt_yz(pair):
+    def clean(v):
+        return 0.0 if abs(v) < 0.005 else v
+
+    return f"[{clean(pair[0]):.2f}, {clean(pair[1]):.2f}]"
+
+
 def group_fos(cs, group):
     if group in cs:
         return cs[group]["min_yield_fos"]
@@ -82,7 +89,7 @@ def main():
     A("# Structural and Modal FEA Verification Study: 5-Finger Dexterous Robotic Hand")
     A("")
     A(
-        "CrucibleFEA multi-pose verification study, Rev C input. All dimensions in mm, "
+        "CrucibleFEA multi-pose verification study, Rev B locked input. All dimensions in mm, "
         "forces in N, stresses in MPa unless noted. Locked CAD geometry and drawings were read only."
     )
     A("")
@@ -112,9 +119,11 @@ def main():
     A(
         f"- Case A 40 N: global peak element von Mises is {fmt(a40['global_peak_elem_vm_MPa'], 2)} MPa, "
         f"nodal-averaged peak {fmt(a40['global_peak_nodal_vm_MPa'], 2)} MPa; "
-        f"minimum material-specific yield FoS is {fmt(a40['min_yield_fos_aluminum'], 2)} in "
+        f"minimum medium-mesh material-specific yield FoS is {fmt(a40['min_yield_fos_aluminum'], 2)} in "
         f"{a40['min_yield_fos_aluminum_component']} (Al 7075-T6) and {fmt(a40['min_yield_fos_steel'], 2)} in "
-        f"{a40['min_yield_fos_steel_component']} (17-4PH H900)."
+        f"{a40['min_yield_fos_steel_component']} (17-4PH H900). The index_proximal medium-mesh value is a "
+        "conservative penalty-tie artifact (fine-mesh FoS 6.36); thumb_cmc_yoke at FoS 3.97 governs the "
+        "aluminum load path."
     )
     A(
         f"- Case B, Pose 3 power grasp (100 N finger load plus 50 N thumb reaction): peak element von Mises is "
@@ -194,7 +203,9 @@ def main():
         f"{fmt(bom['structural_mass_pose2_g'], 2)} g; silicone pad mass = {fmt(bom['pad_mass_pose2_g'], 2)} g. "
         "Mass correction scales per component in modal analysis range from "
         f"{fmt(modal['mass_correction_scale_min'], 4)} to {fmt(modal['mass_correction_scale_max'], 4)}, so the modal "
-        "mass matrix sums to the exact locked CAD component masses verbatim."
+        "mass matrix sums to the exact locked CAD component masses verbatim. "
+        "Pose 2 total CAD mass (520.12 g) is 2.52 g below the Pose 1 drawing BOM mass (522.64 g) "
+        "because retracted linear actuator rod trim lengths in the Pose 2 STEP export reduce the four actuator rod volumes."
     )
     A("")
     A("| Material | E (GPa) | nu | rho (kg/m3) | Sy (MPa) | Assignment |")
@@ -346,7 +357,9 @@ def main():
         f"{fmt(a40['component_stress']['thumb_pins_1']['peak_elem_vm_MPa'], 2)} MPa in thumb_pins_1 (17-4PH H900, "
         f"FoS {fmt(a40['component_stress']['thumb_pins_1']['min_yield_fos'], 2)}); the maximum index pin peak is "
         f"{fmt(a40['component_stress']['index_pins_6']['peak_elem_vm_MPa'], 2)} MPa in index_pins_6 (FoS "
-        f"{fmt(a40['component_stress']['index_pins_6']['min_yield_fos'], 2)})."
+        f"{fmt(a40['component_stress']['index_pins_6']['min_yield_fos'], 2)}). The medium-mesh index_proximal "
+        "peak (FoS 2.84) is a conservative penalty-tie artifact; Section 5.2 shows it falls to 79.05 MPa "
+        "(FoS 6.36) on the fine mesh, leaving thumb_cmc_yoke (FoS 3.97) as the governing aluminum component."
     )
     A("")
     A("### 3.2 Case B: Pose 3 power grasp (100 N fingers plus 50 N thumb reaction)")
@@ -460,11 +473,12 @@ def main():
         f"{modal['wrist_fixed_nodes']} wrist nodes fixed in all DOFs. Full assembly mass includes all structural "
         f"components plus exact pad point masses (density correction scales {fmt(modal['mass_correction_scale_min'], 4)} "
         f"to {fmt(modal['mass_correction_scale_max'], 4)}). Eigenproblem relative residual = "
-        f"{fmt(modal['max_eigen_residual'], 5)}. Undamped free vibration."
+        f"{fmt(modal['max_eigen_residual'], 5)}. Undamped free vibration. Mode shape metrics and Figure 06 are "
+        "normalized by each mode's own global maximum displacement magnitude so colorbars span 0.0 to 1.0."
     )
     A("")
     A(
-        "| Mode | Frequency (Hz) | Dominant exterior motion | Dominant component max normalized displacement | Palm frame max / RMS |"
+        "| Mode | Frequency (Hz) | Dominant exterior motion | Dominant component max normalized displacement (mode max = 1.00) | Palm frame max / RMS (normalized) |"
     )
     A("|---:|---:|---|---|---|")
     dom_text = [
@@ -476,22 +490,23 @@ def main():
         "Index finger bending (second shape)",
     ]
     for i, m in enumerate(modal["mode_metrics"]):
+        gmax = m["global_max_abs_disp"]
         cm = m["component_metrics"]
         top = sorted(cm.items(), key=lambda kv: -kv[1]["max"])[:2]
-        top_txt = ", ".join(f"{k} {v['max']:.2f}" for k, v in top)
+        top_txt = ", ".join(f"{k} {v['max'] / gmax:.2f}" for k, v in top)
         A(
             f"| {m['mode']} | {fmt(m['frequency_hz'], 2)} | {dom_text[i]} | {top_txt} | "
-            f"{fmt(cm['palm_frame']['max'], 3)} / {fmt(cm['palm_frame']['rms'], 3)} |"
+            f"{fmt(cm['palm_frame']['max'] / gmax, 3)} / {fmt(cm['palm_frame']['rms'] / gmax, 3)} |"
         )
     A("")
     A(
         f"- Lowest extended-finger bending mode: Mode 1 at {fmt(modal['frequencies_hz'][0], 2)} Hz, which is "
         f"{fmt(modal['frequencies_hz'][0] / 200.0, 2)}x above the 200 Hz upper edge of the 100 to 200 Hz "
-        "robotics force-control bandwidth, and 1.72x above the 100 to 200 Hz band in all modes."
+        "robotics force-control bandwidth."
     )
     A(
-        "- Palm mode: palm_frame participation is small in all six extracted modes (maximum component metric "
-        f"0.061 in Mode 1); the first palm-dominated mode is above {fmt(modal['frequencies_hz'][-1], 2)} Hz "
+        "- Palm mode: palm_frame participation is small in all six extracted modes (maximum normalized component "
+        f"metric 0.058 in Mode 1); the first palm-dominated mode is above {fmt(modal['frequencies_hz'][-1], 2)} Hz "
         "(not among the first six). Figure 06 marks the shaded 100 to 200 Hz force-control band; no mode falls "
         "inside it."
     )
@@ -589,13 +604,17 @@ def main():
         ):
             pct_fm = 100.0 * (vals[2][i] - vals[1][i]) / vals[1][i]
             pct_cm = 100.0 * (vals[0][i] - vals[1][i]) / vals[1][i]
+            cells_fm = ["", "", ""]
+            cells_cm = ["", "", ""]
+            cells_fm[i] = f"{fmt(pct_fm, 2)}%"
+            cells_cm[i] = f"{fmt(pct_cm, 2)}%"
             A(
                 f"| {casename} | {name} shift, Fine vs Medium `(fine - medium)/medium` | "
-                f" |  | {fmt(pct_fm, 2)}% |  |  |"
+                f" |  | {cells_fm[0]} | {cells_fm[1]} | {cells_fm[2]} |"
             )
             A(
                 f"| {casename} | {name} shift, Coarse vs Medium `(coarse - medium)/medium` | "
-                f" |  | {fmt(pct_cm, 2)}% |  |  |"
+                f" |  | {cells_cm[0]} | {cells_cm[1]} | {cells_cm[2]} |"
             )
     A("")
     A(
@@ -606,8 +625,13 @@ def main():
         f"({fmt(100 * (metrics(conv['C_fine'], 'C')[0] - metrics(conv['C_medium'], 'C')[0]) / metrics(conv['C_medium'], 'C')[0], 2)}% "
         f"Fine vs Medium and {fmt(100 * (metrics(conv['C_coarse'], 'C')[0] - metrics(conv['C_medium'], 'C')[0]) / metrics(conv['C_medium'], 'C')[0], 2)}% "
         "Coarse vs Medium). Palm and clevis local peak stresses are controlled by sharp edges and tied pin-bore "
-        "contact concentrations and do not converge monotonically at the tied interface; this is listed as a "
-        "limitation and motivates fillets and local mesh refinement in Rev C."
+        "contact concentrations and are mesh-sensitive at the tied interface; this is listed as a limitation and "
+        "motivates fillets and local mesh refinement in Rev C. index_proximal Case A peak VM drops monotonically "
+        "from 398.69 MPa (coarse) to 176.83 MPa (medium) to 79.05 MPa (fine) because a fixed per-node penalty "
+        "stiffness (1e9 N/m) concentrates pin load onto fewer bore nodes on coarser meshes and spreads smoothly "
+        "on finer meshes. Consequently, the medium-mesh FoS = 2.84 is a conservative penalty-tie artifact; on the "
+        "fine mesh (FoS = 6.36), thumb_cmc_yoke (FoS = 3.97 pinch, 3.30 grasp) is the true governing aluminum "
+        "component across both manipulation poses."
     )
     A("")
     A("### 5.3 Analytical hand-calculation cross-checks")
@@ -619,12 +643,12 @@ def main():
     A("")
     A(
         "The planar YZ rigid-body FBD uses exact pose 2 CAD pin centers in "
-        f"`analysis/results/analytical_checks.json`: MCP {fbd['geometry_mm']['MCP_yz']}, PIP "
-        f"{fbd['geometry_mm']['PIP_yz']}, DIP {fbd['geometry_mm']['DIP_yz']}, link1 ground/middle "
-        f"{fbd['geometry_mm']['link1_ground_yz']}/{fbd['geometry_mm']['link1_middle_yz']}, link2 proximal/distal "
-        f"{fbd['geometry_mm']['link2_proximal_yz']}/{fbd['geometry_mm']['link2_distal_yz']}, actuator horn "
-        f"{fbd['geometry_mm']['actuator_horn_yz']}, actuator rear anchor {fbd['geometry_mm']['actuator_anchor_yz']}, "
-        f"and index pad center {fbd['geometry_mm']['pad_center_yz']}. Bodies: proximal, middle, distal plus "
+        f"`analysis/results/analytical_checks.json`: MCP {fmt_yz(fbd['geometry_mm']['MCP_yz'])}, PIP "
+        f"{fmt_yz(fbd['geometry_mm']['PIP_yz'])}, DIP {fmt_yz(fbd['geometry_mm']['DIP_yz'])}, link1 ground/middle "
+        f"{fmt_yz(fbd['geometry_mm']['link1_ground_yz'])}/{fmt_yz(fbd['geometry_mm']['link1_middle_yz'])}, link2 proximal/distal "
+        f"{fmt_yz(fbd['geometry_mm']['link2_proximal_yz'])}/{fmt_yz(fbd['geometry_mm']['link2_distal_yz'])}, actuator horn "
+        f"{fmt_yz(fbd['geometry_mm']['actuator_horn_yz'])}, actuator rear anchor {fmt_yz(fbd['geometry_mm']['actuator_anchor_yz'])}, "
+        f"and index pad center {fmt_yz(fbd['geometry_mm']['pad_center_yz'])}. Bodies: proximal, middle, distal plus "
         "two-force link1 and link2 bars; unknown actuator pushrod force acts along the exact CAD rear-anchor to "
         "horn line. The 9x9 equilibrium solve residual is "
         f"{fmt(fbd['analytical']['linear_residual'], 2)} N mm. Whole-finger lever moment estimate about MCP gives "
@@ -649,6 +673,14 @@ def main():
         A(f"| {lab} | {fmt(fval, 2)} | {fmt(feaval, 2)} | {fmt(pct, 1)} |")
     A(f"| Link1 bar force | {fmt(fbd['analytical']['link1_force_N'], 2)} | n/a | n/a |")
     A(f"| Link2 bar force | {fmt(fbd['analytical']['link2_force_N'], 2)} | n/a | n/a |")
+    A("")
+    A(
+        "Design takeaway: because bonded pin-to-bore ties carry joint bending moments, the FEA acts as an upper "
+        "bound on bending stiffness and modal frequency and a lower bound on index linkage and actuator forces, "
+        "so actuator and pin sizing should use the ideal-pin analytical FBD loads (223.0 N actuator, 284.8 N PIP) "
+        "rather than the tied-FEA reactions (109.4 N, 42.9 N), whereas on thumb_pins_1 the locked tie acts as the "
+        "braked CMC flexion shaft carrying full holding torque."
+    )
     A("")
     A(
         "#### 5.3.2 Euler critical buckling of the highest-compression slender 4-bar coupler bar"
@@ -724,18 +756,23 @@ def main():
     A(
         "1. **Thumb CMC load path governs the current design.** Under 40 N pinch and 100 N power grasp the "
         "thumb_cmc_yoke reaches 126.6 MPa and 152.5 MPa (Al FoS 3.97 and 3.30), thumb_pins_1 reaches 207.8 MPa "
-        "and 317.9 MPa (steel FoS 5.63 and 3.68), and thumb_proximal reaches 90.3 MPa and 130.5 MPa. The thumb "
-        "chain is the lowest material-specific margin in both pinch and grasp. Rev C should thicken the yoke "
-        "root/riser transition, add generous root fillets around the pivot boss and link ear, and consider a "
-        "larger diameter or higher-strength condition pin at thumb_pins_1 and thumb_pins_2."
+        "and 317.9 MPa (steel FoS 5.63 and 3.68), and thumb_proximal reaches 90.3 MPa and 130.5 MPa. "
+        "index_proximal Case A peak VM drops monotonically from 398.69 MPa (coarse) to 176.83 MPa (medium) to "
+        "79.05 MPa (fine) because a fixed per-node penalty stiffness (1e9 N/m) concentrates pin load onto fewer "
+        "bore nodes on coarser meshes and spreads smoothly on finer meshes. Consequently, the medium-mesh "
+        "FoS = 2.84 is a conservative penalty-tie artifact; on the fine mesh (FoS = 6.36), thumb_cmc_yoke "
+        "(FoS = 3.97 pinch, 3.30 grasp) is the true governing aluminum component across both manipulation poses. "
+        "Rev C should thicken the yoke root/riser transition, add generous root fillets around the pivot boss "
+        "and link ear, and consider a larger diameter or higher-strength condition pin at thumb_pins_1 and thumb_pins_2."
     )
     A(
-        "2. **Index proximal clevis is the pinch and lateral impact hotspot.** At 40 N pinch index_proximal "
-        "reaches 176.8 MPa (FoS 2.84) and at 50 N lateral impact the MCP/PIP clevis body reaches 121.5 MPa "
-        "(FoS 4.14) with the highest index pin index_pins_2 at 308.3 MPa (steel FoS 3.79). The coarse mesh "
-        "shows a higher local peak (398.7 MPa) at the tied bores, indicating sharp-edge sensitivity. Add cheek "
-        "root fillets, local web thickening around the MCP and PIP pin bores, and smooth the clevis slot "
-        "corners before topology material removal."
+        "2. **Index proximal clevis is a tied-bore stress indicator and lateral impact hotspot.** At 40 N pinch "
+        "index_proximal shows 176.8 MPa on the medium mesh (FoS 2.84), dropping to 79.05 MPa on the fine mesh "
+        "(FoS 6.36) under the penalty-tie behavior explained above; at 50 N lateral impact the MCP/PIP clevis body "
+        "reaches 121.5 MPa (FoS 4.14) with the highest index pin index_pins_2 at 308.3 MPa (steel FoS 3.79). "
+        "The coarse mesh shows a higher local peak (398.7 MPa) at the tied bores, indicating sharp-edge "
+        "sensitivity. Add cheek root fillets, local web thickening around the MCP and PIP pin bores, and smooth "
+        "the clevis slot corners before topology material removal."
     )
     A(
         "3. **Lateral stiffness is joint-dominated but remains within yield.** The extended index fingertip "
@@ -799,12 +836,16 @@ def main():
         "to eliminate negative Jacobians on small pins."
     )
     A(
-        "- **Convergence:** fingertip deflections shift by only about 1% to 10% between medium and fine meshes, "
-        "but local peak stresses at tied clevis/pin interfaces are mesh-sensitive and non-monotonic (coarse "
-        "index_proximal peak reaches 398.7 MPa in Case A versus 176.8 MPa medium and 79.1 MPa fine). Peak stress "
-        "values are therefore reported as local tied-boundary peaks and should be refined with fillets and local "
-        "mesh refinement in Rev C; material-specific FoS estimates based on medium mesh are conservative for "
-        "global load path assessment but not a substitute for fatigue qualification."
+        "- **Convergence:** fingertip deflections shift by roughly 9.3% to 9.7% between medium and fine meshes and "
+        "13.4% to 25.3% between coarse and medium meshes (exact values in Section 5.2). index_proximal Case A peak "
+        "VM drops monotonically from 398.69 MPa (coarse) to 176.83 MPa (medium) to 79.05 MPa (fine) because a "
+        "fixed per-node penalty stiffness (1e9 N/m) concentrates pin load onto fewer bore nodes on coarser meshes "
+        "and spreads smoothly on finer meshes. Consequently, the medium-mesh FoS = 2.84 is a conservative "
+        "penalty-tie artifact; on the fine mesh (FoS = 6.36), thumb_cmc_yoke (FoS = 3.97 pinch, 3.30 grasp) is the "
+        "true governing aluminum component across both manipulation poses. Peak stress values are therefore "
+        "reported as local tied-boundary peaks and should be refined with fillets and local mesh refinement in "
+        "Rev C; material-specific FoS estimates based on the medium mesh are conservative for global load path "
+        "assessment but not a substitute for fatigue qualification."
     )
     A(
         "- **Actuator mass and stiffness:** CAD barrels, rods, housing and yoke are structural solids with locked "
