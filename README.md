@@ -92,6 +92,37 @@ A right-handed five-finger dexterous robotic hand modeled as a parametric SolidC
   </tr>
 </table>
 
+### Rev C Four-Sheet Drawing Package
+
+The released Rev C drawing package is `drawings/dexterous_hand_revC_drawings.pdf` with native document `drawings/dexterous_hand_revC.scdwg`, drawing source `drawings/dexterous_hand_revC_source.sc`, and 300 DPI sheet PNGs. Automated QA in `audit/revC_drawings_qa.json` confirms 0 character overlaps, 0 title-block-top text crossings, 0 text overflow, enclosed BOM total row, clear Sheet 2 18.00 and Ø63.00 labels, and exact BOM/title-block mass equality.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="drawings/sheet1_assembly_revC.png"><img src="drawings/sheet1_assembly_revC.png" alt="HAND-REV-C-01 assembly and BOM drawing sheet" width="100%"/></a>
+      <br/>
+      <em>HAND-REV-C-01: Assembly, Poses 1 to 4, verified ROM note, and Rev C BOM (Pose 1 total 496.54 g)</em>
+    </td>
+    <td width="50%" align="center">
+      <a href="drawings/sheet2_palm_frame_revC.png"><img src="drawings/sheet2_palm_frame_revC.png" alt="HAND-REV-C-02 palm frame chassis detail drawing sheet" width="100%"/></a>
+      <br/>
+      <em>HAND-REV-C-02: Rev C palm_frame chassis detail, Section A-A at Z = 27.00 mm, Section B-B at X = -35.975 mm, direct CAD dimensions, and palm mass 268.46 g</em>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="drawings/sheet3_index_finger_revC.png"><img src="drawings/sheet3_index_finger_revC.png" alt="HAND-REV-C-03 index finger kinematic detail drawing sheet" width="100%"/></a>
+      <br/>
+      <em>HAND-REV-C-03: Index finger kinematic detail, phalanx scaling table, and verified 29.45 g index finger sub-assembly mass</em>
+    </td>
+    <td width="50%" align="center">
+      <a href="drawings/sheet4_thumb_cmc_revC.png"><img src="drawings/sheet4_thumb_cmc_revC.png" alt="HAND-REV-C-04 thumb CMC stack detail drawing sheet" width="100%"/></a>
+      <br/>
+      <em>HAND-REV-C-04: Thumb CMC stack detail, Datum E FCFs, and 44.59 g thumb stack mass</em>
+    </td>
+  </tr>
+</table>
+
 ### FEA Analysis Highlights (Rev C, Cases A–H)
 
 All contour figures use actual Tet10 exterior surface triangles (no node scatter, no unconstrained 2D Delaunay bridging).
@@ -175,7 +206,8 @@ This project is a right-handed humanoid dexterous hand for precision pinch, powe
 
 - **Pose Exports (`exports/revC/`):** `hand_revC_pose1_open.step`, `hand_revC_pose2_pinch.step`, `hand_revC_pose3_grasp.step`, `hand_revC_pose4_thumbs_up.step`, and `palm_frame_revC.step`.
 - **Tactile Pads:** Five replaceable silicone pads sit proud of inner concave / palmar face (`3.30 / 4.50 mm` above pocket floor). In FEA, silicone compliance is excluded and loads map uniformly onto aluminum pocket floor faces; exact pad masses are retained as point masses in modal analysis.
-- **Rev C Drawing Package (`drawings/`):** Four-sheet ASME Y14.5-2018 A3 package (`HAND-REV-C-01` to `HAND-REV-C-04`), general tolerances ISO 2768-mK (`drawings/dexterous_hand_revC_drawings.pdf`, `drawings/dexterous_hand_revC.scdwg`).
+- **Rev C Drawing Package (`drawings/`):** Four-sheet ASME Y14.5-2018 A3 package (`HAND-REV-C-01` to `HAND-REV-C-04`), general tolerances ISO 2768-mK (`drawings/dexterous_hand_revC_drawings.pdf`, `drawings/dexterous_hand_revC.scdwg`, `drawings/dexterous_hand_revC_source.sc`). Sheet PNGs are `drawings/sheet1_assembly_revC.png`, `drawings/sheet2_palm_frame_revC.png`, `drawings/sheet3_index_finger_revC.png`, and `drawings/sheet4_thumb_cmc_revC.png`. The drawing package is generated from `dexterous_hand_revC.sc` and `audit/revC_sweep_verification.json`; the archived Rev B drawing files remain untouched.
+- **Rev C Drawing Masses (`audit/revC_drawings_qa.json`):** Sheet 1 Pose 1 BOM total 496.54 g with 18 grouped line items; `palm_frame` 268.46 g on Sheet 1 item 1 and Sheet 2; index finger sub-assembly 29.45 g on Sheet 3; thumb stack 44.59 g on Sheet 4. Rev C Sheet 1 also records the verified collision-free ROM summary: Index/Middle/Ring curl 5 to 75 deg and Pinky curl 5 to 70 deg maximum (>= 1.0 mm actuator rod clearance to barrel rim).
 
 ---
 
@@ -244,6 +276,18 @@ All 74 structural bodies (including `palm_frame`) were meshed **directly via Gms
 
 ## Reproducibility and Project Structure
 
+```bash
+# Build Rev C static palm chassis, pose exports, and renders
+bash scripts/revC_build.sh
+bash scripts/revC_render.sh
+
+# Regenerate and verify the Rev C four-sheet drawing package
+python3 scripts/revC_drawings_build.py
+python3 scripts/revC_drawings_qa.py
+python3 -m json.tool audit/revC_sweep_verification.json > /dev/null
+python3 -m json.tool audit/revC_drawings_qa.json > /dev/null
+```
+
 ```text
 humanoid-hand/
 ├── dexterous_hand_revC.sc          Rev C parametric SolidCraft master (Pose 1 open)
@@ -258,9 +302,23 @@ humanoid-hand/
 │   ├── scripts/                    Extraction, meshing, study, analytical, figure, report, verify scripts
 │   └── src/main_hand_study.cpp     CrucibleFEA C++ multi-pose study driver
 ├── audit/
-│   └── revC_sweep_verification.json Rev C static chassis & collision-free ROM audit
-├── drawings/                       Rev C four-sheet ASME Y14.5-2018 A3 package
+│   ├── revC_sweep_verification.json Rev C static chassis & collision-free ROM audit
+│   └── revC_drawings_qa.json       Rev C drawing QA report (0 overlaps, 0 crossings, exact masses)
+├── drawings/
+│   ├── dexterous_hand_revC.scdwg   Rev C native drawing document
+│   ├── dexterous_hand_revC_drawings.pdf Rev C four-sheet vector package
+│   ├── dexterous_hand_revC_source.sc Rev C drawing source with four pose configurations
+│   ├── sheet1_assembly_revC.png    HAND-REV-C-01 assembly, poses, BOM
+│   ├── sheet2_palm_frame_revC.png  HAND-REV-C-02 palm_frame chassis detail
+│   ├── sheet3_index_finger_revC.png HAND-REV-C-03 index finger detail
+│   ├── sheet4_thumb_cmc_revC.png   HAND-REV-C-04 thumb CMC stack detail
+│   └── (archived Rev B drawings remain untouched)
 ├── exports/revC/                   Locked Rev C STEP exports (Poses 1–4 + palm_frame)
 ├── revC/renders/                   Rev C CAD renders and section cuts
-└── scripts/                        CAD generator and kinematic helpers
+└── scripts/
+    ├── revC_build.sh               Rev C master and STEP export builder
+    ├── revC_render.sh              Rev C render batch
+    ├── revC_drawings_build.py      Rev C CAD extraction and drawing generator
+    ├── revC_drawings_qa.py         Rev C pdfplumber QA gate
+    └── (CAD generator and kinematic helpers)
 ```

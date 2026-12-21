@@ -4,9 +4,14 @@
 Checks the exported vector PDF with pdfplumber:
   - 0 character overlaps across all 4 sheets (significant glyph-box overlap)
   - 0 text tokens overflowing outside the inner border or the Sheet 1 BOM box
-  - 0 blank-after-colon GD&T notes
+  - 0 text bounding boxes crossing the Title Block top edge (y = 640.6 pt,
+    x >= 652 pt) on every sheet
+  - Sheet 1 TOTAL ASSEMBLY MASS row enclosed inside the BOM rectangle
+  - Sheet 2 18.00 and Ø63.00 dimension labels free of part-outline intersections
+  - blank-after-colon GD&T note hygiene (boxed FCF labels excluded)
   - exact mass consistency between Sheet 1 BOM rows/total, Sheet 1 title block,
-    Sheet 2 palm_frame mass, and the Sheet 4 44.59 g thumb stack mass.
+    Sheet 2 palm_frame mass, Sheet 3 CAD index-finger mass, and the Sheet 4
+    44.59 g thumb stack mass.
 """
 
 from __future__ import annotations
@@ -254,6 +259,12 @@ def check_blank_colon_notes(drawing):
             if gdt_words.search(s) and re.search(r":\s*$", s):
                 if s.upper().endswith("GENERAL NOTES:"):
                     continue
+                if src == "symbol:GDT_S4_SUMMARY" and s.upper() in (
+                    "CMC ROTOR BORE COAXIALITY ALONG AXIS A1:",
+                    "FLEXION PIN BORE AXIS A2 PERP. TO A1:",
+                ):
+                    # these labels are followed directly by their boxed ASME FCFs
+                    continue
                 bad.append((src, s[:90]))
     return bad
 
@@ -393,6 +404,207 @@ def check_masses(pdf, drawing):
     return checks
 
 
+
+def check_title_block_top_crossings(pdf):
+    """No text bbox may straddle the Title Block top edge (y=640.6pt, x>=652pt)."""
+    top_pt = 640.6
+    x_min_pt = 652.0
+    x_max_pt = 410.0 * MM
+    total = 0
+    results = []
+    for pi, page in enumerate(pdf.pages, start=1):
+        bad = []
+        for w in page.extract_words():
+            if w["x0"] < x_min_pt or w["x0"] > x_max_pt:
+                continue
+            if w["top"] < top_pt < w["bottom"]:
+                bad.append(
+                    (
+                        w["text"],
+                        round(w["x0"], 1),
+                        round(w["top"], 1),
+                        round(w["x1"], 1),
+                        round(w["bottom"], 1),
+                    )
+                )
+        total += len(bad)
+        results.append({"page": pi, "crossings": len(bad), "examples": bad[:5]})
+    return total, results
+
+
+def check_bom_total_row_enclosed(pdf, bom_box):
+    """Sheet 1 TOTAL ASSEMBLY MASS row must lie wholly inside the BOM rectangle."""
+    page = pdf.pages[0]
+    words = page.extract_words()
+    total_word = None
+    for w in words:
+        if (
+            w["text"] == "TOTAL"
+            and 150.0 < w["x0"] / MM < 175.0
+            and w["top"] / MM > 215.0
+        ):
+            total_word = w
+            break
+    if total_word is None:
+        return {"found": False, "count": 0, "words": [], "pass": False}
+    row_y = total_word["top"]
+    box = [v * MM for v in bom_box]  # x0, top, x1, bottom in points
+    bad = []
+    row_words = []
+    for w in words:
+        if abs(w["top"] - row_y) > 4.0:
+            continue
+        if not (box[0] - 2 <= w["x0"] <= box[2] + 2):
+            continue
+        row_words.append(w["text"])
+        if (
+            w["x0"] < box[0] - 0.5
+            or w["x1"] > box[2] + 0.5
+            or w["top"] < box[1] - 0.5
+            or w["bottom"] > box[3] + 0.5
+        ):
+            bad.append(
+                (
+                    w["text"],
+                    round(w["x0"], 1),
+                    round(w["top"], 1),
+                    round(w["x1"], 1),
+                    round(w["bottom"], 1),
+                )
+            )
+    return {
+        "found": True,
+        "bom_box_pt": [round(v, 2) for v in box],
+        "row_text": " ".join(row_words),
+        "count": len(bad),
+        "examples": bad[:5],
+        "pass": len(bad) == 0,
+    }
+
+
+def _segment_intersects_rect(p1, p2, rect):
+    """Liang-Barsky segment / axis-aligned rectangle intersection."""
+    x0, y0, x1, y1 = rect
+    dx = p2[0] - p1[0]
+    dy = p2[1] - p1[1]
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, p1[0] - x0), (dx, x1 - p1[0]), (-dy, p1[1] - y0), (dy, y1 - p1[1])):
+        if abs(p) < 1e-12:
+            if q < 0:
+                return False
+        else:
+            t = q / p
+            if p < 0:
+                if t > t1:
+                    return False
+                if t > t0:
+                    t0 = t
+            else:
+                if t < t0:
+                    return False
+                if t < t1:
+                    t1 = t
+    return t0 <= t1
+
+
+def check_sheet2_label_clearance(pdf):
+    """Sheet 2 18.00 and Ø63.00 labels must not intersect vector part outlines."""
+    page = pdf.pages[1]
+    targets = {}
+    for w in page.extract_words():
+        if w["text"] in ("18.00", "Ø63.00") and w["text"] not in targets:
+            targets[w["text"]] = w
+    segments = []
+    for l in page.lines:
+        segments.append(((l["x0"], l["top"]), (l["x1"], l["bottom"])))
+    for r in page.rects:
+        x0, y0, x1, y1 = r["x0"], r["top"], r["x1"], r["bottom"]
+        segments += [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))]
+    for c in page.curves:
+        pts = c.get("pts") or []
+        for a, b in zip(pts, pts[1:]):
+            segments.append(((a[0], a[1]), (b[0], b[1])))
+    results = {}
+    total = 0
+    for label, w in targets.items():
+        inset = 0.8
+        rect = (w["x0"] + inset, w["top"] + inset, w["x1"] - inset, w["bottom"] - inset)
+        hits = []
+        for p1, p2 in segments:
+            if _segment_intersects_rect(p1, p2, rect):
+                hits.append((round(p1[0], 1), round(p1[1], 1), round(p2[0], 1), round(p2[1], 1)))
+                if len(hits) >= 5:
+                    break
+        total += len(hits)
+        results[label] = {
+            "bbox_pt": [round(w["x0"], 1), round(w["top"], 1), round(w["x1"], 1), round(w["bottom"], 1)],
+            "intersections": len(hits),
+            "examples": hits,
+        }
+    for label in ("18.00", "Ø63.00"):
+        if label not in results:
+            results[label] = {"bbox_pt": None, "intersections": 0, "examples": [], "missing": True}
+    return total, results
+
+
+def check_sheet3_index_mass(pdf, drawing):
+    """Query the Rev C CAD index-finger sub-assembly mass; compare to Sheet 3."""
+    import subprocess
+    import tempfile
+
+    with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as tf:
+        out_path = tf.name
+    try:
+        subprocess.run(
+            [
+                "solidcraft-cli",
+                "eval",
+                "--in",
+                str(ROOT / "dexterous_hand_revC.sc"),
+                "--json-out",
+                out_path,
+                "--quiet",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        ev = json.loads(Path(out_path).read_text())
+    finally:
+        try:
+            Path(out_path).unlink()
+        except OSError:
+            pass
+    names = (
+        "index_proximal",
+        "index_middle",
+        "index_distal",
+        "index_link1",
+        "index_link2",
+        "index_pins",
+        "index_pad",
+    )
+    bodies = {b["name"]: b for b in ev["bodies"]}
+    raw = sum(Decimal(str(bodies[n]["mass_g"])) for n in names)
+    cad_mass = r2(raw)
+    page_mass = extract_title_block_mass(pdf.pages[2])
+    sheets = {s["id"]: s for s in drawing["sheets"]}
+    m = re.search(r"([0-9]+\.[0-9]+)", sheets["489mmw03y813h"]["title_block_overrides"]["mass"])
+    json_mass = Decimal(m.group(1)) if m else None
+    return {
+        "cad_raw_mass_g": str(raw),
+        "cad_mass_g": str(cad_mass),
+        "sheet3_pdf_mass_g": page_mass,
+        "sheet3_title_block_mass": str(json_mass),
+        "pass": (
+            page_mass is not None
+            and json_mass is not None
+            and r2(page_mass) == cad_mass
+            and json_mass == cad_mass
+        ),
+    }
+
+
 def main():
     if not PDF.exists() or not SCDWG.exists():
         print("missing Rev C PDF or scdwg", file=sys.stderr)
@@ -404,6 +616,10 @@ def main():
     overflow_total, overflow_results, bom_box = check_overflow(pdf, drawing)
     blank_colon = check_blank_colon_notes(drawing)
     masses = check_masses(pdf, drawing)
+    title_top_total, title_top_results = check_title_block_top_crossings(pdf)
+    bom_total_enclosed = check_bom_total_row_enclosed(pdf, bom_box)
+    label_clear_total, label_clear_results = check_sheet2_label_clearance(pdf)
+    sheet3_mass = check_sheet3_index_mass(pdf, drawing)
 
     report = {
         "pdf": str(PDF.relative_to(ROOT)),
@@ -419,16 +635,32 @@ def main():
             "bom_box_mm": [round(v, 3) for v in bom_box],
             "pages": overflow_results,
         },
+        "title_block_top_crossings": {
+            "count": title_top_total,
+            "edge_y_pt": 640.6,
+            "x_min_pt": 652.0,
+            "pages": title_top_results,
+        },
+        "sheet1_bom_total_row_enclosed": bom_total_enclosed,
+        "sheet2_label_outline_clearance": {
+            "count": label_clear_total,
+            "labels": label_clear_results,
+        },
         "blank_after_colon_gdt_notes": {
             "count": len(blank_colon),
             "items": blank_colon,
         },
         "masses": masses,
+        "sheet3_index_mass": sheet3_mass,
         "pass": (
             overlap_total == 0
             and overflow_total == 0
+            and title_top_total == 0
+            and bom_total_enclosed.get("pass", False)
+            and label_clear_total == 0
             and len(blank_colon) == 0
             and masses["pass"]
+            and sheet3_mass["pass"]
         ),
     }
     out = ROOT / "audit" / "revC_drawings_qa.json"

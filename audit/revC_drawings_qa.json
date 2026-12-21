@@ -43,7 +43,7 @@
    149.931,
    142.4,
    405.625,
-   222.0
+   225.072
   ],
   "pages": [
    {
@@ -76,6 +76,71 @@
    }
   ]
  },
+ "title_block_top_crossings": {
+  "count": 0,
+  "edge_y_pt": 640.6,
+  "x_min_pt": 652.0,
+  "pages": [
+   {
+    "page": 1,
+    "crossings": 0,
+    "examples": []
+   },
+   {
+    "page": 2,
+    "crossings": 0,
+    "examples": []
+   },
+   {
+    "page": 3,
+    "crossings": 0,
+    "examples": []
+   },
+   {
+    "page": 4,
+    "crossings": 0,
+    "examples": []
+   }
+  ]
+ },
+ "sheet1_bom_total_row_enclosed": {
+  "found": true,
+  "bom_box_pt": [
+   425.0,
+   403.65,
+   1149.8,
+   638.0
+  ],
+  "row_text": "TOTAL ASSEMBLY MASS (POSE 1) 496.54 g AVG UNIT MASS (GROUPED)",
+  "count": 0,
+  "examples": [],
+  "pass": true
+ },
+ "sheet2_label_outline_clearance": {
+  "count": 0,
+  "labels": {
+   "\u00d863.00": {
+    "bbox_pt": [
+     1079.0,
+     75.8,
+     1126.3,
+     90.2
+    ],
+    "intersections": 0,
+    "examples": []
+   },
+   "18.00": {
+    "bbox_pt": [
+     225.7,
+     444.3,
+     261.8,
+     458.8
+    ],
+    "intersections": 0,
+    "examples": []
+   }
+  }
+ },
  "blank_after_colon_gdt_notes": {
   "count": 0,
   "items": []
@@ -104,6 +169,13 @@
   },
   "pass": true,
   "problems": []
+ },
+ "sheet3_index_mass": {
+  "cad_raw_mass_g": "29.4502934974290506",
+  "cad_mass_g": "29.45",
+  "sheet3_pdf_mass_g": 29.45,
+  "sheet3_title_block_mass": "29.45",
+  "pass": true
  },
  "pass": true
 }

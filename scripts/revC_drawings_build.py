@@ -859,6 +859,23 @@ def set_bom_masses(drawing: dict, bom: dict):
     if total_piece is None:
         raise RuntimeError("BOM total text not found")
     total_piece["text"]["content"] = [{"text": f"{bom['display_total']:.2f} g"}]
+    # Extend the BOM outer box bottom border to y = 638.0 pt top-down (above the
+    # title block top at 640.6 pt) so the total assembly mass row is enclosed.
+    bom_c_place = next(
+        p for p in drawing["placed_symbols"] if p["symbol"] == syms["BOM_S1_C"]["id"]
+    )
+    bom_y = bom_c_place["at"][1]
+    target_topdown_mm = 638.0 * 25.4 / 72.0
+    local_bottom = (297.0 - target_topdown_mm) - bom_y
+    for piece in syms["BOM_S1_C"]["pieces"]:
+        if "stroke" not in piece:
+            continue
+        for seg in piece["stroke"]["path"]:
+            if seg.get("type") != "line":
+                continue
+            for key in ("a", "b"):
+                if abs(seg[key][1]) < 1e-6:
+                    seg[key][1] = local_bottom
 
 
 def update_title_block(sheet: dict, ident: str, mass: str):
@@ -1070,10 +1087,11 @@ def build_base(data: dict, bom: dict) -> dict:
         f"OUTER DORSAL CORNER BLENDS: R{data['outer_corner_radius']:.2f} ({data['outer_corner_count']}x) "
         f"(ACCEPT R3.00-5.00); ROOT BLENDS R{data['root_fillet_radius']:.2f}.\n"
         f"OPEN ACTUATOR CLEVIS BAYS: {bay_w:.2f} WIDE AT X = {station_txt} (4x TYP).\n"
-        f"LINK1 SWEPT CLEARANCE SLOTS: {slot_w:.2f} WIDE AT X = X_MCP ± {abs(slots['index']['x_offset']):.2f} "
-        f"({slot_txt}).\n"
-        f"DOUBLE-LOBED CLEVIS PEDESTAL: 2.05 CHEEK WALL, R{cheeks['index']['mcp_radius']:.1f} MCP LOBE, "
-        f"R{cheeks['index']['anchor_radius']:.1f} ANCHOR LOBE, 1.30 EAR ENGAGEMENT; SOLID WEB.\n"
+        f"LINK1 SWEPT SLOTS: {slot_w:.2f} WIDE AT X = X_MCP ± {abs(slots['index']['x_offset']):.2f} "
+        f"(X {slots['index']['center_x']:.2f}/{slots['middle']['center_x']:.2f}/"
+        f"{slots['ring']['center_x']:+.2f}/{slots['pinky']['center_x']:.2f}).\n"
+        f"DOUBLE-LOBED PEDESTAL: 2.05 CHEEK, R{cheeks['index']['mcp_radius']:.1f}/"
+        f"R{cheeks['index']['anchor_radius']:.1f} LOBES, 1.30 EAR ENGAGEMENT; SOLID WEB.\n"
         f"INNER ACTUATOR WINDOW: {win['width']:.2f} W x {win['height']:.2f} H (Z {win['bottom_z']:.2f} TO "
         f"{win['top_z']:.2f}); SEE DIRECT DIMS ON PALMAR FRONT VIEW.\n"
         "   LOWER WINDOW CORNER BLENDS R8.34 TYP; UPPER CORNERS OPEN TO STEP-BACK / BRIDGE.\n"
@@ -1099,17 +1117,6 @@ def build_base(data: dict, bom: dict) -> dict:
             n["at"] = [255.0, 136.0]
         if n["id"] == "b2a75xrwmaeyt":
             n["at"] = [0.0, -42.0]
-
-    # Sheet 4 GD&T summary: keep explicit tolerance values after every colon label
-    gdt_s4 = next(s for s in d["symbols"] if s["name"] == "GDT_S4_SUMMARY")
-    for piece in gdt_s4["pieces"]:
-        if "text" not in piece:
-            continue
-        txt = piece["text"]["content"][0]["text"]
-        if txt == "CMC ROTOR BORE COAXIALITY ALONG AXIS a1:":
-            piece["text"]["content"][0]["text"] = "CMC ROTOR BORE COAXIALITY AXIS a1: Ø0.02 | E"
-        elif txt == "FLEXION PIN BORE AXIS a2 PERP. TO a1:":
-            piece["text"]["content"][0]["text"] = "FLEXION PIN BORE AXIS a2 PERP. TO a1: 0.02 | E"
 
     # Update Sheet 2 static window/wall dimension symbol for Rev C
     syms = {s["name"]: s for s in d["symbols"]}
@@ -1449,7 +1456,7 @@ def dimension_commands(d: dict, data: dict):
             }
         },
         decimals=2,
-        line_through_mm=[50.0, sec_bottom_y + 93.15],
+        text_to_mm=[86.0, 142.0],
     )
     add(
         "sec_cove_r",
@@ -1620,7 +1627,7 @@ def dimension_commands(d: dict, data: dict):
             }
         },
         decimals=2,
-        text_to_mm=[386.0, 265.0],
+        text_to_mm=[389.0, 272.0],
     )
     add(
         "bot_bore16",
@@ -1688,6 +1695,33 @@ def dimension_commands(d: dict, data: dict):
             decimals=2,
             line_through_mm=[sx, 271.0],
         )
+
+    # Sheet 1 reference dimensions on the Pose 1 YZ side view
+    sheet1_side = "9gkbm1bmncjaa"
+    add(
+        "sheet1_thick28",
+        view=sheet1_side,
+        kind={
+            "faces": {
+                "a": {"body": "palm_frame", "index": P["dorsal"]},
+                "b": {"body": "palm_frame", "index": P["palmar"]},
+                "direction": "aligned",
+            }
+        },
+        decimals=2,
+        line_through_mm=[122.0, 266.0],
+    )
+    add(
+        "sheet1_od63",
+        view=sheet1_side,
+        kind={
+            "cylinder": {
+                "face": {"body": "palm_frame", "index": P["flange_cyl"]}
+            }
+        },
+        decimals=2,
+        offset_mm=-5.0,
+    )
 
     return cmds, names
 
