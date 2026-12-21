@@ -17,9 +17,9 @@ OUT = ROOT / "analysis" / "results"
 OUT.mkdir(parents=True, exist_ok=True)
 
 POSES = {
-    "pose1_open": ROOT / "exports" / "hand_pose1_open" / "hand_pose1_open.step",
-    "pose2_pinch": ROOT / "exports" / "hand_pose2_pinch" / "hand_pose2_pinch.step",
-    "pose3_grasp": ROOT / "exports" / "hand_pose3_grasp" / "hand_pose3_grasp.step",
+    "pose1_open": ROOT / "exports" / "revC" / "hand_revC_pose1_open.step",
+    "pose2_pinch": ROOT / "exports" / "revC" / "hand_revC_pose2_pinch.step",
+    "pose3_grasp": ROOT / "exports" / "revC" / "hand_revC_pose3_grasp.step",
 }
 
 
@@ -159,6 +159,80 @@ def extract_pose_pads(pose):
     return results
 
 
+def evaluate_h2_key_pinch(allp):
+    """Compare pose2_pinch vs pose3_grasp for Case H2 (thumb_pad vs index_middle -X side face)."""
+    candidates = {}
+    for pose in ("pose2_pinch", "pose3_grasp"):
+        targets = load_targets(pose)
+        idx_mid = targets["index_middle"]
+        th_pad = allp[pose]["thumb_pad"]
+        gmsh.initialize()
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.add(f"h2_{pose}")
+        gmsh.model.occ.importShapes(str(POSES[pose]))
+        gmsh.model.occ.synchronize()
+        best = None
+        for _, tag in gmsh.model.getEntities(3):
+            vol = gmsh.model.occ.getMass(3, tag)
+            com = gmsh.model.occ.getCenterOfMass(3, tag)
+            d = abs(vol - idx_mid["volume_mm3"]) + sum(
+                (com[i] - idx_mid["center"][i]) ** 2 for i in range(3)
+            )
+            if best is None or d < best[0]:
+                best = (d, tag)
+        mtag = best[1]
+        surfaces = gmsh.model.getBoundary([(3, mtag)], combined=True, oriented=False)
+        radial_faces = []
+        for dim, stag in surfaces:
+            if dim != 2:
+                continue
+            if gmsh.model.getType(dim, stag) != "Plane":
+                continue
+            area = gmsh.model.occ.getMass(dim, stag)
+            com = np.array(gmsh.model.occ.getCenterOfMass(dim, stag))
+            # Check outward normal via parametric derivative at center
+            uv_min, uv_max = gmsh.model.getParametrizationBounds(dim, stag)
+            n_vec = np.array(
+                gmsh.model.getNormal(
+                    stag, [0.5 * (uv_min[0] + uv_max[0]), 0.5 * (uv_min[1] + uv_max[1])]
+                )
+            )
+            n_vec = n_vec / max(np.linalg.norm(n_vec), 1e-12)
+            # Radial (-X) side face has normal pointing toward -X (or com.x < idx_mid center.x)
+            if com[0] < idx_mid["center"][0] - 2.0 and abs(n_vec[0]) > 0.7 and area > 20.0:
+                if n_vec[0] > 0:
+                    n_vec = -n_vec
+                radial_faces.append((area, stag, com, n_vec))
+        gmsh.finalize()
+        radial_faces.sort(key=lambda x: -x[0])
+        if not radial_faces:
+            candidates[pose] = {"valid": False}
+            continue
+        area, stag, com, n_rad = radial_faces[0]
+        n_th = np.array(th_pad["normal"])
+        c_th = np.array(th_pad["outer_center_mm"])
+        dist = float(np.linalg.norm(com - c_th))
+        opposing_dot = float(-np.dot(n_th, n_rad))  # +1.0 = perfectly opposing
+        # Score: higher opposing_dot and smaller distance
+        score = opposing_dot - 0.015 * dist
+        candidates[pose] = {
+            "valid": True,
+            "index_middle_radial_face_area_mm2": float(area),
+            "index_middle_radial_face_center_mm": [float(x) for x in com],
+            "index_middle_radial_face_normal": [float(x) for x in n_rad],
+            "thumb_pad_outer_center_mm": [float(x) for x in c_th],
+            "thumb_pad_normal": [float(x) for x in n_th],
+            "center_to_center_dist_mm": dist,
+            "opposing_normal_alignment": opposing_dot,
+            "alignment_score": float(score),
+        }
+    selected = max(
+        [p for p, v in candidates.items() if v.get("valid")],
+        key=lambda p: candidates[p]["alignment_score"],
+    )
+    return {"selected_pose": selected, "candidates": candidates}
+
+
 def main():
     allp = {}
     for pose in POSES:
@@ -175,6 +249,11 @@ def main():
     n_idx = np.array(allp["pose2_pinch"]["index_pad"]["normal"])
     n_th = np.array(allp["pose2_pinch"]["thumb_pad"]["normal"])
     print("pose2 index-thumb normal dot", float(np.dot(n_idx, n_th)))
+    h2_sel = evaluate_h2_key_pinch(allp)
+    allp["case_h2_pose_selection"] = h2_sel
+    print("Case H2 selected pose:", h2_sel["selected_pose"],
+          {k: (round(v.get("opposing_normal_alignment", 0), 3), round(v.get("center_to_center_dist_mm", 0), 2))
+           for k, v in h2_sel["candidates"].items()})
     with open(OUT / "pad_info.json", "w") as f:
         json.dump(allp, f, indent=2)
 

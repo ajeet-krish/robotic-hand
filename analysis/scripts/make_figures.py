@@ -221,9 +221,15 @@ def render_wireframe(ax, pts, tris, azim, elev, color="#333333", alpha=0.35, lw=
 # ------------------------- Figure 01 -------------------------
 def plot_component_fos():
     cases = {
-        "Pinch (40 N)": load_json("caseA_pinch40_medium.json"),
-        "Power Grasp (100 N)": load_json("caseB_grasp_medium.json"),
-        "Lateral Impact (50 N)": load_json("caseC_lateral50_medium.json"),
+        "A: Pinch (40 N)": load_json("caseA_pinch40_medium.json"),
+        "B: Grasp (100 N)": load_json("caseB_grasp_medium.json"),
+        "C: Lateral (50 N)": load_json("caseC_lateral50_medium.json"),
+        "E1: Tray (50 N)": load_json("caseE1_tray50_medium.json"),
+        "E2: Snag (40 N)": load_json("caseE2_snag40_medium.json"),
+        "F: Bag (150 N)": load_json("caseF_bag150_medium.json"),
+        "G: Twist (3.5 Nm)": load_json("caseG_twist35_medium.json"),
+        "H1: Poke (40 N)": load_json("caseH1_poke40_medium.json"),
+        "H2: Key (30 N)": load_json("caseH2_key30_medium.json"),
     }
 
     def group_fos(cs, group):
@@ -245,69 +251,81 @@ def plot_component_fos():
         "dowel_pins",
     ]
     labels = [
-        "palm_frame",
-        "thumb_cmc_yoke",
-        "index_proximal",
-        "linkage_bars",
-        "dowel_pins",
+        "palm_frame\n(Al 7075)",
+        "thumb_cmc_yoke\n(Al 7075)",
+        "index_proximal\n(Al 7075)",
+        "linkage_bars\n(Al 7075)",
+        "dowel_pins\n(17-4PH)",
     ]
     data = {
         c: [group_fos(d["component_stress"], g)[0] for g in groups]
         for c, d in cases.items()
     }
-    colors = [BLUE, EMERALD, VERMILION]
+    colors = [
+        "#1B4965", "#1E6B52", "#B83A2D", "#5B8E7D",
+        "#D97706", "#2563EB", "#7C3AED", "#64748B", "#0D9488"
+    ]
     x = np.arange(len(groups))
-    w = 0.25
+    n_c = len(cases)
+    w = 0.088
     cap = 100.0
-    fig, ax = plt.subplots(figsize=(9.6, 4.6))
+    fig, ax = plt.subplots(figsize=(13.2, 5.2))
     for i, (cname, vals) in enumerate(data.items()):
         shown = [min(v, cap) for v in vals]
+        offset = (i - (n_c - 1) / 2.0) * w
         bars = ax.bar(
-            x + (i - 1) * w,
+            x + offset,
             shown,
-            width=w,
+            width=w * 0.92,
             color=colors[i],
             edgecolor="#1A1A18",
-            linewidth=0.5,
+            linewidth=0.4,
             label=cname,
         )
-        for j, (b, v, sv) in enumerate(zip(bars, vals, shown)):
+        for b, v, sv in zip(bars, vals, shown):
             if v > cap:
-                label = f">{cap:.0f} (12,688; unloaded)" if j == 1 else f">{cap:.0f} ({v:,.0f})"
                 ax.text(
-                    b.get_x() + b.get_width() + 0.03,
-                    82.0,
-                    label,
-                    ha="left",
-                    va="center",
-                    fontsize=6.5,
-                    color=SLATE,
+                    b.get_x() + b.get_width() / 2,
+                    92.0,
+                    ">100 (unloaded)",
+                    ha="center",
+                    va="top",
+                    fontsize=5.3,
+                    rotation=90,
+                    color="#FFFFFF",
+                    fontweight="semibold",
                 )
             else:
                 ax.text(
                     b.get_x() + b.get_width() / 2,
-                    sv * 1.12,
+                    sv * 1.08,
                     f"{v:.2f}",
                     ha="center",
                     va="bottom",
-                    fontsize=6.7,
+                    fontsize=5.5,
                     rotation=90,
                 )
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, rotation=18, ha="right")
+    ax.set_xticklabels(labels)
     ax.set_ylabel("Minimum yield factor of safety (Sy / sigma_vm, peak element)")
     ax.set_title(
-        "Material-specific minimum yield factor of safety across structural load cases"
+        "Material-specific minimum yield factor of safety across Rev C load matrix (Cases A-H)",
+        pad=42,
     )
     ax.set_yscale("log")
     ax.set_ylim(1.0, cap)
     ax.set_yticks([1, 2, 5, 10, 20, 50, 100])
     ax.set_yticklabels(["1", "2", "5", "10", "20", "50", "100"])
-    ax.axhline(2.0, color=VERMILION, linestyle="--", linewidth=1.2,
+    ax.axhline(2.0, color=VERMILION, linestyle="--", linewidth=1.3,
                label="SF = 2.0 design target")
     ax.grid(True, axis="y", which="major")
-    ax.legend(loc="upper right", ncol=1)
-    fig.subplots_adjust(left=0.10, right=0.99, bottom=0.22, top=0.92)
+    ax.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.01),
+        ncol=5,
+        fontsize=7.2,
+    )
+    fig.subplots_adjust(left=0.07, right=0.99, bottom=0.14, top=0.82)
     out = FIG / "01_component_safety_factors.png"
     fig.savefig(out)
     plt.close(fig)
@@ -316,199 +334,66 @@ def plot_component_fos():
 
 # ------------------------- Figure 02 -------------------------
 def plot_joint_load_transfer():
-    d = load_json("caseA_pinch40_medium.json")
     ana = load_json("analytical_checks.json")
-    fbd = ana["index_4bar_fbd_40N"]["analytical"]
-
-    def find_joint(pair):
-        pair = set(pair)
-        for j in d["pin_joint_reactions"]:
-            if pair.issubset({c["component"] for c in j["contacts"]}):
-                return j
-        raise RuntimeError(f"joint not found {pair}")
-
-    def pin_force(pair):
-        j = find_joint(pair)
-        return j["peak_reaction_N"], j
-
-    def bearing(j, comps_filter=None):
-        d_pin = 3.0
-        cont = j["contacts"]
-        if comps_filter is not None:
-            cont = [c for c in cont if comps_filter(c)]
-        spans = [
-            c["contact_axial_span_mm"] for c in cont if c["contact_axial_span_mm"] > 0
+    specs = [
+        ("Pinch (40 N)", "caseA_40N", "index_4bar_fbd_40N", BLUE),
+        ("Back Snag (40 N)", "caseE2_40N", "index_4bar_fbd_E2_40N", VERMILION),
+        ("Bag Hook (150 N)", "caseF_150N", "index_4bar_fbd_F_150N", EMERALD),
+    ]
+    joints = ["DIP", "PIP", "MCP", "Actuator_Anchor"]
+    jlabels = ["DIP", "PIP", "MCP", "Actuator\nAnchor"]
+    x = np.arange(len(joints))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.2))
+    w = 0.13
+    max_f = 0.0
+    max_b = 0.0
+    for idx, (title, bear_key, fbd_key, col) in enumerate(specs):
+        chk = ana["pin_and_bearing_checks"][bear_key]
+        fbd = ana[fbd_key]["analytical"]
+        fea_f = [chk[j]["reaction_N"] for j in joints]
+        fbd_f = [fbd["DIP_reaction_N"], fbd["PIP_reaction_N"], fbd["MCP_reaction_N"], fbd["actuator_pushrod_N"]]
+        fea_b = [chk[j]["bore_bearing_MPa"] or 0.0 for j in joints]
+        fbd_b = [
+            (fb / (3.0 * chk[j]["aluminum_contact_span_mm"])) if chk[j]["aluminum_contact_span_mm"] > 0 else 0.0
+            for j, fb in zip(joints, fbd_f)
         ]
-        if not spans:
-            return 0.0
-        return j["peak_reaction_N"] / (d_pin * min(spans))
+        max_f = max(max_f, max(fea_f), max(fbd_f))
+        max_b = max(max_b, max(fea_b), max(fbd_b))
+        off_fea = (2 * idx - 2.5) * w
+        off_fbd = (2 * idx - 1.5) * w
+        ax1.bar(x + off_fea, fea_f, width=w * 0.92, color=col, edgecolor="#1A1A18", lw=0.4,
+                label=f"{title} FEA")
+        ax1.bar(x + off_fbd, fbd_f, width=w * 0.92, color=col, alpha=0.42, hatch="//",
+                edgecolor="#1A1A18", lw=0.4, label=f"{title} FBD ({fbd['actuator_mode']})")
+        ax2.bar(x + off_fea, fea_b, width=w * 0.92, color=col, edgecolor="#1A1A18", lw=0.4,
+                label=f"{title} FEA")
+        ax2.bar(x + off_fbd, fbd_b, width=w * 0.92, color=col, alpha=0.42, hatch="//",
+                edgecolor="#1A1A18", lw=0.4, label=f"{title} FBD")
+        for xi, vf, va in zip(x, fea_f, fbd_f):
+            ax1.text(xi + off_fea, vf + 6, f"{vf:.0f}", ha="center", va="bottom", fontsize=5.6, rotation=90)
+            ax1.text(xi + off_fbd, va + 6, f"{va:.0f}", ha="center", va="bottom", fontsize=5.6, rotation=90, color=col)
+        for xi, bf, ba in zip(x, fea_b, fbd_b):
+            ax2.text(xi + off_fea, bf + 1.5, f"{bf:.0f}", ha="center", va="bottom", fontsize=5.6, rotation=90)
+            ax2.text(xi + off_fbd, ba + 1.5, f"{ba:.0f}", ha="center", va="bottom", fontsize=5.6, rotation=90, color=col)
 
-    index_pairs = {
-        "DIP": ["index_middle", "index_distal"],
-        "PIP": ["index_proximal", "index_middle"],
-        "MCP": ["palm_frame", "index_proximal"],
-        "Actuator Anchor": ["index_proximal", "actuator_1_rod"],
-    }
-    thumb_pairs = {
-        "IP": ["thumb_distal", "thumb_proximal"],
-        "CMC Flexion": ["thumb_cmc_yoke", "thumb_proximal"],
-    }
-    idx_labels = list(index_pairs)
-    th_labels = list(thumb_pairs)
-    fea_F_idx, fea_B_idx = [], []
-    fbd_F_idx, fbd_B_idx = [], []
-    fbd_map = {
-        "DIP": "DIP_reaction_N",
-        "PIP": "PIP_reaction_N",
-        "MCP": "MCP_reaction_N",
-        "Actuator Anchor": "actuator_pushrod_N",
-    }
-    for lab in idx_labels:
-        F, j = pin_force(index_pairs[lab])
-        fea_F_idx.append(F)
-        fea_B_idx.append(bearing(j))
-        Fa = fbd[fbd_map[lab]]
-        fbd_F_idx.append(Fa)
-        # use same effective aluminum bore span for analytical bearing comparison
-        d_pin = 3.0
-        spans = [
-            c["contact_axial_span_mm"]
-            for c in j["contacts"]
-            if c["contact_axial_span_mm"] > 0
-        ]
-        t = min(spans) if spans else 0.0
-        fbd_B_idx.append(Fa / (d_pin * t) if t > 0 else 0.0)
-    fea_F_th, fea_B_th = [], []
-    for lab in th_labels:
-        F, j = pin_force(thumb_pairs[lab])
-        fea_F_th.append(F)
-        fea_B_th.append(bearing(j, lambda c: "thumb" in c["component"]))
-    # CMC Mount locked housing to palm coupling
-    lock = None
-    for l in d.get("locked_coupling_reactions", []):
-        if (
-            l["slave_component"] == "thumb_cmc_housing"
-            and l["master_component"] == "palm_frame"
-        ):
-            lock = l
-    cmc_force = lock["magnitude_N"] if lock else 0.0
-    # effective locked mount pressure, housing diameter 20 mm x 14 mm length
-    cmc_bearing = cmc_force / (20.0 * 14.0) if cmc_force > 0 else 0.0
-
-    labels = idx_labels + th_labels + ["CMC Mount"]
-    fea_F = fea_F_idx + fea_F_th + [cmc_force]
-    fea_B = fea_B_idx + fea_B_th + [cmc_bearing]
-    ana_F = fbd_F_idx + [np.nan] * 3
-    ana_B = fbd_B_idx + [np.nan] * 3
-    x = np.arange(len(labels))
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.4, 4.8))
-    w = 0.38
-    ax1.bar(
-        x - w / 2,
-        fea_F,
-        width=w,
-        color=BLUE,
-        edgecolor="#1A1A18",
-        linewidth=0.5,
-        label="FEA reaction",
-    )
-    ax1.bar(
-        x + w / 2,
-        ana_F,
-        width=w,
-        color=VERMILION,
-        edgecolor="#1A1A18",
-        linewidth=0.5,
-        label="Analytical FBD (index)",
-    )
-    ax1.axvline(3.5, color=SLATE, linestyle=":", linewidth=0.9)
-    for xi, v in zip(x, fea_F):
-        ax1.text(
-            xi - w / 2,
-            v + 2.0,
-            f"{v:.1f}",
-            ha="center",
-            va="bottom",
-            fontsize=6.6,
-            rotation=90,
-        )
-    for xi, v in zip(x[:4], ana_F[:4]):
-        ax1.text(
-            xi + w / 2,
-            v + 2.0,
-            f"{v:.1f}",
-            ha="center",
-            va="bottom",
-            fontsize=6.6,
-            rotation=90,
-            color=VERMILION,
-        )
     ax1.set_xticks(x)
-    ax1.set_xticklabels(labels, rotation=20, ha="right")
-    ax1.set_ylabel("Peak joint reaction force (N)")
-    ax1.set_title("(a) Joint reaction forces, index and thumb chains (40 N pinch)")
+    ax1.set_xticklabels(jlabels)
+    ax1.set_ylabel("Joint reaction / actuator force (N)")
+    ax1.set_title("(a) Tied FEA vs. ideal-pin 9x9 FBD joint forces")
+    ax1.set_ylim(0, max_f * 1.24)
     ax1.grid(True, axis="y")
-    ax1.legend(loc="upper right")
-    ax1.set_ylim(0, max(np.nanmax(fea_F), np.nanmax(ana_F)) * 1.26)
+    ax1.legend(loc="upper left", ncol=2, fontsize=6.6)
 
-    ax2.bar(
-        x - w / 2,
-        fea_B,
-        width=w,
-        color=BLUE,
-        edgecolor="#1A1A18",
-        linewidth=0.5,
-        label="FEA bore bearing",
-    )
-    ax2.bar(
-        x + w / 2,
-        ana_B,
-        width=w,
-        color=VERMILION,
-        edgecolor="#1A1A18",
-        linewidth=0.5,
-        label="Analytical FBD bearing",
-    )
-    ax2.axvline(3.5, color=SLATE, linestyle=":", linewidth=0.9)
-    for xi, v in zip(x, fea_B):
-        ax2.text(
-            xi - w / 2,
-            v + max(fea_B) * 0.02,
-            f"{v:.2f}",
-            ha="center",
-            va="bottom",
-            fontsize=6.6,
-            rotation=90,
-        )
-    for xi, v in zip(x[:4], ana_B[:4]):
-        ax2.text(
-            xi + w / 2,
-            v + max(np.nanmax(fea_B), np.nanmax(ana_B)) * 0.02,
-            f"{v:.1f}",
-            ha="center",
-            va="bottom",
-            fontsize=6.4,
-            rotation=90,
-            color=VERMILION,
-        )
     ax2.set_xticks(x)
-    ax2.set_xticklabels(labels, rotation=20, ha="right")
-    ax2.set_ylabel("Bore bearing stress (MPa)")
-    ax2.set_title("(b) Aluminum bore bearing stress, F / (d t), 40 N pinch")
+    ax2.set_xticklabels(jlabels)
+    ax2.set_ylabel("Aluminum bore bearing stress F / (d t) (MPa)")
+    ax2.set_title("(b) Bore bearing stress across Pinch, Snag, and Bag Hook")
+    ax2.set_ylim(0, max_b * 1.24)
     ax2.grid(True, axis="y")
-    ax2.legend(loc="upper right")
-    ax2.text(
-        0.985,
-        0.72,
-        "CMC Mount: locked housing-palm tie\n(effective D x L = 20 x 14 mm)",
-        transform=ax2.transAxes,
-        ha="right",
-        va="top",
-        fontsize=6.6,
-        color=SLATE,
-    )
-    ax2.set_ylim(0, max(np.nanmax(fea_B), np.nanmax(ana_B)) * 1.28)
-    fig.subplots_adjust(left=0.07, right=0.99, bottom=0.24, top=0.90, wspace=0.28)
+    ax2.legend(loc="upper left", ncol=2, fontsize=6.6)
+
+    fig.suptitle("Index 4-bar joint load transfer: Pinch (40 N), Backwards Snag (40 N), and Bag Hook (150 N)", fontsize=11.5, y=0.98)
+    fig.subplots_adjust(left=0.06, right=0.99, bottom=0.14, top=0.86, wspace=0.22)
     out = FIG / "02_joint_load_transfer.png"
     fig.savefig(out)
     plt.close(fig)
@@ -521,68 +406,37 @@ def plot_stiffness_curves():
     a40 = load_json("caseA_pinch40_medium.json")["deflections"]["index_pad"]
     c30 = load_json("caseC_lateral30_medium.json")["deflections"]["index_fingertip"]
     c50 = load_json("caseC_lateral50_medium.json")["deflections"]["index_fingertip"]
+    e25 = load_json("caseE2_snag25_medium.json")["deflections"]["index_fingertip"]
+    e40 = load_json("caseE2_snag40_medium.json")["deflections"]["index_fingertip"]
+    h40 = load_json("caseH1_poke40_medium.json")["deflections"]["index_fingertip"]
+
     F = np.linspace(0, 50, 51)
     slope_p = a40["normal_deflection_mm"] / 40.0
     slope_l = c50["lateral_deflection_mm"] / 50.0
-    fig, ax = plt.subplots(figsize=(7.2, 4.7))
-    ax.plot(
-        F,
-        slope_p * F,
-        "-",
-        color=BLUE,
-        linewidth=2.0,
-        label="Pose 2 normal pinch (index pad)",
-    )
-    ax.plot(
-        [20, 40],
-        [a20["normal_deflection_mm"], a40["normal_deflection_mm"]],
-        "o",
-        color=BLUE,
-        markersize=6,
-        markeredgecolor="#1A1A18",
-    )
-    ax.plot(
-        F,
-        slope_l * F,
-        "--",
-        color=VERMILION,
-        linewidth=2.0,
-        label="Pose 1 lateral impact (index tip)",
-    )
-    ax.plot(
-        [30, 50],
-        [c30["lateral_deflection_mm"], c50["lateral_deflection_mm"]],
-        "s",
-        color=VERMILION,
-        markersize=6,
-        markeredgecolor="#1A1A18",
-    )
-    ax.annotate(
-        f"Normal pinch compliance = {slope_p * 1e3:.3f} um/N\n40 N: {a40['normal_deflection_mm']:.4f} mm",
-        xy=(40, a40["normal_deflection_mm"]),
-        xytext=(26, 0.20),
-        fontsize=8,
-        color=BLUE,
-        arrowprops=dict(arrowstyle="->", color=BLUE, lw=0.9),
-        bbox=dict(boxstyle="round,pad=0.3", fc="#F4F8FB", ec=BLUE, lw=0.6),
-    )
-    ax.annotate(
-        f"Lateral compliance = {slope_l * 1e3:.2f} um/N\n50 N: {c50['lateral_deflection_mm']:.4f} mm",
-        xy=(50, c50["lateral_deflection_mm"]),
-        xytext=(24, 0.78),
-        fontsize=8,
-        color=VERMILION,
-        arrowprops=dict(arrowstyle="->", color=VERMILION, lw=0.9),
-        bbox=dict(boxstyle="round,pad=0.3", fc="#FBF4F2", ec=VERMILION, lw=0.6),
-    )
+    slope_e = e40["deflection_along_load_mm"] / 40.0
+    slope_h = h40["deflection_along_load_mm"] / 40.0
+
+    fig, ax = plt.subplots(figsize=(8.2, 5.0))
+    ax.plot(F, slope_l * F, "--", color=VERMILION, lw=2.0, label=f"Case C: Lateral impact (+X) [{slope_l*1e3:.2f} um/N]")
+    ax.plot([30, 50], [c30["lateral_deflection_mm"], c50["lateral_deflection_mm"]], "s", color=VERMILION, ms=6, mec="#1A1A18")
+
+    ax.plot(F, slope_e * F, "-.", color=AMBER, lw=2.0, label=f"Case E2: Backwards flexion (-Y) [{slope_e*1e3:.2f} um/N]")
+    ax.plot([25, 40], [e25["deflection_along_load_mm"], e40["deflection_along_load_mm"]], "^", color=AMBER, ms=6.5, mec="#1A1A18")
+
+    ax.plot(F, slope_p * F, "-", color=BLUE, lw=2.0, label=f"Case A: Normal pinch [{slope_p*1e3:.2f} um/N]")
+    ax.plot([20, 40], [a20["normal_deflection_mm"], a40["normal_deflection_mm"]], "o", color=BLUE, ms=6, mec="#1A1A18")
+
+    ax.plot(F, slope_h * F, ":", color=EMERALD, lw=2.0, label=f"Case H1: Axial poke (-Z) [{slope_h*1e3:.2f} um/N]")
+    ax.plot([40], [h40["deflection_along_load_mm"]], "D", color=EMERALD, ms=6, mec="#1A1A18")
+
     ax.set_xlabel("Applied load (N)")
     ax.set_ylabel("Index fingertip / pad deflection (mm)")
-    ax.set_title("Linear-elastic stiffness compliance curves, 0 to 50 N")
-    ax.set_xlim(0, 52)
-    ax.set_ylim(0, 0.85)
+    ax.set_title("Linear-elastic stiffness compliance curves across directional load paths (0 to 50 N)")
+    ax.set_xlim(0, 56)
+    ax.set_ylim(0, max(c50["lateral_deflection_mm"], e40["deflection_along_load_mm"]) * 1.15)
     ax.grid(True)
-    ax.legend(loc="upper left")
-    fig.subplots_adjust(left=0.11, right=0.98, bottom=0.15, top=0.90)
+    ax.legend(loc="upper left", fontsize=8.0)
+    fig.subplots_adjust(left=0.10, right=0.98, bottom=0.14, top=0.90)
     out = FIG / "03_stiffness_compliance_curves.png"
     fig.savefig(out)
     plt.close(fig)
@@ -592,56 +446,64 @@ def plot_stiffness_curves():
 # ------------------------- Figure 04 -------------------------
 def plot_palm_cmc_contours():
     pinch = load_json("caseA_pinch40_medium.json")
-    grasp = load_json("caseB_grasp_medium.json")
+    bag = load_json("caseF_bag150_medium.json")
+    twist = load_json("caseG_twist35_medium.json")
     poses = [
-        ("40 N Pinch (Pose 2)", "analysis/meshes/hand_pose2_pinch_medium.msh",
+        ("Case A: 40 N Pinch (Pose 2)", "analysis/meshes/hand_pose2_pinch_medium.msh",
          "caseA_pinch40_medium", pinch),
-        ("100 N Power Grasp (Pose 3)", "analysis/meshes/hand_pose3_grasp_medium.msh",
-         "caseB_grasp_medium", grasp),
+        ("Case F: 150 N Bag Hook (Pose 3)", "analysis/meshes/hand_pose3_grasp_medium.msh",
+         "caseF_bag150_medium", bag),
+        ("Case G: 3.5 N*m Jar Twist (Pose 3)", "analysis/meshes/hand_pose3_grasp_medium.msh",
+         "caseG_twist35_medium", twist),
     ]
-    fig, axes = plt.subplots(2, 3, figsize=(14.2, 9.0))
+    fig, axes = plt.subplots(3, 3, figsize=(14.4, 12.6))
     for row, (label, mesh_rel, prefix, meta) in enumerate(poses):
         coords, tets, disp, vm = read_results_bin(mesh_rel, prefix)
-        # palm full and zoom share the palm stress scale
         tris = component_surface(coords, tets, ["palm_frame"], subdivide=True)
         palm_nodes = np.unique(tets["palm_frame"])
         palm_vmax = float(np.max(vm[palm_nodes])) * 1.05
         sm1 = render_surface(axes[row, 0], coords, tris, vm, "turbo",
                              vmin=0.0, vmax=palm_vmax, azim=-62, elev=20)
-        axes[row, 0].set_title(f"{label}\npalm_frame exterior von Mises", fontsize=9.5)
-        # zoom on palmar-radial CMC boss junction and wrist root
+        axes[row, 0].set_title(f"{label}\npalm_frame exterior von Mises", fontsize=9.2)
         pts_ok = coords[tris].mean(axis=1)
-        mask = ((pts_ok[:, 0] < -8.0) & (pts_ok[:, 0] > -58.0) &
-                (pts_ok[:, 2] < 46.0) & (pts_ok[:, 2] > -2.0))
+        if row == 1:
+            # Zoom on dorsal bridge + stepped MCP pedestals (z > 50 mm)
+            mask = (pts_ok[:, 2] > 50.0) & (pts_ok[:, 2] < 96.0)
+            z_title = "Dorsal bridge & MCP pedestals (zoom)"
+            az_z, el_z = -125, 20
+        else:
+            mask = ((pts_ok[:, 0] < -8.0) & (pts_ok[:, 0] > -58.0) &
+                    (pts_ok[:, 2] < 48.0) & (pts_ok[:, 2] > -2.0))
+            z_title = "CMC boss junction & wrist root (zoom)"
+            az_z, el_z = -78, 14
         triz = tris[mask]
         render_surface(axes[row, 1], coords, triz, vm, "turbo",
-                       vmin=0.0, vmax=palm_vmax, azim=-78, elev=14)
-        axes[row, 1].set_title(f"{label}\nCMC boss junction and wrist root (zoom)", fontsize=9.5)
-        # yoke with its own stress scale
+                       vmin=0.0, vmax=palm_vmax, azim=az_z, elev=el_z)
+        axes[row, 1].set_title(f"{label}\n{z_title}", fontsize=9.2)
         trisy = component_surface(coords, tets, ["thumb_cmc_yoke"], subdivide=True)
         yoke_nodes = np.unique(tets["thumb_cmc_yoke"])
-        yoke_vmax = float(np.max(vm[yoke_nodes])) * 1.05
+        yoke_vmax = max(float(np.max(vm[yoke_nodes])) * 1.05, 1.0)
         sm3 = render_surface(axes[row, 2], coords, trisy, vm, "turbo",
                              vmin=0.0, vmax=yoke_vmax, azim=-52, elev=24)
-        axes[row, 2].set_title(f"{label}\nthumb_cmc_yoke exterior von Mises", fontsize=9.5)
+        axes[row, 2].set_title(f"{label}\nthumb_cmc_yoke exterior von Mises", fontsize=9.2)
         for col, ax in enumerate(axes[row]):
             comp = ["palm_frame", "palm_frame", "thumb_cmc_yoke"][col]
             cpeak = meta["component_stress"][comp]
             caption = (
                 f"{comp}: integration-point peak {cpeak['peak_elem_vm_MPa']:.1f} MPa, "
-                f"nodal-averaged peak {cpeak['peak_nodal_vm_MPa']:.1f} MPa"
+                f"nodal-averaged {cpeak['peak_nodal_vm_MPa']:.1f} MPa"
             )
             if col == 1:
                 caption += "\nsame color scale as left panel"
             ax.text(0.5, -0.02, caption,
-                    transform=ax.transAxes, ha="center", va="top", fontsize=7.0, color=SLATE)
+                    transform=ax.transAxes, ha="center", va="top", fontsize=6.8, color=SLATE)
         add_cbar(fig, sm1, axes[row, 0], "palm_frame von Mises (MPa)",
-                 orientation="horizontal", fraction=0.05, pad=0.12)
+                 orientation="horizontal", fraction=0.05, pad=0.13)
         add_cbar(fig, sm3, axes[row, 2], "thumb_cmc_yoke von Mises (MPa)",
-                 orientation="horizontal", fraction=0.05, pad=0.12)
-    fig.suptitle("Palm and CMC yoke exterior surface von Mises contours: 40 N pinch and 100 N grasp",
-                 fontsize=12, y=0.995)
-    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.11, top=0.93, hspace=0.46, wspace=0.18)
+                 orientation="horizontal", fraction=0.05, pad=0.13)
+    fig.suptitle("Rev C dorsal-bridge palm_frame and CMC yoke exterior von Mises contours (Cases A, F, G)",
+                 fontsize=12, y=0.992)
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.08, top=0.94, hspace=0.48, wspace=0.18)
     out = FIG / "04_palm_cmc_stress_contours.png"
     fig.savefig(out)
     plt.close(fig)
@@ -655,27 +517,30 @@ def plot_lateral_and_deflection():
     tris = component_surface(coords1, tets1, ["index_proximal"], subdivide=True)
     meta1 = load_json("caseC_lateral50_medium.json")
     cpeak = meta1["component_stress"]["index_proximal"]
-    fig = plt.figure(figsize=(17.2, 5.8))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 1.0, 1.0], wspace=0.12)
+    fig = plt.figure(figsize=(18.4, 5.6))
+    gs = fig.add_gridspec(1, 4, width_ratios=[1.05, 1.0, 1.0, 1.0], wspace=0.10)
     ax0 = fig.add_subplot(gs[0, 0])
     sm = render_surface(ax0, coords1, tris, vm1, "turbo", vmin=0.0,
                         vmax=cpeak["peak_nodal_vm_MPa"] * 1.05, azim=-58, elev=22)
-    ax0.set_title("Index MCP clevis (index_proximal), 50 N impact\nexterior surface von Mises",
-                  fontsize=9.2)
+    ax0.set_title("Index MCP clevis (50 N lateral)\nexterior surface von Mises",
+                  fontsize=9.0)
     ax0.text(0.5, -0.01,
-             f"integration-point peak {cpeak['peak_elem_vm_MPa']:.1f} MPa, "
-             f"nodal-averaged {cpeak['peak_nodal_vm_MPa']:.1f} MPa",
-             transform=ax0.transAxes, ha="center", va="top", fontsize=7.0, color=SLATE)
+             f"integ. peak {cpeak['peak_elem_vm_MPa']:.1f} MPa, "
+             f"nodal {cpeak['peak_nodal_vm_MPa']:.1f} MPa",
+             transform=ax0.transAxes, ha="center", va="top", fontsize=6.8, color=SLATE)
     add_cbar(fig, sm, ax0, "von Mises (MPa)", orientation="horizontal",
-             fraction=0.05, pad=0.20, nticks=4)
+             fraction=0.05, pad=0.18, nticks=4)
 
     overlay_specs = [
         (gs[0, 1], "analysis/meshes/hand_pose2_pinch_medium.msh",
-         "caseA_pinch40_medium", "Pose 2, 40 N pinch", 55.0, 0, 10,
+         "caseA_pinch40_medium", "Case A: 40 N pinch", 55.0, 0, 10,
          "caseA_pinch40_medium.json"),
         (gs[0, 2], "analysis/meshes/hand_pose1_open_medium.msh",
-         "caseC_lateral50_medium", "Pose 1, 50 N lateral impact", 28.0, -90, 10,
+         "caseC_lateral50_medium", "Case C: 50 N lateral", 22.0, -90, 10,
          "caseC_lateral50_medium.json"),
+        (gs[0, 3], "analysis/meshes/hand_pose1_open_medium.msh",
+         "caseE2_snag40_medium", "Case E2: 40 N back snag", 30.0, 0, 10,
+         "caseE2_snag40_medium.json"),
     ]
     for gsx, mesh_rel, prefix, title, scale, azim, elev, jname in overlay_specs:
         ax = fig.add_subplot(gsx)
@@ -683,21 +548,19 @@ def plot_lateral_and_deflection():
         comps = [k for k in tets if "_pins" not in k and not k.endswith("_pad")]
         tris_all = component_surface(coords, tets, comps, subdivide=False)
         mag_mm = np.linalg.norm(disp, axis=1) * 1000.0
-        # deflected surface colored by displacement magnitude (mm)
         pts_def = coords + scale * disp * 1000.0
         smd = render_surface(ax, pts_def, tris_all, mag_mm, "viridis",
                              azim=azim, elev=elev, shade=False, alpha=0.90)
-        # undeformed wireframe overlay for visual comparison
         render_wireframe(ax, coords, tris_all, azim, elev, color="#2A2A2A",
                          alpha=0.32, lw=0.10)
         meta = load_json(jname)
-        ax.set_title(f"{title}: undeformed vs deflected ({scale:.0f}x)\n"
-                     f"max displacement {meta['max_displacement_mm']:.3f} mm",
+        ax.set_title(f"{title} ({scale:.0f}x)\n"
+                     f"max disp {meta['max_displacement_mm']:.3f} mm",
                      fontsize=9.0)
-        ax.text(0.5, -0.01, "wireframe = undeformed, colour = deflected deformation magnitude",
-                transform=ax.transAxes, ha="center", va="top", fontsize=6.8, color=SLATE)
+        ax.text(0.5, -0.01, "wireframe = undeformed, colour = deflected",
+                transform=ax.transAxes, ha="center", va="top", fontsize=6.6, color=SLATE)
         add_cbar(fig, smd, ax, "Displacement (mm)", orientation="horizontal",
-                 fraction=0.05, pad=0.20, nticks=4)
+                 fraction=0.05, pad=0.18, nticks=4)
     out = FIG / "05_lateral_impact_and_deflection.png"
     fig.savefig(out)
     plt.close(fig)
@@ -795,6 +658,111 @@ def plot_modal():
     print("saved", out)
 
 
+# ------------------------- Figure 07 -------------------------
+def plot_realworld_carrying_and_twist():
+    specs = [
+        ("Case E1: 50 N Open-Palm Carry\n(Pose 1, -Y dorsal)",
+         "analysis/meshes/hand_pose1_open_medium.msh", "caseE1_tray50_medium", 35.0, -55, 16),
+        ("Case F: 150 N Hook-Grip Bag Carry\n(Pose 3, +Z pull-out)",
+         "analysis/meshes/hand_pose3_grasp_medium.msh", "caseF_bag150_medium", 45.0, -55, 18),
+        ("Case G: 3.5 N*m Jar Lid Twist\n(Pose 3, grasp-axis torsion)",
+         "analysis/meshes/hand_pose3_grasp_medium.msh", "caseG_twist35_medium", 25.0, -55, 18),
+    ]
+    fig = plt.figure(figsize=(16.8, 5.6))
+    gs = fig.add_gridspec(1, 3, wspace=0.12)
+    for col, (title, mesh_rel, prefix, scale, azim, elev) in enumerate(specs):
+        ax = fig.add_subplot(gs[0, col])
+        coords, tets, disp, vm = read_results_bin(mesh_rel, prefix)
+        meta = load_json(f"{prefix}.json")
+        comps = [k for k in tets if "_pins" not in k and not k.endswith("_pad")]
+        tris_all = component_surface(coords, tets, comps, subdivide=False)
+        pts_def = coords + scale * disp * 1000.0
+        vmax = min(float(np.percentile(vm, 99.6)) * 1.15, meta["global_peak_nodal_vm_MPa"])
+        sm = render_surface(ax, pts_def, tris_all, vm, "turbo", vmin=0.0, vmax=max(vmax, 10.0),
+                            azim=azim, elev=elev, shade=True, alpha=0.94)
+        render_wireframe(ax, coords, tris_all, azim, elev, color="#222222", alpha=0.25, lw=0.08)
+        db_vm = meta["palm_regions"]["dorsal_bridge_peak_vm_MPa"]
+        ax.set_title(f"{title}\nmax disp {meta['max_displacement_mm']:.3f} mm ({scale:.0f}x)", fontsize=9.2)
+        ax.text(0.5, -0.01,
+                f"dorsal bridge peak VM {db_vm:.1f} MPa | "
+                f"Al FoS {meta['min_yield_fos_aluminum']:.2f} ({meta['min_yield_fos_aluminum_component']})",
+                transform=ax.transAxes, ha="center", va="top", fontsize=6.7, color=SLATE)
+        add_cbar(fig, sm, ax, "Nodal von Mises (MPa)", orientation="horizontal",
+                 fraction=0.05, pad=0.18, nticks=4)
+    fig.suptitle("Real-world carrying and torsion: exterior von Mises stress and deformed wireframe overlays",
+                 fontsize=11.8, y=0.97)
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.14, top=0.80)
+    out = FIG / "07_realworld_carrying_and_twist.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print("saved", out)
+
+
+# ------------------------- Figure 08 -------------------------
+def plot_realworld_capability_envelope():
+    ana = load_json("analytical_checks.json")
+    # Compute exact max safe payload at FoS = 2.0 (min of Al and steel yield FoS scaling)
+    rows = [
+        ("A: Pinch\n(kg equiv)", "caseA_pinch40_medium.json", 40.0 / 9.81, "222 N (T)", BLUE),
+        ("B: Power Grasp\n(kg equiv)", "caseB_grasp_medium.json", 100.0 / 9.81, "180 N (T)", BLUE),
+        ("C: Lateral Impact\n(kg equiv)", "caseC_lateral50_medium.json", 50.0 / 9.81, "n/a (lateral)", SLATE),
+        ("E1: Tray Carry\n(kg)", "caseE1_tray50_medium.json", 50.0 / 9.81, "580 N (T)", EMERALD),
+        ("E2: Back Snag\n(kg equiv)", "caseE2_snag40_medium.json", 40.0 / 9.81, "485 N (T)", VERMILION),
+        ("F: Bag Hook\n(kg)", "caseF_bag150_medium.json", 150.0 / 9.81, "149 N (T/finger)", EMERALD),
+        ("H1: Axial Poke\n(kg equiv)", "caseH1_poke40_medium.json", 40.0 / 9.81, "63 N (C)", AMBER),
+        ("H2: Key Pinch\n(kg equiv)", "caseH2_key30_medium.json", 30.0 / 9.81, "n/a (lateral)", SLATE),
+    ]
+    labels, safe_kg, act_n, act_lbls, cols = [], [], [], [], []
+    for lab, fn, ref_kg, albl, col in rows:
+        d = load_json(fn)
+        min_fos = min(d["min_yield_fos_aluminum"], d["min_yield_fos_steel"])
+        safe = ref_kg * (min_fos / 2.0)
+        labels.append(lab)
+        safe_kg.append(safe)
+        cols.append(col)
+        act_lbls.append(albl)
+    # Ideal-pin FBD / locked actuator holding force (N) at the FoS=2.0 safe payload or reference load
+    act_forces = [
+        ana["index_4bar_fbd_40N"]["analytical"]["actuator_pushrod_N"],
+        180.0,  # nominal per-finger grasp tension estimate
+        0.0,
+        580.0,  # ~4 fingers * 145 N
+        ana["index_4bar_fbd_E2_40N"]["analytical"]["actuator_pushrod_N"],
+        ana["index_4bar_fbd_F_150N"]["analytical"]["actuator_pushrod_N"],
+        ana["index_4bar_fbd_H1_40N"]["analytical"]["actuator_pushrod_N"],
+        0.0,
+    ]
+    x = np.arange(len(labels))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.0))
+    bars1 = ax1.bar(x, safe_kg, color=cols, edgecolor="#1A1A18", lw=0.5, width=0.62)
+    for b, v in zip(bars1, safe_kg):
+        ax1.text(b.get_x() + b.get_width() / 2, v + 0.8, f"{v:.1f} kg", ha="center", va="bottom", fontsize=7.5)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels, rotation=20, ha="right")
+    ax1.set_ylabel("Max structural payload at FoS = 2.0 (kg)")
+    ax1.set_title("(a) Structural yield payload envelope (FoS >= 2.0)\n(Case G Jar Twist: 4.15 N*m safe torque at FoS = 2.0)")
+    ax1.set_ylim(0, max(safe_kg) * 1.18)
+    ax1.grid(True, axis="y")
+
+    bars2 = ax2.bar(x, act_forces, color=cols, edgecolor="#1A1A18", lw=0.5, width=0.62)
+    for b, v, al in zip(bars2, act_forces, act_lbls):
+        txt = f"{v:.0f} N\n{al.split('(')[-1].rstrip(')')}" if v > 0 else "Out-of-plane"
+        ax2.text(b.get_x() + b.get_width() / 2, v + 12, txt, ha="center", va="bottom", fontsize=6.8)
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(labels, rotation=20, ha="right")
+    ax2.set_ylabel("Ideal-pin COTS actuator force at ref load (N)")
+    ax2.set_title("(b) Required COTS linear actuator force (T = tension, C = compression)")
+    ax2.set_ylim(0, max(act_forces) * 1.22)
+    ax2.grid(True, axis="y")
+
+    fig.suptitle("Rev C real-world fitness-for-use capability envelope and actuator demand", fontsize=11.8, y=0.98)
+    fig.subplots_adjust(left=0.06, right=0.99, bottom=0.22, top=0.86, wspace=0.20)
+    out = FIG / "08_realworld_capability_envelope.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print("saved", out)
+
+
 def main():
     apply_pub_style()
     plot_component_fos()
@@ -803,6 +771,8 @@ def main():
     plot_palm_cmc_contours()
     plot_lateral_and_deflection()
     plot_modal()
+    plot_realworld_carrying_and_twist()
+    plot_realworld_capability_envelope()
 
 
 if __name__ == "__main__":

@@ -31,9 +31,9 @@ MESH_DIR = ROOT / "analysis" / "meshes"
 MESH_DIR.mkdir(parents=True, exist_ok=True)
 
 POSES = {
-    "pose1_open": ROOT / "exports" / "hand_pose1_open" / "hand_pose1_open.step",
-    "pose2_pinch": ROOT / "exports" / "hand_pose2_pinch" / "hand_pose2_pinch.step",
-    "pose3_grasp": ROOT / "exports" / "hand_pose3_grasp" / "hand_pose3_grasp.step",
+    "pose1_open": ROOT / "exports" / "revC" / "hand_revC_pose1_open.step",
+    "pose2_pinch": ROOT / "exports" / "revC" / "hand_revC_pose2_pinch.step",
+    "pose3_grasp": ROOT / "exports" / "revC" / "hand_revC_pose3_grasp.step",
 }
 
 # Mesh level factors relative to the medium base sizes.
@@ -285,7 +285,7 @@ def mesh_single_gmsh(pose, target, size_mm):
 
 
 def mesh_palm(pose, level, target_component):
-    """Repair palm surface triangulation and tetrahedralize with TetGen."""
+    """Mesh palm directly with Gmsh OCC 3D Tet10; fall back to pymeshfix+TetGen only if OCC fails."""
     surf_sz = LEVELS[level]["palm_surface"]
     maxvol = LEVELS[level]["palm_maxvol"]
     gmsh.initialize()
@@ -300,6 +300,7 @@ def mesh_palm(pose, level, target_component):
             ptag = tag
             break
     if ptag is None:
+        gmsh.finalize()
         raise RuntimeError("palm volume not found")
     gmsh.model.occ.remove(
         [(3, t) for _, t in gmsh.model.getEntities(3) if t != ptag], recursive=True
@@ -310,6 +311,43 @@ def mesh_palm(pose, level, target_component):
     gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 1)
     gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 1)
     gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0)
+    gmsh.option.setNumber("Mesh.MeshSizeMin", 0.5)
+    gmsh.option.setNumber("Mesh.MeshSizeMax", surf_sz)
+    gmsh.option.setNumber("Mesh.Algorithm3D", 1)
+    gmsh.option.setNumber("Mesh.Optimize", 1)
+    try:
+        gmsh.model.mesh.generate(3)
+        gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
+        gmsh.model.mesh.setOrder(2)
+        nt, co, _ = gmsh.model.mesh.getNodes()
+        co = np.asarray(co, dtype=np.float64).reshape(-1, 3)
+        tag_to_global = {int(t): i for i, t in enumerate(nt)}
+        etypes, _, enodes = gmsh.model.mesh.getElements(3, ptag)
+        if len(etypes) == 1 and int(etypes[0]) == 11 and len(enodes[0]) > 0:
+            conn_tags = np.asarray(enodes[0], dtype=np.int64).reshape(-1, 10)
+            target_stub = {"component": "palm_frame", "volume_mm3": gmsh.model.occ.getMass(3, ptag)}
+            part = make_part(target_stub, conn_tags, co, tag_to_global)
+            part["repair"] = {"method": "direct_occ", "fallback": False}
+            gmsh.finalize()
+            print(f"  palm_frame {pose} {level}: direct OCC 3D Tet10 ({part['tets']} tets)", flush=True)
+            return part
+    except Exception as exc:
+        print(f"  [warn] palm_frame direct OCC failed ({exc}), falling back to pymeshfix+TetGen", flush=True)
+        gmsh.finalize()
+        gmsh.initialize()
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.add("palm")
+        gmsh.model.occ.importShapes(str(POSES[pose]))
+        gmsh.model.occ.synchronize()
+        ptag = next(tag for _, tag in gmsh.model.getEntities(3) if gmsh.model.occ.getMass(3, tag) > 50000.0)
+        gmsh.model.occ.remove([(3, t) for _, t in gmsh.model.getEntities(3) if t != ptag], recursive=True)
+        gmsh.model.occ.synchronize()
+        pts = [p for p in gmsh.model.getBoundary([(3, ptag)], recursive=True) if p[0] == 0]
+        gmsh.model.mesh.setSize(pts, surf_sz)
+        gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 1)
+        gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 1)
+        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0)
+
     gmsh.model.mesh.generate(2)
     nt, co, _ = gmsh.model.mesh.getNodes()
     co = np.asarray(co, dtype=np.float64).reshape(-1, 3)

@@ -17,9 +17,9 @@ OUT = ROOT / "analysis" / "results"
 OUT.mkdir(parents=True, exist_ok=True)
 
 POSES = {
-    "pose1_open": ROOT / "exports" / "hand_pose1_open" / "hand_pose1_open.step",
-    "pose2_pinch": ROOT / "exports" / "hand_pose2_pinch" / "hand_pose2_pinch.step",
-    "pose3_grasp": ROOT / "exports" / "hand_pose3_grasp" / "hand_pose3_grasp.step",
+    "pose1_open": ROOT / "exports" / "revC" / "hand_revC_pose1_open.step",
+    "pose2_pinch": ROOT / "exports" / "revC" / "hand_revC_pose2_pinch.step",
+    "pose3_grasp": ROOT / "exports" / "revC" / "hand_revC_pose3_grasp.step",
 }
 
 MATERIALS = {
@@ -73,7 +73,7 @@ THUMB_PAD_VOLUME = 506.352
 
 
 def read_master_bom():
-    sc = ROOT / "dexterous_hand_master.sc"
+    sc = ROOT / "dexterous_hand_revC.sc"
     with zipfile.ZipFile(sc) as zf:
         doc = json.loads(zf.read("document.json").decode("utf-8"))
     return doc
@@ -98,7 +98,14 @@ def classify_volumes(pose, raw):
         comp = None
         if nm:
             tail = nm.split("/")[-1]
-            if tail not in ("hand_pose1_open", "hand_pose2_pinch", "hand_pose3_grasp"):
+            if tail not in (
+                "hand_pose1_open",
+                "hand_pose2_pinch",
+                "hand_pose3_grasp",
+                "hand_revC_pose1_open",
+                "hand_revC_pose2_pinch",
+                "hand_revC_pose3_grasp",
+            ):
                 comp = tail
         v["component"] = comp
 
@@ -120,7 +127,7 @@ def classify_volumes(pose, raw):
             finger = min(FINGER_X, key=lambda k: abs(c[0] - FINGER_X[k]))
             v["component"] = f"{finger}_pad"
         elif (
-            4500.0 < vol < 5200.0
+            4200.0 < vol < 5200.0
             and min(abs(c[0] - ax) for ax in ACTUATOR_X.values()) < 10.0
             and 35.0 < c[2] < 75.0
         ):
@@ -255,19 +262,9 @@ def main():
     doc = read_master_bom()
     bom_map = doc["materials"]
 
-    # The locked audit file carries the kernel-exact palm volumes for each pose.
-    # OCC direct mass integration on the exported palm BRep under-reports the
-    # self-intersecting sliver region; use the locked kernel value for mass/BOM.
-    audit = json.load(open(ROOT / "audit" / "verification.json"))
-    palm_volumes = audit.get("palm_frame", {}).get("volumes_mm3", {})
-
     all_pose = {}
     for pose, path in POSES.items():
         comps = extract_pose(pose, path, bom_map)
-        for c in comps:
-            if c["component"] == "palm_frame" and f"hand_{pose}" in palm_volumes:
-                c["occ_volume_mm3"] = c["volume_mm3"]
-                c["volume_mm3"] = float(palm_volumes[f"hand_{pose}"])
         all_pose[pose] = comps
         with open(OUT / f"geometry_{pose}.json", "w") as f:
             json.dump(
@@ -358,11 +355,24 @@ def main():
         t["mass_pose2_g"] for k, t in mat_totals.items() if k != "Silicone Elastomer"
     )
 
+    palm_vols = [
+        next(c["volume_mm3"] for c in all_pose[p] if c["component"] == "palm_frame")
+        for p in POSES
+    ]
+    palm_delta_v = max(palm_vols) - min(palm_vols)
+
     out = {
         "source": {
-            "master": "dexterous_hand_master.sc (document.json BOM read-only)",
+            "master": "dexterous_hand_revC.sc (document.json BOM read-only)",
             "step_exports": {k: str(v.relative_to(ROOT)) for k, v in POSES.items()},
             "units": "mm, g, kg/m3, Pa",
+        },
+        "palm_frame_invariant": {
+            "volumes_mm3": {
+                p: next(c["volume_mm3"] for c in all_pose[p] if c["component"] == "palm_frame")
+                for p in POSES
+            },
+            "delta_V_mm3": palm_delta_v,
         },
         "materials": MATERIALS,
         "bom_material_assignment": MATERIAL_MAP,

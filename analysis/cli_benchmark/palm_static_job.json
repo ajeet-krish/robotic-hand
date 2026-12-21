@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "name": "palm_frame_revC_cli_benchmark",
+  "description": "Standalone pure anvil+crucible CLI static benchmark on Rev C palm_frame (Al 7075-T6, wrist fixed, 150 N +Z on index deck)",
+  "mesh": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh",
+  "units": "SI",
+  "analysis": "static",
+  "material": {
+    "E": 71700000000.0,
+    "nu": 0.33,
+    "rho": 2810.0,
+    "sigma_y": 503000000.0
+  },
+  "boundary_conditions": [
+    {
+      "type": "constraint",
+      "set": "wrist_fixed",
+      "dofs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "force",
+      "set": "index_deck",
+      "components": [
+        0.0,
+        0.0,
+        150.0
+      ]
+    }
+  ],
+  "solver": "eigen",
+  "resources": {
+    "profile": "balanced"
+  }
+}

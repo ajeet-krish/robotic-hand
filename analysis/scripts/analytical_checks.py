@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Analytical hand-calculation cross-checks for the humanoid hand FEA study.
+"""Analytical hand-calculation cross-checks for the Rev C humanoid hand FEA study.
 
 Produces analysis/results/analytical_checks.json:
-  - 2D rigid-body static FBD of the index 4-bar linkage at 40 N pinch
-  - Euler critical buckling of the highest-compression 4-bar coupler bar
-  - Lateral cantilever beam check for the extended index finger (50 N)
-  - Pin shear and aluminum bore bearing hand checks beside FEA reactions
+  - 2D rigid-body static FBD of the index 4-bar linkage for:
+      * Case A (40 N pinch, Pose 2)
+      * Case E2 (40 N backwards snag, Pose 1)
+      * Case F (150 N hook-grip bag carry, 37.5 N on index_middle, Pose 3)
+      * Case H1 (40 N axial poke, Pose 1)
+  - Euler critical buckling of all 5.5 x 2.2 mm Al 7075-T6 coupler bars across
+    every static load case (Cases A through H2)
+  - Lateral cantilever beam check for Case C (50 N)
+  - Pin double-shear and aluminum bore bearing hand checks across Cases A, E2, and F
 """
 
 import json
@@ -42,59 +47,52 @@ def contact_force_on(j, component):
     for c in j["contacts"]:
         if c["component"] == component:
             return c["force_N"]
-    # If component not present, use opposite of the other contact
     for c in j["contacts"]:
         if c["component"] != component:
             return [-x for x in c["force_N"]]
     return [0.0, 0.0, 0.0]
 
 
-def fbd_index_4bar(case_json, pad_json, geom_json):
-    """Planar YZ rigid-body static FBD of the index multi-loop 4-bar linkage."""
+def solve_index_4bar_fbd(case_json, geom_json, load_body, F3, load_pt_3d, label):
+    """Solve 9x9 planar YZ rigid-body static equilibrium of the index 4-bar linkage."""
     geom = {s["component"]: s for s in geom_json["solids"]}
 
-    def c3(name):
-        return np.array(geom[name]["center"], float)
+    def pin_yz(comp_a, comp_b):
+        j = find_joint_by_contacts(case_json, [comp_a, comp_b])
+        if j is None:
+            raise RuntimeError(f"Pin connecting {comp_a} and {comp_b} not found in {label}")
+        return np.array(j["center_mm"][1:], float)
 
-    # Exact CAD joint centers in pose 2 (mm)
-    MCP = c3("index_pins_5")[1:]  # palm - proximal
-    PIP = c3("index_pins_7")[1:]  # proximal - middle
-    DIP = c3("index_pins_2")[1:]  # middle - distal
-    p_link1_ground = c3("index_pins_3")[1:]  # palm - link1 (pin3)
-    p_link1_mid = c3("index_pins_8")[1:]  # link1 - middle (pin8)
-    p_link2_prox = c3("index_pins_6")[1:]  # proximal - link2 (pin6)
-    p_link2_dist = c3("index_pins_4")[1:]  # link2 - distal (pin4)
-    p_horn = c3("index_pins_1")[1:]  # proximal - actuator rod (pin1)
-    # actuator rear anchor from actuator_pins contact geometry (nearest palm pin)
+    MCP = pin_yz("palm_frame", "index_proximal")
+    PIP = pin_yz("index_proximal", "index_middle")
+    DIP = pin_yz("index_middle", "index_distal")
+    p_link1_ground = pin_yz("palm_frame", "index_link1")
+    p_link1_mid = pin_yz("index_link1", "index_middle")
+    p_link2_prox = pin_yz("index_proximal", "index_link2")
+    p_link2_dist = pin_yz("index_link2", "index_distal")
+    p_horn = pin_yz("index_proximal", "actuator_1_rod")
     act_pins = [
         s for s in geom_json["solids"] if s["component"].startswith("actuator_pins")
     ]
-    # choose actuator pin closest to index x=-29.25
     act_anchor = min(act_pins, key=lambda s: abs(s["center"][0] + 27.0))
     p_anchor = np.array(act_anchor["center"][1:], float)
 
-    pad = pad_json["pose2_pinch"]["index_pad"]
-    padc = np.array(pad["pad_center_mm"][1:], float)
-    n = np.array(pad["normal"], float)
-    tdir = np.array([0.0, 0.0, 1.0])
-    tdir = tdir - n * np.dot(tdir, n)
-    tdir /= np.linalg.norm(tdir)
-    F3 = -40.0 * n + 12.0 * tdir
-    Fpad = F3[1:]
+    Fpad = np.array(F3[1:], float)
+    load_yz = np.array(load_pt_3d[1:], float)
 
     u1 = (p_link1_mid - p_link1_ground) / np.linalg.norm(p_link1_mid - p_link1_ground)
     u2 = (p_link2_dist - p_link2_prox) / np.linalg.norm(p_link2_dist - p_link2_prox)
     uact = (p_horn - p_anchor) / np.linalg.norm(p_horn - p_anchor)
 
-    # Unknowns: MCPy,MCPz, PIPy,PIPz, DIPy,DIPz, T1, T2, Fact
+    # Unknowns: MCPy, MCPz, PIPy, PIPz, DIPy, DIPz, T1, T2, Fact
+    # Positive T1, T2 = tension in link1, link2; Positive Fact = compression in actuator rod
     A = np.zeros((9, 9))
     b = np.zeros(9)
 
     def mrel(pt, ref):
-        r = pt - ref
-        return r
+        return pt - ref
 
-    # Proximal equilibrium
+    # 1. Proximal equilibrium
     A[0, 0] = 1
     A[0, 2] = 1
     A[0, 8] = uact[0]
@@ -110,7 +108,8 @@ def fbd_index_4bar(case_json, pad_json, geom_json):
     A[2, 8] += r[0] * uact[1] - r[1] * uact[0]
     r = mrel(p_link2_prox, MCP)
     A[2, 7] += -(r[0] * u2[1] - r[1] * u2[0])
-    # Middle equilibrium
+
+    # 2. Middle equilibrium
     A[3, 2] = -1
     A[3, 4] = -1
     A[3, 6] = u1[0]
@@ -122,17 +121,24 @@ def fbd_index_4bar(case_json, pad_json, geom_json):
     A[5, 5] = -r[0]
     r = mrel(p_link1_mid, PIP)
     A[5, 6] += r[0] * u1[1] - r[1] * u1[0]
-    # Distal equilibrium
+    if load_body == "index_middle":
+        b[3] -= Fpad[0]
+        b[4] -= Fpad[1]
+        rm = mrel(load_yz, PIP)
+        b[5] -= rm[0] * Fpad[1] - rm[1] * Fpad[0]
+
+    # 3. Distal equilibrium
     A[6, 4] = 1
     A[6, 7] = u2[0]
-    b[6] = -Fpad[0]
     A[7, 5] = 1
     A[7, 7] = u2[1]
-    b[7] = -Fpad[1]
     r = mrel(p_link2_dist, DIP)
     A[8, 7] = r[0] * u2[1] - r[1] * u2[0]
-    r = mrel(padc, DIP)
-    b[8] = -(r[0] * Fpad[1] - r[1] * Fpad[0])
+    if load_body == "index_distal":
+        b[6] -= Fpad[0]
+        b[7] -= Fpad[1]
+        rd = mrel(load_yz, DIP)
+        b[8] -= rd[0] * Fpad[1] - rd[1] * Fpad[0]
 
     sol = np.linalg.solve(A, b)
     R_mcp = sol[0:2]
@@ -141,7 +147,6 @@ def fbd_index_4bar(case_json, pad_json, geom_json):
     T1, T2, F_act = sol[6:]
     resid = float(np.max(np.abs(A @ sol - b)))
 
-    # FEA reactions for the same joints (force between bodies)
     fea = {}
     joint_specs = {
         "MCP": ["palm_frame", "index_proximal"],
@@ -155,50 +160,46 @@ def fbd_index_4bar(case_json, pad_json, geom_json):
         fvec = j["contacts"][0]["force_N"]
         fea[key] = {
             "pin": j["pin"],
-            "center_mm": j["center_mm"],
+            "center_mm": [round(float(x), 2) for x in j["center_mm"]],
             "magnitude_N": mag,
             "force_N": fvec,
         }
 
-    # Whole-finger lever estimate: moment about MCP of pad load balanced by actuator
-    rp = padc - MCP
+    rp = load_yz - MCP
     mom_pad = rp[0] * Fpad[1] - rp[1] * Fpad[0]
     rh = p_horn - MCP
     arm_act = rh[0] * uact[1] - rh[1] * uact[0]
     fact_lever = abs(mom_pad / arm_act)
 
     return {
-        "method": "Planar (YZ) 3-body + 2 two-force link rigid-body static FBD, "
-        "exact pose 2 CAD pin centers, 40 N normal + 12 N shear per pad, "
-        "actuator line along pose 2 anchor-to-horn CAD centers.",
+        "label": label,
+        "load_body": load_body,
         "geometry_mm": {
-            "MCP_yz": MCP.tolist(),
-            "PIP_yz": PIP.tolist(),
-            "DIP_yz": DIP.tolist(),
-            "link1_ground_yz": p_link1_ground.tolist(),
-            "link1_middle_yz": p_link1_mid.tolist(),
-            "link2_proximal_yz": p_link2_prox.tolist(),
-            "link2_distal_yz": p_link2_dist.tolist(),
-            "actuator_horn_yz": p_horn.tolist(),
-            "actuator_anchor_yz": p_anchor.tolist(),
-            "pad_center_yz": padc.tolist(),
+            "MCP_yz": [round(float(x), 2) for x in MCP],
+            "PIP_yz": [round(float(x), 2) for x in PIP],
+            "DIP_yz": [round(float(x), 2) for x in DIP],
+            "link1_ground_yz": [round(float(x), 2) for x in p_link1_ground],
+            "link1_middle_yz": [round(float(x), 2) for x in p_link1_mid],
+            "link2_proximal_yz": [round(float(x), 2) for x in p_link2_prox],
+            "link2_distal_yz": [round(float(x), 2) for x in p_link2_dist],
+            "actuator_horn_yz": [round(float(x), 2) for x in p_horn],
+            "actuator_anchor_yz": [round(float(x), 2) for x in p_anchor],
+            "load_point_yz": [round(float(x), 2) for x in load_yz],
         },
-        "applied_pad_force_N": {"3d": F3.tolist(), "yz": Fpad.tolist()},
-        "active_force_units": {
-            "link1_dir": u1.tolist(),
-            "link2_dir": u2.tolist(),
-            "actuator_dir": uact.tolist(),
-        },
+        "applied_force_N": {"3d": [float(x) for x in F3], "yz": Fpad.tolist()},
         "analytical": {
             "MCP_reaction_N": float(np.linalg.norm(R_mcp)),
             "PIP_reaction_N": float(np.linalg.norm(R_pip)),
             "DIP_reaction_N": float(np.linalg.norm(R_dip)),
             "actuator_pushrod_N": abs(float(F_act)),
+            "actuator_signed_N": float(F_act),
+            "actuator_mode": "compression" if F_act >= 0.0 else "tension",
             "link1_force_N": abs(float(T1)),
+            "link1_signed_N": float(T1),
+            "link1_mode": "tension" if T1 >= 0.0 else "compression",
             "link2_force_N": abs(float(T2)),
-            "MCP_reaction_yz_N": R_mcp.tolist(),
-            "PIP_reaction_yz_N": R_pip.tolist(),
-            "DIP_reaction_yz_N": R_dip.tolist(),
+            "link2_signed_N": float(T2),
+            "link2_mode": "tension" if T2 >= 0.0 else "compression",
             "linear_residual": resid,
             "whole_finger_lever_actuator_N": float(fact_lever),
         },
@@ -206,137 +207,175 @@ def fbd_index_4bar(case_json, pad_json, geom_json):
         "comparison": {
             "MCP_pct_diff": 100.0
             * (float(np.linalg.norm(R_mcp)) - fea["MCP"]["magnitude_N"])
-            / fea["MCP"]["magnitude_N"],
+            / max(fea["MCP"]["magnitude_N"], 1e-12),
             "PIP_pct_diff": 100.0
             * (float(np.linalg.norm(R_pip)) - fea["PIP"]["magnitude_N"])
-            / fea["PIP"]["magnitude_N"],
+            / max(fea["PIP"]["magnitude_N"], 1e-12),
             "DIP_pct_diff": 100.0
             * (float(np.linalg.norm(R_dip)) - fea["DIP"]["magnitude_N"])
-            / fea["DIP"]["magnitude_N"],
+            / max(fea["DIP"]["magnitude_N"], 1e-12),
             "Actuator_pct_diff": 100.0
             * (abs(float(F_act)) - fea["Actuator_Anchor"]["magnitude_N"])
-            / fea["Actuator_Anchor"]["magnitude_N"],
+            / max(fea["Actuator_Anchor"]["magnitude_N"], 1e-12),
         },
     }
 
 
 def link_axial_forces(case_json):
-    """Estimate axial force in every link bar from pin-contact force vectors."""
+    """Estimate axial force (positive = compression) in every link bar from pin reactions."""
     pins = case_json["pin_joint_reactions"]
     links = sorted(
-        {
-            c["component"]
-            for j in pins
-            for c in j["contacts"]
-            if "_link" in c["component"]
-        }
+        {c["component"] for j in pins for c in j["contacts"] if "_link" in c["component"]}
     )
     out = {}
     for link in links:
-        attached = [
-            j for j in pins if any(c["component"] == link for c in j["contacts"])
-        ]
+        attached = [j for j in pins if any(c["component"] == link for c in j["contacts"])]
         if len(attached) < 2:
             continue
         p0 = np.array(attached[0]["center_mm"], float)
         p1 = np.array(attached[1]["center_mm"], float)
         axis = p1 - p0
         L = float(np.linalg.norm(axis))
-        axis /= L
         comps = []
         for j in attached[:2]:
             f = np.array(contact_force_on(j, link), float)
             ctr = np.array(j["center_mm"], float)
             direction = (p1 - p0) if np.linalg.norm(ctr - p0) < 1e-6 else (p0 - p1)
             direction = direction / np.linalg.norm(direction)
-            # positive compression: force on bar at this pin points toward the other pin
             fc = float(np.dot(f, direction))
-            comps.append(
-                {"pin": j["pin"], "compression_N": fc, "force_on_link_N": f.tolist()}
-            )
+            comps.append({"pin": j["pin"], "compression_N": fc, "force_on_link_N": f.tolist()})
+        avg_comp = 0.5 * (comps[0]["compression_N"] + comps[1]["compression_N"])
         out[link] = {
             "length_mm": L,
             "ends": comps,
-            "compression_abs_N": abs(
-                0.5 * (comps[0]["compression_N"] + comps[1]["compression_N"])
-            ),
+            "signed_compression_N": avg_comp,
+            "compression_N": max(0.0, avg_comp),
+            "abs_axial_N": abs(avg_comp),
+        }
+    return out
+
+
+def joint_shear_bearing_checks(case_json, specs):
+    d_pin = 3.0
+    A_pin = math.pi * (d_pin / 2.0) ** 2
+    out = {}
+    for label, pair in specs.items():
+        j = find_joint_by_contacts(case_json, pair)
+        if j is None:
+            continue
+        F = j["peak_reaction_N"]
+        al_contacts = [c for c in j["contacts"] if not c["component"].endswith("_rod")]
+        spans = [c["contact_axial_span_mm"] for c in al_contacts if c["contact_axial_span_mm"] > 0]
+        t_eff = min(spans) if spans else 0.0
+        sigma_b = F / (d_pin * t_eff) if t_eff > 0 else None
+        pin_comp = j["pin"]
+        fea_pin_vm = case_json["component_stress"].get(pin_comp, {}).get("peak_elem_vm_MPa")
+        out[label] = {
+            "pin": pin_comp,
+            "reaction_N": F,
+            "double_shear_tau_MPa": F / (2.0 * A_pin),
+            "single_shear_tau_MPa": F / A_pin,
+            "aluminum_contact_span_mm": t_eff,
+            "bore_bearing_MPa": sigma_b,
+            "fea_pin_peak_vm_MPa": fea_pin_vm,
         }
     return out
 
 
 def main():
+    pad_json = load("pad_info.json")
+    geom1 = load("geometry_pose1_open.json")
+    geom2 = load("geometry_pose2_pinch.json")
+    geom3 = load("geometry_pose3_grasp.json")
+
     caseA20 = load("caseA_pinch20_medium.json")
     caseA40 = load("caseA_pinch40_medium.json")
     caseB = load("caseB_grasp_medium.json")
     caseC30 = load("caseC_lateral30_medium.json")
     caseC50 = load("caseC_lateral50_medium.json")
-    pad_json = load("pad_info.json")
-    geom2 = load("geometry_pose2_pinch.json")
+    caseE1 = load("caseE1_tray50_medium.json")
+    caseE1_palm = load("caseE1_tray50_palm20_medium.json")
+    caseE2_25 = load("caseE2_snag25_medium.json")
+    caseE2_40 = load("caseE2_snag40_medium.json")
+    caseF_100 = load("caseF_bag100_medium.json")
+    caseF_150 = load("caseF_bag150_medium.json")
+    caseF_w = load("caseF_bag150_weighted_medium.json")
+    caseG_20 = load("caseG_twist20_medium.json")
+    caseG_35 = load("caseG_twist35_medium.json")
+    caseH1 = load("caseH1_poke40_medium.json")
+    caseH2 = load("caseH2_key30_medium.json")
 
-    fbd = fbd_index_4bar(caseA40, pad_json, geom2)
+    # 1. 9x9 FBD cross-checks (Cases A 40N, E2 40N, F 150N, H1 40N)
+    pad2 = pad_json["pose2_pinch"]["index_pad"]
+    n2 = np.array(pad2["normal"], float)
+    tdir2 = np.array([0.0, 0.0, 1.0])
+    tdir2 = tdir2 - n2 * np.dot(tdir2, n2)
+    tdir2 /= np.linalg.norm(tdir2)
+    F_A40 = -40.0 * n2 + 12.0 * tdir2
+    fbd_A = solve_index_4bar_fbd(caseA40, geom2, "index_distal", F_A40, pad2["pad_center_mm"], "Case A: 40 N Pinch (Pose 2)")
 
-    # Euler buckling across Cases A and B
+    pad1 = pad_json["pose1_open"]["index_pad"]
+    fbd_E2 = solve_index_4bar_fbd(caseE2_40, geom1, "index_distal", np.array([0.0, -40.0, 0.0]), pad1["pad_center_mm"], "Case E2: 40 N Backwards Snag (Pose 1)")
+
+    g3_mid = next(s["center"] for s in geom3["solids"] if s["component"] == "index_middle")
+    fbd_F = solve_index_4bar_fbd(caseF_150, geom3, "index_middle", np.array([0.0, 0.0, 37.5]), g3_mid, "Case F: 150 N Bag Hook (37.5 N/finger, Pose 3)")
+
+    g1_dist = next(s["center"] for s in geom1["solids"] if s["component"] == "index_distal")
+    tip_pt = np.array([g1_dist[0], g1_dist[1], g1_dist[2] + 10.0])
+    fbd_H1 = solve_index_4bar_fbd(caseH1, geom1, "index_distal", np.array([0.0, 0.0, -40.0]), tip_pt, "Case H1: 40 N Axial Poke (Pose 1)")
+
+    # 2. Euler critical buckling across ALL static cases
     E_al = 71.7e9
     b_bar = 5.5e-3
     t_bar = 2.2e-3
     I_min = b_bar * t_bar**3 / 12.0
     A_bar = b_bar * t_bar
-    linkA = link_axial_forces(caseA40)
-    linkB = link_axial_forces(caseB)
-    candidates = []
-    for case_name, links in (("Case_A_40N", linkA), ("Case_B_grasp", linkB)):
-        for name, d in links.items():
-            L = d["length_mm"] * 1e-3
+    all_static = [
+        ("Case_A_20N", caseA20), ("Case_A_40N", caseA40),
+        ("Case_B_grasp", caseB),
+        ("Case_C_30N", caseC30), ("Case_C_50N", caseC50),
+        ("Case_E1_tray50", caseE1), ("Case_E1_tray50_palm20", caseE1_palm),
+        ("Case_E2_snag25", caseE2_25), ("Case_E2_snag40", caseE2_40),
+        ("Case_F_bag100", caseF_100), ("Case_F_bag150", caseF_150), ("Case_F_bag150_weighted", caseF_w),
+        ("Case_G_twist20", caseG_20), ("Case_G_twist35", caseG_35),
+        ("Case_H1_poke40", caseH1), ("Case_H2_key30", caseH2),
+    ]
+    per_case_gov = {}
+    all_candidates = []
+    for cname, cj in all_static:
+        links = link_axial_forces(cj)
+        case_cands = []
+        for lname, ld in links.items():
+            L = ld["length_mm"] * 1e-3
             P_cr = math.pi**2 * E_al * I_min / L**2
-            P = d["compression_abs_N"]
-            candidates.append(
-                {
-                    "case": case_name,
-                    "link": name,
-                    "length_mm": d["length_mm"],
-                    "compression_N": P,
-                    "P_cr_N": P_cr,
-                    "buckling_fos": P_cr / P if P > 1e-9 else float("inf"),
-                    "Euler_stress_cr_MPa": P_cr / A_bar / 1e6,
-                }
-            )
-    # Highest compression (also include tension magnitude if all near zero)
-    exc = max(candidates, key=lambda x: x["compression_N"])
-    # If signs inconsistent / near zero, use largest absolute end axial force
-    all_abs = []
-    for case_name, links in (("Case_A_40N", linkA), ("Case_B_grasp", linkB)):
-        for name, d in links.items():
-            for e in d["ends"]:
-                all_abs.append((abs(e["compression_N"]), case_name, name, d, e))
-    if exc["compression_N"] < 1.0:
-        val, case_name, name, d, e = max(all_abs)
-        L = d["length_mm"] * 1e-3
-        P_cr = math.pi**2 * E_al * I_min / L**2
-        exc = {
-            "case": case_name,
-            "link": name,
-            "length_mm": d["length_mm"],
-            "compression_N": val,
-            "P_cr_N": P_cr,
-            "buckling_fos": P_cr / val if val > 1e-9 else float("inf"),
-            "Euler_stress_cr_MPa": P_cr / A_bar / 1e6,
-            "note": "used maximum absolute pin axial force magnitude",
-        }
+            P_comp = ld["compression_N"]
+            row = {
+                "case": cname,
+                "link": lname,
+                "length_mm": ld["length_mm"],
+                "signed_compression_N": ld["signed_compression_N"],
+                "compression_N": P_comp,
+                "P_cr_N": P_cr,
+                "buckling_fos": P_cr / P_comp if P_comp > 1e-6 else 9999.0,
+                "Euler_stress_cr_MPa": P_cr / A_bar / 1e6,
+            }
+            case_cands.append(row)
+            all_candidates.append(row)
+        gov_c = min(case_cands, key=lambda x: x["buckling_fos"])
+        per_case_gov[cname] = gov_c
+    gov_global = min(all_candidates, key=lambda x: x["buckling_fos"])
     buckling = {
-        "section_mm": {"width": 5.1 / 0.5 * 0 - 5.5, "thickness": 2.2},
-        "note": "rectangular 5.5 mm x 2.2 mm link bar, pinned-pinned Euler, I_min = b t^3 / 12",
+        "section_mm": {"width": 5.5, "thickness": 2.2},
+        "note": "rectangular 5.5 mm x 2.2 mm Al 7075-T6 link bar, pinned-pinned Euler P_cr = pi^2 E I_min / L^2",
         "E_Pa": E_al,
         "I_min_m4": I_min,
         "A_m2": A_bar,
-        "candidates": candidates,
-        "governing": exc,
+        "per_case_governing": per_case_gov,
+        "governing": gov_global,
     }
-    # Fix section dict cleanly
-    buckling["section_mm"] = {"width": 5.6, "thickness": 2.2}
-    buckling["section_mm"] = {"width": 5.5, "thickness": 2.2}
 
-    # Lateral cantilever check (Case C 50 N)
-    L_finger = 0.0901  # m, CAD pose 1 MCP center to extended index fingertip
+    # 3. Lateral cantilever beam check (Case C 50 N)
+    L_finger = 0.0901
     b_root = 9.5e-3
     h_root = 13.0e-3
     I_root = h_root * b_root**3 / 12.0
@@ -362,116 +401,44 @@ def main():
         "stress_ratio_fea_peak_over_nominal": fea_prox_peak / (sigma_nom / 1e6),
     }
 
-    # Pin shear and bore bearing hand checks from Case A 40 N FEA joint reactions
-    d_pin = 3.0  # mm
-    A_pin = math.pi * (d_pin / 2.0) ** 2
-    chains = {}
+    # 4. Pin shear and bore bearing checks across Cases A (40N), E2 (40N), F (150N)
     index_specs = {
         "DIP": ["index_middle", "index_distal"],
         "PIP": ["index_proximal", "index_middle"],
         "MCP": ["palm_frame", "index_proximal"],
         "Actuator_Anchor": ["index_proximal", "actuator_1_rod"],
     }
-    for label, pair in index_specs.items():
-        j = find_joint_by_contacts(caseA40, pair)
-        if j is None:
-            continue
-        F = j["peak_reaction_N"]
-        # aluminum side contact span (choose minimum aluminum span for conservative bearing)
-        al_contacts = [c for c in j["contacts"] if not c["component"].endswith("_rod")]
-        spans = [
-            c["contact_axial_span_mm"]
-            for c in al_contacts
-            if c["contact_axial_span_mm"] > 0
-        ]
-        t_eff = min(spans) if spans else 0.0
-        sigma_b = F / (d_pin * t_eff) if t_eff > 0 else None
-        # FEA pin solid peak stress
-        pin_comp = j["pin"]
-        fea_pin_vm = (
-            caseA40["component_stress"].get(pin_comp, {}).get("peak_elem_vm_MPa")
-        )
-        chains[label] = {
-            "pin": pin_comp,
-            "reaction_N": F,
-            "double_shear_tau_MPa": F / (2.0 * A_pin),
-            "single_shear_tau_MPa": F / A_pin,
-            "aluminum_contact_span_mm": t_eff,
-            "bore_bearing_MPa": sigma_b,
-            "fea_pin_peak_vm_MPa": fea_pin_vm,
-        }
     thumb_specs = {
-        "IP": ["thumb_distal", "thumb_proximal"],
-        "CMC_Flexion": ["thumb_cmc_yoke", "thumb_proximal"],
+        "Thumb_IP": ["thumb_distal", "thumb_proximal"],
+        "Thumb_CMC_Flexion": ["thumb_cmc_yoke", "thumb_proximal"],
     }
-    for label, pair in thumb_specs.items():
-        j = find_joint_by_contacts(caseA40, pair)
-        if j is None:
-            continue
-        F = j["peak_reaction_N"]
-        al_contacts = [c for c in j["contacts"] if "thumb" in c["component"]]
-        spans = [
-            c["contact_axial_span_mm"]
-            for c in al_contacts
-            if c["contact_axial_span_mm"] > 0
-        ]
-        t_eff = min(spans) if spans else 0.0
-        sigma_b = F / (d_pin * t_eff) if t_eff > 0 else None
-        pin_comp = j["pin"]
-        fea_pin_vm = (
-            caseA40["component_stress"].get(pin_comp, {}).get("peak_elem_vm_MPa")
-        )
-        chains["Thumb_" + label] = {
-            "pin": pin_comp,
-            "reaction_N": F,
-            "double_shear_tau_MPa": F / (2.0 * A_pin),
-            "single_shear_tau_MPa": F / A_pin,
-            "aluminum_contact_span_mm": t_eff,
-            "bore_bearing_MPa": sigma_b,
-            "fea_pin_peak_vm_MPa": fea_pin_vm,
-        }
-    # Locked coupling reactions (CMC mount, actuator locks)
-    locks = caseA40.get("locked_coupling_reactions", [])
-    cca_mount = None
-    for l in locks:
-        if (
-            l["slave_component"] == "thumb_cmc_housing"
-            and l["master_component"] == "palm_frame"
-        ):
-            cca_mount = l
-    download = {
+    d_pin = 3.0
+    A_pin = math.pi * (d_pin / 2.0) ** 2
+    pin_bearing = {
         "pin_d_mm": d_pin,
         "pin_area_mm2": A_pin,
-        "assumption": "nominal double shear F/(2A); bore bearing F/(d*t) with CAD mesh contact axial span t",
-        "chain_checks": chains,
-        "cmc_mount_locked_coupling": cca_mount,
+        "caseA_40N": joint_shear_bearing_checks(caseA40, {**index_specs, **thumb_specs}),
+        "caseE2_40N": joint_shear_bearing_checks(caseE2_40, index_specs),
+        "caseF_150N": joint_shear_bearing_checks(caseF_150, index_specs),
     }
 
     out = {
-        "index_4bar_fbd_40N": fbd,
+        "index_4bar_fbd_40N": fbd_A,
+        "index_4bar_fbd_E2_40N": fbd_E2,
+        "index_4bar_fbd_F_150N": fbd_F,
+        "index_4bar_fbd_H1_40N": fbd_H1,
         "euler_buckling": buckling,
         "lateral_cantilever_50N": cantilever,
-        "pin_and_bearing_checks": download,
-        "case_summaries_used": {
-            "caseA40": "caseA_pinch40_medium.json",
-            "caseB": "caseB_grasp_medium.json",
-            "caseC50": "caseC_lateral50_medium.json",
-        },
+        "pin_and_bearing_checks": pin_bearing,
     }
     with open(RES / "analytical_checks.json", "w") as f:
         json.dump(out, f, indent=2)
-    print(
-        json.dumps(
-            {
-                "FBD": fbd["analytical"],
-                "FBD_pct_diff": fbd["comparison"],
-                "buckling_governing": exc,
-                "cantilever": cantilever,
-                "checks": chains,
-            },
-            indent=2,
-        )
-    )
+    print("Wrote analytical_checks.json")
+    print("FBD Case A 40N:", {k: fbd_A["analytical"][k] for k in ("actuator_pushrod_N", "actuator_mode", "MCP_reaction_N", "PIP_reaction_N", "DIP_reaction_N")})
+    print("FBD Case E2 40N:", {k: fbd_E2["analytical"][k] for k in ("actuator_pushrod_N", "actuator_mode", "MCP_reaction_N", "PIP_reaction_N", "DIP_reaction_N")})
+    print("FBD Case F 150N:", {k: fbd_F["analytical"][k] for k in ("actuator_pushrod_N", "actuator_mode", "MCP_reaction_N", "PIP_reaction_N", "DIP_reaction_N")})
+    print("FBD Case H1 40N:", {k: fbd_H1["analytical"][k] for k in ("actuator_pushrod_N", "actuator_mode", "MCP_reaction_N", "PIP_reaction_N", "DIP_reaction_N")})
+    print("Global min Euler buckling:", gov_global)
 
 
 if __name__ == "__main__":
