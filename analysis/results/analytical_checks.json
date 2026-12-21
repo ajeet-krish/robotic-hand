@@ -1,49 +1,50 @@
 {
   "index_4bar_fbd_40N": {
-    "method": "Planar (YZ) 3-body + 2 two-force link rigid-body static FBD, exact pose 2 CAD pin centers, 40 N normal + 12 N shear per pad, actuator line along pose 2 anchor-to-horn CAD centers.",
+    "label": "Case A: 40 N Pinch (Pose 2)",
+    "load_body": "index_distal",
     "geometry_mm": {
       "MCP_yz": [
-        -7.458027066689462e-16,
-        91.99999999999999
+        0.0,
+        91.99
       ],
       "PIP_yz": [
-        39.33569751396755,
-        104.78094288734783
+        39.38,
+        104.78
       ],
       "DIP_yz": [
-        58.46228014216495,
-        86.70011776882137
+        58.52,
+        86.69
       ],
       "link1_ground_yz": [
-        6.9999999999999964,
-        87.99999999999997
+        7.11,
+        88.07
       ],
       "link1_middle_yz": [
-        35.62274375134915,
-        113.38096599720441
+        35.64,
+        113.37
       ],
       "link2_proximal_yz": [
-        38.76411532665535,
-        100.71996139635637
+        38.86,
+        100.78
       ],
       "link2_distal_yz": [
-        61.31462739113294,
-        91.20668108232796
+        61.32,
+        91.27
       ],
       "actuator_horn_yz": [
-        11.00763906848565,
-        84.01051427575288
+        11.03,
+        84.04
       ],
       "actuator_anchor_yz": [
         -5.0,
-        24.000000000000004
+        24.0
       ],
-      "pad_center_yz": [
-        53.63894938862496,
-        74.16809556799697
+      "load_point_yz": [
+        53.64,
+        74.17
       ]
     },
-    "applied_pad_force_N": {
+    "applied_force_N": {
       "3d": [
         0.0,
         40.069455487298846,
@@ -54,105 +55,496 @@
         11.765999190522523
       ]
     },
-    "active_force_units": {
-      "link1_dir": [
-        0.7482066980181693,
-        0.663465701480301
-      ],
-      "link2_dir": [
-        0.9213673356725962,
-        -0.3886929800698506
-      ],
-      "actuator_dir": [
-        0.25773533271156296,
-        0.9662155547661505
-      ]
-    },
     "analytical": {
-      "MCP_reaction_N": 148.2789072906838,
-      "PIP_reaction_N": 284.81517885756597,
-      "DIP_reaction_N": 119.95255694866184,
-      "actuator_pushrod_N": 222.996240111786,
-      "link1_force_N": 194.48384339057964,
-      "link2_force_N": 84.66251991756477,
-      "MCP_reaction_yz_N": [
-        -128.10955962980842,
-        74.66307707813655
-      ],
-      "PIP_reaction_yz_N": [
-        263.5888501762219,
-        107.89163160525712
-      ],
-      "DIP_reaction_yz_N": [
-        -118.07473589507359,
-        21.141727976458803
-      ],
-      "linear_residual": 9.094947017729282e-13,
-      "whole_finger_lever_actuator_N": 105.99751883683405
+      "MCP_reaction_N": 147.50213648050538,
+      "PIP_reaction_N": 282.4937223132557,
+      "DIP_reaction_N": 118.91346679613441,
+      "actuator_pushrod_N": 222.14037665663227,
+      "actuator_signed_N": -222.14037665663227,
+      "actuator_mode": "tension",
+      "link1_force_N": 192.89818430533316,
+      "link1_signed_N": 192.89818430533316,
+      "link1_mode": "tension",
+      "link2_force_N": 83.62415208784778,
+      "link2_signed_N": 83.62415208784778,
+      "link2_mode": "tension",
+      "linear_residual": 2.842170943040401e-14,
+      "whole_finger_lever_actuator_N": 105.92821522540359
     },
     "fea": {
       "MCP": {
         "pin": "index_pins_5",
         "center_mm": [
-          -29.1725947567395,
-          0.00795959720376717,
-          92.0111722199251
+          -29.25,
+          0.0,
+          91.99
         ],
-        "magnitude_N": 80.8095043039285,
+        "magnitude_N": 70.6580627189123,
         "force_N": [
-          -4.18476984602913,
-          -30.5391935052187,
-          74.6995404753704
+          -3.50897181617764,
+          -29.539693357083,
+          64.0909935977823
         ]
       },
       "PIP": {
         "pin": "index_pins_7",
         "center_mm": [
-          -29.2939746578832,
-          39.3841204774221,
-          104.776446321089
+          -29.27,
+          39.38,
+          104.78
         ],
-        "magnitude_N": 42.9062160889926,
+        "magnitude_N": 41.9945949426979,
         "force_N": [
-          2.46205998319867,
-          -8.50011821554513,
-          -41.9836829021033
+          2.30730344581195,
+          -5.30520618799239,
+          -41.5941960191517
         ]
       },
       "DIP": {
         "pin": "index_pins_2",
         "center_mm": [
-          -30.0293434178764,
-          58.5233288808049,
-          86.6853648729431
+          -30.03,
+          58.52,
+          86.69
         ],
-        "magnitude_N": 88.0960188918295,
+        "magnitude_N": 87.080579586567,
         "force_N": [
-          -7.47600213714936,
-          -86.2140520874145,
-          16.4971257891639
+          -7.61659945880673,
+          -85.1091888882133,
+          16.7761950566959
         ]
       },
       "Actuator_Anchor": {
         "pin": "index_pins_1",
         "center_mm": [
-          -29.2994713228207,
-          11.0268619898148,
-          84.0444624777037
+          -29.3,
+          11.03,
+          84.04
         ],
-        "magnitude_N": 109.406929962797,
+        "magnitude_N": 94.919592924137,
         "force_N": [
-          -3.23755049805332,
-          28.2319545646361,
-          105.652029474673
+          -2.56831695505107,
+          25.3893661129048,
+          91.42490337587
         ]
       }
     },
     "comparison": {
-      "MCP_pct_diff": 83.49191542247254,
-      "PIP_pct_diff": 563.8086618191298,
-      "DIP_pct_diff": 36.161155132274516,
-      "Actuator_pct_diff": 103.82277446923536
+      "MCP_pct_diff": 108.754855149779,
+      "PIP_pct_diff": 572.6906705463443,
+      "DIP_pct_diff": 36.55566759052433,
+      "Actuator_pct_diff": 134.03005619100628
+    }
+  },
+  "index_4bar_fbd_E2_40N": {
+    "label": "Case E2: 40 N Backwards Snag (Pose 1)",
+    "load_body": "index_distal",
+    "geometry_mm": {
+      "MCP_yz": [
+        0.0,
+        92.0
+      ],
+      "PIP_yz": [
+        3.65,
+        133.2
+      ],
+      "DIP_yz": [
+        7.93,
+        159.17
+      ],
+      "link1_ground_yz": [
+        7.11,
+        88.08
+      ],
+      "link1_middle_yz": [
+        -1.43,
+        125.3
+      ],
+      "link2_proximal_yz": [
+        7.17,
+        131.15
+      ],
+      "link2_distal_yz": [
+        4.14,
+        155.44
+      ],
+      "actuator_horn_yz": [
+        11.67,
+        99.04
+      ],
+      "actuator_anchor_yz": [
+        -5.0,
+        24.0
+      ],
+      "load_point_yz": [
+        15.27,
+        170.38
+      ]
+    },
+    "applied_force_N": {
+      "3d": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "yz": [
+        -40.0,
+        0.0
+      ]
+    },
+    "analytical": {
+      "MCP_reaction_N": 292.6051046789053,
+      "PIP_reaction_N": 388.2136936744322,
+      "DIP_reaction_N": 118.00378601861976,
+      "actuator_pushrod_N": 484.9399230231016,
+      "actuator_signed_N": -484.9399230231016,
+      "actuator_mode": "tension",
+      "link1_force_N": 272.6167072805042,
+      "link1_signed_N": 272.6167072805042,
+      "link1_mode": "tension",
+      "link2_force_N": 106.1659690358718,
+      "link2_signed_N": 106.1659690358718,
+      "link2_mode": "tension",
+      "linear_residual": 3.410605131648481e-13,
+      "whole_finger_lever_actuator_N": 317.79424218733334
+    },
+    "fea": {
+      "MCP": {
+        "pin": "index_pins_2",
+        "center_mm": [
+          -29.29,
+          0.0,
+          92.0
+        ],
+        "magnitude_N": 257.221212490226,
+        "force_N": [
+          -7.70414461729616,
+          99.0833361145698,
+          237.246476928627
+        ]
+      },
+      "PIP": {
+        "pin": "index_pins_6",
+        "center_mm": [
+          -29.27,
+          3.65,
+          133.2
+        ],
+        "magnitude_N": 53.279843327411,
+        "force_N": [
+          1.01918145028577,
+          40.3492071694266,
+          34.7799432829675
+        ]
+      },
+      "DIP": {
+        "pin": "index_pins_8",
+        "center_mm": [
+          -30.03,
+          7.93,
+          159.17
+        ],
+        "magnitude_N": 87.8677361860856,
+        "force_N": [
+          -6.63941470056073,
+          67.7535381056905,
+          -55.5528154917666
+        ]
+      },
+      "Actuator_Anchor": {
+        "pin": "index_pins_3",
+        "center_mm": [
+          -29.3,
+          11.67,
+          99.04
+        ],
+        "magnitude_N": 259.636182289592,
+        "force_N": [
+          -6.92404449813696,
+          50.4064170991404,
+          254.602038241899
+        ]
+      }
+    },
+    "comparison": {
+      "MCP_pct_diff": 13.756210790750345,
+      "PIP_pct_diff": 628.6314475228702,
+      "DIP_pct_diff": 34.297059581360195,
+      "Actuator_pct_diff": 86.77671145318689
+    }
+  },
+  "index_4bar_fbd_F_150N": {
+    "label": "Case F: 150 N Bag Hook (37.5 N/finger, Pose 3)",
+    "load_body": "index_middle",
+    "geometry_mm": {
+      "MCP_yz": [
+        0.01,
+        92.01
+      ],
+      "PIP_yz": [
+        35.87,
+        112.67
+      ],
+      "DIP_yz": [
+        60.41,
+        103.29
+      ],
+      "link1_ground_yz": [
+        7.11,
+        88.08
+      ],
+      "link1_middle_yz": [
+        29.13,
+        119.21
+      ],
+      "link2_proximal_yz": [
+        36.16,
+        108.64
+      ],
+      "link2_distal_yz": [
+        60.64,
+        108.57
+      ],
+      "actuator_horn_yz": [
+        12.44,
+        86.5
+      ],
+      "actuator_anchor_yz": [
+        -5.0,
+        24.0
+      ],
+      "load_point_yz": [
+        45.3,
+        109.25
+      ]
+    },
+    "applied_force_N": {
+      "3d": [
+        0.0,
+        0.0,
+        37.5
+      ],
+      "yz": [
+        0.0,
+        37.5
+      ]
+    },
+    "analytical": {
+      "MCP_reaction_N": 77.08366790361362,
+      "PIP_reaction_N": 72.07493412011665,
+      "DIP_reaction_N": 1.981683919218434e-15,
+      "actuator_pushrod_N": 149.0562942277027,
+      "actuator_signed_N": -149.0562942277027,
+      "actuator_mode": "tension",
+      "link1_force_N": 38.12981501764901,
+      "link1_signed_N": 38.12981501764901,
+      "link1_mode": "tension",
+      "link2_force_N": 0.0,
+      "link2_signed_N": -0.0,
+      "link2_mode": "tension",
+      "linear_residual": 5.684341886080802e-14,
+      "whole_finger_lever_actuator_N": 126.20553023952978
+    },
+    "fea": {
+      "MCP": {
+        "pin": "index_pins_3",
+        "center_mm": [
+          -29.17,
+          0.01,
+          92.01
+        ],
+        "magnitude_N": 80.9334110507255,
+        "force_N": [
+          -2.39650273703258,
+          31.4658409770231,
+          74.5276770773501
+        ]
+      },
+      "PIP": {
+        "pin": "index_pins_7",
+        "center_mm": [
+          -29.29,
+          35.87,
+          112.67
+        ],
+        "magnitude_N": 34.155644195163,
+        "force_N": [
+          1.16286738794211,
+          21.0384043297638,
+          -26.8819886369332
+        ]
+      },
+      "DIP": {
+        "pin": "index_pins_4",
+        "center_mm": [
+          -30.01,
+          60.41,
+          103.29
+        ],
+        "magnitude_N": 3.45248956719001,
+        "force_N": [
+          -2.44233241472428,
+          -2.1261324926283,
+          -1.19760478042765
+        ]
+      },
+      "Actuator_Anchor": {
+        "pin": "index_pins_1",
+        "center_mm": [
+          -29.3,
+          12.44,
+          86.5
+        ],
+        "magnitude_N": 108.323148986247,
+        "force_N": [
+          -2.71615358572882,
+          27.1426812223481,
+          104.832256352982
+        ]
+      }
+    },
+    "comparison": {
+      "MCP_pct_diff": -4.756679716241084,
+      "PIP_pct_diff": 111.01910333848613,
+      "DIP_pct_diff": -99.99999999999996,
+      "Actuator_pct_diff": 37.60336144458584
+    }
+  },
+  "index_4bar_fbd_H1_40N": {
+    "label": "Case H1: 40 N Axial Poke (Pose 1)",
+    "load_body": "index_distal",
+    "geometry_mm": {
+      "MCP_yz": [
+        0.0,
+        92.0
+      ],
+      "PIP_yz": [
+        3.65,
+        133.2
+      ],
+      "DIP_yz": [
+        7.93,
+        159.17
+      ],
+      "link1_ground_yz": [
+        7.11,
+        88.08
+      ],
+      "link1_middle_yz": [
+        -1.43,
+        125.3
+      ],
+      "link2_proximal_yz": [
+        7.17,
+        131.15
+      ],
+      "link2_distal_yz": [
+        4.14,
+        155.44
+      ],
+      "actuator_horn_yz": [
+        11.67,
+        99.04
+      ],
+      "actuator_anchor_yz": [
+        -5.0,
+        24.0
+      ],
+      "load_point_yz": [
+        9.39,
+        178.92
+      ]
+    },
+    "applied_force_N": {
+      "3d": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "yz": [
+        0.0,
+        -40.0
+      ]
+    },
+    "analytical": {
+      "MCP_reaction_N": 29.2102853085439,
+      "PIP_reaction_N": 94.24944926722188,
+      "DIP_reaction_N": 53.78950553297902,
+      "actuator_pushrod_N": 63.15354931239499,
+      "actuator_signed_N": 63.15354931239499,
+      "actuator_mode": "compression",
+      "link1_force_N": 40.8942902260036,
+      "link1_signed_N": -40.8942902260036,
+      "link1_mode": "compression",
+      "link2_force_N": 13.86912297432615,
+      "link2_signed_N": -13.86912297432615,
+      "link2_mode": "compression",
+      "linear_residual": 1.1368683772161603e-13,
+      "whole_finger_lever_actuator_N": 38.08060330586941
+    },
+    "fea": {
+      "MCP": {
+        "pin": "index_pins_2",
+        "center_mm": [
+          -29.29,
+          0.0,
+          92.0
+        ],
+        "magnitude_N": 13.2862111544246,
+        "force_N": [
+          1.62553479613997,
+          -11.9317201142886,
+          -5.61383100750059
+        ]
+      },
+      "PIP": {
+        "pin": "index_pins_6",
+        "center_mm": [
+          -29.27,
+          3.65,
+          133.2
+        ],
+        "magnitude_N": 28.2079159897856,
+        "force_N": [
+          -0.219207617109368,
+          -0.567337670552829,
+          28.2013581317457
+        ]
+      },
+      "DIP": {
+        "pin": "index_pins_8",
+        "center_mm": [
+          -30.03,
+          7.93,
+          159.17
+        ],
+        "magnitude_N": 55.530522420063,
+        "force_N": [
+          2.2077315476618,
+          -18.0793112660631,
+          52.4585869596521
+        ]
+      },
+      "Actuator_Anchor": {
+        "pin": "index_pins_3",
+        "center_mm": [
+          -29.3,
+          11.67,
+          99.04
+        ],
+        "magnitude_N": 50.055000631382,
+        "force_N": [
+          1.3569375654025,
+          -9.44336590966419,
+          -49.1374058019697
+        ]
+      }
+    },
+    "comparison": {
+      "MCP_pct_diff": 119.8541402739654,
+      "PIP_pct_diff": 234.1241136046727,
+      "DIP_pct_diff": -3.1352431261387808,
+      "Actuator_pct_diff": 26.168311888504608
     }
   },
   "euler_buckling": {
@@ -160,182 +552,181 @@
       "width": 5.5,
       "thickness": 2.2
     },
-    "note": "rectangular 5.5 mm x 2.2 mm link bar, pinned-pinned Euler, I_min = b t^3 / 12",
+    "note": "rectangular 5.5 mm x 2.2 mm Al 7075-T6 link bar, pinned-pinned Euler P_cr = pi^2 E I_min / L^2",
     "E_Pa": 71700000000.0,
     "I_min_m4": 4.8803333333333345e-12,
     "A_m2": 1.21e-05,
-    "candidates": [
-      {
-        "case": "Case_A_40N",
-        "link": "index_link1",
-        "length_mm": 38.23393542806938,
-        "compression_N": 26.719679808118652,
-        "P_cr_N": 2362.4921942515894,
-        "buckling_fos": 88.41768356571986,
-        "Euler_stress_cr_MPa": 195.2472887811231
+    "per_case_governing": {
+      "Case_A_20N": {
+        "case": "Case_A_20N",
+        "link": "index_link2",
+        "length_mm": 24.472088287759092,
+        "signed_compression_N": 25.42214108686154,
+        "compression_N": 25.42214108686154,
+        "P_cr_N": 5766.686278658218,
+        "buckling_fos": 226.83715974019626,
+        "Euler_stress_cr_MPa": 476.58564286431556
       },
-      {
+      "Case_A_40N": {
         "case": "Case_A_40N",
         "link": "index_link2",
-        "length_mm": 24.505109026847567,
-        "compression_N": 50.18149650258256,
-        "P_cr_N": 5751.155480834895,
-        "buckling_fos": 114.60709388248146,
-        "Euler_stress_cr_MPa": 475.3021058541235
+        "length_mm": 24.472088287759092,
+        "signed_compression_N": 50.84428217372303,
+        "compression_N": 50.84428217372303,
+        "P_cr_N": 5766.686278658218,
+        "buckling_fos": 113.41857987009824,
+        "Euler_stress_cr_MPa": 476.58564286431556
       },
-      {
-        "case": "Case_A_40N",
-        "link": "middle_link1",
-        "length_mm": 41.01011703595318,
-        "compression_N": 2.6108632698991476,
-        "P_cr_N": 2053.4605771921374,
-        "buckling_fos": 786.5063639550372,
-        "Euler_stress_cr_MPa": 169.7074857183585
-      },
-      {
-        "case": "Case_A_40N",
-        "link": "middle_link2",
-        "length_mm": 26.085553026555303,
-        "compression_N": 0.6431630609783734,
-        "P_cr_N": 5075.376799941676,
-        "buckling_fos": 7891.275335715117,
-        "Euler_stress_cr_MPa": 419.4526280943534
-      },
-      {
-        "case": "Case_A_40N",
-        "link": "pinky_link1",
-        "length_mm": 30.941116622559342,
-        "compression_N": 0.050049841095944105,
-        "P_cr_N": 3607.4176140326817,
-        "buckling_fos": 72076.50484079192,
-        "Euler_stress_cr_MPa": 298.133687110139
-      },
-      {
-        "case": "Case_A_40N",
-        "link": "pinky_link2",
-        "length_mm": 20.31625253557037,
-        "compression_N": 0.001701034488401922,
-        "P_cr_N": 8367.219879730486,
-        "buckling_fos": 4918900.784657973,
-        "Euler_stress_cr_MPa": 691.5057751843377
-      },
-      {
-        "case": "Case_A_40N",
-        "link": "ring_link1",
-        "length_mm": 38.71506207078268,
-        "compression_N": 0.8996624252075255,
-        "P_cr_N": 2304.1378980418385,
-        "buckling_fos": 2561.113850576056,
-        "Euler_stress_cr_MPa": 190.42461967287923
-      },
-      {
-        "case": "Case_A_40N",
-        "link": "ring_link2",
-        "length_mm": 24.71871578107685,
-        "compression_N": 2.746054436933725e-11,
-        "P_cr_N": 5652.187744204273,
-        "buckling_fos": Infinity,
-        "Euler_stress_cr_MPa": 467.1229540664689
-      },
-      {
-        "case": "Case_A_40N",
-        "link": "thumb_link1",
-        "length_mm": 39.102652746636444,
-        "compression_N": 18.767787034540405,
-        "P_cr_N": 2258.686440072235,
-        "buckling_fos": 120.34910860376496,
-        "Euler_stress_cr_MPa": 186.66830083241615
-      },
-      {
+      "Case_B_grasp": {
         "case": "Case_B_grasp",
+        "link": "middle_link2",
+        "length_mm": 26.107916746674057,
+        "signed_compression_N": 18.901402935918938,
+        "compression_N": 18.901402935918938,
+        "P_cr_N": 5066.685513374756,
+        "buckling_fos": 268.0587007510629,
+        "Euler_stress_cr_MPa": 418.7343399483269
+      },
+      "Case_C_30N": {
+        "case": "Case_C_30N",
         "link": "index_link1",
-        "length_mm": 38.23467656959171,
-        "compression_N": 9.949962395807361,
-        "P_cr_N": 2362.400605973706,
-        "buckling_fos": 237.42809389602883,
-        "Euler_stress_cr_MPa": 195.2397195019592
+        "length_mm": 38.2909962099903,
+        "signed_compression_N": 63.07678399040613,
+        "compression_N": 63.07678399040613,
+        "P_cr_N": 2355.4563256485926,
+        "buckling_fos": 37.34268262641376,
+        "Euler_stress_cr_MPa": 194.66581203707378
       },
-      {
-        "case": "Case_B_grasp",
+      "Case_C_50N": {
+        "case": "Case_C_50N",
+        "link": "index_link1",
+        "length_mm": 38.2909962099903,
+        "signed_compression_N": 105.12797331730499,
+        "compression_N": 105.12797331730499,
+        "P_cr_N": 2355.4563256485926,
+        "buckling_fos": 22.405609575856474,
+        "Euler_stress_cr_MPa": 194.66581203707378
+      },
+      "Case_E1_tray50": {
+        "case": "Case_E1_tray50",
         "link": "index_link2",
-        "length_mm": 24.515525488221076,
-        "compression_N": 12.013329537903324,
-        "P_cr_N": 5746.269274173861,
-        "buckling_fos": 478.3244525211578,
-        "Euler_stress_cr_MPa": 474.89828712180673
+        "length_mm": 24.551605956711853,
+        "signed_compression_N": 9.969878904061584,
+        "compression_N": 9.969878904061584,
+        "P_cr_N": 5729.3925170618,
+        "buckling_fos": 574.6702213933339,
+        "Euler_stress_cr_MPa": 473.5035138067604
       },
-      {
-        "case": "Case_B_grasp",
+      "Case_E1_tray50_palm20": {
+        "case": "Case_E1_tray50_palm20",
+        "link": "index_link2",
+        "length_mm": 24.551605956711853,
+        "signed_compression_N": 5.985068084043466,
+        "compression_N": 5.985068084043466,
+        "P_cr_N": 5729.3925170618,
+        "buckling_fos": 957.2810929814966,
+        "Euler_stress_cr_MPa": 473.5035138067604
+      },
+      "Case_E2_snag25": {
+        "case": "Case_E2_snag25",
+        "link": "index_link2",
+        "length_mm": 24.551605956711853,
+        "signed_compression_N": 32.79095796971043,
+        "compression_N": 32.79095796971043,
+        "P_cr_N": 5729.3925170618,
+        "buckling_fos": 174.72476779587038,
+        "Euler_stress_cr_MPa": 473.5035138067604
+      },
+      "Case_E2_snag40": {
+        "case": "Case_E2_snag40",
+        "link": "index_link2",
+        "length_mm": 24.551605956711853,
+        "signed_compression_N": 52.46553275145135,
+        "compression_N": 52.46553275145135,
+        "P_cr_N": 5729.3925170618,
+        "buckling_fos": 109.20297987259661,
+        "Euler_stress_cr_MPa": 473.5035138067604
+      },
+      "Case_F_bag100": {
+        "case": "Case_F_bag100",
         "link": "middle_link1",
-        "length_mm": 40.991574431420155,
-        "compression_N": 14.906229662047636,
-        "P_cr_N": 2055.3187697558506,
-        "buckling_fos": 137.88320831986402,
-        "Euler_stress_cr_MPa": 169.8610553517232
+        "length_mm": 40.984016077019135,
+        "signed_compression_N": 7.67096398199225,
+        "compression_N": 7.67096398199225,
+        "P_cr_N": 2056.0769316754495,
+        "buckling_fos": 268.0337095184039,
+        "Euler_stress_cr_MPa": 169.9237133616074
       },
-      {
-        "case": "Case_B_grasp",
-        "link": "middle_link2",
-        "length_mm": 26.068268433769557,
-        "compression_N": 3.184976646616742e-11,
-        "P_cr_N": 5082.109499107572,
-        "buckling_fos": Infinity,
-        "Euler_stress_cr_MPa": 420.00904951302255
+      "Case_F_bag150": {
+        "case": "Case_F_bag150",
+        "link": "middle_link1",
+        "length_mm": 40.984016077019135,
+        "signed_compression_N": 11.506445972826725,
+        "compression_N": 11.506445972826725,
+        "P_cr_N": 2056.0769316754495,
+        "buckling_fos": 178.68913968144625,
+        "Euler_stress_cr_MPa": 169.9237133616074
       },
-      {
-        "case": "Case_B_grasp",
-        "link": "pinky_link1",
-        "length_mm": 30.9233652929838,
-        "compression_N": 7.161652730823404,
-        "P_cr_N": 3611.560425670723,
-        "buckling_fos": 504.2914759224143,
-        "Euler_stress_cr_MPa": 298.4760682372499
+      "Case_F_bag150_weighted": {
+        "case": "Case_F_bag150_weighted",
+        "link": "middle_link1",
+        "length_mm": 40.984016077019135,
+        "signed_compression_N": 15.417022014746987,
+        "compression_N": 15.417022014746987,
+        "P_cr_N": 2056.0769316754495,
+        "buckling_fos": 133.3640783355392,
+        "Euler_stress_cr_MPa": 169.9237133616074
       },
-      {
-        "case": "Case_B_grasp",
-        "link": "pinky_link2",
-        "length_mm": 20.394014938678957,
-        "compression_N": 4.953175516414335,
-        "P_cr_N": 8303.533091939356,
-        "buckling_fos": 1676.4059873150602,
-        "Euler_stress_cr_MPa": 686.2424042925088
-      },
-      {
-        "case": "Case_B_grasp",
-        "link": "ring_link1",
-        "length_mm": 38.69184604316839,
-        "compression_N": 9.465281354966583,
-        "P_cr_N": 2306.9038026473236,
-        "buckling_fos": 243.72268674685031,
-        "Euler_stress_cr_MPa": 190.65320683035733
-      },
-      {
-        "case": "Case_B_grasp",
-        "link": "ring_link2",
-        "length_mm": 24.811629408868825,
-        "compression_N": 8.34547438617026,
-        "P_cr_N": 5609.934819144803,
-        "buckling_fos": 672.2128137426594,
-        "Euler_stress_cr_MPa": 463.6309767888268
-      },
-      {
-        "case": "Case_B_grasp",
+      "Case_G_twist20": {
+        "case": "Case_G_twist20",
         "link": "thumb_link1",
         "length_mm": 38.958920221073235,
-        "compression_N": 15.103661574674966,
+        "signed_compression_N": 24.489496722828143,
+        "compression_N": 24.489496722828143,
         "P_cr_N": 2275.3832874151913,
-        "buckling_fos": 150.6511037846899,
+        "buckling_fos": 92.91261936363799,
         "Euler_stress_cr_MPa": 188.04820557150342
+      },
+      "Case_G_twist35": {
+        "case": "Case_G_twist35",
+        "link": "thumb_link1",
+        "length_mm": 38.958920221073235,
+        "signed_compression_N": 42.85661926485919,
+        "compression_N": 42.85661926485919,
+        "P_cr_N": 2275.3832874151913,
+        "buckling_fos": 53.09292535076185,
+        "Euler_stress_cr_MPa": 188.04820557150342
+      },
+      "Case_H1_poke40": {
+        "case": "Case_H1_poke40",
+        "link": "index_link1",
+        "length_mm": 38.2909962099903,
+        "signed_compression_N": 3.9996160573938377,
+        "compression_N": 3.9996160573938377,
+        "P_cr_N": 2355.4563256485926,
+        "buckling_fos": 588.9206093405413,
+        "Euler_stress_cr_MPa": 194.66581203707378
+      },
+      "Case_H2_key30": {
+        "case": "Case_H2_key30",
+        "link": "index_link1",
+        "length_mm": 38.234616272497966,
+        "signed_compression_N": 30.46155146855628,
+        "compression_N": 30.46155146855628,
+        "P_cr_N": 2362.408057127504,
+        "buckling_fos": 77.55376673988792,
+        "Euler_stress_cr_MPa": 195.2403352997937
       }
-    ],
+    },
     "governing": {
-      "case": "Case_A_40N",
-      "link": "index_link2",
-      "length_mm": 24.505109026847567,
-      "compression_N": 50.18149650258256,
-      "P_cr_N": 5751.155480834895,
-      "buckling_fos": 114.60709388248146,
-      "Euler_stress_cr_MPa": 475.3021058541235
+      "case": "Case_C_50N",
+      "link": "index_link1",
+      "length_mm": 38.2909962099903,
+      "signed_compression_N": 105.12797331730499,
+      "compression_N": 105.12797331730499,
+      "P_cr_N": 2355.4563256485926,
+      "buckling_fos": 22.405609575856474,
+      "Euler_stress_cr_MPa": 194.66581203707378
     }
   },
   "lateral_cantilever_50N": {
@@ -350,86 +741,145 @@
     "M_root_Nm": 4.505,
     "sigma_nom_MPa": 23.038568080119326,
     "delta_nom_mm": 0.18305055280049864,
-    "fea_tip_deflection_mm": 0.774612656858425,
-    "fea_index_proximal_peak_vm_MPa": 121.542742116827,
-    "deflection_ratio_fea_over_beam": 4.231687066810731,
-    "stress_ratio_fea_peak_over_nominal": 5.27562050272169
+    "fea_tip_deflection_mm": 0.912032765533583,
+    "fea_index_proximal_peak_vm_MPa": 156.81333467934,
+    "deflection_ratio_fea_over_beam": 4.982409239307682,
+    "stress_ratio_fea_peak_over_nominal": 6.806557340456369
   },
   "pin_and_bearing_checks": {
     "pin_d_mm": 3.0,
     "pin_area_mm2": 7.0685834705770345,
-    "assumption": "nominal double shear F/(2A); bore bearing F/(d*t) with CAD mesh contact axial span t",
-    "chain_checks": {
+    "caseA_40N": {
       "DIP": {
         "pin": "index_pins_2",
-        "reaction_N": 88.0960188918295,
-        "double_shear_tau_MPa": 6.231518610378516,
-        "single_shear_tau_MPa": 12.463037220757032,
+        "reaction_N": 87.080579586567,
+        "double_shear_tau_MPa": 6.159690972670815,
+        "single_shear_tau_MPa": 12.31938194534163,
         "aluminum_contact_span_mm": 10.6143430798316,
-        "bore_bearing_MPa": 2.7665715541461204,
-        "fea_pin_peak_vm_MPa": 38.8546735004932
+        "bore_bearing_MPa": 2.7346826500589723,
+        "fea_pin_peak_vm_MPa": 38.4999655516689
       },
       "PIP": {
         "pin": "index_pins_7",
-        "reaction_N": 42.9062160889926,
-        "double_shear_tau_MPa": 3.034993946636525,
-        "single_shear_tau_MPa": 6.06998789327305,
-        "aluminum_contact_span_mm": 5.73881887551893,
-        "bore_bearing_MPa": 2.4921629937956427,
-        "fea_pin_peak_vm_MPa": 113.443511612889
+        "reaction_N": 41.9945949426979,
+        "double_shear_tau_MPa": 2.9705099414543468,
+        "single_shear_tau_MPa": 5.9410198829086935,
+        "aluminum_contact_span_mm": 5.85264222531357,
+        "bore_bearing_MPa": 2.391774138130004,
+        "fea_pin_peak_vm_MPa": 123.672379250168
       },
       "MCP": {
         "pin": "index_pins_5",
-        "reaction_N": 80.8095043039285,
-        "double_shear_tau_MPa": 5.716103137233784,
-        "single_shear_tau_MPa": 11.432206274467568,
-        "aluminum_contact_span_mm": 5.71676429091994,
-        "bore_bearing_MPa": 4.711843984441804,
-        "fea_pin_peak_vm_MPa": 54.2139282926244
+        "reaction_N": 70.6580627189123,
+        "double_shear_tau_MPa": 4.9980355337831375,
+        "single_shear_tau_MPa": 9.996071067566275,
+        "aluminum_contact_span_mm": 5.95994613490669,
+        "bore_bearing_MPa": 3.951828932651841,
+        "fea_pin_peak_vm_MPa": 58.8437410106061
       },
       "Actuator_Anchor": {
         "pin": "index_pins_1",
-        "reaction_N": 109.406929962797,
-        "double_shear_tau_MPa": 7.738957205372415,
-        "single_shear_tau_MPa": 15.47791441074483,
+        "reaction_N": 94.919592924137,
+        "double_shear_tau_MPa": 6.714187737843066,
+        "single_shear_tau_MPa": 13.428375475686131,
         "aluminum_contact_span_mm": 3.79949172072653,
-        "bore_bearing_MPa": 9.59838297720837,
-        "fea_pin_peak_vm_MPa": 44.9931841930807
+        "bore_bearing_MPa": 8.327393934153795,
+        "fea_pin_peak_vm_MPa": 34.1282759687871
       },
       "Thumb_IP": {
         "pin": "thumb_pins_3",
-        "reaction_N": 37.4503866882504,
-        "double_shear_tau_MPa": 2.6490729609502073,
-        "single_shear_tau_MPa": 5.298145921900415,
-        "aluminum_contact_span_mm": 6.9229864614169,
-        "bore_bearing_MPa": 1.8031903281899324,
-        "fea_pin_peak_vm_MPa": 88.655967304851
+        "reaction_N": 37.455821487988,
+        "double_shear_tau_MPa": 2.6494573943915203,
+        "single_shear_tau_MPa": 5.298914788783041,
+        "aluminum_contact_span_mm": 6.92298383145289,
+        "bore_bearing_MPa": 1.8034526922633465,
+        "fea_pin_peak_vm_MPa": 88.674566560451
       },
       "Thumb_CMC_Flexion": {
         "pin": "thumb_pins_1",
-        "reaction_N": 37.4503866884849,
-        "double_shear_tau_MPa": 2.649072960966795,
-        "single_shear_tau_MPa": 5.29814592193359,
-        "aluminum_contact_span_mm": 7.82002999400988,
-        "bore_bearing_MPa": 1.596344545872236,
-        "fea_pin_peak_vm_MPa": 207.795164086345
+        "reaction_N": 37.4558214890976,
+        "double_shear_tau_MPa": 2.6494573944700086,
+        "single_shear_tau_MPa": 5.298914788940017,
+        "aluminum_contact_span_mm": 7.81942124647324,
+        "bore_bearing_MPa": 1.5967005020135447,
+        "fea_pin_peak_vm_MPa": 208.079197526926
       }
     },
-    "cmc_mount_locked_coupling": {
-      "slave_component": "thumb_cmc_housing",
-      "master_component": "palm_frame",
-      "force_N": [
-        -0.0814473214268337,
-        39.8577936116632,
-        -12.2010605404668
-      ],
-      "magnitude_N": 41.6835246058709,
-      "constraint_count": 216
+    "caseE2_40N": {
+      "DIP": {
+        "pin": "index_pins_8",
+        "reaction_N": 87.8677361860856,
+        "double_shear_tau_MPa": 6.215370912137834,
+        "single_shear_tau_MPa": 12.430741824275668,
+        "aluminum_contact_span_mm": 10.9915216436862,
+        "bore_bearing_MPa": 2.6647125252386075,
+        "fea_pin_peak_vm_MPa": 43.1318766047282
+      },
+      "PIP": {
+        "pin": "index_pins_6",
+        "reaction_N": 53.279843327411,
+        "double_shear_tau_MPa": 3.768777970097421,
+        "single_shear_tau_MPa": 7.537555940194842,
+        "aluminum_contact_span_mm": 5.86817713546221,
+        "bore_bearing_MPa": 3.026484607711965,
+        "fea_pin_peak_vm_MPa": 173.253968156267
+      },
+      "MCP": {
+        "pin": "index_pins_2",
+        "reaction_N": 257.221212490226,
+        "double_shear_tau_MPa": 18.194678860404547,
+        "single_shear_tau_MPa": 36.389357720809095,
+        "aluminum_contact_span_mm": 5.95894797317052,
+        "bore_bearing_MPa": 14.388513635199534,
+        "fea_pin_peak_vm_MPa": 173.580953940796
+      },
+      "Actuator_Anchor": {
+        "pin": "index_pins_3",
+        "reaction_N": 259.636182289592,
+        "double_shear_tau_MPa": 18.36550302973199,
+        "single_shear_tau_MPa": 36.73100605946398,
+        "aluminum_contact_span_mm": 3.74369902020109,
+        "bore_bearing_MPa": 23.117615393099083,
+        "fea_pin_peak_vm_MPa": 111.510249023854
+      }
+    },
+    "caseF_150N": {
+      "DIP": {
+        "pin": "index_pins_4",
+        "reaction_N": 3.45248956719001,
+        "double_shear_tau_MPa": 0.24421368026288373,
+        "single_shear_tau_MPa": 0.48842736052576746,
+        "aluminum_contact_span_mm": 11.0390789691752,
+        "bore_bearing_MPa": 0.10425053203654988,
+        "fea_pin_peak_vm_MPa": 2.13229537922561
+      },
+      "PIP": {
+        "pin": "index_pins_7",
+        "reaction_N": 34.155644195163,
+        "double_shear_tau_MPa": 2.416017603621419,
+        "single_shear_tau_MPa": 4.832035207242838,
+        "aluminum_contact_span_mm": 5.76968636410018,
+        "bore_bearing_MPa": 1.973281390572882,
+        "fea_pin_peak_vm_MPa": 31.0289999536592
+      },
+      "MCP": {
+        "pin": "index_pins_3",
+        "reaction_N": 80.9334110507255,
+        "double_shear_tau_MPa": 5.72486774667164,
+        "single_shear_tau_MPa": 11.44973549334328,
+        "aluminum_contact_span_mm": 5.90172050363354,
+        "bore_bearing_MPa": 4.571176094660127,
+        "fea_pin_peak_vm_MPa": 49.9879579142512
+      },
+      "Actuator_Anchor": {
+        "pin": "index_pins_1",
+        "reaction_N": 108.323148986247,
+        "double_shear_tau_MPa": 7.66229538330713,
+        "single_shear_tau_MPa": 15.32459076661426,
+        "aluminum_contact_span_mm": 3.80024882425102,
+        "bore_bearing_MPa": 9.501408459975083,
+        "fea_pin_peak_vm_MPa": 53.4495063445315
+      }
     }
-  },
-  "case_summaries_used": {
-    "caseA40": "caseA_pinch40_medium.json",
-    "caseB": "caseB_grasp_medium.json",
-    "caseC50": "caseC_lateral50_medium.json"
   }
 }

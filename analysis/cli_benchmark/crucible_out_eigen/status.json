@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "sequence": 4,
+  "name": "palm_frame_revC_cli_benchmark",
+  "analysis": "static",
+  "output_dir": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/crucible_out_eigen",
+  "status": "error",
+  "phase": "done",
+  "verdict": "failed",
+  "exit_code": 8,
+  "error_code": "verification_failed"
+}

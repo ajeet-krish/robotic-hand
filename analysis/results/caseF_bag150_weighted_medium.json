@@ -1,0 +1,2790 @@
+{
+  "case": "bag_hook",
+  "pose": "pose3_grasp",
+  "mesh": "analysis/meshes/hand_pose3_grasp_medium.msh",
+  "load_nominal_N": 150,
+  "nodes": 134132,
+  "tet10s": 65189,
+  "dofs": 402396,
+  "structural_components": 74,
+  "wrist_fixed_nodes": 1258,
+  "wrist_fixed_dofs": 3774,
+  "tie_constraints_pin_bore": 4778,
+  "tie_constraints_total": 5569,
+  "linear_solver": "CrucibleFEA Eigen SimplicialLDLT sparse direct",
+  "solve_time_s": 8.5480665,
+  "load_info": {
+    "total_load_N": 150,
+    "weighted": true,
+    "fingers": {
+      "index": {
+        "area_mm2": 606.374287299204,
+        "faces": 277,
+        "weight": 0.3,
+        "applied_force_N": 45
+      },
+      "middle": {
+        "area_mm2": 649.107374405058,
+        "faces": 291,
+        "weight": 0.35,
+        "applied_force_N": 52.5
+      },
+      "ring": {
+        "area_mm2": 612.886818735749,
+        "faces": 277,
+        "weight": 0.25,
+        "applied_force_N": 37.5
+      },
+      "pinky": {
+        "area_mm2": 499.589210269251,
+        "faces": 245,
+        "weight": 0.1,
+        "applied_force_N": 15
+      }
+    },
+    "nodal_applied_force_N": [
+      0,
+      0,
+      150.000000000001
+    ]
+  },
+  "equilibrium": {
+    "applied_force_N": [
+      0,
+      0,
+      150
+    ],
+    "applied_moment_Nm": [
+      6.5790435204367,
+      1.05933753084154,
+      0
+    ],
+    "reaction_force_N": [
+      -4.25436075257579e-10,
+      -1.179468983592e-08,
+      -149.999999957034
+    ],
+    "reaction_moment_Nm": [
+      -6.57904351658125,
+      -1.05933753053717,
+      2.33292172038824e-10
+    ],
+    "force_residual": 2.9705385697801e-10,
+    "moment_residual": 5.81422362187272e-10,
+    "free_dof_force_residual": 1.41254069273755e-10,
+    "constrained_nodes": 1258
+  },
+  "max_displacement_mm": 0.285796394943501,
+  "max_displacement_node_mm": [
+    -15.2036302851,
+    79.3137217722,
+    91.1760235694
+  ],
+  "component_stress": {
+    "palm_frame": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 29.0119770632887,
+      "peak_nodal_vm_MPa": 27.221106742836,
+      "peak_elem_vm_Pa": 29011977.0632887,
+      "peak_nodal_vm_Pa": 27221106.742836,
+      "min_yield_fos": 17.3376670918608,
+      "peak_elem_center_mm": [
+        -3.543279345745,
+        -1.6444451958175,
+        95.878450934375
+      ],
+      "mesh_volume_mm3": 95817.9714685423,
+      "cad_volume_mm3": 95704.6345926626
+    },
+    "middle_pins_2": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 67.6363666398518,
+      "peak_nodal_vm_MPa": 51.0444756798454,
+      "peak_elem_vm_Pa": 67636366.6398518,
+      "peak_nodal_vm_Pa": 51044475.6798454,
+      "min_yield_fos": 17.2983863286149,
+      "peak_elem_center_mm": [
+        -17.0048023764,
+        6.2286184501325,
+        92.966548764575
+      ],
+      "mesh_volume_mm3": 26.3860659837032,
+      "cad_volume_mm3": 28.2743338823081
+    },
+    "thumb_pins_4": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 0.00231079660586581,
+      "peak_nodal_vm_MPa": 0.00187814057562723,
+      "peak_elem_vm_Pa": 2310.79660586581,
+      "peak_nodal_vm_Pa": 1878.14057562723,
+      "min_yield_fos": 506318.901901633,
+      "peak_elem_center_mm": [
+        -25.76295464075,
+        36.14465984565,
+        66.479683683425
+      ],
+      "mesh_volume_mm3": 30.6097799668138,
+      "cad_volume_mm3": 32.8689131381832
+    },
+    "thumb_pins_3": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 0.00460151015217102,
+      "peak_nodal_vm_MPa": 0.00436927419485273,
+      "peak_elem_vm_Pa": 4601.51015217102,
+      "peak_nodal_vm_Pa": 4369.27419485273,
+      "min_yield_fos": 254264.352638228,
+      "peak_elem_center_mm": [
+        -25.81143734845,
+        34.158489726525,
+        56.3622240515
+      ],
+      "mesh_volume_mm3": 98.5932156529733,
+      "cad_volume_mm3": 106.028752058655
+    },
+    "thumb_pins_2": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 0.0115369936133063,
+      "peak_nodal_vm_MPa": 0.0115369936133063,
+      "peak_elem_vm_Pa": 11536.9936133063,
+      "peak_nodal_vm_Pa": 11536.9936133063,
+      "min_yield_fos": 101412.901767629,
+      "peak_elem_center_mm": [
+        -47.7731893398,
+        36.0989119859,
+        33.7231698029
+      ],
+      "mesh_volume_mm3": 30.5240956131656,
+      "cad_volume_mm3": 32.8689131381832
+    },
+    "thumb_pins_1": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 0.0318793467160808,
+      "peak_nodal_vm_MPa": 0.0292210603886661,
+      "peak_elem_vm_Pa": 31879.3467160808,
+      "peak_nodal_vm_Pa": 29221.0603886661,
+      "min_yield_fos": 36700.8775436989,
+      "peak_elem_center_mm": [
+        -41.3886717759,
+        38.8212877269,
+        24.11499453555
+      ],
+      "mesh_volume_mm3": 95.5373517560894,
+      "cad_volume_mm3": 102.494460323367
+    },
+    "thumb_cmc_housing": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 2.57511610149591,
+      "peak_nodal_vm_MPa": 2.57511610149591,
+      "peak_elem_vm_Pa": 2575116.10149591,
+      "peak_nodal_vm_Pa": 2575116.10149591,
+      "min_yield_fos": 195.330998749067,
+      "peak_elem_center_mm": [
+        -36.40297280965,
+        14.64476759805,
+        21.587598364
+      ],
+      "mesh_volume_mm3": 4317.84721222256,
+      "cad_volume_mm3": 4367.86098604101
+    },
+    "ring_link2": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 21.0666239371056,
+      "peak_nodal_vm_MPa": 21.0666239371056,
+      "peak_elem_vm_Pa": 21066623.9371056,
+      "peak_nodal_vm_Pa": 21066623.9371056,
+      "min_yield_fos": 23.8766307074976,
+      "peak_elem_center_mm": [
+        2.622309369765,
+        36.93385293995,
+        111.318502958
+      ],
+      "mesh_volume_mm3": 319.733489642272,
+      "cad_volume_mm3": 318.357094634203
+    },
+    "ring_link1": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 14.0785325099614,
+      "peak_nodal_vm_MPa": 13.7755432301156,
+      "peak_elem_vm_Pa": 14078532.5099614,
+      "peak_nodal_vm_Pa": 13775543.2301156,
+      "min_yield_fos": 35.7281555903713,
+      "peak_elem_center_mm": [
+        15.120794661675,
+        8.4895265999,
+        88.0513247102
+      ],
+      "mesh_volume_mm3": 488.882079572977,
+      "cad_volume_mm3": 487.505688433003
+    },
+    "thumb_distal": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 0.00233080054603614,
+      "peak_nodal_vm_MPa": 0.00223347173403042,
+      "peak_elem_vm_Pa": 2330.80054603614,
+      "peak_nodal_vm_Pa": 2233.47173403042,
+      "min_yield_fos": 215805.68138077,
+      "peak_elem_center_mm": [
+        -21.827486933675,
+        36.33816894235,
+        66.0559649791
+      ],
+      "mesh_volume_mm3": 3820.28924601378,
+      "cad_volume_mm3": 3848.70626148119
+    },
+    "pinky_proximal": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 8.52740089353508,
+      "peak_nodal_vm_MPa": 8.52740089353508,
+      "peak_elem_vm_Pa": 8527400.89353508,
+      "peak_nodal_vm_Pa": 8527400.89353508,
+      "min_yield_fos": 58.9863202492734,
+      "peak_elem_center_mm": [
+        30.978315971125,
+        11.564874184575,
+        81.96901483335
+      ],
+      "mesh_volume_mm3": 3016.53162924719,
+      "cad_volume_mm3": 3005.53811704706
+    },
+    "pinky_pins_8": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 8.64099881168618,
+      "peak_nodal_vm_MPa": 8.33310372227568,
+      "peak_elem_vm_Pa": 8640998.81168618,
+      "peak_nodal_vm_Pa": 8333103.72227568,
+      "min_yield_fos": 135.401013875581,
+      "peak_elem_center_mm": [
+        32.28930924335,
+        23.197945762375,
+        108.18559865875
+      ],
+      "mesh_volume_mm3": 38.9328559810549,
+      "cad_volume_mm3": 42.0580716499333
+    },
+    "pinky_pins_6": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 0.000675307763371327,
+      "peak_nodal_vm_MPa": 0.000675307763371327,
+      "peak_elem_vm_Pa": 675.307763371327,
+      "peak_nodal_vm_Pa": 675.307763371327,
+      "min_yield_fos": 1732543.38756455,
+      "peak_elem_center_mm": [
+        28.4963228865,
+        49.6110049439,
+        98.73019015615
+      ],
+      "mesh_volume_mm3": 45.3289958190516,
+      "cad_volume_mm3": 48.7732259469813
+    },
+    "index_pins_5": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 12.4775522989658,
+      "peak_nodal_vm_MPa": 12.3195767082263,
+      "peak_elem_vm_Pa": 12477552.2989658,
+      "peak_nodal_vm_Pa": 12319576.7082263,
+      "min_yield_fos": 93.7683907842229,
+      "peak_elem_center_mm": [
+        -24.072603742325,
+        59.529825763375,
+        108.82178804875
+      ],
+      "mesh_volume_mm3": 45.3289958195421,
+      "cad_volume_mm3": 48.7732259469815
+    },
+    "pinky_pins_5": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 1.08915179532293e-08,
+      "peak_nodal_vm_MPa": 1.08915179532293e-08,
+      "peak_elem_vm_Pa": 0.0108915179532293,
+      "peak_nodal_vm_Pa": 0.0108915179532293,
+      "min_yield_fos": 107423042869.162,
+      "peak_elem_center_mm": [
+        22.052030788725,
+        29.0166753806,
+        100.5125335675
+      ],
+      "mesh_volume_mm3": 20.2587898550203,
+      "cad_volume_mm3": 21.9126087587888
+    },
+    "thumb_cmc_yoke": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 0.0424832208060774,
+      "peak_nodal_vm_MPa": 0.0412085095581214,
+      "peak_elem_vm_Pa": 42483.2208060774,
+      "peak_nodal_vm_Pa": 41208.5095581214,
+      "min_yield_fos": 11839.9685912713,
+      "peak_elem_center_mm": [
+        -49.497986342225,
+        28.624974868425,
+        33.2027982516
+      ],
+      "mesh_volume_mm3": 1238.06600090802,
+      "cad_volume_mm3": 1241.37096266408
+    },
+    "ring_pins_5": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 18.6857632840108,
+      "peak_nodal_vm_MPa": 18.4081358424528,
+      "peak_elem_vm_Pa": 18685763.2840108,
+      "peak_nodal_vm_Pa": 18408135.8424528,
+      "min_yield_fos": 62.6145147092363,
+      "peak_elem_center_mm": [
+        4.4259665095975,
+        60.437590908275,
+        110.4638223595
+      ],
+      "mesh_volume_mm3": 45.3289958159817,
+      "cad_volume_mm3": 48.7732259469813
+    },
+    "ring_pins_1": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 35.6000386738125,
+      "peak_nodal_vm_MPa": 34.8632899917848,
+      "peak_elem_vm_Pa": 35600038.6738125,
+      "peak_nodal_vm_Pa": 34863289.9917848,
+      "min_yield_fos": 32.8651328365173,
+      "peak_elem_center_mm": [
+        7.4926113120975,
+        11.430844227575,
+        87.762815318575
+      ],
+      "mesh_volume_mm3": 45.8404906671658,
+      "cad_volume_mm3": 49.480084294039
+    },
+    "pinky_pins_2": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 15.4393183242209,
+      "peak_nodal_vm_MPa": 12.5157291097894,
+      "peak_elem_vm_Pa": 15439318.3242209,
+      "peak_nodal_vm_Pa": 12515729.1097894,
+      "min_yield_fos": 75.7805477826394,
+      "peak_elem_center_mm": [
+        36.500226031825,
+        6.3561991330525,
+        83.0528385641
+      ],
+      "mesh_volume_mm3": 26.3821198219442,
+      "cad_volume_mm3": 28.2743338823081
+    },
+    "thumb_link1": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 0.00272547814599119,
+      "peak_nodal_vm_MPa": 0.00272547814599119,
+      "peak_elem_vm_Pa": 2725.47814599119,
+      "peak_nodal_vm_Pa": 2725.47814599119,
+      "min_yield_fos": 184554.77279825,
+      "peak_elem_center_mm": [
+        -48.179371055425,
+        34.3882237318,
+        39.95554418715
+      ],
+      "mesh_volume_mm3": 492.190806695706,
+      "cad_volume_mm3": 490.660411478504
+    },
+    "pinky_pins_1": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 13.1416713040301,
+      "peak_nodal_vm_MPa": 12.5749328203917,
+      "peak_elem_vm_Pa": 13141671.3040301,
+      "peak_nodal_vm_Pa": 12574932.8203917,
+      "min_yield_fos": 89.0297720078572,
+      "peak_elem_center_mm": [
+        31.220075071625,
+        11.572208703825,
+        81.1562335795
+      ],
+      "mesh_volume_mm3": 45.8404906671992,
+      "cad_volume_mm3": 49.4800842940392
+    },
+    "pinky_distal": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 0.00353259147185933,
+      "peak_nodal_vm_MPa": 0.00353259147185933,
+      "peak_elem_vm_Pa": 3532.59147185933,
+      "peak_nodal_vm_Pa": 3532.59147185933,
+      "min_yield_fos": 142388.386544809,
+      "peak_elem_center_mm": [
+        25.177430929125,
+        50.9403172672,
+        96.934335720975
+      ],
+      "mesh_volume_mm3": 1980.82886348715,
+      "cad_volume_mm3": 1989.8075615564
+    },
+    "ring_proximal": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 55.4561503107983,
+      "peak_nodal_vm_MPa": 45.5606951024903,
+      "peak_elem_vm_Pa": 55456150.3107983,
+      "peak_nodal_vm_Pa": 45560695.1024903,
+      "min_yield_fos": 9.07022931056318,
+      "peak_elem_center_mm": [
+        5.045138136005,
+        36.7190065708,
+        108.18448840525
+      ],
+      "mesh_volume_mm3": 3552.76703028532,
+      "cad_volume_mm3": 3541.46372629738
+    },
+    "middle_proximal": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 59.8130681715527,
+      "peak_nodal_vm_MPa": 46.683211930126,
+      "peak_elem_vm_Pa": 59813068.1715527,
+      "peak_nodal_vm_Pa": 46683211.930126,
+      "min_yield_fos": 8.4095334911983,
+      "peak_elem_center_mm": [
+        -5.045138136005,
+        39.3265997419,
+        112.382762889
+      ],
+      "mesh_volume_mm3": 3711.63476284619,
+      "cad_volume_mm3": 3698.82591642928
+    },
+    "middle_pins_7": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 53.5940628371316,
+      "peak_nodal_vm_MPa": 52.160934692711,
+      "peak_elem_vm_Pa": 53594062.8371316,
+      "peak_nodal_vm_Pa": 52160934.692711,
+      "min_yield_fos": 21.8307763596043,
+      "peak_elem_center_mm": [
+        -6.1738800999575,
+        37.574974253075,
+        118.93160102975
+      ],
+      "mesh_volume_mm3": 65.9082205197477,
+      "cad_volume_mm3": 70.6858347057703
+    },
+    "actuator_pins_1": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 24.0215114486864,
+      "peak_nodal_vm_MPa": 23.3533776157354,
+      "peak_elem_vm_Pa": 24021511.4486864,
+      "peak_nodal_vm_Pa": 23353377.6157354,
+      "min_yield_fos": 48.7063439991817,
+      "peak_elem_center_mm": [
+        -29.105877194375,
+        -6.0622855855175,
+        23.953972941575
+      ],
+      "mesh_volume_mm3": 61.9455003153745,
+      "cad_volume_mm3": 67.1515429704818
+    },
+    "middle_pins_6": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 61.402514255155,
+      "peak_nodal_vm_MPa": 45.6507152344682,
+      "peak_elem_vm_Pa": 61402514.255155,
+      "peak_nodal_vm_Pa": 45650715.2344682,
+      "min_yield_fos": 19.0545943304231,
+      "peak_elem_center_mm": [
+        -4.966754092,
+        38.230694058625,
+        112.4429847125
+      ],
+      "mesh_volume_mm3": 20.2386222575682,
+      "cad_volume_mm3": 21.9126087587887
+    },
+    "ring_pins_7": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 47.5729932492748,
+      "peak_nodal_vm_MPa": 41.3789589681996,
+      "peak_elem_vm_Pa": 47572993.2492748,
+      "peak_nodal_vm_Pa": 41378958.9681996,
+      "min_yield_fos": 24.5937856772936,
+      "peak_elem_center_mm": [
+        13.070318449025,
+        35.723479965475,
+        114.8810098505
+      ],
+      "mesh_volume_mm3": 53.5270182713949,
+      "cad_volume_mm3": 57.6089552852026
+    },
+    "middle_pins_5": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 17.4739187709229,
+      "peak_nodal_vm_MPa": 17.4739187709229,
+      "peak_elem_vm_Pa": 17473918.7709229,
+      "peak_nodal_vm_Pa": 17473918.7709229,
+      "min_yield_fos": 66.9569325197342,
+      "peak_elem_center_mm": [
+        -4.66998867694,
+        65.8275484632,
+        113.58476541825
+      ],
+      "mesh_volume_mm3": 45.3289958154916,
+      "cad_volume_mm3": 48.7732259469815
+    },
+    "middle_pins_1": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 62.7756526070199,
+      "peak_nodal_vm_MPa": 53.4201360387165,
+      "peak_elem_vm_Pa": 62775652.6070199,
+      "peak_nodal_vm_Pa": 53420136.0387165,
+      "min_yield_fos": 18.6377990735402,
+      "peak_elem_center_mm": [
+        -12.007388687875,
+        11.430844227575,
+        90.762815318575
+      ],
+      "mesh_volume_mm3": 45.8395564944041,
+      "cad_volume_mm3": 49.4800842940391
+    },
+    "middle_distal": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 14.6128261692053,
+      "peak_nodal_vm_MPa": 11.4128910277668,
+      "peak_elem_vm_Pa": 14612826.1692053,
+      "peak_nodal_vm_Pa": 11412891.0277668,
+      "min_yield_fos": 34.4218150668219,
+      "peak_elem_center_mm": [
+        -4.825,
+        66.103235346625,
+        113.670303552
+      ],
+      "mesh_volume_mm3": 2677.76778594725,
+      "cad_volume_mm3": 2687.02898784482
+    },
+    "pinky_link2": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 3.08934301543998e-06,
+      "peak_nodal_vm_MPa": 3.08934301543998e-06,
+      "peak_elem_vm_Pa": 3.08934301543998,
+      "peak_nodal_vm_Pa": 3.08934301543998,
+      "min_yield_fos": 162817789.24713,
+      "peak_elem_center_mm": [
+        23.745794661675,
+        50.3657026345,
+        98.03070837515
+      ],
+      "mesh_volume_mm3": 266.174786143217,
+      "cad_volume_mm3": 264.798393711883
+    },
+    "middle_middle": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 21.9391355069712,
+      "peak_nodal_vm_MPa": 21.9391355069712,
+      "peak_elem_vm_Pa": 21939135.5069712,
+      "peak_nodal_vm_Pa": 21939135.5069712,
+      "min_yield_fos": 22.927065646692,
+      "peak_elem_center_mm": [
+        -7.0371191194075,
+        39.0961091671,
+        119.47917562975
+      ],
+      "mesh_volume_mm3": 2450.38680997165,
+      "cad_volume_mm3": 2438.2194200634
+    },
+    "index_proximal": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 52.5520017398987,
+      "peak_nodal_vm_MPa": 44.117067119787,
+      "peak_elem_vm_Pa": 52552001.7398987,
+      "peak_nodal_vm_Pa": 44117067.119787,
+      "min_yield_fos": 9.57147174886985,
+      "peak_elem_center_mm": [
+        -24.545138136,
+        35.68527001795,
+        107.047094854
+      ],
+      "mesh_volume_mm3": 3524.01434248291,
+      "cad_volume_mm3": 3509.9980827198
+    },
+    "thumb_proximal": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 0.00994814083733894,
+      "peak_nodal_vm_MPa": 0.00994814083733894,
+      "peak_elem_vm_Pa": 9948.14083733894,
+      "peak_nodal_vm_Pa": 9948.14083733894,
+      "min_yield_fos": 50562.2113945211,
+      "peak_elem_center_mm": [
+        -40.1250739947,
+        38.939007364375,
+        25.946958852125
+      ],
+      "mesh_volume_mm3": 4956.68868359369,
+      "cad_volume_mm3": 4954.48927930195
+    },
+    "index_pins_8": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 20.2800538075499,
+      "peak_nodal_vm_MPa": 19.7980206499094,
+      "peak_elem_vm_Pa": 20280053.8075499,
+      "peak_nodal_vm_Pa": 19798020.6499094,
+      "min_yield_fos": 57.6921546216228,
+      "peak_elem_center_mm": [
+        -32.7168531267,
+        29.587618541475,
+        118.2653451595
+      ],
+      "mesh_volume_mm3": 38.9328559811129,
+      "cad_volume_mm3": 42.0580716499333
+    },
+    "ring_pins_8": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 24.9403400050035,
+      "peak_nodal_vm_MPa": 23.9136348446175,
+      "peak_elem_vm_Pa": 24940340.0050035,
+      "peak_nodal_vm_Pa": 23913634.8446175,
+      "min_yield_fos": 46.9119506696891,
+      "peak_elem_center_mm": [
+        12.78930924335,
+        30.37715851395,
+        119.828630652
+      ],
+      "mesh_volume_mm3": 38.9328559841644,
+      "cad_volume_mm3": 42.0580716499332
+    },
+    "middle_link2": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 24.9358325050784,
+      "peak_nodal_vm_MPa": 22.8783513983077,
+      "peak_elem_vm_Pa": 24935832.5050784,
+      "peak_nodal_vm_Pa": 22878351.3983077,
+      "min_yield_fos": 20.1717748905139,
+      "peak_elem_center_mm": [
+        -4.0292053383275,
+        39.787860914125,
+        112.536101614
+      ],
+      "mesh_volume_mm3": 335.48604245379,
+      "cad_volume_mm3": 334.109653729003
+    },
+    "index_pins_6": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 40.939712307551,
+      "peak_nodal_vm_MPa": 32.1163017659632,
+      "peak_elem_vm_Pa": 40939712.307551,
+      "peak_nodal_vm_Pa": 32116301.7659632,
+      "min_yield_fos": 28.5786082523155,
+      "peak_elem_center_mm": [
+        -24.466754092,
+        35.805730982325,
+        107.43720612225
+      ],
+      "mesh_volume_mm3": 20.2416834031902,
+      "cad_volume_mm3": 21.9126087587887
+    },
+    "index_pins_2": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 48.2600974043054,
+      "peak_nodal_vm_MPa": 36.3272821489978,
+      "peak_elem_vm_Pa": 48260097.4043054,
+      "peak_nodal_vm_Pa": 36327282.1489978,
+      "min_yield_fos": 24.2436311348104,
+      "peak_elem_center_mm": [
+        -36.505255816675,
+        6.2290117081675,
+        88.967181372925
+      ],
+      "mesh_volume_mm3": 26.3860568425503,
+      "cad_volume_mm3": 28.274333882308
+    },
+    "pinky_pins_4": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 0.0396713295629212,
+      "peak_nodal_vm_MPa": 0.0393674058783453,
+      "peak_elem_vm_Pa": 39671.3295629212,
+      "peak_nodal_vm_Pa": 39367.4058783453,
+      "min_yield_fos": 29492.3314365935,
+      "peak_elem_center_mm": [
+        24.8247624865,
+        50.355824040325,
+        96.606789458875
+      ],
+      "mesh_volume_mm3": 75.1457404247597,
+      "cad_volume_mm3": 80.5818515645781
+    },
+    "ring_pins_6": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 58.8951035217382,
+      "peak_nodal_vm_MPa": 48.6875236063636,
+      "peak_elem_vm_Pa": 58895103.5217382,
+      "peak_nodal_vm_Pa": 48687523.6063636,
+      "min_yield_fos": 19.8658280576441,
+      "peak_elem_center_mm": [
+        5.040417344765,
+        37.7385665247,
+        109.596552127
+      ],
+      "mesh_volume_mm3": 20.2584900288491,
+      "cad_volume_mm3": 21.9126087587887
+    },
+    "ring_middle": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 27.4586758891834,
+      "peak_nodal_vm_MPa": 27.4586758891834,
+      "peak_elem_vm_Pa": 27458675.8891834,
+      "peak_nodal_vm_Pa": 27458675.8891834,
+      "min_yield_fos": 18.3184361121413,
+      "peak_elem_center_mm": [
+        12.474087584075,
+        37.90510396815,
+        113.8895678745
+      ],
+      "mesh_volume_mm3": 2351.67905144365,
+      "cad_volume_mm3": 2338.37805117866
+    },
+    "index_pins_1": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 64.2823968303643,
+      "peak_nodal_vm_MPa": 62.563600002588,
+      "peak_elem_vm_Pa": 64282396.8303643,
+      "peak_nodal_vm_Pa": 62563600.002588,
+      "min_yield_fos": 18.2009392569404,
+      "peak_elem_center_mm": [
+        -31.56546197645,
+        11.3751053823,
+        86.652111060225
+      ],
+      "mesh_volume_mm3": 45.8414366026711,
+      "cad_volume_mm3": 49.4800842940391
+    },
+    "index_middle": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 17.179871928239,
+      "peak_nodal_vm_MPa": 17.179871928239,
+      "peak_elem_vm_Pa": 17179871.928239,
+      "peak_nodal_vm_Pa": 17179871.928239,
+      "min_yield_fos": 29.2784487626596,
+      "peak_elem_center_mm": [
+        -26.5457276041,
+        36.804690433525,
+        114.16296695825
+      ],
+      "mesh_volume_mm3": 2330.69693500782,
+      "cad_volume_mm3": 2317.29718542875
+    },
+    "middle_pins_3": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 83.736968606844,
+      "peak_nodal_vm_MPa": 83.736968606844,
+      "peak_elem_vm_Pa": 83736968.606844,
+      "peak_nodal_vm_Pa": 83736968.606844,
+      "min_yield_fos": 13.9723233294162,
+      "peak_elem_center_mm": [
+        -15.723733782,
+        -1.370240725125,
+        95.78899341985
+      ],
+      "mesh_volume_mm3": 101.147476980166,
+      "cad_volume_mm3": 109.563043793944
+    },
+    "actuator_pins_4": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 9.05509715922057,
+      "peak_nodal_vm_MPa": 8.04851247757688,
+      "peak_elem_vm_Pa": 9055097.15922057,
+      "peak_nodal_vm_Pa": 8048512.47757688,
+      "min_yield_fos": 129.20899460572,
+      "peak_elem_center_mm": [
+        29.8010320979,
+        4.283038841535,
+        24.817998896125
+      ],
+      "mesh_volume_mm3": 61.945500315376,
+      "cad_volume_mm3": 67.1515429704818
+    },
+    "pinky_link1": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 4.81404720589958,
+      "peak_nodal_vm_MPa": 4.81404720589958,
+      "peak_elem_vm_Pa": 4814047.20589958,
+      "peak_nodal_vm_Pa": 4814047.20589958,
+      "min_yield_fos": 104.4858885853,
+      "peak_elem_center_mm": [
+        34.895794661675,
+        8.5780558657975,
+        81.2072743339
+      ],
+      "mesh_volume_mm3": 394.567601892686,
+      "cad_volume_mm3": 393.191209933003
+    },
+    "index_link2": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 15.9300193725838,
+      "peak_nodal_vm_MPa": 15.6626352547052,
+      "peak_elem_vm_Pa": 15930019.3725838,
+      "peak_nodal_vm_Pa": 15662635.2547052,
+      "min_yield_fos": 31.5756050407374,
+      "peak_elem_center_mm": [
+        -23.529205338325,
+        36.5302745627,
+        106.88028426525
+      ],
+      "mesh_volume_mm3": 316.582972891744,
+      "cad_volume_mm3": 315.206582815243
+    },
+    "index_link1": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 18.846943033515,
+      "peak_nodal_vm_MPa": 18.846943033515,
+      "peak_elem_vm_Pa": 18846943.033515,
+      "peak_nodal_vm_Pa": 18846943.033515,
+      "min_yield_fos": 26.6886783233509,
+      "peak_elem_center_mm": [
+        -34.954205338325,
+        8.4942011998575,
+        87.0587045779
+      ],
+      "mesh_volume_mm3": 483.321925937036,
+      "cad_volume_mm3": 481.945532733003
+    },
+    "pinky_pins_3": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 17.6326068249658,
+      "peak_nodal_vm_MPa": 17.0921128565946,
+      "peak_elem_vm_Pa": 17632606.8249658,
+      "peak_nodal_vm_Pa": 17092112.8565946,
+      "min_yield_fos": 66.3543406607019,
+      "peak_elem_center_mm": [
+        32.560086714575,
+        -0.80249707905132,
+        85.300349541775
+      ],
+      "mesh_volume_mm3": 101.138766681401,
+      "cad_volume_mm3": 109.563043793944
+    },
+    "actuator_1_barrel": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 29.0407214942896,
+      "peak_nodal_vm_MPa": 29.0407214942896,
+      "peak_elem_vm_Pa": 29040721.4942896,
+      "peak_nodal_vm_Pa": 29040721.4942896,
+      "min_yield_fos": 17.3205063138292,
+      "peak_elem_center_mm": [
+        -29.43145035475,
+        -4.49853671754,
+        25.714100064975
+      ],
+      "mesh_volume_mm3": 4639.78855455902,
+      "cad_volume_mm3": 4808.87486721337
+    },
+    "ring_pins_3": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 63.0812608893129,
+      "peak_nodal_vm_MPa": 63.0812608893129,
+      "peak_elem_vm_Pa": 63081260.8893129,
+      "peak_nodal_vm_Pa": 63081260.8893129,
+      "min_yield_fos": 18.5475049722447,
+      "peak_elem_center_mm": [
+        4.1292764509975,
+        -1.157247963878,
+        93.732958153675
+      ],
+      "mesh_volume_mm3": 101.149826057233,
+      "cad_volume_mm3": 109.563043793944
+    },
+    "actuator_3_barrel": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 19.7022849420988,
+      "peak_nodal_vm_MPa": 19.7022849420988,
+      "peak_elem_vm_Pa": 19702284.9420988,
+      "peak_nodal_vm_Pa": 19702284.9420988,
+      "min_yield_fos": 25.5300337741647,
+      "peak_elem_center_mm": [
+        9.568701459435,
+        -4.49228995439,
+        27.71217069105
+      ],
+      "mesh_volume_mm3": 4638.92570869587,
+      "cad_volume_mm3": 4808.87909508726
+    },
+    "ring_pins_2": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 41.588765436537,
+      "peak_nodal_vm_MPa": 30.2734673403731,
+      "peak_elem_vm_Pa": 41588765.436537,
+      "peak_nodal_vm_Pa": 30273467.3403731,
+      "min_yield_fos": 28.1325975349131,
+      "peak_elem_center_mm": [
+        16.999769847975,
+        6.3596427268225,
+        90.0538072274
+      ],
+      "mesh_volume_mm3": 26.3860659837033,
+      "cad_volume_mm3": 28.2743338823079
+    },
+    "index_distal": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 13.1283593280059,
+      "peak_nodal_vm_MPa": 11.3918234524519,
+      "peak_elem_vm_Pa": 13128359.3280059,
+      "peak_nodal_vm_Pa": 11391823.4524519,
+      "min_yield_fos": 38.3140031006756,
+      "peak_elem_center_mm": [
+        -24.325,
+        62.243437976325,
+        108.8832959215
+      ],
+      "mesh_volume_mm3": 2485.15851609449,
+      "cad_volume_mm3": 2493.82058407932
+    },
+    "index_pins_4": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 2.55587253842643,
+      "peak_nodal_vm_MPa": 2.04029014155913,
+      "peak_elem_vm_Pa": 2555872.53842643,
+      "peak_nodal_vm_Pa": 2040290.14155913,
+      "min_yield_fos": 457.769306727766,
+      "peak_elem_center_mm": [
+        -35.30598258615,
+        60.150522607975,
+        102.05487023825
+      ],
+      "mesh_volume_mm3": 75.1457404247147,
+      "cad_volume_mm3": 80.5818515645781
+    },
+    "actuator_pins_3": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 15.6098854486613,
+      "peak_nodal_vm_MPa": 14.5806072134133,
+      "peak_elem_vm_Pa": 15609885.4486613,
+      "peak_nodal_vm_Pa": 14580607.2134132,
+      "min_yield_fos": 74.9525039019643,
+      "peak_elem_center_mm": [
+        15.122799232525,
+        -5.76856186179,
+        25.2844732075
+      ],
+      "mesh_volume_mm3": 61.9455003153761,
+      "cad_volume_mm3": 67.1515429704818
+    },
+    "actuator_2_barrel": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 20.0770635823028,
+      "peak_nodal_vm_MPa": 18.8326148553119,
+      "peak_elem_vm_Pa": 20077063.5823028,
+      "peak_nodal_vm_Pa": 18832614.8553119,
+      "min_yield_fos": 25.0534645137736,
+      "peak_elem_center_mm": [
+        -11.153882327225,
+        7.968593130595,
+        78.734596125225
+      ],
+      "mesh_volume_mm3": 4629.72401674963,
+      "cad_volume_mm3": 4808.86964039758
+    },
+    "actuator_1_rod": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 122.523553488103,
+      "peak_nodal_vm_MPa": 122.523553488103,
+      "peak_elem_vm_Pa": 122523553.488103,
+      "peak_nodal_vm_Pa": 122523553.488103,
+      "min_yield_fos": 9.54918435428503,
+      "peak_elem_center_mm": [
+        -31.41156335415,
+        6.03883597671,
+        84.440429269725
+      ],
+      "mesh_volume_mm3": 298.541295672289,
+      "cad_volume_mm3": 303.638705739749
+    },
+    "pinky_middle": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 5.43571059000666,
+      "peak_nodal_vm_MPa": 5.10884841878496,
+      "peak_elem_vm_Pa": 5435710.59000666,
+      "peak_nodal_vm_Pa": 5108848.41878496,
+      "min_yield_fos": 92.536199577061,
+      "peak_elem_center_mm": [
+        26.836817772975,
+        30.2605632491,
+        104.84206461825
+      ],
+      "mesh_volume_mm3": 1983.99328002378,
+      "cad_volume_mm3": 1970.81165984396
+    },
+    "ring_pins_4": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 2.83329076724618,
+      "peak_nodal_vm_MPa": 2.40098076435608,
+      "peak_elem_vm_Pa": 2833290.76724618,
+      "peak_nodal_vm_Pa": 2400980.76435608,
+      "min_yield_fos": 412.94738031324,
+      "peak_elem_center_mm": [
+        15.709517794475,
+        60.80766805345,
+        103.18480487025
+      ],
+      "mesh_volume_mm3": 75.0699686344804,
+      "cad_volume_mm3": 80.5818515645776
+    },
+    "actuator_4_barrel": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 7.03553520786534,
+      "peak_nodal_vm_MPa": 7.03553520786534,
+      "peak_elem_vm_Pa": 7035535.20786534,
+      "peak_nodal_vm_Pa": 7035535.20786534,
+      "min_yield_fos": 71.4942055065937,
+      "peak_elem_center_mm": [
+        29.404141104325,
+        5.4646967262575,
+        26.098212699225
+      ],
+      "mesh_volume_mm3": 4277.06109570716,
+      "cad_volume_mm3": 4428.77408100768
+    },
+    "actuator_4_rod": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 51.5367383686426,
+      "peak_nodal_vm_MPa": 51.5367383686426,
+      "peak_elem_vm_Pa": 51536738.3686426,
+      "peak_nodal_vm_Pa": 51536738.3686426,
+      "min_yield_fos": 22.7022515788831,
+      "peak_elem_center_mm": [
+        31.37081203945,
+        5.9924804387975,
+        78.350701531575
+      ],
+      "mesh_volume_mm3": 253.259260165655,
+      "cad_volume_mm3": 255.505469719643
+    },
+    "actuator_2_rod": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 153.562813422724,
+      "peak_nodal_vm_MPa": 153.562813422724,
+      "peak_elem_vm_Pa": 153562813.422724,
+      "peak_nodal_vm_Pa": 153562813.422724,
+      "min_yield_fos": 7.61903206852075,
+      "peak_elem_center_mm": [
+        -7.624797008485,
+        5.9926816384775,
+        88.35138412085
+      ],
+      "mesh_volume_mm3": 313.200014808752,
+      "cad_volume_mm3": 319.0201218344
+    },
+    "middle_pins_4": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 1.95512437409521,
+      "peak_nodal_vm_MPa": 1.76548805083901,
+      "peak_elem_vm_Pa": 1955124.37409521,
+      "peak_nodal_vm_Pa": 1765488.05083901,
+      "min_yield_fos": 598.427402114227,
+      "peak_elem_center_mm": [
+        -12.166510281625,
+        64.065841617625,
+        109.00406437075
+      ],
+      "mesh_volume_mm3": 75.1127841216412,
+      "cad_volume_mm3": 80.5818515645781
+    },
+    "ring_distal": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 12.6301715742218,
+      "peak_nodal_vm_MPa": 12.6301715742218,
+      "peak_elem_vm_Pa": 12630171.5742218,
+      "peak_nodal_vm_Pa": 12630171.5742218,
+      "min_yield_fos": 39.8252705471257,
+      "peak_elem_center_mm": [
+        4.8125,
+        62.7204040778,
+        110.26412836325
+      ],
+      "mesh_volume_mm3": 2516.6269253931,
+      "cad_volume_mm3": 2526.05430481812
+    },
+    "actuator_3_rod": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 109.498299904617,
+      "peak_nodal_vm_MPa": 109.498299904617,
+      "peak_elem_vm_Pa": 109498299.904617,
+      "peak_nodal_vm_Pa": 109498299.904617,
+      "min_yield_fos": 10.6850974035138,
+      "peak_elem_center_mm": [
+        7.58872174528,
+        6.038315195475,
+        85.4413312893
+      ],
+      "mesh_volume_mm3": 283.450942469939,
+      "cad_volume_mm3": 288.012031978789
+    },
+    "actuator_pins_2": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 31.3628125242502,
+      "peak_nodal_vm_MPa": 31.0034639911094,
+      "peak_elem_vm_Pa": 31362812.5242502,
+      "peak_nodal_vm_Pa": 31003463.9911094,
+      "min_yield_fos": 37.3053277379169,
+      "peak_elem_center_mm": [
+        -9.754193288635,
+        4.073010892455,
+        25.47302503285
+      ],
+      "mesh_volume_mm3": 61.9455003153747,
+      "cad_volume_mm3": 67.1515429704819
+    },
+    "middle_link1": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 26.9233342387101,
+      "peak_nodal_vm_MPa": 26.9233342387101,
+      "peak_elem_vm_Pa": 26923334.2387101,
+      "peak_nodal_vm_Pa": 26923334.2387101,
+      "min_yield_fos": 18.6826785843186,
+      "peak_elem_center_mm": [
+        -15.395794661675,
+        8.46717166896,
+        91.01710550355
+      ],
+      "mesh_volume_mm3": 516.631214876727,
+      "cad_volume_mm3": 515.254824133002
+    },
+    "index_pins_3": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 60.0847969317254,
+      "peak_nodal_vm_MPa": 60.0847969317254,
+      "peak_elem_vm_Pa": 60084796.9317254,
+      "peak_nodal_vm_Pa": 60084796.9317254,
+      "min_yield_fos": 19.4724798908695,
+      "peak_elem_center_mm": [
+        -23.630014170675,
+        -1.15750582540875,
+        92.732208002575
+      ],
+      "mesh_volume_mm3": 101.148786141461,
+      "cad_volume_mm3": 109.563043793944
+    },
+    "pinky_pins_7": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 13.942034716377,
+      "peak_nodal_vm_MPa": 13.942034716377,
+      "peak_elem_vm_Pa": 13942034.716377,
+      "peak_nodal_vm_Pa": 13942034.716377,
+      "min_yield_fos": 83.9188844240693,
+      "peak_elem_center_mm": [
+        32.5451758004,
+        30.895833885525,
+        102.402087339
+      ],
+      "mesh_volume_mm3": 65.9082205195872,
+      "cad_volume_mm3": 70.6858347057701
+    },
+    "middle_pins_8": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 26.8557758122353,
+      "peak_nodal_vm_MPa": 26.2487409707354,
+      "peak_elem_vm_Pa": 26855775.8122353,
+      "peak_nodal_vm_Pa": 26248740.9707354,
+      "min_yield_fos": 43.5660473255424,
+      "peak_elem_center_mm": [
+        -13.2168531267,
+        32.109332181375,
+        123.83283821
+      ],
+      "mesh_volume_mm3": 38.932855982892,
+      "cad_volume_mm3": 42.0580716499333
+    },
+    "index_pins_7": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 37.1972372868742,
+      "peak_nodal_vm_MPa": 36.8370973474865,
+      "peak_elem_vm_Pa": 37197237.2868742,
+      "peak_nodal_vm_Pa": 36837097.3474865,
+      "min_yield_fos": 31.4539488773501,
+      "peak_elem_center_mm": [
+        -26.33397866785,
+        36.348673028925,
+        113.6100935665
+      ],
+      "mesh_volume_mm3": 65.9081727032076,
+      "cad_volume_mm3": 70.6858347057701
+    }
+  },
+  "global_peak_elem_vm_MPa": 153.562813422724,
+  "global_peak_nodal_vm_MPa": 153.562813422724,
+  "min_yield_fos_aluminum": 8.4095334911983,
+  "min_yield_fos_aluminum_component": "middle_proximal",
+  "min_yield_fos_steel": 7.61903206852075,
+  "min_yield_fos_steel_component": "actuator_2_rod",
+  "palm_regions": {
+    "wrist_junction_z_le_20mm_peak_vm_MPa": 4.79994929827235,
+    "wrist_junction_10_to_25mm_peak_vm_MPa": 15.3132602039289,
+    "cmc_boss_root_peak_vm_MPa": 5.6133301257557,
+    "perimeter_rail_peak_vm_MPa": 29.0119770632887,
+    "dorsal_bridge_peak_vm_MPa": 14.2286647048124,
+    "mcp_pedestal_peak_vm_MPa": 24.7824673128847,
+    "actuator_anchor_clevis_peak_vm_MPa": 15.3132602039289,
+    "twist_about_z_rad": 9.51862015469435e-05,
+    "twist_about_z_deg": 0.00545376761652149,
+    "twist_band_nodes": 8277
+  },
+  "deflections": {
+    "index_middle_hook": {
+      "mean_displacement_mm": [
+        0.0143608993210506,
+        -0.0526777677388933,
+        0.0945221027130393
+      ],
+      "mean_total_mm": 0.109158648510123,
+      "mean_along_load_mm": 0.0945221027130393,
+      "mean_along_pad_normal_mm": -0.00156474430409727,
+      "max_node_disp_mm": 0.162270092605736,
+      "node_count": 687
+    },
+    "middle_middle_hook": {
+      "mean_displacement_mm": [
+        -0.00669980460819675,
+        -0.0719062878142468,
+        0.136863286407782
+      ],
+      "mean_total_mm": 0.154748055804756,
+      "mean_along_load_mm": 0.136863286407782,
+      "mean_along_pad_normal_mm": -0.00591149325368775,
+      "max_node_disp_mm": 0.23356609750122,
+      "node_count": 717
+    },
+    "ring_middle_hook": {
+      "mean_displacement_mm": [
+        -0.000950577163225939,
+        -0.0607565435595854,
+        0.105970727288794
+      ],
+      "mean_total_mm": 0.122155868562943,
+      "mean_along_load_mm": 0.105970727288794,
+      "mean_along_pad_normal_mm": -0.000261045543090162,
+      "max_node_disp_mm": 0.18854888569975,
+      "node_count": 687
+    },
+    "pinky_middle_hook": {
+      "mean_displacement_mm": [
+        -0.020940922460554,
+        -0.0232709538161913,
+        0.0264255240485338
+      ],
+      "mean_total_mm": 0.0409678879886903,
+      "mean_along_load_mm": 0.0264255240485338,
+      "mean_along_pad_normal_mm": 0.00709780911231744,
+      "max_node_disp_mm": 0.0561928026383767,
+      "node_count": 612
+    }
+  },
+  "pin_joint_reactions": [
+    {
+      "pin": "middle_pins_2",
+      "center_mm": [
+        -15.4875428011875,
+        7.10717070986214,
+        92.0754892979447
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            -0.62580034944246,
+            -8.346640556954,
+            -13.0033256662189
+          ],
+          "magnitude_N": 15.4642980133629,
+          "tie_count": 11,
+          "contact_axial_span_mm": 1.00016035036577
+        },
+        {
+          "component": "middle_link1",
+          "force_N": [
+            0.625800349450792,
+            8.34664055681847,
+            13.0033256662006
+          ],
+          "magnitude_N": 15.4642980132746,
+          "tie_count": 26,
+          "contact_axial_span_mm": 2.01729114025668
+        }
+      ],
+      "peak_reaction_N": 15.4642980133629,
+      "peak_contact_component": "palm_frame"
+    },
+    {
+      "pin": "thumb_pins_4",
+      "center_mm": [
+        -25.1251619623049,
+        37.097922930218,
+        66.6906066734426
+      ],
+      "contacts": [
+        {
+          "component": "thumb_distal",
+          "force_N": [
+            -0.00333844431307666,
+            -0.000518689224329651,
+            -0.00381907463290325
+          ],
+          "magnitude_N": 0.00509897832851197,
+          "tie_count": 73,
+          "contact_axial_span_mm": 2.42334950089307
+        },
+        {
+          "component": "thumb_link1",
+          "force_N": [
+            0.0033384443126002,
+            0.000518689334443934,
+            0.00381907465153797
+          ],
+          "magnitude_N": 0.00509897835335849,
+          "tie_count": 56,
+          "contact_axial_span_mm": 2.15531790209694
+        }
+      ],
+      "peak_reaction_N": 0.00509897835335849,
+      "peak_contact_component": "thumb_link1"
+    },
+    {
+      "pin": "thumb_pins_3",
+      "center_mm": [
+        -23.7221943905051,
+        33.6431292909395,
+        53.570786835007
+      ],
+      "contacts": [
+        {
+          "component": "thumb_distal",
+          "force_N": [
+            0.00333844432064702,
+            0.000518689347996462,
+            0.0038190746057982
+          ],
+          "magnitude_N": 0.00509897832574703,
+          "tie_count": 82,
+          "contact_axial_span_mm": 6.37072111572672
+        },
+        {
+          "component": "thumb_proximal",
+          "force_N": [
+            -0.00333844430455339,
+            -0.000518689409829867,
+            -0.0038190746934661
+          ],
+          "magnitude_N": 0.00509897838716226,
+          "tie_count": 147,
+          "contact_axial_span_mm": 15.0110426848063
+        }
+      ],
+      "peak_reaction_N": 0.00509897838716226,
+      "peak_contact_component": "thumb_proximal"
+    },
+    {
+      "pin": "thumb_pins_2",
+      "center_mm": [
+        -48.80303372217,
+        36.76024105468,
+        35.7545140845867
+      ],
+      "contacts": [
+        {
+          "component": "thumb_cmc_yoke",
+          "force_N": [
+            0.00333844429486545,
+            0.000518689341643715,
+            0.00381907464095006
+          ],
+          "magnitude_N": 0.00509897833454922,
+          "tie_count": 62,
+          "contact_axial_span_mm": 2.3711844666833
+        },
+        {
+          "component": "thumb_link1",
+          "force_N": [
+            -0.00333844430015941,
+            -0.000518689310515254,
+            -0.00381907469134852
+          ],
+          "magnitude_N": 0.00509897837259666,
+          "tie_count": 52,
+          "contact_axial_span_mm": 2.07042812284274
+        }
+      ],
+      "peak_reaction_N": 0.00509897837259666,
+      "peak_contact_component": "thumb_link1"
+    },
+    {
+      "pin": "thumb_pins_1",
+      "center_mm": [
+        -44.0261409173133,
+        39.7323021996215,
+        26.9945889399703
+      ],
+      "contacts": [
+        {
+          "component": "thumb_cmc_yoke",
+          "force_N": [
+            -0.00333844424721985,
+            -0.000518689524602833,
+            -0.00381907465026743
+          ],
+          "magnitude_N": 0.00509897832894427,
+          "tie_count": 136,
+          "contact_axial_span_mm": 14.5026232354009
+        },
+        {
+          "component": "thumb_proximal",
+          "force_N": [
+            0.00333844427114853,
+            0.000518689532384946,
+            0.00381907459648083
+          ],
+          "magnitude_N": 0.00509897830511715,
+          "tie_count": 25,
+          "contact_axial_span_mm": 7.80765570428805
+        }
+      ],
+      "peak_reaction_N": 0.00509897832894427,
+      "peak_contact_component": "thumb_cmc_yoke"
+    },
+    {
+      "pin": "pinky_pins_8",
+      "center_mm": [
+        32.2533257386789,
+        22.3670850243606,
+        108.825007347127
+      ],
+      "contacts": [
+        {
+          "component": "pinky_link1",
+          "force_N": [
+            0.1527365788641,
+            -1.34128076326152,
+            -2.47115286792157
+          ],
+          "magnitude_N": 2.81584073503021,
+          "tie_count": 59,
+          "contact_axial_span_mm": 2.17402183379607
+        },
+        {
+          "component": "pinky_middle",
+          "force_N": [
+            -0.152736578742127,
+            1.34128076260422,
+            2.47115286753701
+          ],
+          "magnitude_N": 2.81584073437302,
+          "tie_count": 66,
+          "contact_axial_span_mm": 2.98900895134616
+        }
+      ],
+      "peak_reaction_N": 2.81584073503021,
+      "peak_contact_component": "pinky_link1"
+    },
+    {
+      "pin": "pinky_pins_6",
+      "center_mm": [
+        25.3002460563062,
+        50.3356348481679,
+        99.7841814214469
+      ],
+      "contacts": [
+        {
+          "component": "pinky_distal",
+          "force_N": [
+            -1.15196480826585e-10,
+            -4.47233396150271e-10,
+            -6.36968776335234e-10
+          ],
+          "magnitude_N": 7.86776437021941e-10,
+          "tie_count": 37,
+          "contact_axial_span_mm": 4.30775129106103
+        },
+        {
+          "component": "pinky_link2",
+          "force_N": [
+            9.14795583034644e-11,
+            4.64174055095357e-10,
+            1.35525271560688e-11
+          ],
+          "magnitude_N": 4.7329666595422e-10,
+          "tie_count": 37,
+          "contact_axial_span_mm": 2.007147707039
+        }
+      ],
+      "peak_reaction_N": 7.86776437021941e-10,
+      "peak_contact_component": "pinky_distal"
+    },
+    {
+      "pin": "index_pins_5",
+      "center_mm": [
+        -25.3151661099638,
+        60.64073979341,
+        108.569420362187
+      ],
+      "contacts": [
+        {
+          "component": "index_middle",
+          "force_N": [
+            3.93840546501469,
+            22.5859666918427,
+            5.53789897991233
+          ],
+          "magnitude_N": 23.5861241861311,
+          "tie_count": 34,
+          "contact_axial_span_mm": 1.52721679632824
+        },
+        {
+          "component": "index_link2",
+          "force_N": [
+            -1.01081818436999,
+            -20.0373167299841,
+            -4.10294860616451
+          ],
+          "magnitude_N": 20.4780370740064,
+          "tie_count": 46,
+          "contact_axial_span_mm": 2.14673921878723
+        },
+        {
+          "component": "index_distal",
+          "force_N": [
+            -2.92758728056677,
+            -2.54864996286825,
+            -1.43495037399177
+          ],
+          "magnitude_N": 4.1382927028406,
+          "tie_count": 50,
+          "contact_axial_span_mm": 4.39641497815254
+        }
+      ],
+      "peak_reaction_N": 23.5861241861311,
+      "peak_contact_component": "index_middle"
+    },
+    {
+      "pin": "pinky_pins_5",
+      "center_mm": [
+        23.3959496870267,
+        30.0624682904778,
+        99.8342071005844
+      ],
+      "contacts": [
+        {
+          "component": "pinky_link2",
+          "force_N": [
+            -3.04931861011548e-11,
+            -1.82959116606929e-10,
+            -3.3881317890172e-11
+          ],
+          "magnitude_N": 1.88551893255311e-10,
+          "tie_count": 24,
+          "contact_axial_span_mm": 2.23168762339137
+        }
+      ],
+      "peak_reaction_N": 1.88551893255311e-10,
+      "peak_contact_component": "pinky_link2"
+    },
+    {
+      "pin": "ring_pins_5",
+      "center_mm": [
+        5.78487830967337,
+        61.2821137538388,
+        109.741040100125
+      ],
+      "contacts": [
+        {
+          "component": "ring_link2",
+          "force_N": [
+            1.29681295090732,
+            -3.90723528480823,
+            -7.01355771292396
+          ],
+          "magnitude_N": 8.13253977506452,
+          "tie_count": 45,
+          "contact_axial_span_mm": 2.03354804265506
+        },
+        {
+          "component": "ring_middle",
+          "force_N": [
+            -1.95448278734084,
+            7.98792713529626,
+            11.9386553061888
+          ],
+          "magnitude_N": 14.4968435669564,
+          "tie_count": 34,
+          "contact_axial_span_mm": 1.47487639934746
+        },
+        {
+          "component": "ring_distal",
+          "force_N": [
+            0.65766983634119,
+            -4.08069185075231,
+            -4.92509759472855
+          ],
+          "magnitude_N": 6.42970931784869,
+          "tie_count": 44,
+          "contact_axial_span_mm": 4.3280307601638
+        }
+      ],
+      "peak_reaction_N": 14.4968435669564,
+      "peak_contact_component": "ring_middle"
+    },
+    {
+      "pin": "ring_pins_1",
+      "center_mm": [
+        9.79752365292573,
+        12.4697402881329,
+        87.4720558820598
+      ],
+      "contacts": [
+        {
+          "component": "ring_proximal",
+          "force_N": [
+            -2.84828945702694,
+            26.1085758220589,
+            96.8612687109439
+          ],
+          "magnitude_N": 100.358735845869,
+          "tie_count": 63,
+          "contact_axial_span_mm": 3.78426292979873
+        },
+        {
+          "component": "actuator_3_rod",
+          "force_N": [
+            2.8482894570244,
+            -26.1085758219404,
+            -96.8612687108931
+          ],
+          "magnitude_N": 100.358735845789,
+          "tie_count": 78,
+          "contact_axial_span_mm": 7.00520554130919
+        }
+      ],
+      "peak_reaction_N": 100.358735845869,
+      "peak_contact_component": "ring_proximal"
+    },
+    {
+      "pin": "pinky_pins_2",
+      "center_mm": [
+        35.0119795123893,
+        7.10671560075179,
+        82.0768833767107
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            0.152736578814125,
+            -1.34128076312599,
+            -2.47115286800966
+          ],
+          "magnitude_N": 2.81584073504025,
+          "tie_count": 11,
+          "contact_axial_span_mm": 1.00523975465774
+        },
+        {
+          "component": "pinky_link1",
+          "force_N": [
+            -0.152736578817513,
+            1.3412807630955,
+            2.47115286801146
+          ],
+          "magnitude_N": 2.8158407350275,
+          "tie_count": 27,
+          "contact_axial_span_mm": 2.00745606997473
+        }
+      ],
+      "peak_reaction_N": 2.81584073504025,
+      "peak_contact_component": "palm_frame"
+    },
+    {
+      "pin": "pinky_pins_1",
+      "center_mm": [
+        29.2949319657244,
+        12.4626530856817,
+        80.4715304795768
+      ],
+      "contacts": [
+        {
+          "component": "pinky_proximal",
+          "force_N": [
+            0.870499990544141,
+            3.69186912070527,
+            30.5665211505921
+          ],
+          "magnitude_N": 30.8009721127036,
+          "tie_count": 63,
+          "contact_axial_span_mm": 3.78543795310248
+        },
+        {
+          "component": "actuator_4_rod",
+          "force_N": [
+            -0.87049999056193,
+            -3.69186912060109,
+            -30.5665211506052
+          ],
+          "magnitude_N": 30.8009721127047,
+          "tie_count": 78,
+          "contact_axial_span_mm": 7.01162861955672
+        }
+      ],
+      "peak_reaction_N": 30.8009721127047,
+      "peak_contact_component": "actuator_4_rod"
+    },
+    {
+      "pin": "middle_pins_7",
+      "center_mm": [
+        -9.76571092715018,
+        38.1533591507759,
+        117.998030356804
+      ],
+      "contacts": [
+        {
+          "component": "middle_proximal",
+          "force_N": [
+            2.24721643073735,
+            37.0228387431577,
+            -36.076554635892
+          ],
+          "magnitude_N": 51.742229993352,
+          "tie_count": 35,
+          "contact_axial_span_mm": 10.0006644180353
+        },
+        {
+          "component": "middle_middle",
+          "force_N": [
+            -2.24721643070389,
+            -37.0228387414908,
+            36.0765546368678
+          ],
+          "magnitude_N": 51.7422299928382,
+          "tie_count": 73,
+          "contact_axial_span_mm": 5.85345649995356
+        }
+      ],
+      "peak_reaction_N": 51.742229993352,
+      "peak_contact_component": "middle_proximal"
+    },
+    {
+      "pin": "actuator_pins_1",
+      "center_mm": [
+        -26.9666436996745,
+        -4.99155413512847,
+        24.0324623144786
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            3.28201614122101,
+            -32.665523608217,
+            -126.034120947673
+          ],
+          "magnitude_N": 130.239808451958,
+          "tie_count": 130,
+          "contact_axial_span_mm": 9.51326149639184
+        },
+        {
+          "component": "actuator_1_barrel",
+          "force_N": [
+            -3.28201614122402,
+            32.6655236082109,
+            126.034120947673
+          ],
+          "magnitude_N": 130.239808451958,
+          "tie_count": 89,
+          "contact_axial_span_mm": 4.8934911376475
+        }
+      ],
+      "peak_reaction_N": 130.239808451958,
+      "peak_contact_component": "palm_frame"
+    },
+    {
+      "pin": "middle_pins_6",
+      "center_mm": [
+        -3.89969387424152,
+        38.4691398089326,
+        113.698719391587
+      ],
+      "contacts": [
+        {
+          "component": "middle_proximal",
+          "force_N": [
+            -1.62141608271434,
+            -28.6761981859937,
+            -3.42011969395003
+          ],
+          "magnitude_N": 28.9249122943635,
+          "tie_count": 3,
+          "contact_axial_span_mm": 0.039943357520212
+        },
+        {
+          "component": "middle_link2",
+          "force_N": [
+            1.62141608267284,
+            28.6761981858446,
+            3.42011969325885
+          ],
+          "magnitude_N": 28.9249122941316,
+          "tie_count": 17,
+          "contact_axial_span_mm": 2.12750709527967
+        }
+      ],
+      "peak_reaction_N": 28.9249122943635,
+      "peak_contact_component": "middle_proximal"
+    },
+    {
+      "pin": "ring_pins_7",
+      "center_mm": [
+        10.6748004297673,
+        36.1878748489286,
+        113.954558522868
+      ],
+      "contacts": [
+        {
+          "component": "ring_proximal",
+          "force_N": [
+            -1.48435352605807,
+            6.0714672005111,
+            -27.587394203405
+          ],
+          "magnitude_N": 28.2865752308629,
+          "tie_count": 11,
+          "contact_axial_span_mm": 1.29280389975838
+        },
+        {
+          "component": "ring_middle",
+          "force_N": [
+            1.48435352610127,
+            -6.07146720164951,
+            27.5873942024428
+          ],
+          "magnitude_N": 28.2865752301711,
+          "tie_count": 36,
+          "contact_axial_span_mm": 5.72234401109188
+        }
+      ],
+      "peak_reaction_N": 28.2865752308629,
+      "peak_contact_component": "ring_proximal"
+    },
+    {
+      "pin": "middle_pins_5",
+      "center_mm": [
+        -5.81516605628663,
+        64.5065611680187,
+        113.615220047388
+      ],
+      "contacts": [
+        {
+          "component": "middle_distal",
+          "force_N": [
+            -4.61495011131553,
+            -2.8442271527351,
+            -2.54285321209355
+          ],
+          "magnitude_N": 5.98777881058922,
+          "tie_count": 56,
+          "contact_axial_span_mm": 4.38485426956586
+        },
+        {
+          "component": "middle_middle",
+          "force_N": [
+            6.23636619422554,
+            31.5204253379563,
+            5.96297290505424
+          ],
+          "magnitude_N": 32.6800630761412,
+          "tie_count": 34,
+          "contact_axial_span_mm": 1.52954443424498
+        },
+        {
+          "component": "middle_link2",
+          "force_N": [
+            -1.62141608260338,
+            -28.676198185682,
+            -3.42011969450568
+          ],
+          "magnitude_N": 28.9249122941139,
+          "tie_count": 41,
+          "contact_axial_span_mm": 2.14636600197871
+        }
+      ],
+      "peak_reaction_N": 32.6800630761412,
+      "peak_contact_component": "middle_middle"
+    },
+    {
+      "pin": "middle_pins_1",
+      "center_mm": [
+        -9.70195607036281,
+        12.4700401219646,
+        90.4724807639683
+      ],
+      "contacts": [
+        {
+          "component": "middle_proximal",
+          "force_N": [
+            4.21211983595726,
+            16.1078316447546,
+            152.454951967519
+          ],
+          "magnitude_N": 153.361392055584,
+          "tie_count": 63,
+          "contact_axial_span_mm": 3.78619605129815
+        },
+        {
+          "component": "actuator_2_rod",
+          "force_N": [
+            -4.21211983593073,
+            -16.1078316448952,
+            -152.454951967254
+          ],
+          "magnitude_N": 153.361392055336,
+          "tie_count": 78,
+          "contact_axial_span_mm": 7.00464565855795
+        }
+      ],
+      "peak_reaction_N": 153.361392055584,
+      "peak_contact_component": "middle_proximal"
+    },
+    {
+      "pin": "index_pins_8",
+      "center_mm": [
+        -32.1978001035592,
+        29.1281181096775,
+        119.207728806845
+      ],
+      "contacts": [
+        {
+          "component": "index_middle",
+          "force_N": [
+            0.389574025514864,
+            5.17529803366822,
+            8.59258892560628
+          ],
+          "magnitude_N": 10.0383296470627,
+          "tie_count": 70,
+          "contact_axial_span_mm": 2.98332870769909
+        },
+        {
+          "component": "index_link1",
+          "force_N": [
+            -0.389574025267531,
+            -5.17529803387151,
+            -8.59258892620259
+          ],
+          "magnitude_N": 10.0383296476683,
+          "tie_count": 61,
+          "contact_axial_span_mm": 2.14548247643004
+        }
+      ],
+      "peak_reaction_N": 10.0383296476683,
+      "peak_contact_component": "index_link1"
+    },
+    {
+      "pin": "ring_pins_8",
+      "center_mm": [
+        12.7521998964408,
+        29.5543018196746,
+        120.472669713465
+      ],
+      "contacts": [
+        {
+          "component": "ring_link1",
+          "force_N": [
+            0.187540573519788,
+            -2.16423191539794,
+            -2.89904805997538
+          ],
+          "magnitude_N": 3.62264418683234,
+          "tie_count": 57,
+          "contact_axial_span_mm": 2.17412836338594
+        },
+        {
+          "component": "ring_middle",
+          "force_N": [
+            -0.187540573625668,
+            2.16423191794581,
+            2.89904805900637
+          ],
+          "magnitude_N": 3.62264418758451,
+          "tie_count": 63,
+          "contact_axial_span_mm": 2.98960149202414
+        }
+      ],
+      "peak_reaction_N": 3.62264418758451,
+      "peak_contact_component": "ring_middle"
+    },
+    {
+      "pin": "index_pins_6",
+      "center_mm": [
+        -23.3921111255978,
+        36.1574179381674,
+        108.635231258565
+      ],
+      "contacts": [
+        {
+          "component": "index_proximal",
+          "force_N": [
+            -1.01081818458344,
+            -20.0373167300112,
+            -4.1029486063949
+          ],
+          "magnitude_N": 20.4780370740896,
+          "tie_count": 5,
+          "contact_axial_span_mm": 0.107193751769756
+        },
+        {
+          "component": "index_link2",
+          "force_N": [
+            1.01081818458853,
+            20.0373167306143,
+            4.10294860688279
+          ],
+          "magnitude_N": 20.4780370747777,
+          "tie_count": 33,
+          "contact_axial_span_mm": 2.13563152815274
+        }
+      ],
+      "peak_reaction_N": 20.4780370747777,
+      "peak_contact_component": "index_link2"
+    },
+    {
+      "pin": "index_pins_2",
+      "center_mm": [
+        -34.9901429944446,
+        7.10658217333036,
+        88.0766307124125
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            -0.38957402542762,
+            -5.17529803384102,
+            -8.59258892620471
+          ],
+          "magnitude_N": 10.0383296476606,
+          "tie_count": 11,
+          "contact_axial_span_mm": 0.995095048698373
+        },
+        {
+          "component": "index_link1",
+          "force_N": [
+            0.389574025428467,
+            5.17529803381053,
+            8.5925889262081
+          ],
+          "magnitude_N": 10.0383296476478,
+          "tie_count": 28,
+          "contact_axial_span_mm": 2.0192298697605
+        }
+      ],
+      "peak_reaction_N": 10.0383296476606,
+      "peak_contact_component": "palm_frame"
+    },
+    {
+      "pin": "pinky_pins_4",
+      "center_mm": [
+        30.0868187185752,
+        50.14582373908,
+        95.4134901421112
+      ],
+      "contacts": [
+        {
+          "component": "pinky_distal",
+          "force_N": [
+            -1.18584612615602e-10,
+            5.9292306307801e-10,
+            4.74338450462408e-11
+          ],
+          "magnitude_N": 6.06522908664523e-10,
+          "tie_count": 112,
+          "contact_axial_span_mm": 10.9353363951986
+        },
+        {
+          "component": "pinky_middle",
+          "force_N": [
+            4.94667241196511e-10,
+            -3.87941092444555e-10,
+            -1.24683249488888e-09
+          ],
+          "magnitude_N": 1.39634710621352e-09,
+          "tie_count": 30,
+          "contact_axial_span_mm": 11.3999588911492
+        }
+      ],
+      "peak_reaction_N": 1.39634710621352e-09,
+      "peak_contact_component": "pinky_middle"
+    },
+    {
+      "pin": "ring_pins_6",
+      "center_mm": [
+        3.90433263387022,
+        36.5834259556533,
+        109.826524580822
+      ],
+      "contacts": [
+        {
+          "component": "ring_link2",
+          "force_N": [
+            -1.29681295086878,
+            3.90723528509283,
+            7.01355771178555
+          ],
+          "magnitude_N": 8.13253977421334,
+          "tie_count": 25,
+          "contact_axial_span_mm": 2.23079822726923
+        },
+        {
+          "component": "ring_proximal",
+          "force_N": [
+            1.2968129508332,
+            -3.90723528514704,
+            -7.01355771208371
+          ],
+          "magnitude_N": 8.13253977449084,
+          "tie_count": 3,
+          "contact_axial_span_mm": 0.155454948644038
+        }
+      ],
+      "peak_reaction_N": 8.13253977449084,
+      "peak_contact_component": "ring_proximal"
+    },
+    {
+      "pin": "index_pins_1",
+      "center_mm": [
+        -29.2994988786122,
+        12.4449140115024,
+        86.5044259596524
+      ],
+      "contacts": [
+        {
+          "component": "index_proximal",
+          "force_N": [
+            -3.28201614125251,
+            32.6655236084798,
+            126.03412094778
+          ],
+          "magnitude_N": 130.239808452129,
+          "tie_count": 63,
+          "contact_axial_span_mm": 3.80024882425102
+        },
+        {
+          "component": "actuator_1_rod",
+          "force_N": [
+            3.28201614133043,
+            -32.6655236082977,
+            -126.034120947585
+          ],
+          "magnitude_N": 130.239808451897,
+          "tie_count": 78,
+          "contact_axial_span_mm": 7.00559020607039
+        }
+      ],
+      "peak_reaction_N": 130.239808452129,
+      "peak_contact_component": "index_proximal"
+    },
+    {
+      "pin": "middle_pins_3",
+      "center_mm": [
+        -9.81803222296822,
+        0.00271757577112109,
+        96.0054636543067
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            4.83792018373485,
+            24.454472201756,
+            112.9582776386
+          ],
+          "magnitude_N": 115.676268825761,
+          "tie_count": 100,
+          "contact_axial_span_mm": 15.5092817122312
+        },
+        {
+          "component": "middle_proximal",
+          "force_N": [
+            -4.83792018382506,
+            -24.4544722017628,
+            -112.958277638427
+          ],
+          "magnitude_N": 115.676268825597,
+          "tie_count": 69,
+          "contact_axial_span_mm": 5.95903775221614
+        }
+      ],
+      "peak_reaction_N": 115.676268825761,
+      "peak_contact_component": "palm_frame"
+    },
+    {
+      "pin": "actuator_pins_4",
+      "center_mm": [
+        27.0331424881765,
+        5.00851947302745,
+        24.0319452941714
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            -0.870499990708879,
+            -3.69186912061297,
+            -30.5665211506318
+          ],
+          "magnitude_N": 30.8009721127367,
+          "tie_count": 124,
+          "contact_axial_span_mm": 9.51074946142938
+        },
+        {
+          "component": "actuator_4_barrel",
+          "force_N": [
+            0.870499990709022,
+            3.69186912062152,
+            30.56652115063
+          ],
+          "magnitude_N": 30.8009721127359,
+          "tie_count": 81,
+          "contact_axial_span_mm": 4.79001458323427
+        }
+      ],
+      "peak_reaction_N": 30.8009721127367,
+      "peak_contact_component": "palm_frame"
+    },
+    {
+      "pin": "pinky_pins_3",
+      "center_mm": [
+        29.2457340599874,
+        -0.0149344046932089,
+        86.0121417805391
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            0.717763412349198,
+            5.03314988333151,
+            18.0376740172235
+          ],
+          "magnitude_N": 18.7404766752558,
+          "tie_count": 108,
+          "contact_axial_span_mm": 15.5010300011064
+        },
+        {
+          "component": "pinky_proximal",
+          "force_N": [
+            -0.717763412367832,
+            -5.03314988343316,
+            -18.0376740171632
+          ],
+          "magnitude_N": 18.7404766752258,
+          "tie_count": 88,
+          "contact_axial_span_mm": 5.99989812847357
+        }
+      ],
+      "peak_reaction_N": 18.7404766752558,
+      "peak_contact_component": "palm_frame"
+    },
+    {
+      "pin": "ring_pins_3",
+      "center_mm": [
+        9.70916542828693,
+        0.00485276974300959,
+        92.996274715198
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            -3.03583003245715,
+            28.2728077367149,
+            62.2603167959508
+          ],
+          "magnitude_N": 68.446438686285,
+          "tie_count": 103,
+          "contact_axial_span_mm": 15.5093317555355
+        },
+        {
+          "component": "ring_proximal",
+          "force_N": [
+            3.03583003247184,
+            -28.2728077370435,
+            -62.2603167960101
+          ],
+          "magnitude_N": 68.4464386864753,
+          "tie_count": 87,
+          "contact_axial_span_mm": 5.95985784930592
+        }
+      ],
+      "peak_reaction_N": 68.4464386864753,
+      "peak_contact_component": "ring_proximal"
+    },
+    {
+      "pin": "ring_pins_2",
+      "center_mm": [
+        15.5124571988125,
+        7.10625000958607,
+        89.0795988253768
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            0.187540573608886,
+            -2.16423191640082,
+            -2.89904806024389
+          ],
+          "magnitude_N": 3.62264418765097,
+          "tie_count": 10,
+          "contact_axial_span_mm": 1.0115872029604
+        },
+        {
+          "component": "ring_link1",
+          "force_N": [
+            -0.187540573592301,
+            2.16423191631273,
+            2.89904806023778
+          ],
+          "magnitude_N": 3.6226441875926,
+          "tie_count": 23,
+          "contact_axial_span_mm": 2.03639195576274
+        }
+      ],
+      "peak_reaction_N": 3.62264418765097,
+      "peak_contact_component": "palm_frame"
+    },
+    {
+      "pin": "index_pins_4",
+      "center_mm": [
+        -30.0131742710912,
+        60.4089574973216,
+        103.291607774184
+      ],
+      "contacts": [
+        {
+          "component": "index_middle",
+          "force_N": [
+            -2.9275872790167,
+            -2.54864996394568,
+            -1.43495037114574
+          ],
+          "magnitude_N": 4.13829270142072,
+          "tie_count": 28,
+          "contact_axial_span_mm": 11.40026383763
+        },
+        {
+          "component": "index_distal",
+          "force_N": [
+            2.9275872793013,
+            2.54864996216013,
+            1.43495037534702
+          ],
+          "magnitude_N": 4.13829270197919,
+          "tie_count": 91,
+          "contact_axial_span_mm": 11.0390789691752
+        }
+      ],
+      "peak_reaction_N": 4.13829270197919,
+      "peak_contact_component": "index_distal"
+    },
+    {
+      "pin": "actuator_pins_3",
+      "center_mm": [
+        12.0333563003268,
+        -4.99155413512847,
+        26.0324623144786
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            2.84828945702178,
+            -26.1085758220219,
+            -96.8612687110042
+          ],
+          "magnitude_N": 100.358735845917,
+          "tie_count": 95,
+          "contact_axial_span_mm": 9.513261496392
+        },
+        {
+          "component": "actuator_3_barrel",
+          "force_N": [
+            -2.84828945702283,
+            26.1085758220224,
+            96.8612687110064
+          ],
+          "magnitude_N": 100.35873584592,
+          "tie_count": 89,
+          "contact_axial_span_mm": 4.89349113765712
+        }
+      ],
+      "peak_reaction_N": 100.35873584592,
+      "peak_contact_component": "actuator_3_barrel"
+    },
+    {
+      "pin": "ring_pins_4",
+      "center_mm": [
+        10.5751052928122,
+        61.0395842440171,
+        104.420480561618
+      ],
+      "contacts": [
+        {
+          "component": "ring_middle",
+          "force_N": [
+            0.657669835522956,
+            -4.08069185211434,
+            -4.92509759459302
+          ],
+          "magnitude_N": 6.42970931852561,
+          "tie_count": 31,
+          "contact_axial_span_mm": 11.4009409975372
+        },
+        {
+          "component": "ring_distal",
+          "force_N": [
+            -0.65766983577029,
+            4.08069185426241,
+            4.92509759649038
+          ],
+          "magnitude_N": 6.42970932136757,
+          "tie_count": 103,
+          "contact_axial_span_mm": 10.8926238366003
+        }
+      ],
+      "peak_reaction_N": 6.42970932136757,
+      "peak_contact_component": "ring_distal"
+    },
+    {
+      "pin": "middle_pins_4",
+      "center_mm": [
+        -10.5788977775125,
+        64.283732759252,
+        107.943840270856
+      ],
+      "contacts": [
+        {
+          "component": "middle_distal",
+          "force_N": [
+            4.61495011165943,
+            2.84422715392095,
+            2.54285321035883
+          ],
+          "magnitude_N": 5.98777881068087,
+          "tie_count": 81,
+          "contact_axial_span_mm": 10.9214936820403
+        },
+        {
+          "component": "middle_middle",
+          "force_N": [
+            -4.61495011200163,
+            -2.84422715269444,
+            -2.54285320781095
+          ],
+          "magnitude_N": 5.98777880928,
+          "tie_count": 45,
+          "contact_axial_span_mm": 11.4024913116889
+        }
+      ],
+      "peak_reaction_N": 5.98777881068087,
+      "peak_contact_component": "middle_distal"
+    },
+    {
+      "pin": "actuator_pins_2",
+      "center_mm": [
+        -11.9667076726559,
+        5.00798317058602,
+        26.0312689255959
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            -4.21211983592301,
+            -16.1078316447827,
+            -152.454951967152
+          ],
+          "magnitude_N": 153.361392055222,
+          "tie_count": 94,
+          "contact_axial_span_mm": 9.51591606247589
+        },
+        {
+          "component": "actuator_2_barrel",
+          "force_N": [
+            4.21211983592547,
+            16.1078316447827,
+            152.454951967145
+          ],
+          "magnitude_N": 153.361392055215,
+          "tie_count": 78,
+          "contact_axial_span_mm": 4.79414856341328
+        }
+      ],
+      "peak_reaction_N": 153.361392055222,
+      "peak_contact_component": "palm_frame"
+    },
+    {
+      "pin": "index_pins_3",
+      "center_mm": [
+        -29.1717183383954,
+        0.00836950057145006,
+        92.0082154082941
+      ],
+      "contacts": [
+        {
+          "component": "palm_frame",
+          "force_N": [
+            -2.89244211329565,
+            37.8408216329746,
+            89.6267098883026
+          ],
+          "magnitude_N": 97.3305765350197,
+          "tie_count": 104,
+          "contact_axial_span_mm": 15.5090937218725
+        },
+        {
+          "component": "index_proximal",
+          "force_N": [
+            2.89244211309998,
+            -37.8408216330763,
+            -89.6267098882781
+          ],
+          "magnitude_N": 97.3305765350308,
+          "tie_count": 60,
+          "contact_axial_span_mm": 5.90172050363354
+        }
+      ],
+      "peak_reaction_N": 97.3305765350308,
+      "peak_contact_component": "index_proximal"
+    },
+    {
+      "pin": "pinky_pins_7",
+      "center_mm": [
+        29.2342890728491,
+        29.7693012019197,
+        103.157374626241
+      ],
+      "contacts": [
+        {
+          "component": "pinky_proximal",
+          "force_N": [
+            -0.152736578230519,
+            1.34128076254323,
+            -12.528847133409
+          ],
+          "magnitude_N": 12.6013639356471,
+          "tie_count": 37,
+          "contact_axial_span_mm": 10.0005315034316
+        },
+        {
+          "component": "pinky_middle",
+          "force_N": [
+            0.152736578382984,
+            -1.34128076238399,
+            12.528847133409
+          ],
+          "magnitude_N": 12.6013639356321,
+          "tie_count": 59,
+          "contact_axial_span_mm": 5.76958193869847
+        }
+      ],
+      "peak_reaction_N": 12.6013639356471,
+      "peak_contact_component": "pinky_proximal"
+    },
+    {
+      "pin": "middle_pins_8",
+      "center_mm": [
+        -12.6978001035592,
+        31.6544156646197,
+        124.776248839789
+      ],
+      "contacts": [
+        {
+          "component": "middle_middle",
+          "force_N": [
+            0.625800349126053,
+            8.34664055659486,
+            13.0033256669188
+          ],
+          "magnitude_N": 15.4642980137448,
+          "tie_count": 67,
+          "contact_axial_span_mm": 2.97504203989724
+        },
+        {
+          "component": "middle_link1",
+          "force_N": [
+            -0.625800349367458,
+            -8.34664055671683,
+            -13.00332566658
+          ],
+          "magnitude_N": 15.4642980135355,
+          "tie_count": 58,
+          "contact_axial_span_mm": 2.11230452619458
+        }
+      ],
+      "peak_reaction_N": 15.4642980137448,
+      "peak_contact_component": "middle_middle"
+    },
+    {
+      "pin": "index_pins_7",
+      "center_mm": [
+        -29.2939223000699,
+        35.8689435605487,
+        112.672462499142
+      ],
+      "contacts": [
+        {
+          "component": "index_proximal",
+          "force_N": [
+            1.40039221297653,
+            25.2126147556089,
+            -32.3044624528373
+          ],
+          "magnitude_N": 41.002625958976,
+          "tie_count": 35,
+          "contact_axial_span_mm": 10.0002127011371
+        },
+        {
+          "component": "index_middle",
+          "force_N": [
+            -1.40039221266651,
+            -25.2126147561984,
+            32.3044624526747
+          ],
+          "magnitude_N": 41.0026259591998,
+          "tie_count": 59,
+          "contact_axial_span_mm": 5.76968636410018
+        }
+      ],
+      "peak_reaction_N": 41.0026259591998,
+      "peak_contact_component": "index_middle"
+    }
+  ],
+  "locked_coupling_reactions": [
+    {
+      "slave_component": "thumb_cmc_housing",
+      "master_component": "palm_frame",
+      "force_N": [
+        5.42024116562123e-11,
+        -1.74915455112678e-10,
+        1.1641469038759e-11
+      ],
+      "magnitude_N": 1.83490712756818e-10,
+      "constraint_count": 216
+    },
+    {
+      "slave_component": "thumb_cmc_yoke",
+      "master_component": "thumb_cmc_housing",
+      "force_N": [
+        4.81751164568139e-11,
+        -1.90653419267217e-10,
+        7.91976441025244e-11
+      ],
+      "magnitude_N": 2.11994893701002e-10,
+      "constraint_count": 415
+    },
+    {
+      "slave_component": "actuator_1_rod",
+      "master_component": "actuator_1_barrel",
+      "force_N": [
+        3.28201614123048,
+        -32.6655236081821,
+        -126.03412094765
+      ],
+      "magnitude_N": 130.239808451928,
+      "constraint_count": 40
+    },
+    {
+      "slave_component": "actuator_4_rod",
+      "master_component": "actuator_4_barrel",
+      "force_N": [
+        -0.870499990727948,
+        -3.69186912054519,
+        -30.5665211506135
+      ],
+      "magnitude_N": 30.8009721127109,
+      "constraint_count": 40
+    },
+    {
+      "slave_component": "actuator_2_rod",
+      "master_component": "actuator_2_barrel",
+      "force_N": [
+        -4.21211983592909,
+        -16.107831644763,
+        -152.454951967164
+      ],
+      "magnitude_N": 153.361392055232,
+      "constraint_count": 40
+    },
+    {
+      "slave_component": "actuator_3_rod",
+      "master_component": "actuator_3_barrel",
+      "force_N": [
+        2.84828945702313,
+        -26.1085758220026,
+        -96.861268711023
+      ],
+      "magnitude_N": 100.35873584593,
+      "constraint_count": 40
+    }
+  ],
+  "results_bin": "analysis/results/caseF_bag150_weighted_medium_results.bin"
+}

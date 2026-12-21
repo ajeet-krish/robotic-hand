@@ -1,10 +1,10 @@
 {
   "pose": "pose1_open",
-  "step": "exports/hand_pose1_open/hand_pose1_open.step",
+  "step": "exports/revC/hand_revC_pose1_open.step",
   "solids": [
     {
       "tag": 79,
-      "occ_name": "Shapes/hand_pose1_open/actuator_1_barrel",
+      "occ_name": "Shapes/hand_revC_pose1_open/actuator_1_barrel",
       "volume_mm3": 4808.8426064988935,
       "center": [
         -27.88627817698308,
@@ -25,7 +25,7 @@
     },
     {
       "tag": 78,
-      "occ_name": "Shapes/hand_pose1_open/actuator_1_rod",
+      "occ_name": "Shapes/hand_revC_pose1_open/actuator_1_rod",
       "volume_mm3": 433.13472954594187,
       "center": [
         -29.0718883475114,
@@ -46,7 +46,7 @@
     },
     {
       "tag": 77,
-      "occ_name": "Shapes/hand_pose1_open/actuator_2_barrel",
+      "occ_name": "Shapes/hand_revC_pose1_open/actuator_2_barrel",
       "volume_mm3": 4808.842001272181,
       "center": [
         -11.12314576628003,
@@ -67,7 +67,7 @@
     },
     {
       "tag": 76,
-      "occ_name": "Shapes/hand_pose1_open/actuator_2_rod",
+      "occ_name": "Shapes/hand_revC_pose1_open/actuator_2_rod",
       "volume_mm3": 445.28886129167387,
       "center": [
         -9.93678960378369,
@@ -88,7 +88,7 @@
     },
     {
       "tag": 75,
-      "occ_name": "Shapes/hand_pose1_open/actuator_3_barrel",
+      "occ_name": "Shapes/hand_revC_pose1_open/actuator_3_barrel",
       "volume_mm3": 4808.846054127759,
       "center": [
         11.101330993617049,
@@ -108,8 +108,8 @@
       "component": "actuator_3_barrel"
     },
     {
-      "tag": 74,
-      "occ_name": "Shapes/hand_pose1_open/actuator_3_rod",
+      "tag": 72,
+      "occ_name": "",
       "volume_mm3": 417.5399084254386,
       "center": [
         9.916827791055757,
@@ -130,12 +130,12 @@
     },
     {
       "tag": 73,
-      "occ_name": "Shapes/hand_pose1_open/actuator_4_barrel",
-      "volume_mm3": 4808.868254943901,
+      "occ_name": "",
+      "volume_mm3": 4428.735418268133,
       "center": [
-        27.986418173819747,
-        6.615949835426368,
-        51.951433796712344
+        27.915427012921324,
+        6.4996800566580655,
+        49.94029039958388
       ],
       "bbox_min": [
         21.697085845743075,
@@ -143,25 +143,25 @@
         19.9999999
       ],
       "bbox_max": [
-        34.38051753371483,
-        13.576755034368494,
-        77.74938144627563
+        34.23966306731091,
+        13.346032645716324,
+        73.7585259992983
       ],
       "component": "actuator_4_barrel"
     },
     {
-      "tag": 72,
-      "occ_name": "Shapes/hand_pose1_open/actuator_4_rod",
-      "volume_mm3": 318.31013618367626,
+      "tag": 74,
+      "occ_name": "",
+      "volume_mm3": 381.9273874188701,
       "center": [
-        29.158151274947798,
-        9.391538635635008,
-        86.13702630787417
+        29.100743276379088,
+        9.15484614891522,
+        84.34561661615024
       ],
       "bbox_min": [
         25.74999621953289,
-        5.8396542188778815,
-        77.22563292801011
+        5.6089318302257105,
+        73.23477748103278
       ],
       "bbox_max": [
         32.75000378046711,
@@ -256,7 +256,7 @@
     },
     {
       "tag": 69,
-      "occ_name": "Shapes/hand_pose1_open/index_distal",
+      "occ_name": "Shapes/hand_revC_pose1_open/index_distal",
       "volume_mm3": 2466.1726969431215,
       "center": [
         -29.204717396450853,
@@ -319,7 +319,7 @@
     },
     {
       "tag": 70,
-      "occ_name": "Shapes/hand_pose1_open/index_middle",
+      "occ_name": "Shapes/hand_revC_pose1_open/index_middle",
       "volume_mm3": 2307.8329593377634,
       "center": [
         -30.120804552056377,
@@ -340,7 +340,7 @@
     },
     {
       "tag": 68,
-      "occ_name": "Shapes/hand_pose1_open/index_pad",
+      "occ_name": "Shapes/hand_revC_pose1_open/index_pad",
       "volume_mm3": 670.6799999999996,
       "center": [
         -29.250000000000007,
@@ -529,7 +529,7 @@
     },
     {
       "tag": 71,
-      "occ_name": "Shapes/hand_pose1_open/index_proximal",
+      "occ_name": "Shapes/hand_revC_pose1_open/index_proximal",
       "volume_mm3": 3382.0963771941315,
       "center": [
         -27.807209356335704,
@@ -550,7 +550,7 @@
     },
     {
       "tag": 55,
-      "occ_name": "Shapes/hand_pose1_open/middle_distal",
+      "occ_name": "Shapes/hand_revC_pose1_open/middle_distal",
       "volume_mm3": 2661.3089823844584,
       "center": [
         -9.708952138307755,
@@ -613,12 +613,12 @@
     },
     {
       "tag": 56,
-      "occ_name": "Shapes/hand_pose1_open/middle_middle",
-      "volume_mm3": 2430.7092854659973,
+      "occ_name": "Shapes/hand_revC_pose1_open/middle_middle",
+      "volume_mm3": 2429.927136005896,
       "center": [
-        -10.620883355792618,
-        5.448873874013715,
-        150.6117795859412
+        -10.620479678397672,
+        5.449292988378406,
+        150.60812599504595
       ],
       "bbox_min": [
         -16.25000010000001,
@@ -634,7 +634,7 @@
     },
     {
       "tag": 54,
-      "occ_name": "Shapes/hand_pose1_open/middle_pad",
+      "occ_name": "Shapes/hand_revC_pose1_open/middle_pad",
       "volume_mm3": 670.680000000001,
       "center": [
         -9.749999999999998,
@@ -823,50 +823,49 @@
     },
     {
       "tag": 57,
-      "occ_name": "Shapes/hand_pose1_open/middle_proximal",
-      "volume_mm3": 3551.922524868678,
+      "occ_name": "Shapes/hand_revC_pose1_open/middle_proximal",
+      "volume_mm3": 3569.779344567361,
       "center": [
-        -8.311391016453213,
-        2.3447035470127147,
-        116.59544642417714
+        -8.286210070615065,
+        2.3409717366196823,
+        116.61377926775688
       ],
       "bbox_min": [
-        -14.750013156456765,
-        -5.778032752071842,
-        91.66658508018563
+        -14.750013156456792,
+        -5.778032752071868,
+        91.6665850801856
       ],
       "bbox_max": [
-        -3.2499868435432333,
-        12.86948483240812,
-        140.39909220035335
+        -3.249986843543212,
+        12.869484832408146,
+        140.39909220035338
       ],
       "component": "middle_proximal"
     },
     {
       "tag": 11,
-      "occ_name": "Shapes/hand_pose1_open/palm_frame",
-      "volume_mm3": 104654.7,
+      "occ_name": "Shapes/hand_revC_pose1_open/palm_frame",
+      "volume_mm3": 95704.63459266258,
       "center": [
-        0.7256188871249183,
-        -0.33098104668059875,
-        33.10403030867745
+        -0.7264349866228631,
+        -0.847299221646826,
+        30.054660064380812
       ],
       "bbox_min": [
-        -54.00003746944966,
-        -31.500037469449655,
-        -3.746944965426586e-05
+        -54.00013243668631,
+        -31.500132436686297,
+        -0.000132436686297217
       ],
       "bbox_max": [
-        44.02485699167869,
-        31.500037469449655,
-        102.00003746944965
+        44.02495195891534,
+        31.500132436686297,
+        100.30013243668631
       ],
-      "component": "palm_frame",
-      "occ_volume_mm3": 97059.2128443284
+      "component": "palm_frame"
     },
     {
       "tag": 27,
-      "occ_name": "Shapes/hand_pose1_open/pinky_distal",
+      "occ_name": "Shapes/hand_revC_pose1_open/pinky_distal",
       "volume_mm3": 1946.0894083026506,
       "center": [
         29.187705450840284,
@@ -929,7 +928,7 @@
     },
     {
       "tag": 28,
-      "occ_name": "Shapes/hand_pose1_open/pinky_middle",
+      "occ_name": "Shapes/hand_revC_pose1_open/pinky_middle",
       "volume_mm3": 1964.0937896551284,
       "center": [
         30.15509125627196,
@@ -950,7 +949,7 @@
     },
     {
       "tag": 26,
-      "occ_name": "Shapes/hand_pose1_open/pinky_pad",
+      "occ_name": "Shapes/hand_revC_pose1_open/pinky_pad",
       "volume_mm3": 670.6799999999996,
       "center": [
         29.250000000000007,
@@ -1139,16 +1138,16 @@
     },
     {
       "tag": 29,
-      "occ_name": "Shapes/hand_pose1_open/pinky_proximal",
-      "volume_mm3": 2870.14461787102,
+      "occ_name": "Shapes/hand_revC_pose1_open/pinky_proximal",
+      "volume_mm3": 2882.914411008722,
       "center": [
-        27.901320700037065,
-        1.9756218734388697,
-        101.93006254889355
+        27.878690369422824,
+        1.9726202927812932,
+        101.94641297656814
       ],
       "bbox_min": [
-        22.749984692650415,
-        -5.778034902964654,
+        22.74998469265043,
+        -5.778034902964652,
         81.66658292929282
       ],
       "bbox_max": [
@@ -1160,7 +1159,7 @@
     },
     {
       "tag": 41,
-      "occ_name": "Shapes/hand_pose1_open/ring_distal",
+      "occ_name": "Shapes/hand_revC_pose1_open/ring_distal",
       "volume_mm3": 2498.652660588627,
       "center": [
         9.705533424120269,
@@ -1223,7 +1222,7 @@
     },
     {
       "tag": 42,
-      "occ_name": "Shapes/hand_pose1_open/ring_middle",
+      "occ_name": "Shapes/hand_revC_pose1_open/ring_middle",
       "volume_mm3": 2328.454505693987,
       "center": [
         10.620696413337262,
@@ -1244,7 +1243,7 @@
     },
     {
       "tag": 40,
-      "occ_name": "Shapes/hand_pose1_open/ring_pad",
+      "occ_name": "Shapes/hand_revC_pose1_open/ring_pad",
       "volume_mm3": 670.680000000001,
       "center": [
         9.749999999999998,
@@ -1433,7 +1432,7 @@
     },
     {
       "tag": 43,
-      "occ_name": "Shapes/hand_pose1_open/ring_proximal",
+      "occ_name": "Shapes/hand_revC_pose1_open/ring_proximal",
       "volume_mm3": 3413.352511574341,
       "center": [
         8.303547658235134,
@@ -1454,7 +1453,7 @@
     },
     {
       "tag": 10,
-      "occ_name": "Shapes/hand_pose1_open/thumb_cmc_housing",
+      "occ_name": "Shapes/hand_revC_pose1_open/thumb_cmc_housing",
       "volume_mm3": 4367.8609860410115,
       "center": [
         -44.0,
@@ -1475,7 +1474,7 @@
     },
     {
       "tag": 9,
-      "occ_name": "Shapes/hand_pose1_open/thumb_cmc_yoke",
+      "occ_name": "Shapes/hand_revC_pose1_open/thumb_cmc_yoke",
       "volume_mm3": 1241.3709626640818,
       "center": [
         -44.287851688277826,
@@ -1496,20 +1495,20 @@
     },
     {
       "tag": 3,
-      "occ_name": "Shapes/hand_pose1_open/thumb_distal",
-      "volume_mm3": 3848.70626148119,
+      "occ_name": "Shapes/hand_revC_pose1_open/thumb_distal",
+      "volume_mm3": 3848.7062614811884,
       "center": [
         -42.120399990633686,
-        43.97886548054713,
+        43.97886548054714,
         73.80925551237357
       ],
       "bbox_min": [
-        -51.634845192587946,
+        -51.63484519258794,
         36.65982262992189,
         57.4756170750577
       ],
       "bbox_max": [
-        -34.216323069006336,
+        -34.21632306900633,
         52.80613114025418,
         87.61860256430535
       ],
@@ -1518,16 +1517,16 @@
     {
       "tag": 2,
       "occ_name": "",
-      "volume_mm3": 492.6931365621778,
+      "volume_mm3": 492.69313656217776,
       "center": [
-        -53.3888970743805,
-        43.2792781817326,
-        49.89961421593565
+        -53.38889707438048,
+        43.279278181732586,
+        49.89961421593566
       ],
       "bbox_min": [
-        -55.38671392895447,
+        -55.386713928954464,
         34.002425223211,
-        28.670730721791017
+        28.670730721791013
       ],
       "bbox_max": [
         -51.391080219806504,
@@ -1542,18 +1541,18 @@
       "volume_mm3": 506.35199999999986,
       "center": [
         -41.72442916025241,
-        50.54559802043352,
-        75.35096327503582
+        50.545598020433516,
+        75.3509632750358
       ],
       "bbox_min": [
         -48.81330231370119,
         48.10226467977113,
-        69.28588448827404
+        69.28588448827401
       ],
       "bbox_max": [
         -34.63555600680363,
         52.9889313610959,
-        81.41604206179761
+        81.4160420617976
       ],
       "component": "thumb_pad"
     },
@@ -1581,19 +1580,19 @@
     {
       "tag": 7,
       "occ_name": "",
-      "volume_mm3": 32.8689131381831,
+      "volume_mm3": 32.86891313818322,
       "center": [
-        -52.94722090843521,
+        -52.947220908435206,
         36.75242532321101,
-        31.4129592705586
+        31.41295927055859
       ],
       "bbox_min": [
-        -55.33372158704546,
+        -55.33372158704545,
         35.252425223211,
         29.81574195117594
       ],
       "bbox_max": [
-        -50.560720229824945,
+        -50.56072022982495,
         38.252425423211,
         33.010176589941246
       ],
@@ -1602,31 +1601,31 @@
     {
       "tag": 6,
       "occ_name": "",
-      "volume_mm3": 106.02875205865497,
+      "volume_mm3": 106.02875205865558,
       "center": [
-        -42.56319888470825,
-        42.463808154869156,
-        60.890957641627566
+        -42.563198884708235,
+        42.46380815486915,
+        60.89095764162757
       ],
       "bbox_min": [
-        -50.12004711215854,
+        -50.12004711215853,
         40.963808054869155,
         59.07435202674164
       ],
       "bbox_max": [
         -35.006350657257954,
         43.96380825486916,
-        62.70756325651352
+        62.70756325651353
       ],
       "component": "thumb_pins_3"
     },
     {
       "tag": 8,
       "occ_name": "",
-      "volume_mm3": 32.8689131381833,
+      "volume_mm3": 32.868913138183245,
       "center": [
         -51.38277585005367,
-        49.80613104025417,
+        49.80613104025418,
         68.28240417117102
       ],
       "bbox_min": [
@@ -1635,7 +1634,7 @@
         66.68518685178837
       ],
       "bbox_max": [
-        -48.99627517144341,
+        -48.996275171443415,
         51.30613114025418,
         69.87962149055367
       ],
@@ -1643,7 +1642,7 @@
     },
     {
       "tag": 4,
-      "occ_name": "Shapes/hand_pose1_open/thumb_proximal",
+      "occ_name": "Shapes/hand_revC_pose1_open/thumb_proximal",
       "volume_mm3": 4954.489279301951,
       "center": [
         -43.2320814152186,

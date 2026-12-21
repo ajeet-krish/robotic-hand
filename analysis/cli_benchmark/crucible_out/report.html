@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrucibleFEA report: palm_frame_revC_cli_benchmark</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1.25rem;color:#17202a;line-height:1.5;background:#fbfcfd}
+h1{font-size:1.65rem;border-bottom:2px solid #d9e0e8;padding-bottom:.4rem}
+h2{font-size:1.25rem;margin-top:2rem;color:#1d3557}
+h3{font-size:1.05rem;margin-top:1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:.7rem 0}
+th,td{border:1px solid #cfd8e3;padding:.35rem .45rem;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+code{background:#eef2f7;padding:.08rem .25rem;border-radius:3px;font-size:.88em;word-break:break-all}
+.banner{padding:.85rem 1rem;border-radius:6px;margin:1rem 0;font-weight:600}
+.failed{background:#fde8e8;border:1px solid #e05252;color:#8a1111}
+.drift{background:#fff4d6;border:1px solid #d99a11;color:#7a4b00}
+.verdict{display:inline-block;padding:.18rem .55rem;border-radius:999px;font-weight:700;background:#e8f5ec;color:#136c34}
+.verdict.failed{background:#fde8e8;color:#8a1111}.verdict.usable_with_caveats{background:#fff4d6;color:#7a4b00}
+.badge{padding:.1rem .4rem;border-radius:4px;font-weight:700;font-size:.8rem}
+.badge.ok{background:#e8f5ec;color:#136c34}.badge.fail{background:#fde8e8;color:#8a1111}.badge.warn{background:#fff4d6;color:#7a4b00}
+figure{margin:1.2rem 0;padding:.7rem;border:1px solid #d9e0e8;border-radius:6px;background:#fff}
+figure img{max-width:100%;height:auto;display:block}
+figcaption{font-size:.86rem;color:#4a5563;margin-top:.4rem}
+</style></head><body>
+<h1>CrucibleFEA report: palm_frame_revC_cli_benchmark (static)</h1>
+<div class="banner failed">FAILED RUN. No verified claim is permitted. Do not use these values as validated results.</div>
+<p><span class="verdict failed">Verdict: failed</span> &nbsp; Status: <strong>error</strong> &nbsp; Maturity: stable &nbsp; V&amp;V pack: vv-static-v2</p>
+<h2>Intent</h2><p>What is the linear static elastic structural response: displacements and stresses under the supplied constraints and loads of model 'palm_frame_revC_cli_benchmark'? No acceptance criteria were supplied, so this run is descriptive.</p>
+<p><strong>Analysis:</strong> static &nbsp; <strong>Model:</strong> <code>/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh</code></p>
+<h2>Inputs</h2>
+<p><strong>Mesh:</strong> <code>/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh</code> (2.256300E+04 nodes, 1.153600E+04 elements, 6.768900E+04 DOFs; T10=11536)</p>
+<p><strong>Material</strong> (source inline in job file '/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json'): E = 7.170000E+10 Pa, nu = 3.300000E-01, rho = 2.810000E+03 kg/m3, thickness = 1.000000E-02 m, k = 4.500000E+01 W/mK. Units: SI; none; SI inputs</p>
+<table><thead><tr><th>#</th><th>Type</th><th>Selector</th><th>Nodes</th><th>Faces</th><th>Resolved</th></tr></thead><tbody>
+<tr><td>0.000000E+00</td><td>constraint</td><td>set:wrist_fixed</td><td>1.174000E+03</td><td>-</td><td>yes</td></tr>
+<tr><td>1.000000E+00</td><td>force</td><td>set:index_deck</td><td>6.700000E+01</td><td>-</td><td>yes</td></tr>
+</tbody></table>
+<h2>Units</h2><p>Declared: SI; original: SI; conversion applied: no. Inputs are SI; original and SI values are identical. Output keys encode SI units (_m, _pa, _k, _hz).</p>
+<h2>Assumptions</h2><ul>
+<li>Linear elastic, isotropic material response with small strains and small rotations.</li>
+<li>Material properties are constant with temperature and time; no initial or residual stress is included.</li>
+<li>3D continuum model uses the element formulations present in the mesh.</li>
+<li>Boundary conditions and loads are idealised as stated in the job; rigid body motions are removed by the constraints.</li>
+<li>Steady static loading; inertia, damping, contact and nonlinear effects are neglected.</li>
+</ul>
+<h2>Method and execution</h2><ol>
+<li>Read job JSON, resolve paths relative to the job file and validate schema, capabilities and mesh references.</li>
+<li>Load mesh '/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh' with 22563 nodes and 11536 supported elements (T10=11536).</li>
+<li>Assign material properties, resolve every boundary condition selector to nodes or faces, and record the resolved counts.</li>
+<li>Assemble the global system in COO format with deterministic per-thread entry buffers, convert to CSR, and apply boundary conditions.</li>
+<li>Solve the linear system with the selected backend and preconditioner under the configured thread, memory and time budget.</li>
+<li>Recover element stresses and principal stresses from the displacement solution.</li>
+<li>Run the mandatory solver-owned verification checks, compute deterministic field hash, render standard plots and explain the result.</li>
+</ol>
+<p><strong>Solver:</strong> requested cg, used cg, preconditioner IC(0), iterations 1.000000E+04, converged no</p>
+<p>Mandatory checks are solver-owned and fail closed; a failed check yields status error and exit code 8 with no verified verdict.</p>
+<h2>Results</h2><p>Results for palm_frame_revC_cli_benchmark (static): max_displacement_m = 3.442184E-04; max_von_mises_pa = 2.611797E+08; element_stress_count = 1.153600E+04</p>
+<table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody>
+<tr><td>max_displacement_m</td><td>3.442184E-04</td></tr>
+<tr><td>max_von_mises_pa</td><td>2.611797E+08</td></tr>
+<tr><td>element_stress_count</td><td>1.153600E+04</td></tr>
+</tbody></table>
+<h3>Extreme value locations</h3><ul>
+<li><strong>max_displacement</strong>: 3.442184E-04 at node 2009 at (-0.037, -0.00129762, 0.0960995) m</li>
+<li><strong>max_von_mises</strong>: 2.611797E+08 at element 6569 centroid at (-0.0337216, -0.00525, 0.0727893) m</li>
+</ul>
+<h2>Verification</h2><p><strong>Verdict: failed</strong> (V&amp;V pack vv-static-v2, evidence <code>verification.json</code>)</p>
+<table><thead><tr><th>Check</th><th>Meaning</th><th>Value</th><th>Threshold</th><th>Status</th><th>Consequence of failure</th><th>Remedy</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><code>mesh_validity</code></td><td>Mesh elements and nodes are valid and finite</td><td>1.000000E+01</td><td>== 0.000000E+00</td><td><span class="badge fail">fail</span></td><td>The model contains invalid or degenerate geometry; results are meaningless</td><td>Repair or remesh the flagged elements (run inspect and inspect quality metrics), then rerun</td><td>verification.json</td></tr>
+<tr><td><code>boundary_resolution</code></td><td>Every boundary condition selected the intended nodes or faces</td><td>1.241000E+03</td><td>&gt;= 1.000000E+00</td><td><span class="badge ok">pass</span></td><td>A load or constraint did not attach to the model; the solve does not represent the intended problem</td><td>Fix the selector set name or node list shown in boundary_evidence and rerun validate</td><td>verification.json</td></tr>
+<tr><td><code>finite_values</code></td><td>All displacement, stress, frequency and temperature results are finite</td><td>0.000000E+00</td><td>== 0.000000E+00</td><td><span class="badge ok">pass</span></td><td>The solution contains NaN or infinity; no engineering conclusion is valid</td><td>Check mesh validity, material values, constraints and solver options, then rerun</td><td>verification.json</td></tr>
+<tr><td><code>linear_residual</code></td><td>Solved displacements satisfy the linear system to solver tolerance</td><td>1.426214E+00</td><td>&lt;= 1.000000E-07</td><td><span class="badge fail">fail</span></td><td>The reported displacements do not solve the intended equations; stresses and reactions are unreliable</td><td>Use a direct solver (eigen/cholesky), tighten cg_tol, or switch preconditioner, then rerun</td><td>verification.json</td></tr>
+<tr><td><code>equilibrium</code></td><td>Free nodes are in force equilibrium with the applied loads</td><td>1.426214E+00</td><td>&lt;= 1.000000E-06</td><td><span class="badge fail">fail</span></td><td>Internal forces do not balance applied loads at free nodes; the stress field is not in equilibrium</td><td>Refine or repair the mesh, check load application, and rerun with a direct solver if needed</td><td>verification.json</td></tr>
+<tr><td><code>reaction_balance</code></td><td>Support reactions balance the total applied load</td><td>1.638708E-01</td><td>&lt;= 1.000000E-06</td><td><span class="badge fail">fail</span></td><td>Global force balance is violated; the solution or load path is inconsistent</td><td>Check constraints, applied loads and solver convergence, then rerun</td><td>verification.json</td></tr>
+<tr><td><code>energy_balance</code></td><td>Strain energy equals external work for the linear solution</td><td>3.657542E-06</td><td>&lt;= 1.000000E-06</td><td><span class="badge fail">fail</span></td><td>The solution violates work-energy balance; displacement and stress results cannot be trusted</td><td>Check constraints, loads and solver convergence, then rerun with a direct solver if needed</td><td>verification.json</td></tr>
+<tr><td><code>stress_sanity</code></td><td>Recovered stresses are finite and internally consistent</td><td>0.000000E+00</td><td>== 0.000000E+00</td><td><span class="badge ok">pass</span></td><td>Stress recovery produced invalid values; strength conclusions are unreliable</td><td>Check element quality, material values and postprocessing, then rerun</td><td>verification.json</td></tr>
+<tr><td><code>solver_convergence</code></td><td>Linear solver reported convergence within its iteration limit</td><td>1.000000E+04</td><td>&lt;= 1.000000E+04</td><td><span class="badge fail">fail</span></td><td>An unconverged iterative solve can return a plausible but inaccurate displacement field</td><td>Increase cg_max_iter, use a stronger preconditioner, or select the eigen direct solver</td><td>verification.json</td></tr>
+</tbody></table>
+<ul>
+<li><strong>mesh_validity</strong> (fail): invalid_element_count counts elements with non-positive or non-finite Jacobian, degenerate measure, invalid connectivity or non-finite coordinates. Must be zero.</li>
+<li><strong>boundary_resolution</strong> (pass): resolved_boundary_targets is the total number of nodes (or faces for surface conditions) matched by all boundary condition selectors. Must be at least 1 and every condition must resolve.</li>
+<li><strong>finite_values</strong> (pass): nonfinite_value_count counts NaN or infinite values in the engineering result fields. Must be zero.</li>
+<li><strong>linear_residual</strong> (fail): relative_residual = ||K u - f||_2 / ||f||_2 on the matrix and right-hand side actually solved after boundary conditions. A value near 1e-10 means the linear equations are satisfied to roughly ten significant figures; the threshold is solver-owned.</li>
+<li><strong>equilibrium</strong> (fail): relative_equilibrium_residual = ||(K u - f)_free||_2 / ||f_free||_2, computed only on unconstrained degrees of freedom. It measures how well internal forces balance external loads away from supports.</li>
+<li><strong>reaction_balance</strong> (fail): relative_reaction_balance_error = ||sum(R_support) + sum(f_applied)||_2 / max(||sum(R_support)||_2, ||sum(f_applied)||_2) over translational components. Reactions are recovered from the original assembled stiffness at constrained DOFs.</li>
+<li><strong>energy_balance</strong> (fail): relative_energy_error = |0.5 u^T K u - 0.5 u^T f| / max(|0.5 u^T K u|, |0.5 u^T f|). For a converged linear elastic solution the two energies agree; a large gap signals an inconsistent solve.</li>
+<li><strong>stress_sanity</strong> (pass): invalid_stress_count counts elements with non-finite principal stresses or von Mises, negative von Mises, or principal stresses out of descending order (sigma_1 &gt;= sigma_2 &gt;= sigma_3 in 3D; sigma_1 &gt;= sigma_2 in 2D).</li>
+<li><strong>solver_convergence</strong> (fail): cg_iterations is the iteration count (0 for direct solvers); CG must set its converged flag and stay within cg_max_iter. Direct solvers pass when factorization and back-substitution return without error.</li>
+</ul>
+<h2>Acceptance outcome</h2><p><strong>descriptive</strong>: No acceptance criteria were supplied. This analysis is descriptive and does not establish adequacy, fitness for service, certification or compliance with any limit.</p>
+<h2>Caveats</h2>
+<ul>
+<li><strong>slow_iterative_convergence</strong>: CG used 10000 of 10000 allowed iterations; residual growth or near-singularity is possible <em>Remedy:</em> Try preconditioner ssor, ic0 or block, or use the eigen solver; confirm residual before relying on results</li>
+</ul>
+<h2>Plots</h2>
+<p>This run failed verification. Plots are intentionally not generated so no unlabelled valid-looking graphic can be mistaken for a verified result.</p>
+<h2>Not checked</h2><ul>
+<li>mesh convergence or discretization error unless a separate convergence study is run</li>
+<li>material nonlinearity, plasticity, creep, buckling, contact or large deformation</li>
+<li>fatigue life, fracture, residual stress or environmental degradation</li>
+<li>temperature-dependent properties, anisotropy or composite layups</li>
+<li>dynamic, impact or vibration effects</li>
+</ul>
+<h2>Prohibited conclusions</h2><ul>
+<li>Do not claim fitness for service, certification, or design adequacy beyond the stated linear static assumptions.</li>
+<li>Do not extrapolate stresses or displacements beyond the linear elastic, small-deformation regime.</li>
+<li>Do not present results as verified when the verdict is failed; failed runs carry no verified claim.</li>
+<li>Do not treat this descriptive analysis as proof of meeting acceptance criteria unless criteria were separately evaluated.</li>
+</ul>
+<h2>Sensitivity untested</h2><ul>
+<li>mesh convergence or discretization error unless a separate convergence study is run</li>
+<li>material nonlinearity, plasticity, creep, buckling, contact or large deformation</li>
+<li>fatigue life, fracture, residual stress or environmental degradation</li>
+<li>temperature-dependent properties, anisotropy or composite layups</li>
+<li>dynamic, impact or vibration effects</li>
+</ul>
+<h2>Next steps</h2><table><thead><tr><th>Action</th><th>Reason</th><th>Command or request</th><th>Expected outcome</th></tr></thead><tbody>
+<tr><td>Fix the failing mandatory checks and rerun</td><td>Mandatory check(s) failed: mesh_validity, linear_residual, equilibrium, reaction_balance, energy_balance, solver_convergence; no verified claim is permitted</td><td><code>inspect result.json verification.checks, apply the listed remedy, then run: crucible run /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json</code></td><td>a new run directory with verdict verified or usable_with_caveats</td></tr>
+<tr><td>Address caveat slow_iterative_convergence</td><td>CG used 10000 of 10000 allowed iterations; residual growth or near-singularity is possible</td><td><code>Try preconditioner ssor, ic0 or block, or use the eigen solver; confirm residual before relying on results; then rerun: crucible run /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json --out &lt;new_output_dir&gt;</code></td><td>caveat removed or verdict remains usable_with_caveats with a documented reason</td></tr>
+<tr><td>Review the report and verification evidence before communicating results</td><td>The verdict, mandatory check table and captioned plots are the evidence a reviewer needs</td><td><code>crucible report /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/crucible_out (supported)</code></td><td>report.md and report.html regenerated from result.json alone with the same verdict</td></tr>
+<tr><td>Archive the run directory and reproduction manifest</td><td>Job and mesh hashes, resources, platform and fields_hash allow audit and deterministic rerun</td><td><code>crucible result /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/crucible_out --summary (supported)</code></td><td>the same engineering values and fields_hash on a reproducible rerun</td></tr>
+<tr><td>State explicit acceptance limits before using the result for a design decision</td><td>This run has no acceptance criteria and never implies adequacy; criteria and the check command are planned P1 capabilities</td><td><code>record limits in the project review (planned P1: job acceptance_criteria with crucible check)</code></td><td>a pass, fail or unknown acceptance outcome with measured margin once P1 ships</td></tr>
+<tr><td>Assess mesh sensitivity if peak values govern the design</td><td>Discretization error is not quantified in a single-mesh run; convergence study is a planned P1 capability</td><td><code>refine the mesh, update mesh path in a copy of the job, and run: crucible run &lt;new_job&gt; --out &lt;new_output_dir&gt;</code></td><td>quantified peak value change between meshes and a convergence verdict</td></tr>
+</tbody></table>
+<h2>Provenance and reproduction</h2>
+<ul>
+<li>Job: <code>/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json</code> (sha256:1588ef8f9c98358c359089ed8eb072a4589c485f9419e279933a4799dd016d75)</li>
+<li>Mesh: <code>/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh</code> (sha256:c376fb8468f4e8a3994bbfdadc8d22f6998ea64fbf3bdf64f8c288451d9e399f)</li>
+<li>Deterministic field hash: <code>sha256:377d3bb73993c909d26414126155a0ffed4bbaacbe093ccb4388403d34ef4308</code></li>
+<li>CLI/schema: 1.0.0 / schema v1.000000E+00</li>
+<li>V&amp;V pack: vv-static-v2 | Build: crucible 1.0.0 / C++20 / /Users/ajeet/Projects/Tools/crucible-fea/build/crucible</li>
+<li>Platform: macOS (darwin) | Command: <code>crucible run /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json --out /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/crucible_out</code></li>
+<li>Resources: profile balanced, threads 5.000000E+00, memory budget 4.096000E+03 MB, timeout 6.000000E+02 s</li>
+<li>Determinism: Engineering values and fields_hash are deterministic for the same job, mesh, build and platform; timings, PIDs and timestamps are excluded. Fields hash is SHA-256 over IEEE-754 little-endian doubles.</li>
+<li>Drift status: fresh run; current job and mesh match the provenance manifest</li>
+</ul>
+</body></html>

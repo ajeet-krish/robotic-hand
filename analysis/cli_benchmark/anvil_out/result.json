@@ -1,0 +1,47 @@
+{
+  "bbox_max": [
+    0.04401266634200447,
+    0.03149948854366357,
+    0.1002802657668726
+  ],
+  "bbox_min": [
+    -0.05399999878353272,
+    -0.0315,
+    0.0
+  ],
+  "degenerate_elements": 0,
+  "element_types": {
+    "tet10": 11536,
+    "tri6": 578
+  },
+  "failed_checks": [],
+  "geometry_sha256": "78afc3ee50d1fa9c658a9e37cdba4a62e866c1a6b04333f4638fad8d4cbca13b",
+  "id": "palm_frame_revC",
+  "mesh_path": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh",
+  "num_elements": 12114,
+  "num_nodes": 22563,
+  "output_format": "msh41",
+  "physical_groups": [
+    {
+      "dim": 2,
+      "elements": 554,
+      "name": "wrist_fixed"
+    },
+    {
+      "dim": 2,
+      "elements": 24,
+      "name": "index_deck"
+    },
+    {
+      "dim": 3,
+      "elements": 11536,
+      "name": "palm_solid"
+    }
+  ],
+  "plan_hash": "effc8b78a317db3587d6ba43b8d0b93d04ae82d4bf5274a16a4908bdec7b1000",
+  "reused": false,
+  "schema_version": "2",
+  "starter_job": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/starter_job.json",
+  "target": "crucible-fea",
+  "verdict": "verified"
+}

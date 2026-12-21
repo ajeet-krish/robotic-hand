@@ -1,0 +1,171 @@
+{
+  "analysis": "static",
+  "maturity": "stable",
+  "vv_pack": "vv-static-v2",
+  "verdict": "failed",
+  "policy": {
+    "solver_owned": true,
+    "user_may_loosen": false,
+    "user_may_tighten": true,
+    "fail_closed": true
+  },
+  "checks": [
+    {
+      "id": "mesh_validity",
+      "description": "Mesh elements and nodes are valid and finite",
+      "definition": "invalid_element_count counts elements with non-positive or non-finite Jacobian, degenerate measure, invalid connectivity or non-finite coordinates. Must be zero.",
+      "metric": "invalid_element_count",
+      "value": 10,
+      "threshold": 0,
+      "comparison": "==",
+      "unit": "elements",
+      "status": "fail",
+      "consequence": "The model contains invalid or degenerate geometry; results are meaningless",
+      "remedy": "Repair or remesh the flagged elements (run inspect and inspect quality metrics), then rerun",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "boundary_resolution",
+      "description": "Every boundary condition selected the intended nodes or faces",
+      "definition": "resolved_boundary_targets is the total number of nodes (or faces for surface conditions) matched by all boundary condition selectors. Must be at least 1 and every condition must resolve.",
+      "metric": "resolved_boundary_targets",
+      "value": 1241,
+      "threshold": 1,
+      "comparison": ">=",
+      "unit": "targets",
+      "status": "pass",
+      "consequence": "A load or constraint did not attach to the model; the solve does not represent the intended problem",
+      "remedy": "Fix the selector set name or node list shown in boundary_evidence and rerun validate",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "finite_values",
+      "description": "All displacement, stress, frequency and temperature results are finite",
+      "definition": "nonfinite_value_count counts NaN or infinite values in the engineering result fields. Must be zero.",
+      "metric": "nonfinite_value_count",
+      "value": 0,
+      "threshold": 0,
+      "comparison": "==",
+      "unit": "values",
+      "status": "pass",
+      "consequence": "The solution contains NaN or infinity; no engineering conclusion is valid",
+      "remedy": "Check mesh validity, material values, constraints and solver options, then rerun",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "linear_residual",
+      "description": "Solved displacements satisfy the linear system to solver tolerance",
+      "definition": "relative_residual = ||K u - f||_2 / ||f||_2 on the matrix and right-hand side actually solved after boundary conditions. A value near 1e-10 means the linear equations are satisfied to roughly ten significant figures; the threshold is solver-owned.",
+      "metric": "relative_residual",
+      "value": 1.38063693482007e-11,
+      "threshold": 1e-08,
+      "comparison": "<=",
+      "unit": "1",
+      "status": "pass",
+      "consequence": "The reported displacements do not solve the intended equations; stresses and reactions are unreliable",
+      "remedy": "Use a direct solver (eigen/cholesky), tighten cg_tol, or switch preconditioner, then rerun",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "equilibrium",
+      "description": "Free nodes are in force equilibrium with the applied loads",
+      "definition": "relative_equilibrium_residual = ||(K u - f)_free||_2 / ||f_free||_2, computed only on unconstrained degrees of freedom. It measures how well internal forces balance external loads away from supports.",
+      "metric": "relative_equilibrium_residual",
+      "value": 1.38063693482007e-11,
+      "threshold": 1e-06,
+      "comparison": "<=",
+      "unit": "1",
+      "status": "pass",
+      "consequence": "Internal forces do not balance applied loads at free nodes; the stress field is not in equilibrium",
+      "remedy": "Refine or repair the mesh, check load application, and rerun with a direct solver if needed",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "reaction_balance",
+      "description": "Support reactions balance the total applied load",
+      "definition": "relative_reaction_balance_error = ||sum(R_support) + sum(f_applied)||_2 / max(||sum(R_support)||_2, ||sum(f_applied)||_2) over translational components. Reactions are recovered from the original assembled stiffness at constrained DOFs.",
+      "metric": "relative_reaction_balance_error",
+      "value": 2.44244847458225e-12,
+      "threshold": 1e-06,
+      "comparison": "<=",
+      "unit": "1",
+      "status": "pass",
+      "consequence": "Global force balance is violated; the solution or load path is inconsistent",
+      "remedy": "Check constraints, applied loads and solver convergence, then rerun",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "energy_balance",
+      "description": "Strain energy equals external work for the linear solution",
+      "definition": "relative_energy_error = |0.5 u^T K u - 0.5 u^T f| / max(|0.5 u^T K u|, |0.5 u^T f|). For a converged linear elastic solution the two energies agree; a large gap signals an inconsistent solve.",
+      "metric": "relative_energy_error",
+      "value": 5.84441657957555e-13,
+      "threshold": 1e-06,
+      "comparison": "<=",
+      "unit": "1",
+      "status": "pass",
+      "consequence": "The solution violates work-energy balance; displacement and stress results cannot be trusted",
+      "remedy": "Check constraints, loads and solver convergence, then rerun with a direct solver if needed",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "stress_sanity",
+      "description": "Recovered stresses are finite and internally consistent",
+      "definition": "invalid_stress_count counts elements with non-finite principal stresses or von Mises, negative von Mises, or principal stresses out of descending order (sigma_1 >= sigma_2 >= sigma_3 in 3D; sigma_1 >= sigma_2 in 2D).",
+      "metric": "invalid_stress_count",
+      "value": 0,
+      "threshold": 0,
+      "comparison": "==",
+      "unit": "elements",
+      "status": "pass",
+      "consequence": "Stress recovery produced invalid values; strength conclusions are unreliable",
+      "remedy": "Check element quality, material values and postprocessing, then rerun",
+      "evidence": "verification.json"
+    },
+    {
+      "id": "solver_convergence",
+      "description": "Linear solver reported convergence within its iteration limit",
+      "definition": "cg_iterations is the iteration count (0 for direct solvers); CG must set its converged flag and stay within cg_max_iter. Direct solvers pass when factorization and back-substitution return without error.",
+      "metric": "linear_solver_iterations",
+      "value": 0,
+      "threshold": 10000,
+      "comparison": "<=",
+      "unit": "iterations",
+      "status": "pass",
+      "consequence": "An unconverged iterative solve can return a plausible but inaccurate displacement field",
+      "remedy": "Increase cg_max_iter, use a stronger preconditioner, or select the eigen direct solver",
+      "evidence": "verification.json"
+    }
+  ],
+  "caveats": [],
+  "not_checked": [
+    "mesh convergence or discretization error unless a separate convergence study is run",
+    "material nonlinearity, plasticity, creep, buckling, contact or large deformation",
+    "fatigue life, fracture, residual stress or environmental degradation",
+    "temperature-dependent properties, anisotropy or composite layups",
+    "dynamic, impact or vibration effects"
+  ],
+  "prohibited_conclusions": [
+    "Do not claim fitness for service, certification, or design adequacy beyond the stated linear static assumptions.",
+    "Do not extrapolate stresses or displacements beyond the linear elastic, small-deformation regime.",
+    "Do not present results as verified when the verdict is failed; failed runs carry no verified claim.",
+    "Do not treat this descriptive analysis as proof of meeting acceptance criteria unless criteria were separately evaluated."
+  ],
+  "boundary_evidence": [
+    {
+      "index": 0,
+      "type": "constraint",
+      "selector": "set:wrist_fixed",
+      "nodes": 1174,
+      "resolved": true
+    },
+    {
+      "index": 1,
+      "type": "force",
+      "selector": "set:index_deck",
+      "nodes": 67,
+      "resolved": true
+    }
+  ],
+  "threshold_overrides": {}
+}

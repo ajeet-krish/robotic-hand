@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "status": "error",
+  "verdict": "failed",
+  "maturity": "stable",
+  "vv_pack": "vv-static-v2",
+  "name": "palm_frame_revC_cli_benchmark",
+  "analysis": "static",
+  "job": {
+    "path": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json",
+    "name": "palm_frame_revC_cli_benchmark"
+  },
+  "mesh": {
+    "path": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh",
+    "format": ".msh",
+    "dimension": 3,
+    "nodes": 22563,
+    "elements": 11536,
+    "dofs": 67689,
+    "elements_by_type": {
+      "T10": 11536
+    },
+    "bounding_box": {
+      "min": [
+        -0.0539999987835327,
+        -0.0315,
+        0
+      ],
+      "max": [
+        0.0440126663420045,
+        0.0314994885436636,
+        0.100280265766873
+      ]
+    },
+    "physical_sets": {
+      "node_sets": {
+        "index_deck": 67,
+        "wrist_fixed": 1174
+      },
+      "surface_sets": {
+        "index_deck": 24,
+        "wrist_fixed": 554
+      },
+      "volume_sets": {
+        "palm_solid": 11536
+      }
+    }
+  },
+  "solver": {
+    "requested": "eigen",
+    "used": "eigen",
+    "backend": "builtin",
+    "preconditioner": "Jacobi",
+    "iterations": 0,
+    "converged": true,
+    "solve_time_ms": 1615.077625,
+    "assembly_time_ms": 35.893708,
+    "csr_time_ms": 81.175292,
+    "setup_time_ms": 1476.821208,
+    "solve_only_time_ms": 13.249167,
+    "postprocess_time_ms": 5.787875
+  },
+  "results": {
+    "max_displacement_m": 0.000377827018001571,
+    "max_von_mises_pa": 232023694.955772,
+    "element_stress_count": 11536,
+    "extremes": {
+      "max_displacement": {
+        "value": 0.000377827018001571,
+        "node": 320,
+        "location": "node 320 at (-0.0175, -0.01, 0.096) m"
+      },
+      "max_von_mises": {
+        "value": 232023694.955772,
+        "element": 6569,
+        "location": "element 6569 centroid at (-0.0337216, -0.00525, 0.0727893) m"
+      }
+    }
+  },
+  "acceptance": {
+    "status": "descriptive",
+    "criteria_supplied": false,
+    "source": "none",
+    "outcome": "unknown",
+    "criteria": [],
+    "message": "No acceptance criteria were supplied. This analysis is descriptive and does not establish adequacy, fitness for service, certification or compliance with any limit."
+  },
+  "resources": {
+    "profile": "balanced",
+    "threads": 5,
+    "memory_budget_mb": 4096,
+    "timeout_s": 600,
+    "estimated_peak_mb": 3749,
+    "force": false,
+    "peak_rss_mb": 813,
+    "wall_time_s": 1.655961958
+  },
+  "warnings": [],
+  "output_dir": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/crucible_out_eigen",
+  "outputs": [],
+  "logs": "logs/solver.log",
+  "error": {
+    "code": "verification_failed",
+    "message": "mandatory verification check(s) failed: mesh_validity",
+    "field": "verification",
+    "hint": "inspect result.json verification.checks and apply each remedy; no verified claim is permitted and exit code 8 is returned"
+  },
+  "verification": {
+    "analysis": "static",
+    "maturity": "stable",
+    "vv_pack": "vv-static-v2",
+    "verdict": "failed",
+    "policy": {
+      "solver_owned": true,
+      "user_may_loosen": false,
+      "user_may_tighten": true,
+      "fail_closed": true
+    },
+    "checks": [
+      {
+        "id": "mesh_validity",
+        "description": "Mesh elements and nodes are valid and finite",
+        "definition": "invalid_element_count counts elements with non-positive or non-finite Jacobian, degenerate measure, invalid connectivity or non-finite coordinates. Must be zero.",
+        "metric": "invalid_element_count",
+        "value": 10,
+        "threshold": 0,
+        "comparison": "==",
+        "unit": "elements",
+        "status": "fail",
+        "consequence": "The model contains invalid or degenerate geometry; results are meaningless",
+        "remedy": "Repair or remesh the flagged elements (run inspect and inspect quality metrics), then rerun",
+        "evidence": "verification.json"
+      },
+      {
+        "id": "boundary_resolution",
+        "description": "Every boundary condition selected the intended nodes or faces",
+        "definition": "resolved_boundary_targets is the total number of nodes (or faces for surface conditions) matched by all boundary condition selectors. Must be at least 1 and every condition must resolve.",
+        "metric": "resolved_boundary_targets",
+        "value": 1241,
+        "threshold": 1,
+        "comparison": ">=",
+        "unit": "targets",
+        "status": "pass",
+        "consequence": "A load or constraint did not attach to the model; the solve does not represent the intended problem",
+        "remedy": "Fix the selector set name or node list shown in boundary_evidence and rerun validate",
+        "evidence": "verification.json"
+      },
+      {
+        "id": "finite_values",
+        "description": "All displacement, stress, frequency and temperature results are finite",
+        "definition": "nonfinite_value_count counts NaN or infinite values in the engineering result fields. Must be zero.",
+        "metric": "nonfinite_value_count",
+        "value": 0,
+        "threshold": 0,
+        "comparison": "==",
+        "unit": "values",
+        "status": "pass",
+        "consequence": "The solution contains NaN or infinity; no engineering conclusion is valid",
+        "remedy": "Check mesh validity, material values, constraints and solver options, then rerun",
+        "evidence": "verification.json"
+      },
+      {
+        "id": "linear_residual",
+        "description": "Solved displacements satisfy the linear system to solver tolerance",
+        "definition": "relative_residual = ||K u - f||_2 / ||f||_2 on the matrix and right-hand side actually solved after boundary conditions. A value near 1e-10 means the linear equations are satisfied to roughly ten significant figures; the threshold is solver-owned.",
+        "metric": "relative_residual",
+        "value": 1.38063693482007e-11,
+        "threshold": 1e-08,
+        "comparison": "<=",
+        "unit": "1",
+        "status": "pass",
+        "consequence": "The reported displacements do not solve the intended equations; stresses and reactions are unreliable",
+        "remedy": "Use a direct solver (eigen/cholesky), tighten cg_tol, or switch preconditioner, then rerun",
+        "evidence": "verification.json"
+      },
+      {
+        "id": "equilibrium",
+        "description": "Free nodes are in force equilibrium with the applied loads",
+        "definition": "relative_equilibrium_residual = ||(K u - f)_free||_2 / ||f_free||_2, computed only on unconstrained degrees of freedom. It measures how well internal forces balance external loads away from supports.",
+        "metric": "relative_equilibrium_residual",
+        "value": 1.38063693482007e-11,
+        "threshold": 1e-06,
+        "comparison": "<=",
+        "unit": "1",
+        "status": "pass",
+        "consequence": "Internal forces do not balance applied loads at free nodes; the stress field is not in equilibrium",
+        "remedy": "Refine or repair the mesh, check load application, and rerun with a direct solver if needed",
+        "evidence": "verification.json"
+      },
+      {
+        "id": "reaction_balance",
+        "description": "Support reactions balance the total applied load",
+        "definition": "relative_reaction_balance_error = ||sum(R_support) + sum(f_applied)||_2 / max(||sum(R_support)||_2, ||sum(f_applied)||_2) over translational components. Reactions are recovered from the original assembled stiffness at constrained DOFs.",
+        "metric": "relative_reaction_balance_error",
+        "value": 2.44244847458225e-12,
+        "threshold": 1e-06,
+        "comparison": "<=",
+        "unit": "1",
+        "status": "pass",
+        "consequence": "Global force balance is violated; the solution or load path is inconsistent",
+        "remedy": "Check constraints, applied loads and solver convergence, then rerun",
+        "evidence": "verification.json"
+      },
+      {
+        "id": "energy_balance",
+        "description": "Strain energy equals external work for the linear solution",
+        "definition": "relative_energy_error = |0.5 u^T K u - 0.5 u^T f| / max(|0.5 u^T K u|, |0.5 u^T f|). For a converged linear elastic solution the two energies agree; a large gap signals an inconsistent solve.",
+        "metric": "relative_energy_error",
+        "value": 5.84441657957555e-13,
+        "threshold": 1e-06,
+        "comparison": "<=",
+        "unit": "1",
+        "status": "pass",
+        "consequence": "The solution violates work-energy balance; displacement and stress results cannot be trusted",
+        "remedy": "Check constraints, loads and solver convergence, then rerun with a direct solver if needed",
+        "evidence": "verification.json"
+      },
+      {
+        "id": "stress_sanity",
+        "description": "Recovered stresses are finite and internally consistent",
+        "definition": "invalid_stress_count counts elements with non-finite principal stresses or von Mises, negative von Mises, or principal stresses out of descending order (sigma_1 >= sigma_2 >= sigma_3 in 3D; sigma_1 >= sigma_2 in 2D).",
+        "metric": "invalid_stress_count",
+        "value": 0,
+        "threshold": 0,
+        "comparison": "==",
+        "unit": "elements",
+        "status": "pass",
+        "consequence": "Stress recovery produced invalid values; strength conclusions are unreliable",
+        "remedy": "Check element quality, material values and postprocessing, then rerun",
+        "evidence": "verification.json"
+      },
+      {
+        "id": "solver_convergence",
+        "description": "Linear solver reported convergence within its iteration limit",
+        "definition": "cg_iterations is the iteration count (0 for direct solvers); CG must set its converged flag and stay within cg_max_iter. Direct solvers pass when factorization and back-substitution return without error.",
+        "metric": "linear_solver_iterations",
+        "value": 0,
+        "threshold": 10000,
+        "comparison": "<=",
+        "unit": "iterations",
+        "status": "pass",
+        "consequence": "An unconverged iterative solve can return a plausible but inaccurate displacement field",
+        "remedy": "Increase cg_max_iter, use a stronger preconditioner, or select the eigen direct solver",
+        "evidence": "verification.json"
+      }
+    ],
+    "caveats": [],
+    "not_checked": [
+      "mesh convergence or discretization error unless a separate convergence study is run",
+      "material nonlinearity, plasticity, creep, buckling, contact or large deformation",
+      "fatigue life, fracture, residual stress or environmental degradation",
+      "temperature-dependent properties, anisotropy or composite layups",
+      "dynamic, impact or vibration effects"
+    ],
+    "prohibited_conclusions": [
+      "Do not claim fitness for service, certification, or design adequacy beyond the stated linear static assumptions.",
+      "Do not extrapolate stresses or displacements beyond the linear elastic, small-deformation regime.",
+      "Do not present results as verified when the verdict is failed; failed runs carry no verified claim.",
+      "Do not treat this descriptive analysis as proof of meeting acceptance criteria unless criteria were separately evaluated."
+    ],
+    "boundary_evidence": [
+      {
+        "index": 0,
+        "type": "constraint",
+        "selector": "set:wrist_fixed",
+        "nodes": 1174,
+        "resolved": true
+      },
+      {
+        "index": 1,
+        "type": "force",
+        "selector": "set:index_deck",
+        "nodes": 67,
+        "resolved": true
+      }
+    ],
+    "threshold_overrides": {}
+  },
+  "reproducibility": {
+    "job_file": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json",
+    "job_sha256": "sha256:77ed445fa6c0841da381124e479fa12f6290c780633c16d03826d3c0277d334f",
+    "mesh_file": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh",
+    "mesh_sha256": "sha256:c376fb8468f4e8a3994bbfdadc8d22f6998ea64fbf3bdf64f8c288451d9e399f",
+    "job_file_relative": "../palm_static_job.json",
+    "mesh_file_relative": "../anvil_out/mesh.msh",
+    "fields_hash": "sha256:372f9155f0676766187d677084a8662db9b0e2bdaa8f93162008ff9ac001596b",
+    "material": {
+      "E": 71700000000,
+      "nu": 0.33,
+      "rho": 2810,
+      "thickness": 0.01,
+      "alpha": 1.2e-05,
+      "k": 45,
+      "cp": 480,
+      "sha256": "e17f504f1bb7bb1e105c75ff68268049fe7a761e83e13016f264ff2cb0aacf40"
+    },
+    "unit_system": "SI",
+    "unit_conversion_to_si": {
+      "length": 1,
+      "force": 1,
+      "stress": 1,
+      "density": 1
+    },
+    "material_library_version": "none (inline job material)",
+    "vv_pack": "vv-static-v2",
+    "cli_version": "1.0.0",
+    "schema_version": 1,
+    "build_id": "crucible 1.0.0 / C++20 / /Users/ajeet/Projects/Tools/crucible-fea/build/crucible",
+    "command": "crucible run /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json --out /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/crucible_out_eigen",
+    "platform": "macOS (darwin)",
+    "hardware_threads": 10,
+    "resources": {
+      "profile": "balanced",
+      "threads": 5,
+      "memory_budget_mb": 4096,
+      "timeout_s": 600
+    },
+    "seeds": "not applicable (deterministic direct/iterative linear solves)",
+    "determinism_note": "Engineering values and fields_hash are deterministic for the same job, mesh, build and platform; timings, PIDs and timestamps are excluded. Fields hash is SHA-256 over IEEE-754 little-endian doubles.",
+    "mesh_loader_warnings": []
+  },
+  "plots": {
+    "generated": [],
+    "recommended": []
+  },
+  "fields_hash": "sha256:372f9155f0676766187d677084a8662db9b0e2bdaa8f93162008ff9ac001596b",
+  "explanation": {
+    "intent": {
+      "question": "What is the linear static elastic structural response: displacements and stresses under the supplied constraints and loads of model 'palm_frame_revC_cli_benchmark'? No acceptance criteria were supplied, so this run is descriptive.",
+      "analysis": "static",
+      "model": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh",
+      "descriptive": true,
+      "scope": "linear static elastic structural response: displacements and stresses under the supplied constraints and loads"
+    },
+    "inputs": {
+      "mesh_file": "/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh",
+      "mesh": {
+        "nodes": 22563,
+        "elements": 11536,
+        "dimension": 3,
+        "dofs": 67689,
+        "element_summary": "T10=11536"
+      },
+      "material": {
+        "source": "inline in job file '/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json'",
+        "original_units": "SI",
+        "si_values": {
+          "E_Pa": 71700000000,
+          "nu": 0.33,
+          "rho_kg_m3": 2810,
+          "thickness_m": 0.01,
+          "alpha_1_K": 1.2e-05,
+          "k_W_mK": 45,
+          "cp_J_kgK": 480
+        },
+        "original_values": {
+          "E": 71700000000,
+          "nu": 0.33,
+          "rho": 2810,
+          "thickness": 0.01,
+          "alpha": 1.2e-05,
+          "k": 45,
+          "cp": 480
+        },
+        "conversion": "none; SI inputs"
+      },
+      "boundary_conditions": [
+        {
+          "index": 0,
+          "type": "constraint",
+          "set": "wrist_fixed"
+        },
+        {
+          "index": 1,
+          "type": "force",
+          "set": "index_deck",
+          "components": [
+            0,
+            0,
+            150
+          ]
+        }
+      ],
+      "boundary_evidence": [
+        {
+          "index": 0,
+          "type": "constraint",
+          "selector": "set:wrist_fixed",
+          "nodes": 1174,
+          "resolved": true
+        },
+        {
+          "index": 1,
+          "type": "force",
+          "selector": "set:index_deck",
+          "nodes": 67,
+          "resolved": true
+        }
+      ],
+      "input_source": "job file '/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json'"
+    },
+    "units": {
+      "declared": "SI",
+      "canonical": "SI",
+      "conversion_applied": false,
+      "length": "m",
+      "force": "N",
+      "stress": "Pa",
+      "density": "kg/m3",
+      "temperature": "K",
+      "factors_to_si": {
+        "length_to_m": 1,
+        "force_to_N": 1,
+        "stress_to_Pa": 1,
+        "density_to_kg_m3": 1
+      },
+      "note": "Inputs are SI; original and SI values are identical. Output keys encode SI units (_m, _pa, _k, _hz)."
+    },
+    "assumptions": [
+      "Linear elastic, isotropic material response with small strains and small rotations.",
+      "Material properties are constant with temperature and time; no initial or residual stress is included.",
+      "3D continuum model uses the element formulations present in the mesh.",
+      "Boundary conditions and loads are idealised as stated in the job; rigid body motions are removed by the constraints.",
+      "Steady static loading; inertia, damping, contact and nonlinear effects are neglected."
+    ],
+    "method": {
+      "steps": [
+        "Read job JSON, resolve paths relative to the job file and validate schema, capabilities and mesh references.",
+        "Load mesh '/Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/anvil_out/mesh.msh' with 22563 nodes and 11536 supported elements (T10=11536).",
+        "Assign material properties, resolve every boundary condition selector to nodes or faces, and record the resolved counts.",
+        "Assemble the global system in COO format with deterministic per-thread entry buffers, convert to CSR, and apply boundary conditions.",
+        "Solve the linear system with the selected backend and preconditioner under the configured thread, memory and time budget.",
+        "Recover element stresses and principal stresses from the displacement solution.",
+        "Run the mandatory solver-owned verification checks, compute deterministic field hash, render standard plots and explain the result."
+      ],
+      "solver": {
+        "requested": "eigen",
+        "used": "eigen",
+        "backend": "builtin",
+        "preconditioner": "Jacobi",
+        "iterations": 0,
+        "converged": true,
+        "solve_time_ms": 1615.077625,
+        "assembly_time_ms": 35.893708,
+        "csr_time_ms": 81.175292,
+        "setup_time_ms": 1476.821208,
+        "solve_only_time_ms": 13.249167,
+        "postprocess_time_ms": 5.787875
+      },
+      "implementation": "CrucibleFEA C++20 header-only solver kernel",
+      "verification_policy": "Mandatory checks are solver-owned and fail closed; a failed check yields status error and exit code 8 with no verified verdict."
+    },
+    "results": {
+      "summary": "Results for palm_frame_revC_cli_benchmark (static): max_displacement_m = 3.778270E-04; max_von_mises_pa = 2.320237E+08; element_stress_count = 1.153600E+04",
+      "values": {
+        "max_displacement_m": 0.000377827018001571,
+        "max_von_mises_pa": 232023694.955772,
+        "element_stress_count": 11536,
+        "extremes": {
+          "max_displacement": {
+            "value": 0.000377827018001571,
+            "node": 320,
+            "location": "node 320 at (-0.0175, -0.01, 0.096) m"
+          },
+          "max_von_mises": {
+            "value": 232023694.955772,
+            "element": 6569,
+            "location": "element 6569 centroid at (-0.0337216, -0.00525, 0.0727893) m"
+          }
+        }
+      },
+      "extremes": {
+        "max_displacement": {
+          "value": 0.000377827018001571,
+          "node": 320,
+          "location": "node 320 at (-0.0175, -0.01, 0.096) m"
+        },
+        "max_von_mises": {
+          "value": 232023694.955772,
+          "element": 6569,
+          "location": "element 6569 centroid at (-0.0337216, -0.00525, 0.0727893) m"
+        }
+      }
+    },
+    "verification": {
+      "verdict": "failed",
+      "vv_pack": "vv-static-v2",
+      "maturity": "stable",
+      "checks": [
+        {
+          "id": "mesh_validity",
+          "description": "Mesh elements and nodes are valid and finite",
+          "definition": "invalid_element_count counts elements with non-positive or non-finite Jacobian, degenerate measure, invalid connectivity or non-finite coordinates. Must be zero.",
+          "metric": "invalid_element_count",
+          "value": 10,
+          "threshold": 0,
+          "comparison": "==",
+          "unit": "elements",
+          "status": "fail",
+          "consequence": "The model contains invalid or degenerate geometry; results are meaningless",
+          "remedy": "Repair or remesh the flagged elements (run inspect and inspect quality metrics), then rerun",
+          "evidence": "verification.json"
+        },
+        {
+          "id": "boundary_resolution",
+          "description": "Every boundary condition selected the intended nodes or faces",
+          "definition": "resolved_boundary_targets is the total number of nodes (or faces for surface conditions) matched by all boundary condition selectors. Must be at least 1 and every condition must resolve.",
+          "metric": "resolved_boundary_targets",
+          "value": 1241,
+          "threshold": 1,
+          "comparison": ">=",
+          "unit": "targets",
+          "status": "pass",
+          "consequence": "A load or constraint did not attach to the model; the solve does not represent the intended problem",
+          "remedy": "Fix the selector set name or node list shown in boundary_evidence and rerun validate",
+          "evidence": "verification.json"
+        },
+        {
+          "id": "finite_values",
+          "description": "All displacement, stress, frequency and temperature results are finite",
+          "definition": "nonfinite_value_count counts NaN or infinite values in the engineering result fields. Must be zero.",
+          "metric": "nonfinite_value_count",
+          "value": 0,
+          "threshold": 0,
+          "comparison": "==",
+          "unit": "values",
+          "status": "pass",
+          "consequence": "The solution contains NaN or infinity; no engineering conclusion is valid",
+          "remedy": "Check mesh validity, material values, constraints and solver options, then rerun",
+          "evidence": "verification.json"
+        },
+        {
+          "id": "linear_residual",
+          "description": "Solved displacements satisfy the linear system to solver tolerance",
+          "definition": "relative_residual = ||K u - f||_2 / ||f||_2 on the matrix and right-hand side actually solved after boundary conditions. A value near 1e-10 means the linear equations are satisfied to roughly ten significant figures; the threshold is solver-owned.",
+          "metric": "relative_residual",
+          "value": 1.38063693482007e-11,
+          "threshold": 1e-08,
+          "comparison": "<=",
+          "unit": "1",
+          "status": "pass",
+          "consequence": "The reported displacements do not solve the intended equations; stresses and reactions are unreliable",
+          "remedy": "Use a direct solver (eigen/cholesky), tighten cg_tol, or switch preconditioner, then rerun",
+          "evidence": "verification.json"
+        },
+        {
+          "id": "equilibrium",
+          "description": "Free nodes are in force equilibrium with the applied loads",
+          "definition": "relative_equilibrium_residual = ||(K u - f)_free||_2 / ||f_free||_2, computed only on unconstrained degrees of freedom. It measures how well internal forces balance external loads away from supports.",
+          "metric": "relative_equilibrium_residual",
+          "value": 1.38063693482007e-11,
+          "threshold": 1e-06,
+          "comparison": "<=",
+          "unit": "1",
+          "status": "pass",
+          "consequence": "Internal forces do not balance applied loads at free nodes; the stress field is not in equilibrium",
+          "remedy": "Refine or repair the mesh, check load application, and rerun with a direct solver if needed",
+          "evidence": "verification.json"
+        },
+        {
+          "id": "reaction_balance",
+          "description": "Support reactions balance the total applied load",
+          "definition": "relative_reaction_balance_error = ||sum(R_support) + sum(f_applied)||_2 / max(||sum(R_support)||_2, ||sum(f_applied)||_2) over translational components. Reactions are recovered from the original assembled stiffness at constrained DOFs.",
+          "metric": "relative_reaction_balance_error",
+          "value": 2.44244847458225e-12,
+          "threshold": 1e-06,
+          "comparison": "<=",
+          "unit": "1",
+          "status": "pass",
+          "consequence": "Global force balance is violated; the solution or load path is inconsistent",
+          "remedy": "Check constraints, applied loads and solver convergence, then rerun",
+          "evidence": "verification.json"
+        },
+        {
+          "id": "energy_balance",
+          "description": "Strain energy equals external work for the linear solution",
+          "definition": "relative_energy_error = |0.5 u^T K u - 0.5 u^T f| / max(|0.5 u^T K u|, |0.5 u^T f|). For a converged linear elastic solution the two energies agree; a large gap signals an inconsistent solve.",
+          "metric": "relative_energy_error",
+          "value": 5.84441657957555e-13,
+          "threshold": 1e-06,
+          "comparison": "<=",
+          "unit": "1",
+          "status": "pass",
+          "consequence": "The solution violates work-energy balance; displacement and stress results cannot be trusted",
+          "remedy": "Check constraints, loads and solver convergence, then rerun with a direct solver if needed",
+          "evidence": "verification.json"
+        },
+        {
+          "id": "stress_sanity",
+          "description": "Recovered stresses are finite and internally consistent",
+          "definition": "invalid_stress_count counts elements with non-finite principal stresses or von Mises, negative von Mises, or principal stresses out of descending order (sigma_1 >= sigma_2 >= sigma_3 in 3D; sigma_1 >= sigma_2 in 2D).",
+          "metric": "invalid_stress_count",
+          "value": 0,
+          "threshold": 0,
+          "comparison": "==",
+          "unit": "elements",
+          "status": "pass",
+          "consequence": "Stress recovery produced invalid values; strength conclusions are unreliable",
+          "remedy": "Check element quality, material values and postprocessing, then rerun",
+          "evidence": "verification.json"
+        },
+        {
+          "id": "solver_convergence",
+          "description": "Linear solver reported convergence within its iteration limit",
+          "definition": "cg_iterations is the iteration count (0 for direct solvers); CG must set its converged flag and stay within cg_max_iter. Direct solvers pass when factorization and back-substitution return without error.",
+          "metric": "linear_solver_iterations",
+          "value": 0,
+          "threshold": 10000,
+          "comparison": "<=",
+          "unit": "iterations",
+          "status": "pass",
+          "consequence": "An unconverged iterative solve can return a plausible but inaccurate displacement field",
+          "remedy": "Increase cg_max_iter, use a stronger preconditioner, or select the eigen direct solver",
+          "evidence": "verification.json"
+        }
+      ],
+      "caveats": [],
+      "boundary_evidence": [
+        {
+          "index": 0,
+          "type": "constraint",
+          "selector": "set:wrist_fixed",
+          "nodes": 1174,
+          "resolved": true
+        },
+        {
+          "index": 1,
+          "type": "force",
+          "selector": "set:index_deck",
+          "nodes": 67,
+          "resolved": true
+        }
+      ],
+      "evidence_file": "verification.json",
+      "residual_definition": "relative_residual = ||K u - f||_2 / ||f||_2 on the matrix and RHS actually solved after boundary conditions; equilibrium uses only unconstrained DOFs; energy error compares 0.5 u^T K u with 0.5 u^T f. Values near 1e-10 mean equations are satisfied to about ten significant figures."
+    },
+    "not_checked": [
+      "mesh convergence or discretization error unless a separate convergence study is run",
+      "material nonlinearity, plasticity, creep, buckling, contact or large deformation",
+      "fatigue life, fracture, residual stress or environmental degradation",
+      "temperature-dependent properties, anisotropy or composite layups",
+      "dynamic, impact or vibration effects"
+    ],
+    "prohibited_conclusions": [
+      "Do not claim fitness for service, certification, or design adequacy beyond the stated linear static assumptions.",
+      "Do not extrapolate stresses or displacements beyond the linear elastic, small-deformation regime.",
+      "Do not present results as verified when the verdict is failed; failed runs carry no verified claim.",
+      "Do not treat this descriptive analysis as proof of meeting acceptance criteria unless criteria were separately evaluated."
+    ],
+    "acceptance": {
+      "status": "descriptive",
+      "criteria_supplied": false,
+      "source": "none",
+      "outcome": "unknown",
+      "criteria": [],
+      "message": "No acceptance criteria were supplied. This analysis is descriptive and does not establish adequacy, fitness for service, certification or compliance with any limit."
+    },
+    "caveats": [],
+    "sensitivity_untested": [
+      "mesh convergence or discretization error unless a separate convergence study is run",
+      "material nonlinearity, plasticity, creep, buckling, contact or large deformation",
+      "fatigue life, fracture, residual stress or environmental degradation",
+      "temperature-dependent properties, anisotropy or composite layups",
+      "dynamic, impact or vibration effects"
+    ],
+    "next_steps": [
+      {
+        "action": "Fix the failing mandatory checks and rerun",
+        "reason": "Mandatory check(s) failed: mesh_validity; no verified claim is permitted",
+        "command": "inspect result.json verification.checks, apply the listed remedy, then run: crucible run /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json",
+        "expected_outcome": "a new run directory with verdict verified or usable_with_caveats"
+      },
+      {
+        "action": "Review the report and verification evidence before communicating results",
+        "reason": "The verdict, mandatory check table and captioned plots are the evidence a reviewer needs",
+        "command": "crucible report /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/crucible_out_eigen (supported)",
+        "expected_outcome": "report.md and report.html regenerated from result.json alone with the same verdict"
+      },
+      {
+        "action": "Archive the run directory and reproduction manifest",
+        "reason": "Job and mesh hashes, resources, platform and fields_hash allow audit and deterministic rerun",
+        "command": "crucible result /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/crucible_out_eigen --summary (supported)",
+        "expected_outcome": "the same engineering values and fields_hash on a reproducible rerun"
+      },
+      {
+        "action": "State explicit acceptance limits before using the result for a design decision",
+        "reason": "This run has no acceptance criteria and never implies adequacy; criteria and the check command are planned P1 capabilities",
+        "command": "record limits in the project review (planned P1: job acceptance_criteria with crucible check)",
+        "expected_outcome": "a pass, fail or unknown acceptance outcome with measured margin once P1 ships"
+      },
+      {
+        "action": "Assess mesh sensitivity if peak values govern the design",
+        "reason": "Discretization error is not quantified in a single-mesh run; convergence study is a planned P1 capability",
+        "command": "refine the mesh, update mesh path in a copy of the job, and run: crucible run <new_job> --out <new_output_dir>",
+        "expected_outcome": "quantified peak value change between meshes and a convergence verdict"
+      }
+    ],
+    "plots": {
+      "generated": [],
+      "recommended": [],
+      "standard_set": "mesh view, deformed shape, stress contours, principal stress vectors, boundary and load symbols"
+    },
+    "reproduction": {
+      "job_sha256": "sha256:77ed445fa6c0841da381124e479fa12f6290c780633c16d03826d3c0277d334f",
+      "mesh_sha256": "sha256:c376fb8468f4e8a3994bbfdadc8d22f6998ea64fbf3bdf64f8c288451d9e399f",
+      "fields_hash": "sha256:372f9155f0676766187d677084a8662db9b0e2bdaa8f93162008ff9ac001596b",
+      "build_id": "crucible 1.0.0 / C++20 / /Users/ajeet/Projects/Tools/crucible-fea/build/crucible",
+      "command": "crucible run /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/palm_static_job.json --out /Users/ajeet/Projects/CAD/humanoid-hand/analysis/cli_benchmark/crucible_out_eigen",
+      "note": "Rerun from the same job, mesh, build and resources. Drift is flagged if the job or mesh hash changes. Timings are excluded from the deterministic hash."
+    }
+  }
+}

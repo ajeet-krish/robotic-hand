@@ -1,12 +1,20 @@
 {
   "source": {
-    "master": "dexterous_hand_master.sc (document.json BOM read-only)",
+    "master": "dexterous_hand_revC.sc (document.json BOM read-only)",
     "step_exports": {
-      "pose1_open": "exports/hand_pose1_open/hand_pose1_open.step",
-      "pose2_pinch": "exports/hand_pose2_pinch/hand_pose2_pinch.step",
-      "pose3_grasp": "exports/hand_pose3_grasp/hand_pose3_grasp.step"
+      "pose1_open": "exports/revC/hand_revC_pose1_open.step",
+      "pose2_pinch": "exports/revC/hand_revC_pose2_pinch.step",
+      "pose3_grasp": "exports/revC/hand_revC_pose3_grasp.step"
     },
     "units": "mm, g, kg/m3, Pa"
+  },
+  "palm_frame_invariant": {
+    "volumes_mm3": {
+      "pose1_open": 95704.63459266258,
+      "pose2_pinch": 95704.63459266258,
+      "pose3_grasp": 95704.63459266258
+    },
+    "delta_V_mm3": 0.0
   },
   "materials": {
     "Al 7075-T6": {
@@ -41,15 +49,15 @@
     "Al 7075-T6": {
       "material": "Al 7075-T6",
       "density_kg_m3": 2810.0,
-      "volume_pose2_mm3": 173755.04179578737,
-      "mass_pose2_g": 488.2516674461624,
+      "volume_pose2_mm3": 164884.0608504586,
+      "mass_pose2_g": 463.3242109897886,
       "solid_count": 30
     },
     "17-4PH H900": {
       "material": "17-4PH H900",
       "density_kg_m3": 7800.0,
-      "volume_pose2_mm3": 3616.1232347452537,
-      "mass_pose2_g": 28.205761231012982,
+      "volume_pose2_mm3": 3679.740485980447,
+      "mass_pose2_g": 28.701975790647488,
       "solid_count": 44
     },
     "Silicone Elastomer": {
@@ -60,8 +68,8 @@
       "solid_count": 5
     }
   },
-  "total_mass_pose2_g": 520.1222449264891,
-  "structural_mass_pose2_g": 516.4574286771754,
+  "total_mass_pose2_g": 495.69100302974977,
+  "structural_mass_pose2_g": 492.0261867804361,
   "pad_mass_pose2_g": 3.664816249313676,
   "solid_count_per_pose": {
     "pose1_open": 79,
@@ -153,12 +161,12 @@
       "material": "Al 7075-T6",
       "solid_count": 1,
       "volumes_mm3": {
-        "pose1_open": 4808.868254943901,
-        "pose2_pinch": 4808.891913233417,
-        "pose3_grasp": 4787.805120948774
+        "pose1_open": 4428.735418268133,
+        "pose2_pinch": 4428.759049950207,
+        "pose3_grasp": 4428.774081007683
       },
-      "mass_pose2_g": 13.512986276185902,
-      "volume_pose2_mm3": 4808.891913233417
+      "mass_pose2_g": 12.444812930360081,
+      "volume_pose2_mm3": 4428.759049950207
     },
     {
       "component_group": "actuator_4_rod",
@@ -166,12 +174,12 @@
       "material": "17-4PH H900",
       "solid_count": 1,
       "volumes_mm3": {
-        "pose1_open": 318.31013618367626,
-        "pose2_pinch": 233.75891771557886,
-        "pose3_grasp": 191.95464187074109
+        "pose1_open": 381.9273874188701,
+        "pose2_pinch": 297.37616895077207,
+        "pose3_grasp": 255.50546971964326
       },
-      "mass_pose2_g": 1.8233195581815151,
-      "volume_pose2_mm3": 233.75891771557886
+      "mass_pose2_g": 2.3195341178160223,
+      "volume_pose2_mm3": 297.37616895077207
     },
     {
       "component_group": "actuator_pins",
@@ -322,12 +330,12 @@
       "material": "Al 7075-T6",
       "solid_count": 1,
       "volumes_mm3": {
-        "pose1_open": 2430.7092854659973,
-        "pose2_pinch": 2432.5907682334027,
-        "pose3_grasp": 2443.8266877572783
+        "pose1_open": 2429.927136005896,
+        "pose2_pinch": 2432.590582388452,
+        "pose3_grasp": 2438.219420063403
       },
-      "mass_pose2_g": 6.835580058735862,
-      "volume_pose2_mm3": 2432.5907682334027
+      "mass_pose2_g": 6.83557953651155,
+      "volume_pose2_mm3": 2432.590582388452
     },
     {
       "component_group": "middle_pad",
@@ -361,12 +369,12 @@
       "material": "Al 7075-T6",
       "solid_count": 1,
       "volumes_mm3": {
-        "pose1_open": 3551.922524868678,
-        "pose2_pinch": 3598.8214690979007,
-        "pose3_grasp": 3680.968801627144
+        "pose1_open": 3569.779344567361,
+        "pose2_pinch": 3616.678827128991,
+        "pose3_grasp": 3698.8259164292804
       },
-      "mass_pose2_g": 10.1126883281651,
-      "volume_pose2_mm3": 3598.8214690979007
+      "mass_pose2_g": 10.162867504232464,
+      "volume_pose2_mm3": 3616.678827128991
     },
     {
       "component_group": "palm_frame",
@@ -374,12 +382,12 @@
       "material": "Al 7075-T6",
       "solid_count": 1,
       "volumes_mm3": {
-        "pose1_open": 104654.7,
-        "pose2_pinch": 104226.11,
-        "pose3_grasp": 104013.7
+        "pose1_open": 95704.63459266258,
+        "pose2_pinch": 95704.63459266258,
+        "pose3_grasp": 95704.63459266258
       },
-      "mass_pose2_g": 292.8753691,
-      "volume_pose2_mm3": 104226.11
+      "mass_pose2_g": 268.9300232053819,
+      "volume_pose2_mm3": 95704.63459266258
     },
     {
       "component_group": "pinky_distal",
@@ -465,12 +473,12 @@
       "material": "Al 7075-T6",
       "solid_count": 1,
       "volumes_mm3": {
-        "pose1_open": 2870.14461787102,
-        "pose2_pinch": 2968.6333660399628,
-        "pose3_grasp": 2992.7681771128055
+        "pose1_open": 2882.914411008722,
+        "pose2_pinch": 2981.4035191456874,
+        "pose3_grasp": 3005.5381170470605
       },
-      "mass_pose2_g": 8.341859758572296,
-      "volume_pose2_mm3": 2968.6333660399628
+      "mass_pose2_g": 8.377743888799381,
+      "volume_pose2_mm3": 2981.4035191456874
     },
     {
       "component_group": "ring_distal",
@@ -595,7 +603,7 @@
       "material": "Al 7075-T6",
       "solid_count": 1,
       "volumes_mm3": {
-        "pose1_open": 3848.70626148119,
+        "pose1_open": 3848.7062614811884,
         "pose2_pinch": 3848.70626148119,
         "pose3_grasp": 3848.7062614811916
       },
@@ -608,7 +616,7 @@
       "material": "Al 7075-T6",
       "solid_count": 1,
       "volumes_mm3": {
-        "pose1_open": 492.6931365621778,
+        "pose1_open": 492.69313656217776,
         "pose2_pinch": 492.00148508429146,
         "pose3_grasp": 490.66041147850353
       },
@@ -634,7 +642,7 @@
       "material": "17-4PH H900",
       "solid_count": 4,
       "volumes_mm3": {
-        "pose1_open": 274.2610386583878,
+        "pose1_open": 274.2610386583885,
         "pose2_pinch": 274.26103865838803,
         "pose3_grasp": 274.2610386583889
       },

@@ -1,0 +1,32 @@
+{
+  "analysis": "static",
+  "boundary_conditions": [
+    {
+      "set": "wrist_fixed",
+      "type": "constraint"
+    },
+    {
+      "components": [
+        0.0,
+        -1000.0,
+        0.0
+      ],
+      "set": "index_deck",
+      "type": "force"
+    }
+  ],
+  "material": {
+    "E": 68900.0,
+    "nu": 0.33,
+    "rho": 2.7e-9
+  },
+  "mesh": "mesh.msh",
+  "name": "palm_frame_revC",
+  "resources": {
+    "profile": "balanced"
+  },
+  "schema_version": 1,
+  "solver": "auto",
+  "units": "mm-t-s",
+  "vtk": true
+}
