@@ -19,28 +19,52 @@ GOLD=(
 )
 COMMON=(--no-grid --no-axes --quality fine --width 1600 --height 1200)
 
-# 1. Knuckle closeups (palmar 3/4, matching demo video angle)
+# Cameras: yaw ~2.55 looks at the palmar (+Y) side (tactile pads, thumb, gold
+# clevises); yaw ~0.55 looks at the dorsal (-Y) side (stepped bridge).
+CAM_PALMAR_ISO='{"target":[-2,8,95],"yaw":2.59,"pitch":0.24,"distance":520,"fov":0.5}'
+CAM_DORSAL_ISO='{"target":[-2,8,95],"yaw":0.55,"pitch":0.24,"distance":480,"fov":0.5}'
+CAM_SIDE_YZ='{"target":[-2,10,95],"yaw":1.5708,"pitch":0.06,"distance":500,"fov":0.5}'
+CAM_KNUCKLE_PALMAR='{"target":[0,4,90],"yaw":2.55,"pitch":0.28,"distance":230,"fov":0.5}'
+CAM_KNUCKLE_DORSAL='{"target":[0,0,91],"yaw":0.55,"pitch":0.30,"distance":240,"fov":0.52}'
+CAM_SECTION_INDEX='{"target":[-29.25,12,102],"yaw":1.5708,"pitch":0.0,"distance":285,"fov":0.6}'
+CAM_SECTION_PINKY='{"target":[29.25,12,102],"yaw":-1.5708,"pitch":0.0,"distance":285,"fov":0.6}'
+
 render_knuckle() {
   local out="$1"; local cam="$2"; shift 2
   echo "[render] $(basename "$out")"
   solidcraft-cli snapshot --in dexterous_hand_revC.sc --out "$out" \
     "$@" --camera "$cam" "${GOLD[@]}" "${COMMON[@]}" >/dev/null
 }
-KCAM='{"target":[-2,6,90],"yaw":-0.62,"pitch":0.28,"distance":235,"fov":0.52}'
-render_knuckle "$OUT/knuckle_closeup_pose1_open.png" "$KCAM" \
+
+# 1. Palmar 3/4 knuckle closeups (hero video angle, front side with gold clevises)
+render_knuckle "$OUT/knuckle_palmar_closeup_pose1_open.png" "$CAM_KNUCKLE_PALMAR" \
   --param 'index_curl_deg=5 deg' --param 'middle_curl_deg=5 deg' \
   --param 'ring_curl_deg=5 deg' --param 'pinky_curl_deg=5 deg' \
   --param 'thumb_opp_deg=80 deg' --param 'thumb_curl_deg=5 deg'
-render_knuckle "$OUT/knuckle_closeup_midwave_5_35_65_75.png" "$KCAM" \
+render_knuckle "$OUT/knuckle_palmar_closeup_midwave_5_35_65_70.png" "$CAM_KNUCKLE_PALMAR" \
   --param 'index_curl_deg=5 deg' --param 'middle_curl_deg=35 deg' \
-  --param 'ring_curl_deg=65 deg' --param 'pinky_curl_deg=75 deg' \
+  --param 'ring_curl_deg=65 deg' --param 'pinky_curl_deg=70 deg' \
   --param 'thumb_opp_deg=72 deg' --param 'thumb_curl_deg=2 deg'
-render_knuckle "$OUT/knuckle_closeup_pose3_grasp.png" "$KCAM" \
+render_knuckle "$OUT/knuckle_palmar_closeup_pose3_grasp.png" "$CAM_KNUCKLE_PALMAR" \
   --param 'index_curl_deg=60 deg' --param 'middle_curl_deg=60 deg' \
   --param 'ring_curl_deg=60 deg' --param 'pinky_curl_deg=60 deg' \
   --param 'thumb_opp_deg=45 deg' --param 'thumb_curl_deg=-10 deg'
 
-# 2. YZ side section views: index X=-29.25 and pinky X=+29.25 at 5/45/75 deg
+# 2. Updated dorsal knuckle closeups (trimmed outer fins + filled cheek webs)
+render_knuckle "$OUT/knuckle_dorsal_closeup_pose1_open.png" "$CAM_KNUCKLE_DORSAL" \
+  --param 'index_curl_deg=5 deg' --param 'middle_curl_deg=5 deg' \
+  --param 'ring_curl_deg=5 deg' --param 'pinky_curl_deg=5 deg' \
+  --param 'thumb_opp_deg=80 deg' --param 'thumb_curl_deg=5 deg'
+render_knuckle "$OUT/knuckle_dorsal_closeup_midwave_5_35_65_70.png" "$CAM_KNUCKLE_DORSAL" \
+  --param 'index_curl_deg=5 deg' --param 'middle_curl_deg=35 deg' \
+  --param 'ring_curl_deg=65 deg' --param 'pinky_curl_deg=70 deg' \
+  --param 'thumb_opp_deg=72 deg' --param 'thumb_curl_deg=2 deg'
+render_knuckle "$OUT/knuckle_dorsal_closeup_pose3_grasp.png" "$CAM_KNUCKLE_DORSAL" \
+  --param 'index_curl_deg=60 deg' --param 'middle_curl_deg=60 deg' \
+  --param 'ring_curl_deg=60 deg' --param 'pinky_curl_deg=60 deg' \
+  --param 'thumb_opp_deg=45 deg' --param 'thumb_curl_deg=-10 deg'
+
+# 3. YZ side sections: index X=-29.25 (5/45/75) and pinky X=+29.25 (5/45/65/75)
 render_index_section() {
   local curl="$1"
   local tag
@@ -51,8 +75,7 @@ render_index_section() {
     --param "index_curl_deg=${curl} deg" --param 'middle_curl_deg=5 deg' \
     --param 'ring_curl_deg=5 deg' --param 'pinky_curl_deg=5 deg' \
     --param 'thumb_opp_deg=80 deg' --param 'thumb_curl_deg=-10 deg' \
-    --section 'x=-29.25' \
-    --camera '{"target":[-29.25,12,102],"yaw":1.5708,"pitch":0.0,"distance":285,"fov":0.6}' \
+    --section 'x=-29.25' --camera "$CAM_SECTION_INDEX" \
     "${GOLD[@]}" "${COMMON[@]}" >/dev/null
 }
 render_pinky_section() {
@@ -65,16 +88,17 @@ render_pinky_section() {
     --param 'index_curl_deg=5 deg' --param 'middle_curl_deg=5 deg' \
     --param 'ring_curl_deg=5 deg' --param "pinky_curl_deg=${curl} deg" \
     --param 'thumb_opp_deg=80 deg' --param 'thumb_curl_deg=-10 deg' \
-    --section 'x=29.25,flip' \
-    --camera '{"target":[29.25,12,102],"yaw":-1.5708,"pitch":0.0,"distance":285,"fov":0.6}' \
+    --section 'x=29.25,flip' --camera "$CAM_SECTION_PINKY" \
     "${GOLD[@]}" "${COMMON[@]}" >/dev/null
 }
 for c in 5 45 75; do
   render_index_section "$c"
+done
+for c in 5 45 65 75; do
   render_pinky_section "$c"
 done
 
-# 3. Full pose views (Poses 1-4: palmar iso, dorsal iso, YZ side)
+# 4. Full pose views (Poses 1-4): palmar iso, dorsal iso, YZ side
 render_full_pose() {
   local pose="$1"; local a="$2"; local b="$3"; local c="$4"; local d="$5"; local o="$6"; local cu="$7"
   local params=(
@@ -87,18 +111,15 @@ render_full_pose() {
   )
   echo "[render] full_${pose}_palmar_iso.png"
   solidcraft-cli snapshot --in dexterous_hand_revC.sc --out "$OUT/full_${pose}_palmar_iso.png" \
-    "${params[@]}" \
-    --camera '{"target":[-2,8,95],"yaw":0.55,"pitch":0.24,"distance":480,"fov":0.5}' \
+    "${params[@]}" --camera "$CAM_PALMAR_ISO" \
     "${GOLD[@]}" "${COMMON[@]}" >/dev/null
   echo "[render] full_${pose}_dorsal_iso.png"
   solidcraft-cli snapshot --in dexterous_hand_revC.sc --out "$OUT/full_${pose}_dorsal_iso.png" \
-    "${params[@]}" \
-    --camera '{"target":[-2,8,95],"yaw":2.59,"pitch":0.24,"distance":520,"fov":0.5}' \
+    "${params[@]}" --camera "$CAM_DORSAL_ISO" \
     "${GOLD[@]}" "${COMMON[@]}" >/dev/null
   echo "[render] full_${pose}_side_yz.png"
   solidcraft-cli snapshot --in dexterous_hand_revC.sc --out "$OUT/full_${pose}_side_yz.png" \
-    "${params[@]}" \
-    --camera '{"target":[-2,10,95],"yaw":1.5708,"pitch":0.06,"distance":500,"fov":0.5}' \
+    "${params[@]}" --camera "$CAM_SIDE_YZ" \
     "${GOLD[@]}" "${COMMON[@]}" >/dev/null
 }
 render_full_pose pose1_open 5 5 5 5 80 5

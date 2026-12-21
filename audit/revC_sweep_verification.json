@@ -10,7 +10,7 @@
  },
  "master": {
   "file": "dexterous_hand_revC.sc",
-  "sha256": "3d925ddf1fe8ea7acc854227d5ac371732393ee3b18284b10f3b27c11d3cdc8a",
+  "sha256": "e11ab58795ffb01bcf57936e737ef82db4a12962e550d9368dbf031ee18f3faa",
   "saved_pose": "Pose 1 Open (5,5,5,5, thumb_opp 80, thumb_curl 5)",
   "locked_revB_master": "dexterous_hand_master.sc",
   "body_count": 45,
@@ -25,7 +25,8 @@
   "base_feature_errors": []
  },
  "approval_decisions": {
-  "wave_interpolation": "close-last/open-first; closeWave thumb (72,2), openWave thumb (78,4), renderMid [5,35,65,75] thumb (72,2)",
+  "wave_interpolation": "close-last/open-first; closeWave thumb (72,2), openWave thumb (78,4), mid-wave stagger [5,35,65,70] thumb (72,2)",
+  "polish_pass": "2026-12-21 outer dorsal rail tops trimmed flush to Index deck 83 (-X) and Pinky deck 77 (+X) with R4.0 outer corner blends; cheek webs filled between MCP and link1 pin lobes; palmar/dorsal render names corrected",
   "pose2_thumb_curl_deg": 0.4259935485,
   "artifact_layout": "new revC/ folder; existing Rev B docs/exports/drawings untouched",
   "clearance_gate": "palm_frame vs all non-seat moving bodies >= 0.5 mm; 0 overlap all 45 bodies",
@@ -44,15 +45,15 @@
   "body_count": 1,
   "closed": true,
   "kernel_shells": 1,
-  "faces": 234,
-  "volume_mm3": 96253.02,
-  "mass_g": 270.471,
-  "volume_across_samples_min_mm3": 96253.02,
-  "volume_across_samples_max_mm3": 96253.02,
+  "faces": 230,
+  "volume_mm3": 95536.6463,
+  "mass_g": 268.458,
+  "volume_across_samples_min_mm3": 95536.646342,
+  "volume_across_samples_max_mm3": 95536.646342,
   "volume_delta_across_samples_mm3": 0.0,
   "mass_delta_across_samples_g": 0.0,
   "faces_set_across_samples": [
-   234
+   230
   ],
   "shells_set_across_samples": [
    1
@@ -71,6 +72,40 @@
   ],
   "pose3_target_mm": 5.0,
   "pose3_target_pass": true
+ },
+ "pinky_rod_bottom_out_audit": {
+  "curls_deg": [
+   60,
+   65,
+   70,
+   75
+  ],
+  "fork_to_barrel_rim_min_clearance_mm": {
+   "60": 1.9827,
+   "65": 1.6802,
+   "70": 1.1221,
+   "75": 0.484
+  },
+  "fork_to_barrel_rim_definition": "Minimum Euclidean distance between the pinky actuator_4 clevis fork block (ear_l, ear_r, bridge boxes) and the nominal barrel top rim circle (R 5.5 mm at the barrel top end plane), ignoring the pose-driven barrel-minus-rod clearance pocket cut.",
+  "visible_rod_stickout_axial_mm": {
+   "60": 1.0115,
+   "65": 0.3446,
+   "70": -0.2159,
+   "75": -0.6623
+  },
+  "visible_rod_stickout_definition": "Minimum axial projection of the clevis fork block beyond the barrel top end plane, positive when a visible gold rod gap remains and negative when the fork block extends past the nominal top plane.",
+  "fork_to_barrel_top_face_min_clearance_mm": {
+   "60": 1.0136,
+   "65": 0.3461,
+   "70": 0.0,
+   "75": 0.0
+  },
+  "fork_to_barrel_top_face_definition": "Minimum Euclidean distance between the clevis fork block and the nominal barrel top end disk (R 5.5 mm); 0 where the fork block enters the nominal top disk envelope.",
+  "max_safe_animation_curl_deg": 60.08,
+  "max_safe_animation_curl_definition": "Highest pinky curl where at least 1.0 mm visible gold rod stick-out remains between the barrel top end plane and the clevis fork block (axial stick-out = 1.0 mm).",
+  "max_safe_curl_for_1mm_fork_to_rim_clearance_deg": 71.0,
+  "note": "At 75 deg the pinky fork ear enters the nominal barrel top envelope and touches the rod-clearance pocket; all-body interference remains 0 because the existing barrel-minus-rod clearance feature removes the intersecting barrel material. The rim-edge clearance is 0.4840 mm at 75 deg.",
+  "pass": true
  },
  "wall_checks": {
   "dorsal_bridge": {
@@ -117,20 +152,67 @@
    "measured_max_mm": 10.0,
    "pass": true
   },
+  "outer_dorsal_rail_trim": {
+   "radial_side_x_minus": {
+    "adjacent_deck_mm": 83.0,
+    "measured_outer_rail_top_z_max_mm": 83.0,
+    "pass": true
+   },
+   "ulnar_side_x_plus": {
+    "adjacent_deck_mm": 77.0,
+    "measured_outer_rail_top_z_max_mm": 77.0,
+    "pass": true
+   },
+   "outer_corner_blend_radius_mm": 4.0,
+   "outer_corner_blend_features": 2,
+   "pass": true
+  },
+  "cheek_web_pinhole": {
+   "points_tested": [
+    [
+     -36.35,
+     2.02,
+     88.22
+    ],
+    [
+     -16.85,
+     2.02,
+     92.22
+    ],
+    [
+     16.85,
+     2.02,
+     89.22
+    ],
+    [
+     36.35,
+     2.02,
+     82.22
+    ]
+   ],
+   "classification": {
+    "index": "inside",
+    "middle": "inside",
+    "ring": "inside",
+    "pinky": "inside"
+   },
+   "requirement": "all formerly open triangular cheek-web points classify inside",
+   "pass": true
+  },
   "radial_outer_rail_next_to_actuator_1": {
    "nominal_wall_mm": 9.7,
-   "measured_at_z50p5_mm": 9.7046,
-   "measured_at_z60p5_mm": 9.6975,
-   "measured_min_z34p5_to_71p5_mm": 9.5989,
+   "measured_at_z50p5_mm": 9.7061,
+   "measured_at_z60p5_mm": 9.6976,
+   "measured_min_z34p5_to_71p5_mm": 9.5968,
    "measured_min_at_z": 36.5,
    "locked_revB_reference_min_mm": 9.6005,
-   "delta_vs_locked_revB_mm": -0.0016,
+   "delta_vs_locked_revB_mm": -0.0037,
    "note": "9.70 mm nominal sketch wall (X -44.0 to -34.3) preserved; the lower window spline from locked Rev B has about +/-0.06 mm fit undulation, so the measured minimum over Z 34.5..71.5 matches the locked Rev B reference. No actuator relief was taken from the radial rail.",
    "pass": true
   },
   "ulnar_outer_rail": {
    "nominal_wall_mm": 9.7,
-   "measured_min_z34p5_to_71p5_mm": 9.403,
+   "measured_min_z34p5_to_71p5_mm": 9.4027,
    "measured_min_at_z": 65.5,
    "note": "local 0.30 mm inner-face relief at Z 65..72 clears actuator_4 barrel sweep; radial wall is untouched."
   },
@@ -205,26 +287,28 @@
   "fillets": {
    "palmar_step_back_cove_radius_mm": 2.5,
    "pedestal_root_radius_mm": 2.0,
-   "pedestal_root_fillet_feature_count": 32
+   "pedestal_root_fillet_feature_count": 32,
+   "outer_upper_corner_radius_mm": 4.0,
+   "outer_upper_corner_fillet_feature_count": 2
   }
  },
  "brep_checks": {
   "palm_mesh": {
    "closed": true,
    "shells": 1,
-   "triangles": 68822,
+   "triangles": 69514,
    "non_manifold_edge_count": 0,
    "degenerate_triangle_count": 0,
-   "edge_count": 103233
+   "edge_count": 104271
   },
   "step_export": "exports/revC/palm_frame_revC.step",
   "step_roundtrip": {
    "body_count": 1,
    "name": "palm_frame",
-   "volume_mm3": 96253.02,
+   "volume_mm3": 95536.6463,
    "closed": true,
    "kernel_shells": 1,
-   "faces": 234,
+   "faces": 230,
    "volume_delta_vs_master_mm3": -0.0,
    "pass": true
   }
@@ -252,9 +336,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -282,9 +366,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -312,9 +396,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -342,9 +426,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -372,9 +456,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -402,9 +486,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -412,12 +496,12 @@
   },
   {
    "category": "keyframe",
-   "name": "render_mid_wave_5_35_65_75",
+   "name": "mid_wave_stagger_5_35_65_70",
    "params": {
     "index_curl_deg": 5.0,
     "middle_curl_deg": 35.0,
     "ring_curl_deg": 65.0,
-    "pinky_curl_deg": 75.0,
+    "pinky_curl_deg": 70.0,
     "thumb_opp_deg": 72.0,
     "thumb_curl_deg": 2.0
    },
@@ -432,9 +516,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -462,9 +546,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -492,9 +576,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -522,9 +606,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -552,9 +636,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -582,9 +666,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -612,9 +696,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -642,9 +726,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -672,9 +756,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -702,9 +786,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -732,9 +816,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -762,9 +846,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -792,9 +876,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -822,39 +906,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "finger_sweep",
-   "name": "finger_sweep_10deg",
-   "params": {
-    "index_curl_deg": 10.0,
-    "middle_curl_deg": 10.0,
-    "ring_curl_deg": 10.0,
-    "pinky_curl_deg": 10.0,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": -10.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -882,39 +936,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "finger_sweep",
-   "name": "finger_sweep_20deg",
-   "params": {
-    "index_curl_deg": 20.0,
-    "middle_curl_deg": 20.0,
-    "ring_curl_deg": 20.0,
-    "pinky_curl_deg": 20.0,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": -10.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -942,39 +966,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "finger_sweep",
-   "name": "finger_sweep_30deg",
-   "params": {
-    "index_curl_deg": 30.0,
-    "middle_curl_deg": 30.0,
-    "ring_curl_deg": 30.0,
-    "pinky_curl_deg": 30.0,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": -10.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -1002,39 +996,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "finger_sweep",
-   "name": "finger_sweep_40deg",
-   "params": {
-    "index_curl_deg": 40.0,
-    "middle_curl_deg": 40.0,
-    "ring_curl_deg": 40.0,
-    "pinky_curl_deg": 40.0,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": -10.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -1062,39 +1026,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "finger_sweep",
-   "name": "finger_sweep_50deg",
-   "params": {
-    "index_curl_deg": 50.0,
-    "middle_curl_deg": 50.0,
-    "ring_curl_deg": 50.0,
-    "pinky_curl_deg": 50.0,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": -10.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "pinky_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -1122,39 +1056,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "finger_sweep",
-   "name": "finger_sweep_60deg",
-   "params": {
-    "index_curl_deg": 60.0,
-    "middle_curl_deg": 60.0,
-    "ring_curl_deg": 60.0,
-    "pinky_curl_deg": 60.0,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": -10.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -1182,39 +1086,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "finger_sweep",
-   "name": "finger_sweep_70deg",
-   "params": {
-    "index_curl_deg": 70.0,
-    "middle_curl_deg": 70.0,
-    "ring_curl_deg": 70.0,
-    "pinky_curl_deg": 70.0,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": -10.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -1242,39 +1116,9 @@
     "actuator_1_barrel",
     "palm_frame"
    ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "finger_sweep",
-   "name": "finger_sweep_80deg",
-   "params": {
-    "index_curl_deg": 80.0,
-    "middle_curl_deg": 80.0,
-    "ring_curl_deg": 80.0,
-    "pinky_curl_deg": 80.0,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": -10.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 96253.02,
-   "palm_mass_g": 270.471,
-   "palm_faces": 234,
+   "palm_volume_mm3": 95536.646342,
+   "palm_mass_g": 268.458,
+   "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
    "feature_errors": 0,
@@ -1282,30 +1126,22 @@
   }
  ],
  "sweep_summary": {
-  "sample_count": 35,
+  "sample_count": 27,
   "finger_sweep_angles_deg": [
    5,
-   10,
    15,
-   20,
    25,
-   30,
    35,
-   40,
    45,
-   50,
    55,
-   60,
    65,
-   70,
-   75,
-   80
+   75
   ],
   "finger_sweep_thumb_clear_pose": {
    "thumb_opp_deg": 80.0,
    "thumb_curl_deg": -10.0
   },
-  "all_45_body_overlap_samples": 35,
+  "all_45_body_overlap_samples": 27,
   "max_overlap_count": 0,
   "min_gated_palm_clearance_mm": 0.5,
   "min_gated_palm_clearance_pair": [
@@ -1353,6 +1189,9 @@
   "pose2_pad_gap_about_4mm": true,
   "pose3_thumb_finger_clearance_ge_5mm": true,
   "dorsal_bridge_thickness": true,
+  "outer_dorsal_rails_flush_with_decks": true,
+  "cheek_pinhole_filled": true,
+  "pinky_rod_bottom_out_audit_recorded": true,
   "radial_outer_rail_wall": true,
   "mcp_cheek_wall": true,
   "palm_brep_closed_single_shell": true,

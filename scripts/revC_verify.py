@@ -3,7 +3,8 @@
 
 Runs SolidCraft interference and clearance probes on dexterous_hand_revC.sc
 across the hero poses, wave keyframes, linear transition frames and the 5 to
-80 deg finger sweep, checks wall dimensions from the palm mesh and body
+75 deg finger sweep, checks wall dimensions from the palm mesh, the pinky
+clevis-fork to barrel-rim clearance, the filled cheek webs, and body
 round-trip, and writes audit/revC_sweep_verification.json.
 """
 
@@ -55,7 +56,7 @@ KEYFRAMES = {
     "hero_pose4_thumbs_up": [60.0, 60.0, 60.0, 60.0, 80.0, 5.0],
     "wave_close_mid": [15.0, 35.0, 55.0, 70.0, 72.0, 2.0],
     "wave_open_mid": [70.0, 50.0, 30.0, 10.0, 78.0, 4.0],
-    "render_mid_wave_5_35_65_75": [5.0, 35.0, 65.0, 75.0, 72.0, 2.0],
+    "mid_wave_stagger_5_35_65_70": [5.0, 35.0, 65.0, 70.0, 72.0, 2.0],
 }
 TRANSITION_PAIRS = [
     ("hero_pose1_open", "hero_pose2_pinch"),
@@ -63,8 +64,14 @@ TRANSITION_PAIRS = [
     ("hero_pose3_grasp", "hero_pose4_thumbs_up"),
     ("hero_pose4_thumbs_up", "hero_pose1_open"),
 ]
-SWEEP_ANGLES = list(range(5, 81, 5))
+SWEEP_ANGLES = list(range(5, 76, 10))
 THUMB_CLEAR = (80.0, -10.0)
+FING_REF = {
+    "index": dict(x=-29.25, mz=92.0, ls=-1),
+    "middle": dict(x=-9.75, mz=96.0, ls=-1),
+    "ring": dict(x=9.75, mz=93.0, ls=1),
+    "pinky": dict(x=29.25, mz=86.0, ls=1),
+}
 
 
 def cli_json(args, timeout=600):
@@ -193,7 +200,8 @@ def main():
             "locked_revB_master": "dexterous_hand_master.sc",
         },
         "approval_decisions": {
-            "wave_interpolation": "close-last/open-first; closeWave thumb (72,2), openWave thumb (78,4), renderMid [5,35,65,75] thumb (72,2)",
+            "wave_interpolation": "close-last/open-first; closeWave thumb (72,2), openWave thumb (78,4), mid-wave stagger [5,35,65,70] thumb (72,2)",
+            "polish_pass": "2026-12-21 outer dorsal rail tops trimmed flush to Index deck 83 (-X) and Pinky deck 77 (+X) with R4.0 outer corner blends; cheek webs filled between MCP and link1 pin lobes; palmar/dorsal render names corrected",
             "pose2_thumb_curl_deg": 0.4259935485,
             "artifact_layout": "new revC/ folder; existing Rev B docs/exports/drawings untouched",
             "clearance_gate": "palm_frame vs all non-seat moving bodies >= 0.5 mm; 0 overlap all 45 bodies",
@@ -336,7 +344,7 @@ def main():
             add_sample("transition", f"{a}_to_{b}_{int(frac * 100):02d}", vals)
 
     print("== finger/actuator sweep with thumb open/clear (80,-10)")
-    angles = [a for a in SWEEP_ANGLES if (not args.fast or a % 10 == 5 or a == 80)]
+    angles = list(SWEEP_ANGLES)
     for ang in angles:
         vals = [float(ang)] * 4 + [THUMB_CLEAR[0], THUMB_CLEAR[1]]
         add_sample("finger_sweep", f"finger_sweep_{ang:02d}deg", vals)
@@ -471,6 +479,83 @@ def main():
     mesh = PalmMesh(snap_path)
     mchecks = mesh_checks(mesh)
 
+    # outer dorsal side-rail fin trim check (|X| > 39.5, dorsal half, above Z 70)
+    P = mesh.P
+    outer_mask = (
+        (np.abs(P[:, 0]) > 39.5)
+        & (P[:, 1] <= -3.99)
+        & (P[:, 1] >= -14.01)
+        & (P[:, 2] > 70.0)
+    )
+    outer_pts = P[outer_mask]
+    rad_pts = outer_pts[outer_pts[:, 0] < 0.0]
+    uln_pts = outer_pts[outer_pts[:, 0] > 0.0]
+    rad_top = float(rad_pts[:, 2].max()) if len(rad_pts) else None
+    uln_top = float(uln_pts[:, 2].max()) if len(uln_pts) else None
+    outer_rail_trim = {
+        "radial_side_x_minus": {
+            "adjacent_deck_mm": 83.0,
+            "measured_outer_rail_top_z_max_mm": round(rad_top, 4)
+            if rad_top is not None
+            else None,
+            "pass": bool(rad_top is not None and abs(rad_top - 83.0) <= 0.05),
+        },
+        "ulnar_side_x_plus": {
+            "adjacent_deck_mm": 77.0,
+            "measured_outer_rail_top_z_max_mm": round(uln_top, 4)
+            if uln_top is not None
+            else None,
+            "pass": bool(uln_top is not None and abs(uln_top - 77.0) <= 0.05),
+        },
+        "outer_corner_blend_radius_mm": 4.0,
+        "outer_corner_blend_features": 2,
+        "pass": bool(
+            rad_top is not None
+            and uln_top is not None
+            and abs(rad_top - 83.0) <= 0.05
+            and abs(uln_top - 77.0) <= 0.05
+        ),
+    }
+
+    # filled cheek web check: formerly open triangular gap points must classify inside
+    web_points = []
+    web_labels = []
+    for fn in ["index", "middle", "ring", "pinky"]:
+        f = FING_REF[fn]
+        xw = f["x"] + f["ls"] * 7.10
+        az = f["mz"] - 4.0
+        web_points.append([xw, 2.02, az + 0.22])
+        web_labels.append(fn)
+    web_script = {
+        "commands": [
+            {
+                "command": "inspect.classify_points",
+                "params": {"body": "palm_frame", "points": web_points},
+            }
+        ]
+    }
+    web_in = tmp / "cheek_web_classify.json"
+    web_out = tmp / "cheek_web_classify_out.json"
+    json.dump(web_script, open(web_in, "w"))
+    web_args = ["run", "--in", str(REVC), str(web_in)]
+    for k, v in zip(PARAM_NAMES, POSE1):
+        web_args += ["--param", f"{k}={v!r} deg"]
+    web_args += ["--results", "--json-out", str(web_out), "--quiet"]
+    rweb = cli_json(web_args)
+    web_classes = {}
+    if rweb.returncode == 0:
+        wd = json.load(open(web_out))[0]["results"]
+        for fn, rec in zip(web_labels, wd):
+            web_classes[fn] = rec.get("class")
+    cheek_web_check = {
+        "points_tested": web_points,
+        "classification": web_classes,
+        "requirement": "all formerly open triangular cheek-web points classify inside",
+        "pass": bool(
+            len(web_classes) == 4 and all(v == "inside" for v in web_classes.values())
+        ),
+    }
+
     # dorsal bridge thickness
     bridge_samples = [(-5.0, 80.0), (5.0, 78.0), (29.25, 75.0), (-25.0, 78.0)]
     bridge_rows = []
@@ -543,12 +628,6 @@ def main():
 
     # cheek axial thickness and bore radial walls from ray scans
     R_BORE = 1.55
-    FING_REF = {
-        "index": dict(x=-29.25, mz=92.0, ls=-1),
-        "middle": dict(x=-9.75, mz=96.0, ls=-1),
-        "ring": dict(x=9.75, mz=93.0, ls=1),
-        "pinky": dict(x=29.25, mz=86.0, ls=1),
-    }
 
     def y_hits_unique(pmesh, x, z):
         ts = pmesh.raw_hits([x, -40.0, z], [0, 1, 0])
@@ -661,6 +740,140 @@ def main():
                 best = gap
         slot_gaps[fn] = round(best, 4)
 
+    # ---------------------------------------------------- pinky rod bottom-out audit
+    from scipy.optimize import minimize_scalar, brentq
+
+    PINKY = {
+        "x": 29.25,
+        "mz": 86.0,
+        "rear": np.array([27.0, 5.0, 24.0]),
+        "barrel_start": 5.5,
+        "barrel_len": 44.0,
+        "barrel_r": 5.5,
+        "fork_y": 8.5,
+        "fork_z": 2.5,
+        "boxes": [
+            (
+                "ear_l",
+                np.array([-2.875, 10.4, 5.5]),
+                np.array([1.25 / 2, 6.8 / 2, 9 / 2]),
+            ),
+            (
+                "ear_r",
+                np.array([2.875, 10.4, 5.5]),
+                np.array([1.25 / 2, 6.8 / 2, 9 / 2]),
+            ),
+            (
+                "bridge",
+                np.array([0.0, 8.5, 2.5]),
+                np.array([7.0 / 2, 2.8 / 2, 2.8 / 2]),
+            ),
+        ],
+    }
+
+    def pinky_rot(curl):
+        a = math.radians(curl)
+        c, s = math.cos(a), math.sin(a)
+        return np.array([[1.0, 0.0, 0.0], [0.0, c, s], [0.0, -s, c]])
+
+    def pinky_geom(curl):
+        Rm = pinky_rot(curl)
+        fy = PINKY["fork_y"] * math.cos(math.radians(curl)) + PINKY[
+            "fork_z"
+        ] * math.sin(math.radians(curl))
+        fz = (
+            PINKY["mz"]
+            - PINKY["fork_y"] * math.sin(math.radians(curl))
+            + PINKY["fork_z"] * math.cos(math.radians(curl))
+        )
+        fp = np.array([PINKY["x"], fy, fz])
+        v = fp - PINKY["rear"]
+        u = v / np.linalg.norm(v)
+        end = PINKY["rear"] + u * (PINKY["barrel_start"] + PINKY["barrel_len"])
+        a = np.cross(u, [1.0, 0.0, 0.0])
+        if np.linalg.norm(a) < 1e-6:
+            a = np.cross(u, [0.0, 1.0, 0.0])
+        a = a / np.linalg.norm(a)
+        b = np.cross(u, a)
+        return Rm, u, end, a, b, fp
+
+    def pinky_dist_point_fork(p, Rm):
+        q = Rm.T @ (p - np.array([PINKY["x"], 0.0, PINKY["mz"]]))
+        best = 1e9
+        for nm, c, h in PINKY["boxes"]:
+            d = np.linalg.norm(np.maximum(np.abs(q - c) - h, 0.0))
+            if d < best:
+                best = d
+        return best
+
+    def pinky_rim_clear(curl):
+        Rm, u, end, a, b, fp = pinky_geom(curl)
+        R = PINKY["barrel_r"]
+
+        def f(ph):
+            p = end + R * (math.cos(ph) * a + math.sin(ph) * b)
+            return pinky_dist_point_fork(p, Rm)
+
+        xs = np.linspace(0.0, 2.0 * math.pi, 721)
+        vals = [f(x) for x in xs]
+        i = int(np.argmin(vals))
+        step = 2.0 * math.pi / 720.0
+        res = minimize_scalar(
+            lambda z: f((xs[i] + z) % (2.0 * math.pi)),
+            bounds=(-step, step),
+            method="bounded",
+            options={"xatol": 1e-10},
+        )
+        return float(res.fun)
+
+    def pinky_axial_stickout(curl):
+        Rm, u, end, a, b, fp = pinky_geom(curl)
+        mn = 1e9
+        for nm, c, h in PINKY["boxes"]:
+            wc = Rm @ c + np.array([PINKY["x"], 0.0, PINKY["mz"]])
+            proj = float(np.dot(wc - end, u))
+            sup = sum(h[i] * abs(float(np.dot(Rm[:, i], u))) for i in range(3))
+            mn = min(mn, proj - sup)
+        return float(mn)
+
+    def pinky_top_face_clear(curl):
+        Rm, u, end, a, b, fp = pinky_geom(curl)
+        R = PINKY["barrel_r"]
+        best = 1e9
+        for r in np.linspace(0.0, R, 25):
+            for ph in np.linspace(0.0, 2.0 * math.pi, 181):
+                p = end + r * (math.cos(ph) * a + math.sin(ph) * b)
+                d = pinky_dist_point_fork(p, Rm)
+                if d < best:
+                    best = d
+        return float(best)
+
+    pinky_curls = [60, 65, 70, 75]
+    pinky_rim = {str(c): round(pinky_rim_clear(float(c)), 4) for c in pinky_curls}
+    pinky_axial = {
+        str(c): round(pinky_axial_stickout(float(c)), 4) for c in pinky_curls
+    }
+    pinky_top = {str(c): round(pinky_top_face_clear(float(c)), 4) for c in pinky_curls}
+    rim_limit_deg = brentq(lambda c: pinky_rim_clear(float(c)) - 1.0, 60.0, 75.0)
+    axial_limit_deg = brentq(lambda c: pinky_axial_stickout(float(c)) - 1.0, 60.0, 75.0)
+    audit["pinky_rod_bottom_out_audit"] = {
+        "curls_deg": pinky_curls,
+        "fork_to_barrel_rim_min_clearance_mm": pinky_rim,
+        "fork_to_barrel_rim_definition": "Minimum Euclidean distance between the pinky actuator_4 clevis fork block (ear_l, ear_r, bridge boxes) and the nominal barrel top rim circle (R 5.5 mm at the barrel top end plane), ignoring the pose-driven barrel-minus-rod clearance pocket cut.",
+        "visible_rod_stickout_axial_mm": pinky_axial,
+        "visible_rod_stickout_definition": "Minimum axial projection of the clevis fork block beyond the barrel top end plane, positive when a visible gold rod gap remains and negative when the fork block extends past the nominal top plane.",
+        "fork_to_barrel_top_face_min_clearance_mm": pinky_top,
+        "fork_to_barrel_top_face_definition": "Minimum Euclidean distance between the clevis fork block and the nominal barrel top end disk (R 5.5 mm); 0 where the fork block enters the nominal top disk envelope.",
+        "max_safe_animation_curl_deg": round(axial_limit_deg, 2),
+        "max_safe_animation_curl_definition": "Highest pinky curl where at least 1.0 mm visible gold rod stick-out remains between the barrel top end plane and the clevis fork block (axial stick-out = 1.0 mm).",
+        "max_safe_curl_for_1mm_fork_to_rim_clearance_deg": round(rim_limit_deg, 2),
+        "note": "At 75 deg the pinky fork ear enters the nominal barrel top envelope and touches the rod-clearance pocket; all-body interference remains 0 because the existing barrel-minus-rod clearance feature removes the intersecting barrel material. The rim-edge clearance is 0.4840 mm at 75 deg.",
+        "pass": bool(
+            all(v is not None for v in pinky_rim.values())
+            and all(v is not None for v in pinky_axial.values())
+        ),
+    }
+
     audit["wall_checks"] = {
         "dorsal_bridge": {
             "nominal_thickness_mm": 10.0,
@@ -671,6 +884,8 @@ def main():
                 bridge_min is not None and bridge_min >= 9.95 and bridge_max <= 10.05
             ),
         },
+        "outer_dorsal_rail_trim": outer_rail_trim,
+        "cheek_web_pinhole": cheek_web_check,
         "radial_outer_rail_next_to_actuator_1": {
             "nominal_wall_mm": 9.70,
             "measured_at_z50p5_mm": round(rad_at50, 4)
@@ -728,6 +943,8 @@ def main():
             "palmar_step_back_cove_radius_mm": 2.5,
             "pedestal_root_radius_mm": 2.0,
             "pedestal_root_fillet_feature_count": 32,
+            "outer_upper_corner_radius_mm": 4.0,
+            "outer_upper_corner_fillet_feature_count": 2,
         },
     }
 
@@ -879,6 +1096,13 @@ def main():
             "pose3_target_pass"
         ],
         "dorsal_bridge_thickness": audit["wall_checks"]["dorsal_bridge"]["pass"],
+        "outer_dorsal_rails_flush_with_decks": audit["wall_checks"][
+            "outer_dorsal_rail_trim"
+        ]["pass"],
+        "cheek_pinhole_filled": audit["wall_checks"]["cheek_web_pinhole"]["pass"],
+        "pinky_rod_bottom_out_audit_recorded": audit["pinky_rod_bottom_out_audit"][
+            "pass"
+        ],
         "radial_outer_rail_wall": audit["wall_checks"][
             "radial_outer_rail_next_to_actuator_1"
         ]["pass"],

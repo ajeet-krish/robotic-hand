@@ -20,6 +20,11 @@ dexterous_hand_revC.sc. It:
   and anchor bores, 3.2 mm link1 arc slots, and R2.0 pedestal root fillets.
 - replaces the pose-fragile middle_mid_link2E clearance cut with a pose-stable
   Ø3.3 mm cut entering from the +X face of middle_middle.
+- polish pass: extends the deck trim across the full palm width so the outer
+  dorsal side-rail tops sit flush with the Index (83 mm, -X) and Pinky (77 mm,
+  +X) decks, adds R4.0 blends on both outer upper rail corners, and fills the
+  triangular pinhole between the MCP and link1 pin-boss lobes on every
+  double-lobed cheek with a solid web (RevC_*_cheek_web).
 """
 
 import argparse
@@ -237,16 +242,16 @@ def build_commands():
     )
 
     trim = [
-        (-39.5, 83.0),
+        (-52.0, 83.0),
         (-19.5, 83.0),
         (-19.5, 87.0),
         (0.0, 87.0),
         (0.0, 84.0),
         (19.5, 84.0),
         (19.5, 77.0),
-        (39.5, 77.0),
-        (39.5, 115.0),
-        (-39.5, 115.0),
+        (52.0, 77.0),
+        (52.0, 115.0),
+        (-52.0, 115.0),
     ]
     add("sketch.create", plane="XZ", offset="-25 mm", name="RevC_DeckTrimSketch")
     add("sketch.line", sketch="RevC_DeckTrimSketch", points=xz(trim), closed=True)
@@ -399,6 +404,18 @@ def build_commands():
             name=f"RevC_{fn}_anchor_boss",
         )
         parts.append(f"RevC_{fn}_anchor_boss")
+        # solid cheek web closing the triangular gap between the MCP and anchor lobes
+        add(
+            "solid.box",
+            length=f"{athick} mm",
+            width="2.4 mm",
+            height="1.8 mm",
+            center=[f"{ax_start + athick / 2:.4f} mm", "2 mm", f"{az - 0.1:.4f} mm"],
+            operation="new",
+            body_name=f"RevC_{fn}_cheek_web",
+            name=f"RevC_{fn}_cheek_web",
+        )
+        parts.append(f"RevC_{fn}_cheek_web")
         add(
             "solid.combine",
             target=parts[0],
@@ -537,6 +554,20 @@ def build_commands():
                     edges=[pt],
                     radius="2.0 mm",
                 )
+
+    # outer dorsal rail upper corner blends, R4.0 (radial -X at Index deck 83, ulnar +X at Pinky deck 77)
+    add(
+        "solid.fillet",
+        name="RevC_outer_corner_radial",
+        edges=[[-43.63, -9.0, 83.0]],
+        radius="4.0 mm",
+    )
+    add(
+        "solid.fillet",
+        name="RevC_outer_corner_ulnar",
+        edges=[[44.0, -9.0, 77.0]],
+        radius="4.0 mm",
+    )
 
     return cmds
 
