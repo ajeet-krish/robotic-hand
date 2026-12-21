@@ -24,10 +24,13 @@ ap.add_argument("--frames", default="")
 ap.add_argument("--start", type=int, default=1)
 ap.add_argument("--end", type=int, default=0)
 ap.add_argument("--samples", type=int, default=0)
+ap.add_argument("--engine", default="")
 ap.add_argument("--skip-existing", action="store_true")
 args = ap.parse_args(argv)
 
 sc = bpy.context.scene
+if args.engine:
+    sc.render.engine = args.engine
 sc.render.resolution_percentage = int(round(args.scale))
 if args.samples > 0:
     if sc.render.engine == "CYCLES":

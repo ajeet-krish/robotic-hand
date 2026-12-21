@@ -385,7 +385,7 @@ def solve_pose(params, pin_base_centroids=None):
 # ------------------------------------------------------------------ Verification
 
 
-def verify_against_glbs():
+def verify_against_glbs(rev_c: bool = False):
     sys.path.insert(0, str(ANIM / "scripts"))
     from solve_transforms import (
         SurfaceIndex,
@@ -396,7 +396,20 @@ def verify_against_glbs():
         welded_components,
     )
 
-    base_glb = read_glb(ANIM / "assets" / "geo" / "hand_open.glb")
+    if rev_c:
+        base_path = ANIM / "assets" / "geo" / "hand_revC_open.glb"
+        tests = [
+            ("RevC Pose 2 Pinch", ANIM / "build" / "revC_keys" / "revC_pinch.glb", (72.0, 20.0, 30.0, 40.0, 65.0, 0.4259935485)),
+            ("RevC Pose 3 Grasp", ANIM / "build" / "revC_keys" / "revC_grasp.glb", (60.0, 60.0, 60.0, 60.0, 45.0, -10.0)),
+        ]
+    else:
+        base_path = ANIM / "assets" / "geo" / "hand_open.glb"
+        tests = [
+            ("Pose 2 Pinch", ANIM / "build" / "keys" / "geo_19_pinch.glb", (72.0, 20.0, 30.0, 40.0, 65.0, 0.4259935485)),
+            ("Pose 3 Grasp", ANIM / "build" / "keys" / "geo_22_grasp.glb", (60.0, 60.0, 60.0, 60.0, 45.0, -10.0)),
+        ]
+
+    base_glb = read_glb(base_path)
     # Extract sorted pin base centroids and component faces
     pin_base_centroids = {}
     pin_base_samples = {}
@@ -406,11 +419,6 @@ def verify_against_glbs():
         comps.sort(key=lambda c: (round(c["centroid"][0], 2), round(c["centroid"][1], 2), round(c["centroid"][2], 2)))
         pin_base_centroids[p] = [c["centroid"] for c in comps]
         pin_base_samples[p] = [c["sample"][::2] for c in comps]
-
-    tests = [
-        ("Pose 2 Pinch", ANIM / "build" / "keys" / "geo_19_pinch.glb", (72.0, 20.0, 30.0, 40.0, 65.0, 0.4259935485)),
-        ("Pose 3 Grasp", ANIM / "build" / "keys" / "geo_22_grasp.glb", (60.0, 60.0, 60.0, 60.0, 45.0, -10.0)),
-    ]
 
     all_ok = True
     for label, path, params in tests:
@@ -463,6 +471,7 @@ def verify_against_glbs():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--revC", action="store_true")
     args = ap.parse_args()
     if args.verify:
-        verify_against_glbs()
+        verify_against_glbs(rev_c=args.revC)
