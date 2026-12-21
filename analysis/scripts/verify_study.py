@@ -117,11 +117,24 @@ def main():
     if gt.get("failures", 1) != 0 or gt.get("errors", 1) != 0 or gt.get("disabled", 1) != 0:
         errors.append("gtest failures/errors/disabled nonzero")
 
-    # 6. Analytical checks
+    # 6. Analytical checks & report polish assertions
     ana = J("analytical_checks.json")
     for k in ("index_4bar_fbd_40N", "index_4bar_fbd_E2_40N", "index_4bar_fbd_F_150N", "index_4bar_fbd_H1_40N"):
         if not (ana[k]["analytical"]["linear_residual"] < 1e-9):
             errors.append(f"FBD linear residual too high in {k}")
+    if ana["index_4bar_fbd_40N"]["analytical"]["link1_mode"] != "compression":
+        errors.append("Case A FBD link1_mode should be compression")
+    if ana["index_4bar_fbd_E2_40N"]["analytical"]["link1_mode"] != "compression":
+        errors.append("Case E2 FBD link1_mode should be compression")
+    if ana["index_4bar_fbd_H1_40N"]["analytical"]["link1_mode"] != "tension":
+        errors.append("Case H1 FBD link1_mode should be tension")
+    if round(ana["euler_buckling"]["ideal_pin_governing"]["buckling_fos"], 2) != 8.64:
+        errors.append("ideal-pin Euler buckling FoS should be 8.64")
+    for req_rep in ("192.90 (compression)", "272.62 (compression)", "4.14 N*m", "SF = 8.64" if "SF = 8.64" in rep else "8.64", "15.71 MPa", "34.30 MPa", "10.54 MPa"):
+        if req_rep not in rep:
+            errors.append(f"missing polished REPORT.md item: {req_rep}")
+    if "4.15 N*m" in rep or "4.15 N*m" in readme:
+        errors.append("stale 4.15 N*m found in REPORT.md or README.md")
 
     print(json.dumps({
         "max_force_residual": max_f,

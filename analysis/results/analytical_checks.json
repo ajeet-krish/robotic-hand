@@ -64,10 +64,10 @@
       "actuator_mode": "tension",
       "link1_force_N": 192.89818430533316,
       "link1_signed_N": 192.89818430533316,
-      "link1_mode": "tension",
+      "link1_mode": "compression",
       "link2_force_N": 83.62415208784778,
       "link2_signed_N": 83.62415208784778,
-      "link2_mode": "tension",
+      "link2_mode": "compression",
       "linear_residual": 2.842170943040401e-14,
       "whole_finger_lever_actuator_N": 105.92821522540359
     },
@@ -201,10 +201,10 @@
       "actuator_mode": "tension",
       "link1_force_N": 272.6167072805042,
       "link1_signed_N": 272.6167072805042,
-      "link1_mode": "tension",
+      "link1_mode": "compression",
       "link2_force_N": 106.1659690358718,
       "link2_signed_N": 106.1659690358718,
-      "link2_mode": "tension",
+      "link2_mode": "compression",
       "linear_residual": 3.410605131648481e-13,
       "whole_finger_lever_actuator_N": 317.79424218733334
     },
@@ -338,10 +338,10 @@
       "actuator_mode": "tension",
       "link1_force_N": 38.12981501764901,
       "link1_signed_N": 38.12981501764901,
-      "link1_mode": "tension",
+      "link1_mode": "compression",
       "link2_force_N": 0.0,
       "link2_signed_N": -0.0,
-      "link2_mode": "tension",
+      "link2_mode": "zero",
       "linear_residual": 5.684341886080802e-14,
       "whole_finger_lever_actuator_N": 126.20553023952978
     },
@@ -475,10 +475,10 @@
       "actuator_mode": "compression",
       "link1_force_N": 40.8942902260036,
       "link1_signed_N": -40.8942902260036,
-      "link1_mode": "compression",
+      "link1_mode": "tension",
       "link2_force_N": 13.86912297432615,
       "link2_signed_N": -13.86912297432615,
-      "link2_mode": "compression",
+      "link2_mode": "tension",
       "linear_residual": 1.1368683772161603e-13,
       "whole_finger_lever_actuator_N": 38.08060330586941
     },
@@ -727,6 +727,15 @@
       "P_cr_N": 2355.4563256485926,
       "buckling_fos": 22.405609575856474,
       "Euler_stress_cr_MPa": 194.66581203707378
+    },
+    "ideal_pin_governing": {
+      "case": "Case_E2_snag40_ideal_pin_FBD",
+      "link": "index_link1",
+      "length_mm": 38.2909962099903,
+      "compression_N": 272.6167072805042,
+      "P_cr_N": 2355.4563256485926,
+      "buckling_fos": 8.640175978741416,
+      "Euler_stress_cr_MPa": 194.66581203707378
     }
   },
   "lateral_cantilever_50N": {
@@ -757,7 +766,10 @@
         "single_shear_tau_MPa": 12.31938194534163,
         "aluminum_contact_span_mm": 10.6143430798316,
         "bore_bearing_MPa": 2.7346826500589723,
-        "fea_pin_peak_vm_MPa": 38.4999655516689
+        "fea_pin_peak_vm_MPa": 38.4999655516689,
+        "fbd_reaction_N": 118.91346679613441,
+        "fbd_double_shear_tau_MPa": 8.411407129243893,
+        "fbd_bore_bearing_MPa": 3.734364149270272
       },
       "PIP": {
         "pin": "index_pins_7",
@@ -766,7 +778,10 @@
         "single_shear_tau_MPa": 5.9410198829086935,
         "aluminum_contact_span_mm": 5.85264222531357,
         "bore_bearing_MPa": 2.391774138130004,
-        "fea_pin_peak_vm_MPa": 123.672379250168
+        "fea_pin_peak_vm_MPa": 123.672379250168,
+        "fbd_reaction_N": 282.4937223132557,
+        "fbd_double_shear_tau_MPa": 19.982343243815066,
+        "fbd_bore_bearing_MPa": 16.08924148774077
       },
       "MCP": {
         "pin": "index_pins_5",
@@ -775,7 +790,10 @@
         "single_shear_tau_MPa": 9.996071067566275,
         "aluminum_contact_span_mm": 5.95994613490669,
         "bore_bearing_MPa": 3.951828932651841,
-        "fea_pin_peak_vm_MPa": 58.8437410106061
+        "fea_pin_peak_vm_MPa": 58.8437410106061,
+        "fbd_reaction_N": 147.50213648050538,
+        "fbd_double_shear_tau_MPa": 10.433641838883473,
+        "fbd_bore_bearing_MPa": 8.249634764124409
       },
       "Actuator_Anchor": {
         "pin": "index_pins_1",
@@ -784,7 +802,10 @@
         "single_shear_tau_MPa": 13.428375475686131,
         "aluminum_contact_span_mm": 3.79949172072653,
         "bore_bearing_MPa": 8.327393934153795,
-        "fea_pin_peak_vm_MPa": 34.1282759687871
+        "fea_pin_peak_vm_MPa": 34.1282759687871,
+        "fbd_reaction_N": 222.14037665663227,
+        "fbd_double_shear_tau_MPa": 15.71321733564378,
+        "fbd_bore_bearing_MPa": 19.488604703346574
       },
       "Thumb_IP": {
         "pin": "thumb_pins_3",
@@ -813,7 +834,10 @@
         "single_shear_tau_MPa": 12.430741824275668,
         "aluminum_contact_span_mm": 10.9915216436862,
         "bore_bearing_MPa": 2.6647125252386075,
-        "fea_pin_peak_vm_MPa": 43.1318766047282
+        "fea_pin_peak_vm_MPa": 43.1318766047282,
+        "fbd_reaction_N": 118.00378601861976,
+        "fbd_double_shear_tau_MPa": 8.347060377076277,
+        "fbd_bore_bearing_MPa": 3.5786305676916603
       },
       "PIP": {
         "pin": "index_pins_6",
@@ -822,7 +846,10 @@
         "single_shear_tau_MPa": 7.537555940194842,
         "aluminum_contact_span_mm": 5.86817713546221,
         "bore_bearing_MPa": 3.026484607711965,
-        "fea_pin_peak_vm_MPa": 173.253968156267
+        "fea_pin_peak_vm_MPa": 173.253968156267,
+        "fbd_reaction_N": 388.2136936744322,
+        "fbd_double_shear_tau_MPa": 27.460501477443888,
+        "fbd_bore_bearing_MPa": 22.051918606228554
       },
       "MCP": {
         "pin": "index_pins_2",
@@ -831,7 +858,10 @@
         "single_shear_tau_MPa": 36.389357720809095,
         "aluminum_contact_span_mm": 5.95894797317052,
         "bore_bearing_MPa": 14.388513635199534,
-        "fea_pin_peak_vm_MPa": 173.580953940796
+        "fea_pin_peak_vm_MPa": 173.580953940796,
+        "fbd_reaction_N": 292.6051046789053,
+        "fbd_double_shear_tau_MPa": 20.697577237141893,
+        "fbd_bore_bearing_MPa": 16.367827900513436
       },
       "Actuator_Anchor": {
         "pin": "index_pins_3",
@@ -840,7 +870,10 @@
         "single_shear_tau_MPa": 36.73100605946398,
         "aluminum_contact_span_mm": 3.74369902020109,
         "bore_bearing_MPa": 23.117615393099083,
-        "fea_pin_peak_vm_MPa": 111.510249023854
+        "fea_pin_peak_vm_MPa": 111.510249023854,
+        "fbd_reaction_N": 484.9399230231016,
+        "fbd_double_shear_tau_MPa": 34.30248260076882,
+        "fbd_bore_bearing_MPa": 43.17832179762619
       }
     },
     "caseF_150N": {
@@ -851,7 +884,10 @@
         "single_shear_tau_MPa": 0.48842736052576746,
         "aluminum_contact_span_mm": 11.0390789691752,
         "bore_bearing_MPa": 0.10425053203654988,
-        "fea_pin_peak_vm_MPa": 2.13229537922561
+        "fea_pin_peak_vm_MPa": 2.13229537922561,
+        "fbd_reaction_N": 1.981683919218434e-15,
+        "fbd_double_shear_tau_MPa": 1.4017546283970399e-16,
+        "fbd_bore_bearing_MPa": 5.983844379142977e-17
       },
       "PIP": {
         "pin": "index_pins_7",
@@ -860,7 +896,10 @@
         "single_shear_tau_MPa": 4.832035207242838,
         "aluminum_contact_span_mm": 5.76968636410018,
         "bore_bearing_MPa": 1.973281390572882,
-        "fea_pin_peak_vm_MPa": 31.0289999536592
+        "fea_pin_peak_vm_MPa": 31.0289999536592,
+        "fbd_reaction_N": 72.07493412011665,
+        "fbd_double_shear_tau_MPa": 5.098258683661898,
+        "fbd_bore_bearing_MPa": 4.164000696732106
       },
       "MCP": {
         "pin": "index_pins_3",
@@ -869,7 +908,10 @@
         "single_shear_tau_MPa": 11.44973549334328,
         "aluminum_contact_span_mm": 5.90172050363354,
         "bore_bearing_MPa": 4.571176094660127,
-        "fea_pin_peak_vm_MPa": 49.9879579142512
+        "fea_pin_peak_vm_MPa": 49.9879579142512,
+        "fbd_reaction_N": 77.08366790361362,
+        "fbd_double_shear_tau_MPa": 5.452554123784082,
+        "fbd_bore_bearing_MPa": 4.353739888571767
       },
       "Actuator_Anchor": {
         "pin": "index_pins_1",
@@ -878,7 +920,10 @@
         "single_shear_tau_MPa": 15.32459076661426,
         "aluminum_contact_span_mm": 3.80024882425102,
         "bore_bearing_MPa": 9.501408459975083,
-        "fea_pin_peak_vm_MPa": 53.4495063445315
+        "fea_pin_peak_vm_MPa": 53.4495063445315,
+        "fbd_reaction_N": 149.0562942277027,
+        "fbd_double_shear_tau_MPa": 10.543576011243925,
+        "fbd_bore_bearing_MPa": 13.074257425505971
       }
     }
   }

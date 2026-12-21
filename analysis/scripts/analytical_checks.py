@@ -196,10 +196,10 @@ def solve_index_4bar_fbd(case_json, geom_json, load_body, F3, load_pt_3d, label)
             "actuator_mode": "compression" if F_act >= 0.0 else "tension",
             "link1_force_N": abs(float(T1)),
             "link1_signed_N": float(T1),
-            "link1_mode": "tension" if T1 >= 0.0 else "compression",
+            "link1_mode": "compression" if T1 > 1e-6 else ("tension" if T1 < -1e-6 else "zero"),
             "link2_force_N": abs(float(T2)),
             "link2_signed_N": float(T2),
-            "link2_mode": "tension" if T2 >= 0.0 else "compression",
+            "link2_mode": "compression" if T2 > 1e-6 else ("tension" if T2 < -1e-6 else "zero"),
             "linear_residual": resid,
             "whole_finger_lever_actuator_N": float(fact_lever),
         },
@@ -255,9 +255,15 @@ def link_axial_forces(case_json):
     return out
 
 
-def joint_shear_bearing_checks(case_json, specs):
+def joint_shear_bearing_checks(case_json, specs, fbd_dict=None):
     d_pin = 3.0
     A_pin = math.pi * (d_pin / 2.0) ** 2
+    fbd_map = {
+        "DIP": "DIP_reaction_N",
+        "PIP": "PIP_reaction_N",
+        "MCP": "MCP_reaction_N",
+        "Actuator_Anchor": "actuator_pushrod_N",
+    }
     out = {}
     for label, pair in specs.items():
         j = find_joint_by_contacts(case_json, pair)
@@ -270,7 +276,7 @@ def joint_shear_bearing_checks(case_json, specs):
         sigma_b = F / (d_pin * t_eff) if t_eff > 0 else None
         pin_comp = j["pin"]
         fea_pin_vm = case_json["component_stress"].get(pin_comp, {}).get("peak_elem_vm_MPa")
-        out[label] = {
+        entry = {
             "pin": pin_comp,
             "reaction_N": F,
             "double_shear_tau_MPa": F / (2.0 * A_pin),
@@ -279,6 +285,12 @@ def joint_shear_bearing_checks(case_json, specs):
             "bore_bearing_MPa": sigma_b,
             "fea_pin_peak_vm_MPa": fea_pin_vm,
         }
+        if fbd_dict is not None and label in fbd_map:
+            Fa = fbd_dict[fbd_map[label]]
+            entry["fbd_reaction_N"] = Fa
+            entry["fbd_double_shear_tau_MPa"] = Fa / (2.0 * A_pin)
+            entry["fbd_bore_bearing_MPa"] = Fa / (d_pin * t_eff) if t_eff > 0 else None
+        out[label] = entry
     return out
 
 
@@ -364,6 +376,20 @@ def main():
         gov_c = min(case_cands, key=lambda x: x["buckling_fos"])
         per_case_gov[cname] = gov_c
     gov_global = min(all_candidates, key=lambda x: x["buckling_fos"])
+    e2_links = link_axial_forces(caseE2_40)
+    L_e2_link1_mm = e2_links["index_link1"]["length_mm"]
+    L_e2_link1 = L_e2_link1_mm * 1e-3
+    P_cr_e2 = math.pi**2 * E_al * I_min / L_e2_link1**2
+    P_fbd_e2 = fbd_E2["analytical"]["link1_force_N"]
+    ideal_pin_gov = {
+        "case": "Case_E2_snag40_ideal_pin_FBD",
+        "link": "index_link1",
+        "length_mm": L_e2_link1_mm,
+        "compression_N": P_fbd_e2,
+        "P_cr_N": P_cr_e2,
+        "buckling_fos": P_cr_e2 / P_fbd_e2,
+        "Euler_stress_cr_MPa": P_cr_e2 / A_bar / 1e6,
+    }
     buckling = {
         "section_mm": {"width": 5.5, "thickness": 2.2},
         "note": "rectangular 5.5 mm x 2.2 mm Al 7075-T6 link bar, pinned-pinned Euler P_cr = pi^2 E I_min / L^2",
@@ -372,6 +398,7 @@ def main():
         "A_m2": A_bar,
         "per_case_governing": per_case_gov,
         "governing": gov_global,
+        "ideal_pin_governing": ideal_pin_gov,
     }
 
     # 3. Lateral cantilever beam check (Case C 50 N)
@@ -417,9 +444,9 @@ def main():
     pin_bearing = {
         "pin_d_mm": d_pin,
         "pin_area_mm2": A_pin,
-        "caseA_40N": joint_shear_bearing_checks(caseA40, {**index_specs, **thumb_specs}),
-        "caseE2_40N": joint_shear_bearing_checks(caseE2_40, index_specs),
-        "caseF_150N": joint_shear_bearing_checks(caseF_150, index_specs),
+        "caseA_40N": joint_shear_bearing_checks(caseA40, {**index_specs, **thumb_specs}, fbd_A["analytical"]),
+        "caseE2_40N": joint_shear_bearing_checks(caseE2_40, index_specs, fbd_E2["analytical"]),
+        "caseF_150N": joint_shear_bearing_checks(caseF_150, index_specs, fbd_F["analytical"]),
     }
 
     out = {

@@ -2,6 +2,7 @@
 """Generate analysis/REPORT.md cleanly for Rev C from all verified FEA and analytical JSONs."""
 
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -101,7 +102,7 @@ def main():
 
     add("## 2. Geometry, Materials, Interfaces, and Direct OCC Meshing\n")
     add("### 2.1 Locked Rev C Geometry and BOM Materials\n")
-    add(f"Inputs: `exports/revC/hand_revC_pose1_open.step`, `exports/revC/hand_revC_pose2_pinch.step`, `exports/revC/hand_revC_pose3_grasp.step`, and `dexterous_hand_revC.sc`. `palm_frame` is a single invariant watertight BRep across all poses (`V = {palm_inv['volumes_mm3']['pose1_open']:.4f} mm^3`, `delta_V = {palm_inv['delta_V_mm3']:.3f} mm^3`). Pose 2 total CAD mass is {bom['total_mass_pose2_g']:.2f} g ({bom['structural_mass_pose2_g']:.2f} g structural + {bom['pad_mass_pose2_g']:.2f} g silicone pads).\n")
+    add(f"Inputs: `exports/revC/hand_revC_pose1_open.step`, `exports/revC/hand_revC_pose2_pinch.step`, `exports/revC/hand_revC_pose3_grasp.step`, and `dexterous_hand_revC.sc`. `palm_frame` is a single invariant watertight BRep across all poses (`V = {palm_inv['volumes_mm3']['pose1_open']:.4f} mm^3`, `delta_V = {palm_inv['delta_V_mm3']:.3f} mm^3`). Pose 2 total CAD mass is {bom['total_mass_pose2_g']:.2f} g ({bom['structural_mass_pose2_g']:.2f} g structural + {bom['pad_mass_pose2_g']:.2f} g silicone pads). Note: the `exports/revC/*.step` `palm_frame` (`95,704.63 mm^3`, `268.93 g`, `252` faces) is `0.47 g` (`167.99 mm^3`) above the Rev C drawing Sheet 1/2 BOM (`268.46 g`, `95,536.65 mm^3`, `230` faces in `audit/revC_sweep_verification.json`) because the final STEP export incorporates the 2026-12-21 clevis cheek-web fill and outer dorsal rail trim polish pass.\n")
     add("| Material | E (GPa) | nu | rho (kg/m3) | Sy (MPa) | Pose 2 Mass (g) | Assignment |")
     add("|---|---:|---:|---:|---:|---:|---|")
     add(f"| Al 7075-T6 | 71.7 | 0.33 | 2810 | 503 | {mat_tot['Al 7075-T6']['mass_pose2_g']:.2f} | `palm_frame`, `thumb_cmc_yoke`, `thumb_cmc_housing`, phalanges, coupler bars, actuator barrels |")
@@ -192,18 +193,25 @@ def main():
     for key in ("index_4bar_fbd_40N", "index_4bar_fbd_E2_40N", "index_4bar_fbd_F_150N", "index_4bar_fbd_H1_40N"):
         fb = ana[key]
         an = fb["analytical"]
-        add(f"| {fb['label']} | {an['actuator_pushrod_N']:.2f} | {an['actuator_mode']} | {an['MCP_reaction_N']:.2f} | {an['PIP_reaction_N']:.2f} | {an['DIP_reaction_N']:.2f} | {an['link1_force_N']:.2f} ({an['link1_mode']}) | {an['link2_force_N']:.2f} ({an['link2_mode']}) | {an['linear_residual']:.2e} |")
+        l1_str = f"{an['link1_force_N']:.2f} ({an['link1_mode']})" if an['link1_force_N'] > 1e-3 else "0.00"
+        l2_str = f"{an['link2_force_N']:.2f} ({an['link2_mode']})" if an['link2_force_N'] > 1e-3 else "0.00"
+        add(f"| {fb['label']} | {an['actuator_pushrod_N']:.2f} | {an['actuator_mode']} | {an['MCP_reaction_N']:.2f} | {an['PIP_reaction_N']:.2f} | {an['DIP_reaction_N']:.2f} | {l1_str} | {l2_str} | {an['linear_residual']:.2e} |")
     add("\n![Joint load transfer](figures/02_joint_load_transfer.png)\n")
 
     add("### 4.3 Euler Critical Buckling, Lateral Cantilever, Double-Shear & Bearing Checks\n")
     buck = ana["euler_buckling"]
-    add(f"- **Euler Buckling (`5.5 x 2.2 mm` Al 7075-T6 coupler bars, `P_cr = pi^2 E I_min / L^2`):** Across all 16 static solves (noting that backwards flexion in Cases E1/E2 flips compression between `link1` and `link2`), the global governing minimum buckling FoS is **{buck['governing']['buckling_fos']:.2f}** (`{buck['governing']['case']}`, `{buck['governing']['link']}`, `L = {buck['governing']['length_mm']:.2f} mm`, `P_comp = {buck['governing']['compression_N']:.2f} N`, `P_cr = {buck['governing']['P_cr_N']:.2f} N`).")
+    ip_b = buck["ideal_pin_governing"]
+    add(f"- **Euler Buckling (`5.5 x 2.2 mm` Al 7075-T6 coupler bars, `P_cr = pi^2 E I_min / L^2`):** Across all 16 static solves (noting that backwards flexion in Cases E1/E2 flips compression between `link1` and `link2`), the tied-FEA governing minimum buckling FoS is **{buck['governing']['buckling_fos']:.2f}** (`{buck['governing']['case']}`, `{buck['governing']['link']}`, `L = {buck['governing']['length_mm']:.2f} mm`, `P_comp = {buck['governing']['compression_N']:.2f} N`, `P_cr = {buck['governing']['P_cr_N']:.2f} N`). Using conservative ideal-pin 9x9 FBD axial loads (`index_link1` under Case E2 40 N backwards snag: `P_comp = {ip_b['compression_N']:.2f} N` vs. `P_cr = {ip_b['P_cr_N']:.2f} N`), the minimum buckling FoS is **{ip_b['buckling_fos']:.2f}**, confirming ample buckling reserve.")
     cant = ana["lateral_cantilever_50N"]
     add(f"- **Case C (50 N) Lateral Cantilever Check:** Nominal beam tip deflection `delta_nom = {cant['delta_nom_mm']:.4f} mm` vs FEA `{cant['fea_tip_deflection_mm']:.4f} mm` (ratio {cant['deflection_ratio_fea_over_beam']:.2f}x due to clevis/pin compliance); nominal root bending `{cant['sigma_nom_MPa']:.2f} MPa` vs FEA `index_proximal` peak `{cant['fea_index_proximal_peak_vm_MPa']:.2f} MPa` (Kt = {cant['stress_ratio_fea_peak_over_nominal']:.2f}).")
-    add("- **Double-Shear & Bore Bearing (Cases A, E2, F):**")
-    add("  - Case A (40 N Pinch): Max pin double-shear `6.72 MPa` (`Actuator_Anchor`), max bore bearing `8.32 MPa`.")
-    add("  - Case E2 (40 N Back Snag): Max pin double-shear `18.41 MPa` (`Actuator_Anchor`), max bore bearing `23.16 MPa`.")
-    add("  - Case F (150 N Bag Hook): Max pin double-shear `7.64 MPa` (`Actuator_Anchor`), max bore bearing `9.55 MPa`.\n")
+    pb = ana["pin_and_bearing_checks"]
+    aa_a = pb["caseA_40N"]["Actuator_Anchor"]
+    aa_e2 = pb["caseE2_40N"]["Actuator_Anchor"]
+    aa_f = pb["caseF_150N"]["Actuator_Anchor"]
+    add("- **Double-Shear & Bore Bearing (`Actuator_Anchor`, `d = 3.0 mm`):**")
+    add(f"  - Case A (40 N Pinch): Tied-FEA double-shear `{aa_a['double_shear_tau_MPa']:.2f} MPa` / bore bearing `{aa_a['bore_bearing_MPa']:.2f} MPa`; Ideal-pin FBD `{aa_a['fbd_double_shear_tau_MPa']:.2f} MPa` / `{aa_a['fbd_bore_bearing_MPa']:.2f} MPa`.")
+    add(f"  - Case E2 (40 N Back Snag): Tied-FEA double-shear `{aa_e2['double_shear_tau_MPa']:.2f} MPa` / bore bearing `{aa_e2['bore_bearing_MPa']:.2f} MPa`; Ideal-pin FBD `{aa_e2['fbd_double_shear_tau_MPa']:.2f} MPa` / `{aa_e2['fbd_bore_bearing_MPa']:.2f} MPa`.")
+    add(f"  - Case F (150 N Bag Hook): Tied-FEA double-shear `{aa_f['double_shear_tau_MPa']:.2f} MPa` / bore bearing `{aa_f['bore_bearing_MPa']:.2f} MPa`; Ideal-pin FBD `{aa_f['fbd_double_shear_tau_MPa']:.2f} MPa` / `{aa_f['fbd_bore_bearing_MPa']:.2f} MPa`.\n")
 
     add("### 4.4 Unit Test Suite & Standalone CLI Benchmark\n")
     add(f"- **CrucibleFEA Unit Tests (`FEA_Tests --gtest_brief=1`):** {gt['tests']} tests ran, {gt['tests'] - gt.get('skipped', 0)} passed, {gt['failures']} failures, {gt['errors']} errors, {gt['disabled']} disabled (1 optional external-backend test skipped because no external solver backend is built).\n")
@@ -219,7 +227,7 @@ def main():
         ("E1", "Open-Palm Tray Carry", "50 N", f"{(50/9.81)*min(e1['min_yield_fos_aluminum'], e1['min_yield_fos_steel'])/2.0:.1f} kg ({50*min(e1['min_yield_fos_aluminum'], e1['min_yield_fos_steel'])/2.0:.0f} N)", "~145 N Tension/finger (at 12.5 N)", "Actuator back-drive / Al yield", "CONDITIONAL (needs hard-stop)"),
         ("E2", "Backwards Finger Snag", "40 N", f"{(40/9.81)*min(e2_40['min_yield_fos_aluminum'], e2_40['min_yield_fos_steel'])/2.0:.1f} kg ({40*min(e2_40['min_yield_fos_aluminum'], e2_40['min_yield_fos_steel'])/2.0:.0f} N)", "484.9 N Tension (~12.1:1)", "Actuator tear-out / back-drive", "CONDITIONAL (add dorsal hard-stop)"),
         ("F", "Hook-Grip Bag Carry", "150 N", f"{(150/9.81)*min(f150['min_yield_fos_aluminum'], f150['min_yield_fos_steel'])/2.0:.1f} kg ({150*min(f150['min_yield_fos_aluminum'], f150['min_yield_fos_steel'])/2.0:.0f} N)", "149.1 N Tension/finger (37.5 N)", "Al yield (`ring_proximal`)", "PASS (69.2 kg static)"),
-        ("G", "Jar Lid / Knob Twist", "3.5 N*m", f"{3.5*min(g35['min_yield_fos_aluminum'], g35['min_yield_fos_steel'])/2.0:.2f} N*m", "CMC rotary ~1.6 N*m", "Al yield (`thumb_cmc_yoke`)", "PASS (up to 4.15 N*m)"),
+        ("G", "Jar Lid / Knob Twist", "3.5 N*m", f"{math.floor(3.5*min(g35['min_yield_fos_aluminum'], g35['min_yield_fos_steel'])/2.0*100)/100:.2f} N*m", "CMC rotary ~1.6 N*m", "Al yield (`thumb_cmc_yoke`)", f"PASS (up to {math.floor(3.5*min(g35['min_yield_fos_aluminum'], g35['min_yield_fos_steel'])/2.0*100)/100:.2f} N*m)"),
         ("H1", "Axial Poke (Pose 1)", "40 N", f"{(40/9.81)*min(h1['min_yield_fos_aluminum'], h1['min_yield_fos_steel'])/2.0:.1f} kg ({40*min(h1['min_yield_fos_aluminum'], h1['min_yield_fos_steel'])/2.0:.0f} N)", "63.2 N Compression", "Al yield (`index_proximal`)", "PASS"),
         ("H2", "Lateral Key Pinch (Pose 2)", "30 N", f"{(30/9.81)*min(h2['min_yield_fos_aluminum'], h2['min_yield_fos_steel'])/2.0:.1f} kg ({30*min(h2['min_yield_fos_aluminum'], h2['min_yield_fos_steel'])/2.0:.0f} N)", "Out-of-plane / CMC", "Al yield (`thumb_proximal`)", "PASS"),
     ]

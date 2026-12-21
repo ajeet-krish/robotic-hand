@@ -22,7 +22,7 @@ Key findings on the medium mesh (65,189 to 66,306 Tet10 elements depending on po
 
 ### 2.1 Locked Rev C Geometry and BOM Materials
 
-Inputs: `exports/revC/hand_revC_pose1_open.step`, `exports/revC/hand_revC_pose2_pinch.step`, `exports/revC/hand_revC_pose3_grasp.step`, and `dexterous_hand_revC.sc`. `palm_frame` is a single invariant watertight BRep across all poses (`V = 95704.6346 mm^3`, `delta_V = 0.000 mm^3`). Pose 2 total CAD mass is 495.69 g (492.03 g structural + 3.66 g silicone pads).
+Inputs: `exports/revC/hand_revC_pose1_open.step`, `exports/revC/hand_revC_pose2_pinch.step`, `exports/revC/hand_revC_pose3_grasp.step`, and `dexterous_hand_revC.sc`. `palm_frame` is a single invariant watertight BRep across all poses (`V = 95704.6346 mm^3`, `delta_V = 0.000 mm^3`). Pose 2 total CAD mass is 495.69 g (492.03 g structural + 3.66 g silicone pads). Note: the `exports/revC/*.step` `palm_frame` (`95,704.63 mm^3`, `268.93 g`, `252` faces) is `0.47 g` (`167.99 mm^3`) above the Rev C drawing Sheet 1/2 BOM (`268.46 g`, `95,536.65 mm^3`, `230` faces in `audit/revC_sweep_verification.json`) because the final STEP export incorporates the 2026-12-21 clevis cheek-web fill and outer dorsal rail trim polish pass.
 
 | Material | E (GPa) | nu | rho (kg/m3) | Sy (MPa) | Pose 2 Mass (g) | Assignment |
 |---|---:|---:|---:|---:|---:|---|
@@ -138,21 +138,21 @@ Every static and convergence solve passes the `< 0.1%` (`< 1e-3`) equilibrium ga
 
 | Case (Index 4-Bar) | Actuator Force (N) | Mode | MCP (N) | PIP (N) | DIP (N) | Link1 (N) | Link2 (N) | Linear Residual |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| Case A: 40 N Pinch (Pose 2) | 222.14 | tension | 147.50 | 282.49 | 118.91 | 192.90 (tension) | 83.62 (tension) | 2.84e-14 |
-| Case E2: 40 N Backwards Snag (Pose 1) | 484.94 | tension | 292.61 | 388.21 | 118.00 | 272.62 (tension) | 106.17 (tension) | 3.41e-13 |
-| Case F: 150 N Bag Hook (37.5 N/finger, Pose 3) | 149.06 | tension | 77.08 | 72.07 | 0.00 | 38.13 (tension) | 0.00 (tension) | 5.68e-14 |
-| Case H1: 40 N Axial Poke (Pose 1) | 63.15 | compression | 29.21 | 94.25 | 53.79 | 40.89 (compression) | 13.87 (compression) | 1.14e-13 |
+| Case A: 40 N Pinch (Pose 2) | 222.14 | tension | 147.50 | 282.49 | 118.91 | 192.90 (compression) | 83.62 (compression) | 2.84e-14 |
+| Case E2: 40 N Backwards Snag (Pose 1) | 484.94 | tension | 292.61 | 388.21 | 118.00 | 272.62 (compression) | 106.17 (compression) | 3.41e-13 |
+| Case F: 150 N Bag Hook (37.5 N/finger, Pose 3) | 149.06 | tension | 77.08 | 72.07 | 0.00 | 38.13 (compression) | 0.00 | 5.68e-14 |
+| Case H1: 40 N Axial Poke (Pose 1) | 63.15 | compression | 29.21 | 94.25 | 53.79 | 40.89 (tension) | 13.87 (tension) | 1.14e-13 |
 
 ![Joint load transfer](figures/02_joint_load_transfer.png)
 
 ### 4.3 Euler Critical Buckling, Lateral Cantilever, Double-Shear & Bearing Checks
 
-- **Euler Buckling (`5.5 x 2.2 mm` Al 7075-T6 coupler bars, `P_cr = pi^2 E I_min / L^2`):** Across all 16 static solves (noting that backwards flexion in Cases E1/E2 flips compression between `link1` and `link2`), the global governing minimum buckling FoS is **22.41** (`Case_C_50N`, `index_link1`, `L = 38.29 mm`, `P_comp = 105.13 N`, `P_cr = 2355.46 N`).
+- **Euler Buckling (`5.5 x 2.2 mm` Al 7075-T6 coupler bars, `P_cr = pi^2 E I_min / L^2`):** Across all 16 static solves (noting that backwards flexion in Cases E1/E2 flips compression between `link1` and `link2`), the tied-FEA governing minimum buckling FoS is **22.41** (`Case_C_50N`, `index_link1`, `L = 38.29 mm`, `P_comp = 105.13 N`, `P_cr = 2355.46 N`). Using conservative ideal-pin 9x9 FBD axial loads (`index_link1` under Case E2 40 N backwards snag: `P_comp = 272.62 N` vs. `P_cr = 2355.46 N`), the minimum buckling FoS is **8.64**, confirming ample buckling reserve.
 - **Case C (50 N) Lateral Cantilever Check:** Nominal beam tip deflection `delta_nom = 0.1831 mm` vs FEA `0.9120 mm` (ratio 4.98x due to clevis/pin compliance); nominal root bending `23.04 MPa` vs FEA `index_proximal` peak `156.81 MPa` (Kt = 6.81).
-- **Double-Shear & Bore Bearing (Cases A, E2, F):**
-  - Case A (40 N Pinch): Max pin double-shear `6.72 MPa` (`Actuator_Anchor`), max bore bearing `8.32 MPa`.
-  - Case E2 (40 N Back Snag): Max pin double-shear `18.41 MPa` (`Actuator_Anchor`), max bore bearing `23.16 MPa`.
-  - Case F (150 N Bag Hook): Max pin double-shear `7.64 MPa` (`Actuator_Anchor`), max bore bearing `9.55 MPa`.
+- **Double-Shear & Bore Bearing (`Actuator_Anchor`, `d = 3.0 mm`):**
+  - Case A (40 N Pinch): Tied-FEA double-shear `6.71 MPa` / bore bearing `8.33 MPa`; Ideal-pin FBD `15.71 MPa` / `19.49 MPa`.
+  - Case E2 (40 N Back Snag): Tied-FEA double-shear `18.37 MPa` / bore bearing `23.12 MPa`; Ideal-pin FBD `34.30 MPa` / `43.18 MPa`.
+  - Case F (150 N Bag Hook): Tied-FEA double-shear `7.66 MPa` / bore bearing `9.50 MPa`; Ideal-pin FBD `10.54 MPa` / `13.07 MPa`.
 
 ### 4.4 Unit Test Suite & Standalone CLI Benchmark
 
@@ -170,7 +170,7 @@ Every static and convergence solve passes the `< 0.1%` (`< 1e-3`) equilibrium ga
 | E1 | Open-Palm Tray Carry | 50 N | 35.4 kg (347 N) | ~145 N Tension/finger (at 12.5 N) | Actuator back-drive / Al yield | CONDITIONAL (needs hard-stop) |
 | E2 | Backwards Finger Snag | 40 N | 10.0 kg (98 N) | 484.9 N Tension (~12.1:1) | Actuator tear-out / back-drive | CONDITIONAL (add dorsal hard-stop) |
 | F | Hook-Grip Bag Carry | 150 N | 69.2 kg (679 N) | 149.1 N Tension/finger (37.5 N) | Al yield (`ring_proximal`) | PASS (69.2 kg static) |
-| G | Jar Lid / Knob Twist | 3.5 N*m | 4.14 N*m | CMC rotary ~1.6 N*m | Al yield (`thumb_cmc_yoke`) | PASS (up to 4.15 N*m) |
+| G | Jar Lid / Knob Twist | 3.5 N*m | 4.14 N*m | CMC rotary ~1.6 N*m | Al yield (`thumb_cmc_yoke`) | PASS (up to 4.14 N*m) |
 | H1 | Axial Poke (Pose 1) | 40 N | 45.7 kg (448 N) | 63.2 N Compression | Al yield (`index_proximal`) | PASS |
 | H2 | Lateral Key Pinch (Pose 2) | 30 N | 13.9 kg (136 N) | Out-of-plane / CMC | Al yield (`thumb_proximal`) | PASS |
 

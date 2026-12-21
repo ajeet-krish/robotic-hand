@@ -480,15 +480,22 @@ def plot_palm_cmc_contours():
         render_surface(axes[row, 1], coords, triz, vm, "turbo",
                        vmin=0.0, vmax=palm_vmax, azim=az_z, elev=el_z)
         axes[row, 1].set_title(f"{label}\n{z_title}", fontsize=9.2)
-        trisy = component_surface(coords, tets, ["thumb_cmc_yoke"], subdivide=True)
-        yoke_nodes = np.unique(tets["thumb_cmc_yoke"])
-        yoke_vmax = max(float(np.max(vm[yoke_nodes])) * 1.05, 1.0)
-        sm3 = render_surface(axes[row, 2], coords, trisy, vm, "turbo",
+        if row == 1:
+            # Swap Row 2 Right to Case B (100 N Power Grasp) so all 3 yoke panels show active stress
+            y_coords, y_tets, _, y_vm = read_results_bin("analysis/meshes/hand_pose3_grasp_medium.msh", "caseB_grasp_medium")
+            y_meta = load_json("caseB_grasp_medium.json")
+            y_label = "Case B: 100 N Power Grasp (Pose 3)"
+        else:
+            y_coords, y_tets, y_vm, y_meta, y_label = coords, tets, vm, meta, label
+        trisy = component_surface(y_coords, y_tets, ["thumb_cmc_yoke"], subdivide=True)
+        yoke_nodes = np.unique(y_tets["thumb_cmc_yoke"])
+        yoke_vmax = max(float(np.max(y_vm[yoke_nodes])) * 1.05, 1.0)
+        sm3 = render_surface(axes[row, 2], y_coords, trisy, y_vm, "turbo",
                              vmin=0.0, vmax=yoke_vmax, azim=-52, elev=24)
-        axes[row, 2].set_title(f"{label}\nthumb_cmc_yoke exterior von Mises", fontsize=9.2)
+        axes[row, 2].set_title(f"{y_label}\nthumb_cmc_yoke exterior von Mises", fontsize=9.2)
         for col, ax in enumerate(axes[row]):
             comp = ["palm_frame", "palm_frame", "thumb_cmc_yoke"][col]
-            cpeak = meta["component_stress"][comp]
+            cpeak = (y_meta if col == 2 else meta)["component_stress"][comp]
             caption = (
                 f"{comp}: integration-point peak {cpeak['peak_elem_vm_MPa']:.1f} MPa, "
                 f"nodal-averaged {cpeak['peak_nodal_vm_MPa']:.1f} MPa"
@@ -691,7 +698,10 @@ def plot_realworld_carrying_and_twist():
                  fraction=0.05, pad=0.18, nticks=4)
     fig.suptitle("Real-world carrying and torsion: exterior von Mises stress and deformed wireframe overlays",
                  fontsize=11.8, y=0.97)
-    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.14, top=0.80)
+    fig.text(0.5, 0.012,
+             "Colorbars show visible exterior surface nodal VM; buried pin and inner-yoke element peaks are tabulated in Table 3.1.",
+             ha="center", va="bottom", fontsize=8.0, style="italic", color=SLATE)
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.17, top=0.80)
     out = FIG / "07_realworld_carrying_and_twist.png"
     fig.savefig(out)
     plt.close(fig)
@@ -703,14 +713,14 @@ def plot_realworld_capability_envelope():
     ana = load_json("analytical_checks.json")
     # Compute exact max safe payload at FoS = 2.0 (min of Al and steel yield FoS scaling)
     rows = [
-        ("A: Pinch\n(kg equiv)", "caseA_pinch40_medium.json", 40.0 / 9.81, "222 N (T)", BLUE),
-        ("B: Power Grasp\n(kg equiv)", "caseB_grasp_medium.json", 100.0 / 9.81, "180 N (T)", BLUE),
-        ("C: Lateral Impact\n(kg equiv)", "caseC_lateral50_medium.json", 50.0 / 9.81, "n/a (lateral)", SLATE),
-        ("E1: Tray Carry\n(kg)", "caseE1_tray50_medium.json", 50.0 / 9.81, "580 N (T)", EMERALD),
-        ("E2: Back Snag\n(kg equiv)", "caseE2_snag40_medium.json", 40.0 / 9.81, "485 N (T)", VERMILION),
-        ("F: Bag Hook\n(kg)", "caseF_bag150_medium.json", 150.0 / 9.81, "149 N (T/finger)", EMERALD),
-        ("H1: Axial Poke\n(kg equiv)", "caseH1_poke40_medium.json", 40.0 / 9.81, "63 N (C)", AMBER),
-        ("H2: Key Pinch\n(kg equiv)", "caseH2_key30_medium.json", 30.0 / 9.81, "n/a (lateral)", SLATE),
+        ("A: Pinch", "caseA_pinch40_medium.json", 40.0 / 9.81, "222 N (T)", BLUE),
+        ("B: Grasp", "caseB_grasp_medium.json", 100.0 / 9.81, "180 N (T/finger)", BLUE),
+        ("C: Lateral", "caseC_lateral50_medium.json", 50.0 / 9.81, "n/a (lateral)", SLATE),
+        ("E1: Tray", "caseE1_tray50_medium.json", 50.0 / 9.81, "145 N (T/finger)", EMERALD),
+        ("E2: Snag", "caseE2_snag40_medium.json", 40.0 / 9.81, "485 N (T)", VERMILION),
+        ("F: Bag Hook", "caseF_bag150_medium.json", 150.0 / 9.81, "149 N (T/finger)", EMERALD),
+        ("H1: Poke", "caseH1_poke40_medium.json", 40.0 / 9.81, "63 N (C)", AMBER),
+        ("H2: Key", "caseH2_key30_medium.json", 30.0 / 9.81, "n/a (lateral)", SLATE),
     ]
     labels, safe_kg, act_n, act_lbls, cols = [], [], [], [], []
     for lab, fn, ref_kg, albl, col in rows:
@@ -721,12 +731,12 @@ def plot_realworld_capability_envelope():
         safe_kg.append(safe)
         cols.append(col)
         act_lbls.append(albl)
-    # Ideal-pin FBD / locked actuator holding force (N) at the FoS=2.0 safe payload or reference load
+    # Per-finger ideal-pin FBD / actuator holding force (N)
     act_forces = [
         ana["index_4bar_fbd_40N"]["analytical"]["actuator_pushrod_N"],
         180.0,  # nominal per-finger grasp tension estimate
         0.0,
-        580.0,  # ~4 fingers * 145 N
+        145.0,  # per-finger tray carry demand (~580 N / 4 fingers)
         ana["index_4bar_fbd_E2_40N"]["analytical"]["actuator_pushrod_N"],
         ana["index_4bar_fbd_F_150N"]["analytical"]["actuator_pushrod_N"],
         ana["index_4bar_fbd_H1_40N"]["analytical"]["actuator_pushrod_N"],
@@ -740,23 +750,23 @@ def plot_realworld_capability_envelope():
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, rotation=20, ha="right")
     ax1.set_ylabel("Max structural payload at FoS = 2.0 (kg)")
-    ax1.set_title("(a) Structural yield payload envelope (FoS >= 2.0)\n(Case G Jar Twist: 4.15 N*m safe torque at FoS = 2.0)")
+    ax1.set_title("(a) Structural yield payload envelope (FoS >= 2.0)\n(Case G Jar Twist: 4.14 N*m safe torque at FoS = 2.0)")
     ax1.set_ylim(0, max(safe_kg) * 1.18)
     ax1.grid(True, axis="y")
 
     bars2 = ax2.bar(x, act_forces, color=cols, edgecolor="#1A1A18", lw=0.5, width=0.62)
     for b, v, al in zip(bars2, act_forces, act_lbls):
         txt = f"{v:.0f} N\n{al.split('(')[-1].rstrip(')')}" if v > 0 else "Out-of-plane"
-        ax2.text(b.get_x() + b.get_width() / 2, v + 12, txt, ha="center", va="bottom", fontsize=6.8)
+        ax2.text(b.get_x() + b.get_width() / 2, v + 10, txt, ha="center", va="bottom", fontsize=6.8)
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels, rotation=20, ha="right")
-    ax2.set_ylabel("Ideal-pin COTS actuator force at ref load (N)")
+    ax2.set_ylabel("Per-finger ideal-pin COTS actuator force (N)")
     ax2.set_title("(b) Required COTS linear actuator force (T = tension, C = compression)")
     ax2.set_ylim(0, max(act_forces) * 1.22)
     ax2.grid(True, axis="y")
 
     fig.suptitle("Rev C real-world fitness-for-use capability envelope and actuator demand", fontsize=11.8, y=0.98)
-    fig.subplots_adjust(left=0.06, right=0.99, bottom=0.22, top=0.86, wspace=0.20)
+    fig.subplots_adjust(left=0.06, right=0.99, bottom=0.18, top=0.86, wspace=0.20)
     out = FIG / "08_realworld_capability_envelope.png"
     fig.savefig(out)
     plt.close(fig)

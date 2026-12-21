@@ -149,7 +149,7 @@ All contour figures use actual Tet10 exterior surface triangles (no node scatter
     <td width="50%" align="center">
       <img src="analysis/figures/04_palm_cmc_stress_contours.png" alt="Rev C palm_frame and thumb_cmc_yoke exterior von Mises contours" width="100%"/>
       <br/>
-      <em>Figure 04: Rev C dorsal-bridge <code>palm_frame</code> and <code>thumb_cmc_yoke</code> exterior von Mises contours under 40 N pinch, 150 N bag hook, and 3.5 N*m jar twist.</em>
+      <em>Figure 04: Rev C dorsal-bridge <code>palm_frame</code> (40 N pinch, 150 N bag hook, 3.5 N*m jar twist) and <code>thumb_cmc_yoke</code> (40 N pinch, 100 N power grasp, 3.5 N*m jar twist) exterior von Mises contours.</em>
     </td>
   </tr>
   <tr>
@@ -206,7 +206,7 @@ This project is a right-handed humanoid dexterous hand for precision pinch, powe
 
 - **Pose Exports (`exports/revC/`):** `hand_revC_pose1_open.step`, `hand_revC_pose2_pinch.step`, `hand_revC_pose3_grasp.step`, `hand_revC_pose4_thumbs_up.step`, and `palm_frame_revC.step`.
 - **Tactile Pads:** Five replaceable silicone pads sit proud of inner concave / palmar face (`3.30 / 4.50 mm` above pocket floor). In FEA, silicone compliance is excluded and loads map uniformly onto aluminum pocket floor faces; exact pad masses are retained as point masses in modal analysis.
-- **Rev C Drawing Package (`drawings/`):** Four-sheet ASME Y14.5-2018 A3 package (`HAND-REV-C-01` to `HAND-REV-C-04`), general tolerances ISO 2768-mK (`drawings/dexterous_hand_revC_drawings.pdf`, `drawings/dexterous_hand_revC.scdwg`, `drawings/dexterous_hand_revC_source.sc`). Sheet PNGs are `drawings/sheet1_assembly_revC.png`, `drawings/sheet2_palm_frame_revC.png`, `drawings/sheet3_index_finger_revC.png`, and `drawings/sheet4_thumb_cmc_revC.png`. The drawing package is generated from `dexterous_hand_revC.sc` and `audit/revC_sweep_verification.json`; the archived Rev B drawing files remain untouched.
+- **Rev C Drawing Package (`drawings/`):** Four-sheet ASME Y14.5-2018 A3 package (`HAND-REV-C-01` to `HAND-REV-C-04`), general tolerances ISO 2768-mK (`drawings/dexterous_hand_revC_drawings.pdf`, `drawings/dexterous_hand_revC.scdwg`, `drawings/dexterous_hand_revC_source.sc`). Sheet PNGs are `drawings/sheet1_assembly_revC.png`, `drawings/sheet2_palm_frame_revC.png`, `drawings/sheet3_index_finger_revC.png`, and `drawings/sheet4_thumb_cmc_revC.png`. The drawing package is generated from `dexterous_hand_revC.sc` and `audit/revC_sweep_verification.json`.
 - **Rev C Drawing Masses (`audit/revC_drawings_qa.json`):** Sheet 1 Pose 1 BOM total 496.54 g with 18 grouped line items; `palm_frame` 268.46 g on Sheet 1 item 1 and Sheet 2; index finger sub-assembly 29.45 g on Sheet 3; thumb stack 44.59 g on Sheet 4. Rev C Sheet 1 also records the verified collision-free ROM summary: Index/Middle/Ring curl 5 to 75 deg and Pinky curl 5 to 70 deg maximum (>= 1.0 mm actuator rod clearance to barrel rim).
 
 ---
@@ -238,7 +238,7 @@ All 74 structural bodies (including `palm_frame`) were meshed **directly via Gms
 - **Static Equilibrium Residual Gate:** Every static and convergence solve passes `< 0.1%` (`< 1e-3`); worst residual across all 22 solves is `1.374e-09` (force) and `1.705e-09` (moment).
 - **3-Mesh Tet10 Convergence:** Executed on Case A (`40 N` pinch), Case C (`50 N` lateral), and Case F (`150 N` bag hook); full tables and exact `(fine - medium)/medium` and `(coarse - medium)/medium` shifts are in [analysis/REPORT.md](analysis/REPORT.md) Section 4.1.
 - **9x9 Ideal-Pin FBD & Actuator Sizing Rule:** Always size COTS linear actuators and dowel pins to ideal-pin analytical FBD loads (Case A `222.1 N` tension; Case E2 `484.9 N` tension; Case F `149.1 N` tension/finger; Case H1 `63.2 N` compression), not tied-FEA reactions.
-- **Euler Critical Buckling:** Across all 16 static solves (`5.5 x 2.2 mm` Al 7075-T6 coupler bars), minimum buckling FoS is **22.41** (`Case_C_50N`, `index_link1`).
+- **Euler Critical Buckling:** Across all 16 static solves (`5.5 x 2.2 mm` Al 7075-T6 coupler bars), tied-FEA minimum buckling FoS is **22.41** (`Case_C_50N`, `index_link1`), and conservative ideal-pin 9x9 FBD minimum buckling FoS is **8.64** (`Case_E2_snag40`, `index_link1`, `P_comp = 272.62 N` vs. `P_cr = 2,355.46 N`).
 - **CrucibleFEA Unit Tests (`FEA_Tests`):** `151` tests from `76` suites ran; `150` passed, `0` failed, `0` disabled (`1` optional external-backend test skipped).
 - **Standalone CLI Benchmark:** `palm_frame_revC.step` was also exercised through pure `anvil` + `crucible` CLI (`sim-contract-v2`); documented in [analysis/cli_benchmark/README.md](analysis/cli_benchmark/README.md) and [analysis/cli_benchmark/tool_repo_upgrade_prompt.md](analysis/cli_benchmark/tool_repo_upgrade_prompt.md).
 
@@ -254,7 +254,7 @@ All 74 structural bodies (including `palm_frame`) were meshed **directly via Gms
 | E1 | Open-Palm Tray Carry | **35.4 kg** (347 N) | ~145 N Tension/finger (at 12.5 N) | Actuator back-drive / Al yield | **CONDITIONAL (needs hard-stop)** |
 | E2 | Backwards Finger Snag | **10.0 kg** (98 N) | **484.9 N Tension (~12.1:1)** | Actuator tear-out / back-drive | **CONDITIONAL (add dorsal hard-stop)** |
 | F | Hook-Grip Bag Carry | **69.2 kg** (679 N) | 149.1 N Tension/finger (37.5 N) | Al yield (`ring_proximal`) | **PASS** |
-| G | Jar Lid / Knob Twist | **4.15 N*m** | CMC rotary ~1.6 N*m | Al yield (`thumb_cmc_yoke`) | **PASS** |
+| G | Jar Lid / Knob Twist | **4.14 N*m** | CMC rotary ~1.6 N*m | Al yield (`thumb_cmc_yoke`) | **PASS** |
 | H1 | Axial Poke (Pose 1) | **45.7 kg** (448 N) | 63.2 N Compression | Al yield (`index_proximal`) | **PASS** |
 | H2 | Lateral Key Pinch (Pose 2) | **13.9 kg** (136 N) | Out-of-plane / CMC | Al yield (`thumb_proximal`) | **PASS** |
 
@@ -312,7 +312,6 @@ humanoid-hand/
 │   ├── sheet2_palm_frame_revC.png  HAND-REV-C-02 palm_frame chassis detail
 │   ├── sheet3_index_finger_revC.png HAND-REV-C-03 index finger detail
 │   ├── sheet4_thumb_cmc_revC.png   HAND-REV-C-04 thumb CMC stack detail
-│   └── (archived Rev B drawings remain untouched)
 ├── exports/revC/                   Locked Rev C STEP exports (Poses 1–4 + palm_frame)
 ├── revC/renders/                   Rev C CAD renders and section cuts
 └── scripts/
