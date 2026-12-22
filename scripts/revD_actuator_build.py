@@ -39,9 +39,9 @@ FING = {
 #   s_barrel_top + 2.5 (collar) + 1.5 (min exposed rod) + 2.0 (jam nut)
 #   + 6.0 (clevis yoke base) <= L_min  ->  s_barrel_top <= L_min - 12.0
 DESIGN = {
-    "index": dict(s_motor=19.0, s_barrel=47.15, g_top=1.0, m_top=2.0, m_bot=2.0),
-    "middle": dict(s_motor=19.5, s_barrel=47.60, g_top=1.0, m_top=2.0, m_bot=2.0),
-    "ring": dict(s_motor=18.0, s_barrel=46.20, g_top=1.0, m_top=2.0, m_bot=2.0),
+    "index": dict(s_motor=16.5, s_barrel=44.55, g_top=1.0, m_top=2.0, m_bot=2.0),
+    "middle": dict(s_motor=17.0, s_barrel=45.00, g_top=1.0, m_top=2.0, m_bot=2.0),
+    "ring": dict(s_motor=15.5, s_barrel=43.60, g_top=1.0, m_top=2.0, m_bot=2.0),
     "pinky": dict(s_motor=12.0, s_barrel=39.60, g_top=1.0, m_top=2.0, m_bot=2.0),
 }
 

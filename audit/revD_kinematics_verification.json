@@ -1,6 +1,6 @@
 {
  "project": "Humanoid Dexterous Hand",
- "revision": "Rev D humanoid fist kinematics and joint geometry",
+ "revision": "Rev D v2 structural and kinematic cleanup",
  "date": "2026-12-22",
  "units": {
   "length": "mm",
@@ -10,31 +10,85 @@
  },
  "master": {
   "file": "dexterous_hand_revD.sc",
-  "sha256": "24ab5f4f5e2dca06aa1c96b5a3a54460dffedfe3eb06c8477227335cc5af28ea",
-  "base": "copy of dexterous_hand_revC.sc",
+  "sha256": "d2c937f4e818dd0b5c237b72d27a05134fce449cc34678bc7a80782e591ce4e3",
+  "base": "dexterous_hand_revC.sc",
   "locked_revC_sha256": "07565a3bfa72fa0d7fe1dcdc75b0f42fc8ffce76d367c0a0ee9073b2e45a2588",
-  "body_count": 65,
-  "timeline_feature_count": 931,
+  "palm_frame_unchanged": true,
+  "body_count": 67,
+  "all_bodies_closed": true,
   "timeline_feature_errors": 0,
   "timeline_error_detail": [],
-  "all_bodies_closed": true,
   "palm_frame_volume_mm3": 95536.6463,
   "locked_revC_palm_frame_volume_mm3": 95536.6463,
   "palm_frame_volume_delta_mm3": 0.0,
-  "palm_frame_faces": 230,
-  "finger_self_clearance_cuts_suppressed": [
-   "index_prox_mid_clear",
-   "index_dist_mid_clear",
-   "index_pad_mid_clearance",
-   "middle_prox_mid_clear",
-   "middle_dist_mid_clear",
-   "middle_pad_mid_clearance",
-   "ring_prox_mid_clear",
-   "ring_dist_mid_clear",
-   "ring_pad_mid_clearance",
-   "pinky_prox_mid_clear",
-   "pinky_dist_mid_clear",
-   "pinky_pad_mid_clearance"
+  "body_names": [
+   "actuator_1_clevis",
+   "actuator_1_collar",
+   "actuator_1_housing",
+   "actuator_1_jam_nut",
+   "actuator_1_nut",
+   "actuator_1_screw",
+   "actuator_1_slider_rod",
+   "actuator_2_clevis",
+   "actuator_2_collar",
+   "actuator_2_housing",
+   "actuator_2_jam_nut",
+   "actuator_2_nut",
+   "actuator_2_screw",
+   "actuator_2_slider_rod",
+   "actuator_3_clevis",
+   "actuator_3_collar",
+   "actuator_3_housing",
+   "actuator_3_jam_nut",
+   "actuator_3_nut",
+   "actuator_3_screw",
+   "actuator_3_slider_rod",
+   "actuator_4_clevis",
+   "actuator_4_collar",
+   "actuator_4_housing",
+   "actuator_4_jam_nut",
+   "actuator_4_nut",
+   "actuator_4_screw",
+   "actuator_4_slider_rod",
+   "actuator_pins",
+   "index_distal",
+   "index_link1",
+   "index_link2",
+   "index_middle",
+   "index_pad",
+   "index_pins",
+   "index_proximal",
+   "middle_distal",
+   "middle_link1",
+   "middle_link2",
+   "middle_middle",
+   "middle_pad",
+   "middle_pins",
+   "middle_proximal",
+   "palm_frame",
+   "pinky_distal",
+   "pinky_link1",
+   "pinky_link2",
+   "pinky_middle",
+   "pinky_pad",
+   "pinky_pins",
+   "pinky_proximal",
+   "ring_distal",
+   "ring_link1",
+   "ring_link2",
+   "ring_middle",
+   "ring_pad",
+   "ring_pins",
+   "ring_proximal",
+   "thumb_cmc_housing",
+   "thumb_cmc_yoke",
+   "thumb_distal",
+   "thumb_link1",
+   "thumb_pad",
+   "thumb_pins",
+   "thumb_pron_collar",
+   "thumb_proximal",
+   "thumb_swivel_lug"
   ]
  },
  "pose_parameters": {
@@ -43,2571 +97,217 @@
    "middle_curl_deg": 5.0,
    "ring_curl_deg": 5.0,
    "pinky_curl_deg": 5.0,
-   "thumb_opp_deg": 80.0,
-   "thumb_curl_deg": 5.0
+   "thumb_q_opp_deg": -10.0,
+   "thumb_q_swing_deg": 5.0,
+   "thumb_q_pron_deg": -60.0,
+   "thumb_q_ip_deg": 5.0
   },
   "pose2_pinch": {
-   "index_curl_deg": 59.8743,
+   "index_curl_deg": 60.37926488,
    "middle_curl_deg": 20.0,
    "ring_curl_deg": 30.0,
    "pinky_curl_deg": 40.0,
-   "thumb_opp_deg": 86.669,
-   "thumb_curl_deg": -0.627
+   "thumb_q_opp_deg": 14.82846506,
+   "thumb_q_swing_deg": -0.16242244,
+   "thumb_q_pron_deg": 0.0,
+   "thumb_q_ip_deg": 0.16242244
   },
-  "pose3_humanoid_fist": {
+  "pose3_closed_fist": {
    "index_curl_deg": 85.0,
    "middle_curl_deg": 85.0,
    "ring_curl_deg": 85.0,
    "pinky_curl_deg": 85.0,
-   "thumb_opp_deg": 100.0,
-   "thumb_curl_deg": 20.0
+   "thumb_q_opp_deg": 38.0,
+   "thumb_q_swing_deg": 34.0,
+   "thumb_q_pron_deg": -160.0,
+   "thumb_q_ip_deg": 35.0
   },
   "pose4_thumbs_up": {
    "index_curl_deg": 85.0,
    "middle_curl_deg": 85.0,
    "ring_curl_deg": 85.0,
    "pinky_curl_deg": 85.0,
-   "thumb_opp_deg": 64.0,
-   "thumb_curl_deg": 10.0
+   "thumb_q_opp_deg": -3.0,
+   "thumb_q_swing_deg": 5.0,
+   "thumb_q_pron_deg": -90.0,
+   "thumb_q_ip_deg": 5.0
   },
-  "midwave_stagger_5_35_65_85": {
+  "midwave_5_35_65_85": {
    "index_curl_deg": 5.0,
    "middle_curl_deg": 35.0,
    "ring_curl_deg": 65.0,
    "pinky_curl_deg": 85.0,
-   "thumb_opp_deg": 64.0,
-   "thumb_curl_deg": 10.0
+   "thumb_q_opp_deg": -3.0,
+   "thumb_q_swing_deg": 5.0,
+   "thumb_q_pron_deg": -90.0,
+   "thumb_q_ip_deg": 5.0
   },
-  "sweep_thumb_clear": {
-   "thumb_opp_deg": 64.0,
-   "thumb_curl_deg": 10.0
+  "sweep_thumb_open": {
+   "thumb_q_opp_deg": -10.0,
+   "thumb_q_swing_deg": 5.0,
+   "thumb_q_pron_deg": -60.0,
+   "thumb_q_ip_deg": 5.0
   }
  },
- "design_parameters": {
-  "knuckle_radius_mm": {
-   "index": 5.64,
-   "middle": 6.0,
-   "ring": 5.7,
-   "pinky": 4.68
+ "design": {
+  "phalange_yz_solid_core_mm": {
+   "X_width": 10.2,
+   "Y_thickness": 11.0
   },
-  "thumb_ip_knuckle_radius_mm": 6.0,
-  "thumb_distal_tongue_radius_mm": 5.5,
-  "condyle_pin_diameter_mm": 3.1,
-  "pip_relief_angle_deg": 47.0,
-  "pip_relief_setback_mm": {
-   "index": 6.2,
-   "middle": 6.2,
-   "ring": 6.2,
-   "pinky": 4.836
-  },
-  "dip_relief_angle_deg": 50.0,
-  "dip_relief_from_palmar_face_deg": 40.0,
-  "dip_relief_setback_mm": 5.0,
-  "pip_dip_clevis_slot_width_mm": 7.0,
-  "clevis_slot_side_clearance_mm": 0.5,
-  "tactile_pad_length_mm": {
-   "index": 12.2,
-   "middle": 12.979,
-   "ring": 12.33,
-   "pinky": 10.123
-  },
-  "tactile_pad_protrusion_mm": 1.5,
-  "tactile_pad_pocket_perimeter_clearance_mm": 0.1,
-  "tactile_pad_proximal_bevel_radius_mm": 1.5
- },
- "joint_angle_and_stroke_table": {
-  "5_deg": {
-   "curl_input_deg": 5.0,
-   "fingers": {
-    "index": {
-     "MCP_deg": 5.0,
-     "PIP_deg": 365.0,
-     "DIP_deg": 4.9934,
-     "MCP_PIP_DIP_deg": [
-      5.0,
-      365.0,
-      4.9934
-     ],
-     "actuator_pin_to_pin_L_mm": 76.8706,
-     "actuator_stroke_from_open_mm": -0.0,
-     "actuator_slide_dL_mm": 0.0
-    },
-    "middle": {
-     "MCP_deg": 5.0,
-     "PIP_deg": 365.0,
-     "DIP_deg": 4.9934,
-     "MCP_PIP_DIP_deg": [
-      5.0,
-      365.0,
-      4.9934
-     ],
-     "actuator_pin_to_pin_L_mm": 77.3306,
-     "actuator_stroke_from_open_mm": -0.0,
-     "actuator_slide_dL_mm": 0.0
-    },
-    "ring": {
-     "MCP_deg": 5.0,
-     "PIP_deg": 365.0,
-     "DIP_deg": 4.9934,
-     "MCP_PIP_DIP_deg": [
-      5.0,
-      365.0,
-      4.9934
-     ],
-     "actuator_pin_to_pin_L_mm": 75.8951,
-     "actuator_stroke_from_open_mm": 0.0,
-     "actuator_slide_dL_mm": -0.0
-    },
-    "pinky": {
-     "MCP_deg": 5.0,
-     "PIP_deg": 365.0,
-     "DIP_deg": 4.9934,
-     "MCP_PIP_DIP_deg": [
-      5.0,
-      365.0,
-      4.9934
-     ],
-     "actuator_pin_to_pin_L_mm": 69.3675,
-     "actuator_stroke_from_open_mm": 0.0,
-     "actuator_slide_dL_mm": -0.0
-    }
-   }
-  },
-  "20_deg": {
-   "curl_input_deg": 20.0,
-   "fingers": {
-    "index": {
-     "MCP_deg": 20.0,
-     "PIP_deg": 22.918,
-     "DIP_deg": 18.1258,
-     "MCP_PIP_DIP_deg": [
-      20.0,
-      22.918,
-      18.1258
-     ],
-     "actuator_pin_to_pin_L_mm": 74.0305,
-     "actuator_stroke_from_open_mm": 2.8401,
-     "actuator_slide_dL_mm": -2.8401
-    },
-    "middle": {
-     "MCP_deg": 20.0,
-     "PIP_deg": 23.3331,
-     "DIP_deg": 18.4317,
-     "MCP_PIP_DIP_deg": [
-      20.0,
-      23.3331,
-      18.4317
-     ],
-     "actuator_pin_to_pin_L_mm": 74.2299,
-     "actuator_stroke_from_open_mm": 3.1007,
-     "actuator_slide_dL_mm": -3.1007
-    },
-    "ring": {
-     "MCP_deg": 20.0,
-     "PIP_deg": 22.9903,
-     "DIP_deg": 18.1791,
-     "MCP_PIP_DIP_deg": [
-      20.0,
-      22.9903,
-      18.1791
-     ],
-     "actuator_pin_to_pin_L_mm": 73.0616,
-     "actuator_stroke_from_open_mm": 2.8335,
-     "actuator_slide_dL_mm": -2.8335
-    },
-    "pinky": {
-     "MCP_deg": 20.0,
-     "PIP_deg": 21.5537,
-     "DIP_deg": 17.1215,
-     "MCP_PIP_DIP_deg": [
-      20.0,
-      21.5537,
-      17.1215
-     ],
-     "actuator_pin_to_pin_L_mm": 66.2872,
-     "actuator_stroke_from_open_mm": 3.0803,
-     "actuator_slide_dL_mm": -3.0803
-    }
-   }
-  },
-  "40_deg": {
-   "curl_input_deg": 40.0,
-   "fingers": {
-    "index": {
-     "MCP_deg": 40.0,
-     "PIP_deg": 44.8892,
-     "DIP_deg": 34.4897,
-     "MCP_PIP_DIP_deg": [
-      40.0,
-      44.8892,
-      34.4897
-     ],
-     "actuator_pin_to_pin_L_mm": 69.6175,
-     "actuator_stroke_from_open_mm": 7.2531,
-     "actuator_slide_dL_mm": -7.2531
-    },
-    "middle": {
-     "MCP_deg": 40.0,
-     "PIP_deg": 45.5241,
-     "DIP_deg": 34.9663,
-     "MCP_PIP_DIP_deg": [
-      40.0,
-      45.5241,
-      34.9663
-     ],
-     "actuator_pin_to_pin_L_mm": 69.6236,
-     "actuator_stroke_from_open_mm": 7.707,
-     "actuator_slide_dL_mm": -7.707
-    },
-    "ring": {
-     "MCP_deg": 40.0,
-     "PIP_deg": 45.0004,
-     "DIP_deg": 34.5732,
-     "MCP_PIP_DIP_deg": [
-      40.0,
-      45.0004,
-      34.5732
-     ],
-     "actuator_pin_to_pin_L_mm": 68.6548,
-     "actuator_stroke_from_open_mm": 7.2403,
-     "actuator_slide_dL_mm": -7.2403
-    },
-    "pinky": {
-     "MCP_deg": 40.0,
-     "PIP_deg": 42.7368,
-     "DIP_deg": 32.8741,
-     "MCP_PIP_DIP_deg": [
-      40.0,
-      42.7368,
-      32.8741
-     ],
-     "actuator_pin_to_pin_L_mm": 61.6971,
-     "actuator_stroke_from_open_mm": 7.6705,
-     "actuator_slide_dL_mm": -7.6705
-    }
-   }
-  },
-  "60_deg": {
-   "curl_input_deg": 60.0,
-   "fingers": {
-    "index": {
-     "MCP_deg": 60.0,
-     "PIP_deg": 67.5491,
-     "DIP_deg": 51.3099,
-     "MCP_PIP_DIP_deg": [
-      60.0,
-      67.5491,
-      51.3099
-     ],
-     "actuator_pin_to_pin_L_mm": 64.8982,
-     "actuator_stroke_from_open_mm": 11.9725,
-     "actuator_slide_dL_mm": -11.9725
-    },
-    "middle": {
-     "MCP_deg": 60.0,
-     "PIP_deg": 68.1287,
-     "DIP_deg": 51.7266,
-     "MCP_PIP_DIP_deg": [
-      60.0,
-      68.1287,
-      51.7266
-     ],
-     "actuator_pin_to_pin_L_mm": 64.9392,
-     "actuator_stroke_from_open_mm": 12.3914,
-     "actuator_slide_dL_mm": -12.3914
-    },
-    "ring": {
-     "MCP_deg": 60.0,
-     "PIP_deg": 67.6512,
-     "DIP_deg": 51.3834,
-     "MCP_PIP_DIP_deg": [
-      60.0,
-      67.6512,
-      51.3834
-     ],
-     "actuator_pin_to_pin_L_mm": 63.9361,
-     "actuator_stroke_from_open_mm": 11.959,
-     "actuator_slide_dL_mm": -11.959
-    },
-    "pinky": {
-     "MCP_deg": 60.0,
-     "PIP_deg": 65.5217,
-     "DIP_deg": 49.843,
-     "MCP_PIP_DIP_deg": [
-      60.0,
-      65.5217,
-      49.843
-     ],
-     "actuator_pin_to_pin_L_mm": 57.0046,
-     "actuator_stroke_from_open_mm": 12.3629,
-     "actuator_slide_dL_mm": -12.3629
-    }
-   }
-  },
-  "75_deg": {
-   "curl_input_deg": 75.0,
-   "fingers": {
-    "index": {
-     "MCP_deg": 75.0,
-     "PIP_deg": 85.4133,
-     "DIP_deg": 63.3561,
-     "MCP_PIP_DIP_deg": [
-      75.0,
-      85.4133,
-      63.3561
-     ],
-     "actuator_pin_to_pin_L_mm": 61.4929,
-     "actuator_stroke_from_open_mm": 15.3777,
-     "actuator_slide_dL_mm": -15.3777
-    },
-    "middle": {
-     "MCP_deg": 75.0,
-     "PIP_deg": 85.7259,
-     "DIP_deg": 63.547,
-     "MCP_PIP_DIP_deg": [
-      75.0,
-      85.7259,
-      63.547
-     ],
-     "actuator_pin_to_pin_L_mm": 61.7387,
-     "actuator_stroke_from_open_mm": 15.5919,
-     "actuator_slide_dL_mm": -15.5919
-    },
-    "ring": {
-     "MCP_deg": 75.0,
-     "PIP_deg": 85.4687,
-     "DIP_deg": 63.3899,
-     "MCP_PIP_DIP_deg": [
-      75.0,
-      85.4687,
-      63.3899
-     ],
-     "actuator_pin_to_pin_L_mm": 60.5267,
-     "actuator_stroke_from_open_mm": 15.3684,
-     "actuator_slide_dL_mm": -15.3684
-    },
-    "pinky": {
-     "MCP_deg": 75.0,
-     "PIP_deg": 84.2882,
-     "DIP_deg": 62.6618,
-     "MCP_PIP_DIP_deg": [
-      75.0,
-      84.2882,
-      62.6618
-     ],
-     "actuator_pin_to_pin_L_mm": 53.7824,
-     "actuator_stroke_from_open_mm": 15.5851,
-     "actuator_slide_dL_mm": -15.5851
-    }
-   }
-  },
-  "80_deg": {
-   "curl_input_deg": 80.0,
-   "fingers": {
-    "index": {
-     "MCP_deg": 80.0,
-     "PIP_deg": 91.4657,
-     "DIP_deg": 66.8835,
-     "MCP_PIP_DIP_deg": [
-      80.0,
-      91.4657,
-      66.8835
-     ],
-     "actuator_pin_to_pin_L_mm": 60.4368,
-     "actuator_stroke_from_open_mm": 16.4338,
-     "actuator_slide_dL_mm": -16.4338
-    },
-    "middle": {
-     "MCP_deg": 80.0,
-     "PIP_deg": 91.6365,
-     "DIP_deg": 66.9775,
-     "MCP_PIP_DIP_deg": [
-      80.0,
-      91.6365,
-      66.9775
-     ],
-     "actuator_pin_to_pin_L_mm": 60.787,
-     "actuator_stroke_from_open_mm": 16.5436,
-     "actuator_slide_dL_mm": -16.5436
-    },
-    "ring": {
-     "MCP_deg": 80.0,
-     "PIP_deg": 91.496,
-     "DIP_deg": 66.9002,
-     "MCP_PIP_DIP_deg": [
-      80.0,
-      91.496,
-      66.9002
-     ],
-     "actuator_pin_to_pin_L_mm": 59.4684,
-     "actuator_stroke_from_open_mm": 16.4267,
-     "actuator_slide_dL_mm": -16.4267
-    },
-    "pinky": {
-     "MCP_deg": 80.0,
-     "PIP_deg": 90.8438,
-     "DIP_deg": 66.5385,
-     "MCP_PIP_DIP_deg": [
-      80.0,
-      90.8438,
-      66.5385
-     ],
-     "actuator_pin_to_pin_L_mm": 52.8219,
-     "actuator_stroke_from_open_mm": 16.5456,
-     "actuator_slide_dL_mm": -16.5456
-    }
-   }
-  },
-  "85_deg": {
-   "curl_input_deg": 85.0,
-   "fingers": {
-    "index": {
-     "MCP_deg": 85.0,
-     "PIP_deg": 97.5,
-     "DIP_deg": 69.9943,
-     "MCP_PIP_DIP_deg": [
-      85.0,
-      97.5,
-      69.9943
-     ],
-     "actuator_pin_to_pin_L_mm": 59.4379,
-     "actuator_stroke_from_open_mm": 17.4327,
-     "actuator_slide_dL_mm": -17.4327
-    },
-    "middle": {
-     "MCP_deg": 85.0,
-     "PIP_deg": 97.5,
-     "DIP_deg": 69.9943,
-     "MCP_PIP_DIP_deg": [
-      85.0,
-      97.5,
-      69.9943
-     ],
-     "actuator_pin_to_pin_L_mm": 59.9104,
-     "actuator_stroke_from_open_mm": 17.4202,
-     "actuator_slide_dL_mm": -17.4202
-    },
-    "ring": {
-     "MCP_deg": 85.0,
-     "PIP_deg": 97.5,
-     "DIP_deg": 69.9943,
-     "MCP_PIP_DIP_deg": [
-      85.0,
-      97.5,
-      69.9943
-     ],
-     "actuator_pin_to_pin_L_mm": 58.467,
-     "actuator_stroke_from_open_mm": 17.4282,
-     "actuator_slide_dL_mm": -17.4282
-    },
-    "pinky": {
-     "MCP_deg": 85.0,
-     "PIP_deg": 97.5,
-     "DIP_deg": 69.9943,
-     "MCP_PIP_DIP_deg": [
-      85.0,
-      97.5,
-      69.9943
-     ],
-     "actuator_pin_to_pin_L_mm": 51.9368,
-     "actuator_stroke_from_open_mm": 17.4307,
-     "actuator_slide_dL_mm": -17.4307
-    }
-   }
+  "phalange_tongue_width_mm": 5.6,
+  "fork_cheek_width_mm": 1.8,
+  "hinge_boss_radius_mm": 3.6,
+  "ear_boss_radius_mm": 3.45,
+  "horn_boss_radius_mm": 3.4,
+  "palmar_flank_angle_deg": 45.0,
+  "pin_bore_diameter_mm": 3.1,
+  "pin_bore_radius_mm": 1.55,
+  "link_width_mm": 6.9,
+  "link_thickness_mm": 2.2,
+  "thumb_swivel_lug_journal_od_mm": 10.0,
+  "thumb_pron_collar_od_mm": 14.0,
+  "thumb_pron_collar_length_mm": 6.0,
+  "thumb_pronation_range_deg": [
+   0.0,
+   -165.0
+  ],
+  "thumb_P0_mm": [
+   -44.0,
+   14.0,
+   27.029711272137785
+  ],
+  "thumb_P1_mm": [
+   -44.0,
+   39.75,
+   27.029711272137785
+  ],
+  "thumb_P1_to_IP_mm": 36.0,
+  "actuator_barrel_shortening_mm": {
+   "index": 2.6,
+   "middle": 2.6,
+   "ring": 2.6,
+   "pinky": 0.0
   }
  },
  "interference_gate": {
-  "sample_count": 43,
-  "all_zero_overlap": true,
+  "sample_count": 11,
+  "expected_checked_bodies": 67,
   "total_overlaps": 0,
+  "all_zero_overlap": true,
   "failing_samples": [],
   "samples": [
    {
-    "category": "simultaneous_sweep",
-    "name": "all_fingers_05deg",
+    "category": "finger_sweep_all4",
+    "name": "all4_05deg",
     "params": {
      "index_curl_deg": 5.0,
      "middle_curl_deg": 5.0,
      "ring_curl_deg": 5.0,
      "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
+     "thumb_q_opp_deg": -10.0,
+     "thumb_q_swing_deg": 5.0,
+     "thumb_q_pron_deg": -60.0,
+     "thumb_q_ip_deg": 5.0
     },
     "interference_count": 0,
-    "checked_bodies": 65,
+    "checked_bodies": 67,
     "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
+    "palm_volume_mm3": 95536.646342,
     "pass": true
    },
    {
-    "category": "simultaneous_sweep",
-    "name": "all_fingers_20deg",
+    "category": "finger_sweep_all4",
+    "name": "all4_25deg",
     "params": {
-     "index_curl_deg": 20.0,
-     "middle_curl_deg": 20.0,
-     "ring_curl_deg": 20.0,
-     "pinky_curl_deg": 20.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
+     "index_curl_deg": 25.0,
+     "middle_curl_deg": 25.0,
+     "ring_curl_deg": 25.0,
+     "pinky_curl_deg": 25.0,
+     "thumb_q_opp_deg": -10.0,
+     "thumb_q_swing_deg": 5.0,
+     "thumb_q_pron_deg": -60.0,
+     "thumb_q_ip_deg": 5.0
     },
     "interference_count": 0,
-    "checked_bodies": 65,
+    "checked_bodies": 67,
     "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.17168,
-     "thumb_distal|thumb_proximal": 0.2,
-     "middle_distal|middle_middle": 0.30779,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "ring_middle|ring_proximal": 0.44355,
-     "index_middle|index_proximal": 0.4981,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.32228,
-     "index_middle|index_pad": 8.03784,
-     "ring_middle|ring_pad": 8.14563,
-     "middle_middle|middle_pad": 8.68537,
-     "index_pad|thumb_pad": 76.30808
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -32.75000000000001,
-       32.12579590210037,
-       148.59164118888623
-      ],
-      "to": [
-       -32.75000013328004,
-       39.63136480393387,
-       151.46796882514505
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       42.667493902767,
-       148.0939328589342
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
+    "palm_volume_mm3": 95536.646342,
     "pass": true
    },
    {
-    "category": "simultaneous_sweep",
-    "name": "all_fingers_40deg",
+    "category": "finger_sweep_all4",
+    "name": "all4_45deg",
     "params": {
-     "index_curl_deg": 40.0,
-     "middle_curl_deg": 40.0,
-     "ring_curl_deg": 40.0,
-     "pinky_curl_deg": 40.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
+     "index_curl_deg": 45.0,
+     "middle_curl_deg": 45.0,
+     "ring_curl_deg": 45.0,
+     "pinky_curl_deg": 45.0,
+     "thumb_q_opp_deg": -10.0,
+     "thumb_q_swing_deg": 5.0,
+     "thumb_q_pron_deg": -60.0,
+     "thumb_q_ip_deg": 5.0
     },
     "interference_count": 0,
-    "checked_bodies": 65,
+    "checked_bodies": 67,
     "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.00649,
-     "thumb_distal|thumb_proximal": 0.2,
-     "middle_distal|middle_middle": 0.28639,
-     "ring_middle|ring_proximal": 0.30016,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 5.89846,
-     "index_middle|index_pad": 7.60071,
-     "ring_middle|ring_pad": 7.70781,
-     "middle_middle|middle_pad": 8.24427,
-     "index_pad|thumb_pad": 42.86346
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -25.75,
-       51.66637237114089,
-       124.63564858163528
-      ],
-      "to": [
-       -25.750000059604645,
-       57.90092435426038,
-       120.2881070011333
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       66.32431667186313,
-       110.38172209725685
-      ],
-      "to": [
-       -59.837533964921704,
-       58.81969005123439,
-       76.5210539364341
-      ]
-     }
-    },
+    "palm_volume_mm3": 95536.646342,
     "pass": true
    },
    {
-    "category": "simultaneous_sweep",
-    "name": "all_fingers_60deg",
+    "category": "finger_sweep_all4",
+    "name": "all4_65deg",
     "params": {
-     "index_curl_deg": 60.0,
-     "middle_curl_deg": 60.0,
-     "ring_curl_deg": 60.0,
-     "pinky_curl_deg": 60.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_distal|middle_middle": 0.18582,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_distal|ring_middle": 0.30873,
-     "middle_middle|middle_proximal": 0.34549,
-     "index_distal|index_middle": 0.36499,
-     "pinky_distal|pinky_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 4.8291,
-     "index_middle|index_pad": 6.28601,
-     "ring_middle|ring_pad": 6.37786,
-     "middle_middle|middle_pad": 6.84314,
-     "index_pad|thumb_pad": 22.9737
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.349999999999994,
-       51.151396772875124,
-       95.55488454604226
-      ],
-      "to": [
-       -24.349999999999994,
-       51.321143349629274,
-       89.27117104054693
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       52.242494622201185,
-       77.0871394831255
-      ],
-      "to": [
-       -55.627737729074795,
-       52.42899986401656,
-       67.7228231504988
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "simultaneous_sweep",
-    "name": "all_fingers_75deg",
-    "params": {
-     "index_curl_deg": 75.0,
-     "middle_curl_deg": 75.0,
-     "ring_curl_deg": 75.0,
-     "pinky_curl_deg": 75.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "pinky_distal|pinky_middle": 0.4,
-     "index_distal|index_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "index_middle|index_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "middle_middle|middle_proximal": 0.5,
-     "pinky_middle|pinky_pad": 3.76047,
-     "index_middle|index_pad": 5.14788,
-     "ring_middle|ring_pad": 5.23118,
-     "middle_middle|middle_pad": 5.64809,
-     "index_pad|thumb_pad": 24.36111
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -25.75,
-       43.53650350888836,
-       80.00013652657161
-      ],
-      "to": [
-       -25.75,
-       39.975415409830646,
-       76.28269508622373
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       41.94653098790691,
-       74.39448343861864
-      ],
-      "to": [
-       -55.63466576123217,
-       52.37673989575802,
-       67.73730233723329
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "simultaneous_sweep",
-    "name": "all_fingers_80deg",
-    "params": {
-     "index_curl_deg": 80.0,
-     "middle_curl_deg": 80.0,
-     "ring_curl_deg": 80.0,
-     "pinky_curl_deg": 80.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_distal|index_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "middle_middle|middle_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "pinky_middle|pinky_pad": 3.20715,
-     "index_middle|index_pad": 4.75589,
-     "ring_middle|ring_pad": 4.85626,
-     "middle_middle|middle_pad": 5.31971,
-     "index_pad|thumb_pad": 26.1972
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -25.150000000000002,
-       38.060832832217116,
-       78.23377979943757
-      ],
-      "to": [
-       -25.150000000000002,
-       35.19752455485313,
-       74.43641390336765
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       37.14555867348841,
-       71.47205798466074
-      ],
-      "to": [
-       -55.63466576123217,
-       52.37673989575802,
-       67.73730233723329
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "simultaneous_sweep",
-    "name": "all_fingers_85deg",
-    "params": {
-     "index_curl_deg": 85.0,
-     "middle_curl_deg": 85.0,
-     "ring_curl_deg": 85.0,
-     "pinky_curl_deg": 85.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "middle_middle|middle_proximal": 0.5,
-     "pinky_middle|pinky_pad": 2.71029,
-     "index_middle|index_pad": 4.30481,
-     "ring_middle|ring_pad": 4.40765,
-     "middle_middle|middle_pad": 4.92554,
-     "index_pad|thumb_pad": 29.04166
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -34.64999997019768,
-       34.5717368583524,
-       75.55491400443191
-      ],
-      "to": [
-       -34.650000000000006,
-       31.215364167281432,
-       72.85933965071699
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       32.37877736699463,
-       69.51021384039971
-      ],
-      "to": [
-       -55.63466576123217,
-       52.37673989575802,
-       67.73730233723329
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "index_05deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "index_20deg",
-    "params": {
-     "index_curl_deg": 20.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "index_middle|index_proximal": 0.4981,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.03784,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 76.30808
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -32.75000000000001,
-       32.12579590210037,
-       148.59164118888623
-      ],
-      "to": [
-       -32.75000013328004,
-       39.63136480393387,
-       151.46796882514505
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       42.667493902767,
-       148.0939328589342
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "index_40deg",
-    "params": {
-     "index_curl_deg": 40.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 7.60071,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 42.86346
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -25.75,
-       51.66637237114089,
-       124.63564858163528
-      ],
-      "to": [
-       -25.750000059604645,
-       57.90092435426038,
-       120.2881070011333
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       66.32431667186313,
-       110.38172209725685
-      ],
-      "to": [
-       -59.837533964921704,
-       58.81969005123439,
-       76.5210539364341
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "index_60deg",
-    "params": {
-     "index_curl_deg": 60.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_distal|index_middle": 0.36499,
-     "pinky_distal|pinky_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "index_middle|index_pad": 6.28601,
-     "pinky_middle|pinky_pad": 6.62364,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 22.9737
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.349999999999994,
-       51.151396772875124,
-       95.55488454604226
-      ],
-      "to": [
-       -24.349999999999994,
-       51.321143349629274,
-       89.27117104054693
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       52.242494622201185,
-       77.0871394831255
-      ],
-      "to": [
-       -55.627737729074795,
-       52.42899986401656,
-       67.7228231504988
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "index_75deg",
-    "params": {
-     "index_curl_deg": 75.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "index_middle|index_pad": 5.14788,
-     "pinky_middle|pinky_pad": 6.62364,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 24.36111
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -25.75,
-       43.53650350888836,
-       80.00013652657161
-      ],
-      "to": [
-       -25.75,
-       39.975415409830646,
-       76.28269508622373
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       41.94653098790691,
-       74.39448343861864
-      ],
-      "to": [
-       -55.63466576123217,
-       52.37673989575802,
-       67.73730233723329
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "index_80deg",
-    "params": {
-     "index_curl_deg": 80.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "index_middle|index_pad": 4.75589,
-     "pinky_middle|pinky_pad": 6.62364,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 26.1972
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -25.150000000000002,
-       38.060832832217116,
-       78.23377979943757
-      ],
-      "to": [
-       -25.150000000000002,
-       35.19752455485313,
-       74.43641390336765
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       37.14555867348841,
-       71.47205798466074
-      ],
-      "to": [
-       -55.63466576123217,
-       52.37673989575802,
-       67.73730233723329
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "index_85deg",
-    "params": {
-     "index_curl_deg": 85.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "index_middle|index_pad": 4.30481,
-     "pinky_middle|pinky_pad": 6.62364,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 29.04166
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -34.64999997019768,
-       34.5717368583524,
-       75.55491400443191
-      ],
-      "to": [
-       -34.650000000000006,
-       31.215364167281432,
-       72.85933965071699
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       32.37877736699463,
-       69.51021384039971
-      ],
-      "to": [
-       -55.63466576123217,
-       52.37673989575802,
-       67.73730233723329
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "middle_05deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "middle_20deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 20.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.17168,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "middle_distal|middle_middle": 0.30779,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 8.68537,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "middle_40deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 40.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.00649,
-     "thumb_distal|thumb_proximal": 0.2,
-     "middle_distal|middle_middle": 0.28639,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "middle_middle|middle_pad": 8.24427,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "middle_60deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 60.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_distal|middle_middle": 0.18582,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "middle_middle|middle_proximal": 0.34549,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "middle_middle|middle_pad": 6.84314,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "middle_75deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 75.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "middle_middle|middle_proximal": 0.5,
-     "middle_middle|middle_pad": 5.64809,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "middle_80deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 80.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "middle_middle|middle_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "middle_middle|middle_pad": 5.31971,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "middle_85deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 85.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "middle_middle|middle_proximal": 0.5,
-     "middle_middle|middle_pad": 4.92554,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "ring_05deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "ring_20deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 20.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "ring_middle|ring_proximal": 0.44355,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "ring_middle|ring_pad": 8.14563,
-     "index_middle|index_pad": 8.3594,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "ring_40deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 40.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.30016,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "ring_middle|ring_pad": 7.70781,
-     "index_middle|index_pad": 8.3594,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "ring_60deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 60.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_distal|ring_middle": 0.30873,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_middle|ring_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_pad": 6.37786,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "ring_75deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 75.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "ring_middle|ring_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_pad": 5.23118,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "ring_80deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 80.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "ring_distal|ring_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "ring_middle|ring_pad": 4.85626,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "ring_85deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 85.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "ring_middle|ring_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_pad": 4.40765,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "pinky_05deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "pinky_20deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 20.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.32228,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "pinky_40deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 40.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 5.89846,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "pinky_60deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 60.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 4.8291,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "pinky_75deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 75.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 3.76047,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "pinky_80deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 80.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 3.20715,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "individual_sweep",
-    "name": "pinky_85deg",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 5.0,
-     "ring_curl_deg": 5.0,
-     "pinky_curl_deg": 85.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 2.71029,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 99.18826
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "midwave_stagger",
-    "name": "midwave_5_35_65_85",
-    "params": {
-     "index_curl_deg": 5.0,
-     "middle_curl_deg": 35.0,
+     "index_curl_deg": 65.0,
+     "middle_curl_deg": 65.0,
      "ring_curl_deg": 65.0,
-     "pinky_curl_deg": 85.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
+     "pinky_curl_deg": 65.0,
+     "thumb_q_opp_deg": -10.0,
+     "thumb_q_swing_deg": 5.0,
+     "thumb_q_pron_deg": -60.0,
+     "thumb_q_ip_deg": 5.0
     },
     "interference_count": 0,
-    "checked_bodies": 65,
+    "checked_bodies": 67,
     "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.06119,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_distal|ring_middle": 0.34655,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "middle_distal|middle_middle": 0.38736,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "pinky_middle|pinky_pad": 2.71029,
-     "ring_middle|ring_pad": 5.97294,
-     "index_middle|index_pad": 8.3594,
-     "middle_middle|middle_pad": 8.35972,
-     "index_pad|thumb_pad": 99.18826
+    "palm_volume_mm3": 95536.646342,
+    "pass": true
+   },
+   {
+    "category": "finger_sweep_all4",
+    "name": "all4_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 75.0,
+     "thumb_q_opp_deg": -10.0,
+     "thumb_q_swing_deg": 5.0,
+     "thumb_q_pron_deg": -60.0,
+     "thumb_q_ip_deg": 5.0
     },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.650000000000006,
-       16.369324588319092,
-       164.79355772864082
-      ],
-      "to": [
-       -60.255729248215474,
-       55.66513306674875,
-       77.39505790476818
-      ]
-     }
+    "interference_count": 0,
+    "checked_bodies": 67,
+    "overlaps": [],
+    "palm_volume_mm3": 95536.646342,
+    "pass": true
+   },
+   {
+    "category": "finger_sweep_all4",
+    "name": "all4_85deg",
+    "params": {
+     "index_curl_deg": 85.0,
+     "middle_curl_deg": 85.0,
+     "ring_curl_deg": 85.0,
+     "pinky_curl_deg": 85.0,
+     "thumb_q_opp_deg": -10.0,
+     "thumb_q_swing_deg": 5.0,
+     "thumb_q_pron_deg": -60.0,
+     "thumb_q_ip_deg": 5.0
     },
+    "interference_count": 0,
+    "checked_bodies": 67,
+    "overlaps": [],
+    "palm_volume_mm3": 95536.646342,
     "pass": true
    },
    {
@@ -2618,170 +318,53 @@
      "middle_curl_deg": 5.0,
      "ring_curl_deg": 5.0,
      "pinky_curl_deg": 5.0,
-     "thumb_opp_deg": 80.0,
-     "thumb_curl_deg": 5.0
+     "thumb_q_opp_deg": -10.0,
+     "thumb_q_swing_deg": 5.0,
+     "thumb_q_pron_deg": -60.0,
+     "thumb_q_ip_deg": 5.0
     },
     "interference_count": 0,
-    "checked_bodies": 65,
+    "checked_bodies": 67,
     "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.0054,
-     "middle_distal|middle_middle": 0.02277,
-     "thumb_distal|thumb_proximal": 0.2,
-     "ring_middle|ring_proximal": 0.3,
-     "ring_distal|ring_middle": 0.32163,
-     "index_middle|index_proximal": 0.36,
-     "index_distal|index_middle": 0.3814,
-     "pinky_distal|pinky_middle": 0.4,
-     "pinky_middle|pinky_proximal": 0.5,
-     "pinky_middle|pinky_pad": 6.62364,
-     "index_middle|index_pad": 8.3594,
-     "ring_middle|ring_pad": 8.46826,
-     "middle_middle|middle_pad": 9.01307,
-     "index_pad|thumb_pad": 90.26896
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -24.35,
-       9.064964588750554,
-       157.8535840485168
-      ],
-      "to": [
-       -24.350000160490424,
-       12.468286067769405,
-       165.48882396767507
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       16.309882617946176,
-       164.7683551449718
-      ],
-      "to": [
-       -38.20502582576656,
-       49.72369596896616,
-       80.98670570836488
-      ]
-     }
-    },
+    "palm_volume_mm3": 95536.646342,
     "pass": true
    },
    {
     "category": "pose",
-    "name": "pose2_precision_pinch",
+    "name": "pose2_pinch",
     "params": {
-     "index_curl_deg": 59.8743,
+     "index_curl_deg": 60.37926488,
      "middle_curl_deg": 20.0,
      "ring_curl_deg": 30.0,
      "pinky_curl_deg": 40.0,
-     "thumb_opp_deg": 86.669,
-     "thumb_curl_deg": -0.627
+     "thumb_q_opp_deg": 14.82846506,
+     "thumb_q_swing_deg": -0.16242244,
+     "thumb_q_pron_deg": 0.0,
+     "thumb_q_ip_deg": 0.16242244
     },
     "interference_count": 0,
-    "checked_bodies": 65,
+    "checked_bodies": 67,
     "overlaps": [],
-    "pair_clearances_mm": {
-     "middle_middle|middle_proximal": 0.17168,
-     "thumb_distal|thumb_proximal": 0.2,
-     "middle_distal|middle_middle": 0.30779,
-     "index_distal|index_middle": 0.36457,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "ring_middle|ring_proximal": 0.41258,
-     "pinky_middle|pinky_proximal": 0.5,
-     "index_middle|index_proximal": 0.5,
-     "index_pad|thumb_pad": 3.99998,
-     "pinky_middle|pinky_pad": 5.89846,
-     "index_middle|index_pad": 6.29627,
-     "ring_middle|ring_pad": 7.93215,
-     "middle_middle|middle_pad": 8.68537
-    },
-    "pinch_contact": {
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       50.11252194723786,
-       81.79886255331076
-      ],
-      "to": [
-       -34.676635731732226,
-       46.11403480011341,
-       81.6928248905573
-      ]
-     },
-     "index_middle|index_pad": {
-      "from": [
-       -32.75,
-       51.187190825735364,
-       95.70651060666331
-      ],
-      "to": [
-       -32.75,
-       51.40013059396774,
-       89.41384458446308
-      ]
-     }
-    },
+    "palm_volume_mm3": 95536.646342,
     "pass": true
    },
    {
     "category": "pose",
-    "name": "pose3_humanoid_closed_fist",
+    "name": "pose3_closed_fist",
     "params": {
      "index_curl_deg": 85.0,
      "middle_curl_deg": 85.0,
      "ring_curl_deg": 85.0,
      "pinky_curl_deg": 85.0,
-     "thumb_opp_deg": 100.0,
-     "thumb_curl_deg": 20.0
+     "thumb_q_opp_deg": 38.0,
+     "thumb_q_swing_deg": 34.0,
+     "thumb_q_pron_deg": -160.0,
+     "thumb_q_ip_deg": 35.0
     },
     "interference_count": 0,
-    "checked_bodies": 65,
+    "checked_bodies": 67,
     "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "middle_middle|middle_proximal": 0.5,
-     "pinky_middle|pinky_pad": 2.71029,
-     "index_middle|index_pad": 4.30481,
-     "ring_middle|ring_pad": 4.40765,
-     "middle_middle|middle_pad": 4.92554,
-     "index_pad|thumb_pad": 29.13614
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -34.64999997019768,
-       34.5717368583524,
-       75.55491400443191
-      ],
-      "to": [
-       -34.650000000000006,
-       31.215364167281432,
-       72.85933965071699
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -26.30173799605667,
-       32.37877736699463,
-       69.51021384039971
-      ],
-      "to": [
-       -26.301737757638087,
-       60.26062025629533,
-       61.0533962784738
-      ]
-     }
-    },
+    "palm_volume_mm3": 95536.646342,
     "pass": true
    },
    {
@@ -2792,525 +375,1086 @@
      "middle_curl_deg": 85.0,
      "ring_curl_deg": 85.0,
      "pinky_curl_deg": 85.0,
-     "thumb_opp_deg": 64.0,
-     "thumb_curl_deg": 10.0
+     "thumb_q_opp_deg": -3.0,
+     "thumb_q_swing_deg": 5.0,
+     "thumb_q_pron_deg": -90.0,
+     "thumb_q_ip_deg": 5.0
     },
     "interference_count": 0,
-    "checked_bodies": 65,
+    "checked_bodies": 67,
     "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "middle_middle|middle_proximal": 0.5,
-     "pinky_middle|pinky_pad": 2.71029,
-     "index_middle|index_pad": 4.30481,
-     "ring_middle|ring_pad": 4.40765,
-     "middle_middle|middle_pad": 4.92554,
-     "index_pad|thumb_pad": 29.04166
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -34.64999997019768,
-       34.5717368583524,
-       75.55491400443191
-      ],
-      "to": [
-       -34.650000000000006,
-       31.215364167281432,
-       72.85933965071699
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -34.65,
-       32.37877736699463,
-       69.51021384039971
-      ],
-      "to": [
-       -55.63466576123217,
-       52.37673989575802,
-       67.73730233723329
-      ]
-     }
-    },
+    "palm_volume_mm3": 95536.646342,
     "pass": true
    },
    {
-    "category": "thumb_opposition_range",
-    "name": "fist_thumb_opp_95_curl20",
+    "category": "midwave",
+    "name": "midwave_5_35_65_85",
     "params": {
-     "index_curl_deg": 85.0,
-     "middle_curl_deg": 85.0,
-     "ring_curl_deg": 85.0,
+     "index_curl_deg": 5.0,
+     "middle_curl_deg": 35.0,
+     "ring_curl_deg": 65.0,
      "pinky_curl_deg": 85.0,
-     "thumb_opp_deg": 95.0,
-     "thumb_curl_deg": 20.0
+     "thumb_q_opp_deg": -3.0,
+     "thumb_q_swing_deg": 5.0,
+     "thumb_q_pron_deg": -90.0,
+     "thumb_q_ip_deg": 5.0
     },
     "interference_count": 0,
-    "checked_bodies": 65,
+    "checked_bodies": 67,
     "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "middle_middle|middle_proximal": 0.5,
-     "pinky_middle|pinky_pad": 2.71029,
-     "index_middle|index_pad": 4.30481,
-     "ring_middle|ring_pad": 4.40765,
-     "middle_middle|middle_pad": 4.92554,
-     "index_pad|thumb_pad": 28.55431
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -34.64999997019768,
-       34.5717368583524,
-       75.55491400443191
-      ],
-      "to": [
-       -34.650000000000006,
-       31.215364167281432,
-       72.85933965071699
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -31.683517209726148,
-       32.37877736699463,
-       69.51021384039971
-      ],
-      "to": [
-       -31.683516971307565,
-       60.26062025629533,
-       63.34973155866458
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "thumb_opposition_range",
-    "name": "fist_thumb_opp_100_curl20",
-    "params": {
-     "index_curl_deg": 85.0,
-     "middle_curl_deg": 85.0,
-     "ring_curl_deg": 85.0,
-     "pinky_curl_deg": 85.0,
-     "thumb_opp_deg": 100.0,
-     "thumb_curl_deg": 20.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "middle_middle|middle_proximal": 0.5,
-     "pinky_middle|pinky_pad": 2.71029,
-     "index_middle|index_pad": 4.30481,
-     "ring_middle|ring_pad": 4.40765,
-     "middle_middle|middle_pad": 4.92554,
-     "index_pad|thumb_pad": 29.13614
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -34.64999997019768,
-       34.5717368583524,
-       75.55491400443191
-      ],
-      "to": [
-       -34.650000000000006,
-       31.215364167281432,
-       72.85933965071699
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -26.30173799605667,
-       32.37877736699463,
-       69.51021384039971
-      ],
-      "to": [
-       -26.301737757638087,
-       60.26062025629533,
-       61.0533962784738
-      ]
-     }
-    },
-    "pass": true
-   },
-   {
-    "category": "thumb_opposition_range",
-    "name": "fist_thumb_opp_105_curl20",
-    "params": {
-     "index_curl_deg": 85.0,
-     "middle_curl_deg": 85.0,
-     "ring_curl_deg": 85.0,
-     "pinky_curl_deg": 85.0,
-     "thumb_opp_deg": 105.0,
-     "thumb_curl_deg": 20.0
-    },
-    "interference_count": 0,
-    "checked_bodies": 65,
-    "overlaps": [],
-    "pair_clearances_mm": {
-     "thumb_distal|thumb_proximal": 0.2,
-     "index_distal|index_middle": 0.4,
-     "pinky_distal|pinky_middle": 0.4,
-     "ring_distal|ring_middle": 0.4,
-     "middle_distal|middle_middle": 0.4,
-     "index_middle|index_proximal": 0.5,
-     "pinky_middle|pinky_proximal": 0.5,
-     "ring_middle|ring_proximal": 0.5,
-     "middle_middle|middle_proximal": 0.5,
-     "pinky_middle|pinky_pad": 2.71029,
-     "index_middle|index_pad": 4.30481,
-     "ring_middle|ring_pad": 4.40765,
-     "middle_middle|middle_pad": 4.92554,
-     "index_pad|thumb_pad": 30.28247
-    },
-    "pinch_contact": {
-     "index_middle|index_pad": {
-      "from": [
-       -34.64999997019768,
-       34.5717368583524,
-       75.55491400443191
-      ],
-      "to": [
-       -34.650000000000006,
-       31.215364167281432,
-       72.85933965071699
-      ]
-     },
-     "index_pad|thumb_pad": {
-      "from": [
-       -23.85,
-       32.37877736699463,
-       69.51021384039971
-      ],
-      "to": [
-       -21.331920623661702,
-       60.26062025629533,
-       57.965092394694096
-      ]
-     }
-    },
+    "palm_volume_mm3": 95536.646342,
     "pass": true
    }
   ]
  },
- "sweep_clearance_minima": {
-  "PIP_proximal_middle_min_mm": {
-   "index": 0.36,
-   "middle": 0.0054,
-   "ring": 0.3,
-   "pinky": 0.5
+ "pose_masses": {
+  "pose1_open": {
+   "body_count": 67,
+   "total_volume_mm3": 166209.744,
+   "total_mass_g": 491.9667,
+   "palm_mass_g": 268.458
   },
-  "DIP_middle_distal_min_mm": {
-   "index": 0.36499,
-   "middle": 0.02277,
-   "ring": 0.30873,
-   "pinky": 0.4
+  "pose2_pinch": {
+   "body_count": 67,
+   "total_volume_mm3": 166215.536,
+   "total_mass_g": 491.9829,
+   "palm_mass_g": 268.458
   },
-  "DIP_middle_pad_min_mm": {
-   "index": 4.30481,
-   "middle": 4.92554,
-   "ring": 4.40765,
-   "pinky": 2.71029
+  "pose3_closed_fist": {
+   "body_count": 67,
+   "total_volume_mm3": 166160.096,
+   "total_mass_g": 491.827,
+   "palm_mass_g": 268.458
   },
-  "index_thumb_pad_gap_mm": 3.99998
- },
- "tactile_pad_geometry": {
-  "index": {
-   "pad_length_mm": 12.2,
-   "pad_proximal_edge_axial_clear_of_DIP_pin_mm": 7.26,
-   "required_min_clear_mm": 4.5,
-   "pocket_perimeter_clearance_mm": 0.1,
-   "proud_protrusion_mm": 1.5,
-   "proximal_bevel_radius_mm": 1.5,
-   "pass": true
-  },
-  "middle": {
-   "pad_length_mm": 12.9787,
-   "pad_proximal_edge_axial_clear_of_DIP_pin_mm": 7.9213,
-   "required_min_clear_mm": 4.5,
-   "pocket_perimeter_clearance_mm": 0.1,
-   "proud_protrusion_mm": 1.5,
-   "proximal_bevel_radius_mm": 1.5,
-   "pass": true
-  },
-  "ring": {
-   "pad_length_mm": 12.3298,
-   "pad_proximal_edge_axial_clear_of_DIP_pin_mm": 7.3702,
-   "required_min_clear_mm": 4.5,
-   "pocket_perimeter_clearance_mm": 0.1,
-   "proud_protrusion_mm": 1.5,
-   "proximal_bevel_radius_mm": 1.5,
-   "pass": true
-  },
-  "pinky": {
-   "pad_length_mm": 10.1234,
-   "pad_proximal_edge_axial_clear_of_DIP_pin_mm": 5.4966,
-   "required_min_clear_mm": 4.5,
-   "pocket_perimeter_clearance_mm": 0.1,
-   "proud_protrusion_mm": 1.5,
-   "proximal_bevel_radius_mm": 1.5,
-   "pass": true
+  "pose4_thumbs_up": {
+   "body_count": 67,
+   "total_volume_mm3": 166209.764,
+   "total_mass_g": 491.9666,
+   "palm_mass_g": 268.458
   }
  },
- "extended_joint_relief": {
-  "note": "Local mating-pair clearance only, isolating the PIP 100 deg and DIP 75 deg relief claims beyond the 85 deg pose sweep.",
-  "per_finger": {
-   "index": {
-    "PIP100": {
-     "curl_deg": 87.09,
-     "pair_clearances_mm": {
-      "middle_middle|middle_proximal": 0.0054,
-      "ring_middle|ring_proximal": 0.3,
-      "index_middle|index_proximal": 0.5,
-      "pinky_middle|pinky_proximal": 0.5
-     },
-     "overlaps": [],
-     "pass": true,
-     "air_gap_mm": 0.5,
-     "required_min_air_gap_mm": 0.5
-    },
-    "DIP75": {
-     "curl_deg": 96.27,
-     "pair_clearances_mm": {
-      "middle_distal|middle_middle": 0.02277,
-      "ring_distal|ring_middle": 0.32163,
-      "index_distal|index_middle": 0.4,
-      "pinky_distal|pinky_middle": 0.4,
-      "index_middle|index_pad": 3.58219,
-      "pinky_middle|pinky_pad": 6.62364,
-      "ring_middle|ring_pad": 8.46826,
-      "middle_middle|middle_pad": 9.01307
-     },
-     "overlaps": [],
-     "pass": true,
-     "middle_distal_clearance_mm": 0.4,
-     "middle_pad_clearance_mm": 3.58219
-    }
+ "pose_coordinates": {
+  "pose1_open": {
+   "parameters_deg": {
+    "index_curl_deg": 5.0,
+    "middle_curl_deg": 5.0,
+    "ring_curl_deg": 5.0,
+    "pinky_curl_deg": 5.0,
+    "thumb_q_opp_deg": -10.0,
+    "thumb_q_swing_deg": 5.0,
+    "thumb_q_pron_deg": -60.0,
+    "thumb_q_ip_deg": 5.0
    },
-   "middle": {
-    "PIP100": {
-     "curl_deg": 87.16,
-     "pair_clearances_mm": {
-      "ring_middle|ring_proximal": 0.3,
-      "index_middle|index_proximal": 0.36,
-      "pinky_middle|pinky_proximal": 0.5,
-      "middle_middle|middle_proximal": 0.5
-     },
-     "overlaps": [],
-     "pass": true,
-     "air_gap_mm": 0.5,
-     "required_min_air_gap_mm": 0.5
-    },
-    "DIP75": {
-     "curl_deg": 96.74,
-     "pair_clearances_mm": {
-      "ring_distal|ring_middle": 0.32163,
-      "index_distal|index_middle": 0.3814,
-      "pinky_distal|pinky_middle": 0.4,
-      "middle_distal|middle_middle": 0.4,
-      "middle_middle|middle_pad": 4.206,
-      "pinky_middle|pinky_pad": 6.62364,
-      "index_middle|index_pad": 8.3594,
-      "ring_middle|ring_pad": 8.46826
-     },
-     "overlaps": [],
-     "pass": true,
-     "middle_distal_clearance_mm": 0.4,
-     "middle_pad_clearance_mm": 4.206
-    }
+   "index_PIP_mm": [
+    -29.25,
+    3.6048,
+    133.2026
+   ],
+   "index_DIP_mm": [
+    -29.25,
+    8.1752,
+    159.1228
+   ],
+   "index_pad_face_center_mm": [
+    -29.25,
+    18.3932,
+    170.217
+   ],
+   "index_pad_normal": [
+    0.0,
+    0.966,
+    -0.2587
+   ],
+   "thumb_pad_face_center_mm": [
+    -47.1506,
+    48.6084,
+    83.8221
+   ],
+   "thumb_pad_normal": [
+    0.8722,
+    0.4886,
+    0.0216
+   ]
+  },
+  "pose2_pinch": {
+   "parameters_deg": {
+    "index_curl_deg": 60.37926488,
+    "middle_curl_deg": 20.0,
+    "ring_curl_deg": 30.0,
+    "pinky_curl_deg": 40.0,
+    "thumb_q_opp_deg": 14.82846506,
+    "thumb_q_swing_deg": -0.16242244,
+    "thumb_q_pron_deg": 0.0,
+    "thumb_q_ip_deg": 0.16242244
    },
-   "ring": {
-    "PIP100": {
-     "curl_deg": 87.1,
-     "pair_clearances_mm": {
-      "middle_middle|middle_proximal": 0.0054,
-      "index_middle|index_proximal": 0.36,
-      "pinky_middle|pinky_proximal": 0.5,
-      "ring_middle|ring_proximal": 0.5
-     },
-     "overlaps": [],
-     "pass": true,
-     "air_gap_mm": 0.5,
-     "required_min_air_gap_mm": 0.5
-    },
-    "DIP75": {
-     "curl_deg": 96.35,
-     "pair_clearances_mm": {
-      "middle_distal|middle_middle": 0.02277,
-      "index_distal|index_middle": 0.3814,
-      "pinky_distal|pinky_middle": 0.4,
-      "ring_distal|ring_middle": 0.4,
-      "ring_middle|ring_pad": 3.68554,
-      "pinky_middle|pinky_pad": 6.62364,
-      "index_middle|index_pad": 8.3594,
-      "middle_middle|middle_pad": 9.01307
-     },
-     "overlaps": [],
-     "pass": true,
-     "middle_distal_clearance_mm": 0.4,
-     "middle_pad_clearance_mm": 3.68554
-    }
+   "index_PIP_mm": [
+    -29.25,
+    35.9549,
+    112.4424
+   ],
+   "index_DIP_mm": [
+    -29.25,
+    56.5899,
+    96.1041
+   ],
+   "index_pad_face_center_mm": [
+    -29.25,
+    49.5899,
+    82.7441
+   ],
+   "index_pad_normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thumb_pad_face_center_mm": [
+    -29.25,
+    45.5899,
+    82.7441
+   ],
+   "thumb_pad_normal": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "pose3_closed_fist": {
+   "parameters_deg": {
+    "index_curl_deg": 85.0,
+    "middle_curl_deg": 85.0,
+    "ring_curl_deg": 85.0,
+    "pinky_curl_deg": 85.0,
+    "thumb_q_opp_deg": 38.0,
+    "thumb_q_swing_deg": 34.0,
+    "thumb_q_pron_deg": -160.0,
+    "thumb_q_ip_deg": 35.0
    },
-   "pinky": {
-    "PIP100": {
-     "curl_deg": 86.87,
-     "pair_clearances_mm": {
-      "middle_middle|middle_proximal": 0.0054,
-      "ring_middle|ring_proximal": 0.3,
-      "index_middle|index_proximal": 0.36,
-      "pinky_middle|pinky_proximal": 0.5
-     },
-     "overlaps": [],
-     "pass": true,
-     "air_gap_mm": 0.5,
-     "required_min_air_gap_mm": 0.5
-    },
-    "DIP75": {
-     "curl_deg": 94.84,
-     "pair_clearances_mm": {
-      "middle_distal|middle_middle": 0.02277,
-      "ring_distal|ring_middle": 0.32163,
-      "index_distal|index_middle": 0.3814,
-      "pinky_distal|pinky_middle": 0.4,
-      "pinky_middle|pinky_pad": 1.98608,
-      "index_middle|index_pad": 8.3594,
-      "ring_middle|ring_pad": 8.46826,
-      "middle_middle|middle_pad": 9.01307
-     },
-     "overlaps": [],
-     "pass": true,
-     "middle_distal_clearance_mm": 0.4,
-     "middle_pad_clearance_mm": 1.98608
-    }
+   "index_PIP_mm": [
+    -29.25,
+    41.2026,
+    95.6048
+   ],
+   "index_DIP_mm": [
+    -29.25,
+    40.0545,
+    69.3098
+   ],
+   "index_pad_face_center_mm": [
+    -29.25,
+    25.2076,
+    71.9669
+   ],
+   "index_pad_normal": [
+    0.0,
+    -0.3008,
+    0.9537
+   ],
+   "thumb_pad_face_center_mm": [
+    -8.0745,
+    54.4261,
+    63.4148
+   ],
+   "thumb_pad_normal": [
+    0.193,
+    -0.9589,
+    -0.208
+   ]
+  },
+  "pose4_thumbs_up": {
+   "parameters_deg": {
+    "index_curl_deg": 85.0,
+    "middle_curl_deg": 85.0,
+    "ring_curl_deg": 85.0,
+    "pinky_curl_deg": 85.0,
+    "thumb_q_opp_deg": -3.0,
+    "thumb_q_swing_deg": 5.0,
+    "thumb_q_pron_deg": -90.0,
+    "thumb_q_ip_deg": 5.0
+   },
+   "index_PIP_mm": [
+    -29.25,
+    41.2026,
+    95.6048
+   ],
+   "index_DIP_mm": [
+    -29.25,
+    40.0545,
+    69.3098
+   ],
+   "index_pad_face_center_mm": [
+    -29.25,
+    25.2076,
+    71.9669
+   ],
+   "index_pad_normal": [
+    0.0,
+    -0.3008,
+    0.9537
+   ],
+   "thumb_pad_face_center_mm": [
+    -39.1794,
+    44.7208,
+    84.1771
+   ],
+   "thumb_pad_normal": [
+    0.9994,
+    -0.0076,
+    -0.0346
+   ]
+  }
+ },
+ "pose2_pad_metrics": {
+  "index_pad_to_thumb_pad_gap_mm": 4.0,
+  "contact_from": [
+   -24.14999999996513,
+   49.589878677898206,
+   77.15269204987393
+  ],
+  "contact_to": [
+   -24.14999999996513,
+   45.58987910782871,
+   77.15269205000564
+  ],
+  "contact_x_alignment_mm": 0.0,
+  "contact_z_alignment_mm": 0.0,
+  "pad_normal_dot": -1.0,
+  "thumb_pad_face_center_analytic_mm": [
+   -29.25,
+   45.5899,
+   82.7441
+  ],
+  "pass": true
+ },
+ "pose3_thumb_wrap": {
+  "min_clearance_mm": 2.2953,
+  "min_clearance_pair": [
+   "middle_distal",
+   "thumb_distal"
+  ],
+  "min_to_index_middle_mm": 10.7641,
+  "pair_clearances_mm": {
+   "middle_distal|thumb_distal": 2.2953,
+   "middle_distal|thumb_pad": 2.5858,
+   "middle_link2|thumb_distal": 2.6217,
+   "middle_link2|thumb_pad": 3.4363,
+   "middle_pins|thumb_distal": 4.2086,
+   "middle_pins|thumb_pad": 4.2326,
+   "middle_middle|thumb_distal": 4.6787,
+   "middle_middle|thumb_pad": 4.7174,
+   "index_link2|thumb_distal": 5.2652,
+   "index_link2|thumb_pad": 5.9022,
+   "index_distal|thumb_distal": 6.1672,
+   "index_pins|thumb_distal": 7.0927,
+   "index_pins|thumb_pad": 7.4451,
+   "index_distal|thumb_pad": 7.5407,
+   "index_middle|thumb_distal": 10.7641,
+   "index_distal|thumb_proximal": 11.4341,
+   "index_middle|thumb_pad": 11.5616,
+   "index_link2|thumb_proximal": 11.8779,
+   "index_pins|thumb_proximal": 13.3258,
+   "index_middle|thumb_proximal": 15.3971,
+   "middle_pad|thumb_pad": 18.2506,
+   "middle_pad|thumb_distal": 18.5543,
+   "middle_distal|thumb_link1": 18.9847,
+   "index_link2|thumb_link1": 19.3605,
+   "middle_link2|thumb_link1": 19.4921,
+   "middle_middle|thumb_proximal": 19.6051,
+   "middle_distal|thumb_proximal": 20.1018,
+   "index_distal|thumb_link1": 20.5365,
+   "middle_proximal|thumb_distal": 20.62,
+   "middle_pins|thumb_link1": 20.8351,
+   "index_pins|thumb_link1": 21.086,
+   "middle_pins|thumb_proximal": 21.32,
+   "middle_middle|thumb_link1": 21.6123,
+   "index_pad|thumb_distal": 21.8793,
+   "index_pad|thumb_pad": 22.1845,
+   "middle_proximal|thumb_pad": 22.6249,
+   "index_proximal|thumb_distal": 24.32,
+   "index_middle|thumb_link1": 24.5536,
+   "index_proximal|thumb_pad": 24.6335,
+   "index_pad|thumb_proximal": 24.9757,
+   "middle_link2|thumb_proximal": 26.1701,
+   "middle_pad|thumb_proximal": 27.6963,
+   "middle_pad|thumb_link1": 29.8907,
+   "middle_link1|thumb_distal": 31.129,
+   "index_pad|thumb_link1": 32.2152,
+   "middle_link1|thumb_pad": 32.3823,
+   "index_proximal|thumb_proximal": 34.8464,
+   "index_link1|thumb_distal": 39.4296,
+   "index_link1|thumb_pad": 39.8315,
+   "middle_proximal|thumb_proximal": 41.0273,
+   "index_proximal|thumb_link1": 42.6031,
+   "middle_proximal|thumb_link1": 44.1948,
+   "index_link1|thumb_proximal": 44.2687,
+   "middle_link1|thumb_proximal": 46.7322,
+   "middle_link1|thumb_link1": 52.845,
+   "index_link1|thumb_link1": 55.9099
+  },
+  "pad_normal": [
+   0.193,
+   -0.9589,
+   -0.208
+  ],
+  "pad_normal_y": -0.9589,
+  "thumb_chain_x_span_mm": [
+   -43.475,
+   2.667
+  ],
+  "bridges_index_and_middle_x": true,
+  "dorsal_outside_y_gap_mm": 2.417,
+  "bboxes": {
+   "index_middle": {
+    "max": [
+     -24.149999999999995,
+     47.40207126935999,
+     105.69253919351144
+    ],
+    "min": [
+     -37.00000000000001,
+     34.57761482099985,
+     65.70981247856723
+    ]
+   },
+   "index_distal": {
+    "max": [
+     -22.299999999999997,
+     48.79202998516017,
+     74.43211357467732
+    ],
+    "min": [
+     -34.35,
+     16.884964513367425,
+     57.27846199703481
+    ]
+   },
+   "middle_middle": {
+    "max": [
+     -4.649999999999997,
+     50.03483809276046,
+     109.92942457013616
+    ],
+    "min": [
+     -17.500000000000004,
+     37.134292954351615,
+     68.26150241680789
+    ]
+   },
+   "middle_distal": {
+    "max": [
+     -2.7999999999999994,
+     51.68620753693785,
+     76.98380296889769
+    ],
+    "min": [
+     -14.85,
+     18.068334150665525,
+     59.39699271923879
+    ]
+   },
+   "thumb_proximal": {
+    "max": [
+     -18.54936856821837,
+     65.71415651925271,
+     57.7515688374211
+    ],
+    "min": [
+     -43.47544832459381,
+     41.57484423316486,
+     29.975971671528367
+    ]
+   },
+   "thumb_distal": {
+    "max": [
+     2.6673810800233504,
+     67.53313780495829,
+     76.49890566442666
+    ],
+    "min": [
+     -30.31032992994235,
+     52.62573682711063,
+     45.89712436415203
+    ]
+   },
+   "thumb_pad": {
+    "max": [
+     0.40626225102648306,
+     59.58143353791897,
+     72.71052532937006
+    ],
+    "min": [
+     -17.192329932583345,
+     52.45186312983869,
+     55.06886426697834
+    ]
    }
   },
-  "all_pass": true
+  "pass": true,
+  "min_to_index_middle_pair": [
+   "index_middle",
+   "thumb_distal"
+  ],
+  "min_to_middle_middle_mm": 4.6787,
+  "min_to_middle_middle_pair": [
+   "middle_middle",
+   "thumb_distal"
+  ],
+  "min_to_fingertips_mm": 2.2953,
+  "min_to_fingertips_pair": [
+   "middle_distal",
+   "thumb_distal"
+  ]
  },
- "actuator_85deg_stroke_gates": {
+ "pose4_thumbs_up": {
+  "min_clearance_mm": 1.9879,
+  "min_clearance_pair": [
+   "index_middle",
+   "thumb_pad"
+  ],
+  "pad_normal": [
+   0.9994,
+   -0.0076,
+   -0.0346
+  ],
+  "pad_faces_plus_x": true,
+  "pass": true
+ },
+ "pose1_open_pad_normal": [
+  0.8722,
+  0.4886,
+  0.0216
+ ],
+ "pinky_barrel_clearance": {
+  "at_index_curl_middle_ring_pinky_deg": [
+   85.0,
+   85.0,
+   85.0,
+   85.0
+  ],
+  "pinky_distal_to_dark_barrel_mm": 1.8308,
+  "pinky_pad_to_dark_barrel_mm": 4.9408,
+  "min_to_dark_barrel_mm": 1.8308,
+  "min_to_collar_mm": 1.4497,
+  "target_dark_barrel_min_mm": 1.5,
+  "pass": true
+ },
+ "bore_wall_thickness": {
+  "scope": "all Rev D clean-sketched finger and thumb phalanx, link, ear, horn, lug and yoke pin bores",
+  "minimum_wall_mm": 1.85,
+  "required_min_wall_mm": 1.7,
+  "all_pass": true,
+  "rows": [
+   {
+    "body": "index_proximal",
+    "bore": "MCP",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "index_proximal",
+    "bore": "PIP fork cheek",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "index_middle",
+    "bore": "PIP tongue",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "index_middle",
+    "bore": "DIP fork cheek",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "index_distal",
+    "bore": "DIP tongue",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "index_middle",
+    "bore": "link1 E ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "index_proximal",
+    "bore": "link2 B ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "index_distal",
+    "bore": "link2 E ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "index_proximal",
+    "bore": "horn drive",
+    "boss_radius_mm": 3.4,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.85,
+    "pass": true
+   },
+   {
+    "body": "index_link1",
+    "bore": "A/B end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "index_link1",
+    "bore": "E end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "index_link2",
+    "bore": "A/B end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "index_link2",
+    "bore": "E end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "middle_proximal",
+    "bore": "MCP",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "middle_proximal",
+    "bore": "PIP fork cheek",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "middle_middle",
+    "bore": "PIP tongue",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "middle_middle",
+    "bore": "DIP fork cheek",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "middle_distal",
+    "bore": "DIP tongue",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "middle_middle",
+    "bore": "link1 E ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "middle_proximal",
+    "bore": "link2 B ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "middle_distal",
+    "bore": "link2 E ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "middle_proximal",
+    "bore": "horn drive",
+    "boss_radius_mm": 3.4,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.85,
+    "pass": true
+   },
+   {
+    "body": "middle_link1",
+    "bore": "A/B end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "middle_link1",
+    "bore": "E end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "middle_link2",
+    "bore": "A/B end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "middle_link2",
+    "bore": "E end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "ring_proximal",
+    "bore": "MCP",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "ring_proximal",
+    "bore": "PIP fork cheek",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "ring_middle",
+    "bore": "PIP tongue",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "ring_middle",
+    "bore": "DIP fork cheek",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "ring_distal",
+    "bore": "DIP tongue",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "ring_middle",
+    "bore": "link1 E ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "ring_proximal",
+    "bore": "link2 B ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "ring_distal",
+    "bore": "link2 E ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "ring_proximal",
+    "bore": "horn drive",
+    "boss_radius_mm": 3.4,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.85,
+    "pass": true
+   },
+   {
+    "body": "ring_link1",
+    "bore": "A/B end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "ring_link1",
+    "bore": "E end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "ring_link2",
+    "bore": "A/B end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "ring_link2",
+    "bore": "E end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "pinky_proximal",
+    "bore": "MCP",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "pinky_proximal",
+    "bore": "PIP fork cheek",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "pinky_middle",
+    "bore": "PIP tongue",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "pinky_middle",
+    "bore": "DIP fork cheek",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "pinky_distal",
+    "bore": "DIP tongue",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "pinky_middle",
+    "bore": "link1 E ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "pinky_proximal",
+    "bore": "link2 B ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "pinky_distal",
+    "bore": "link2 E ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "pinky_proximal",
+    "bore": "horn drive",
+    "boss_radius_mm": 3.4,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.85,
+    "pass": true
+   },
+   {
+    "body": "pinky_link1",
+    "bore": "A/B end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "pinky_link1",
+    "bore": "E end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "pinky_link2",
+    "bore": "A/B end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "pinky_link2",
+    "bore": "E end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "thumb_swivel_lug",
+    "bore": "a2 pin",
+    "boss_radius_mm": 4.0,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.45,
+    "pass": true
+   },
+   {
+    "body": "thumb_cmc_yoke",
+    "bore": "a2 existing eye",
+    "boss_radius_mm": 4.0,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.45,
+    "pass": true
+   },
+   {
+    "body": "thumb_proximal",
+    "bore": "IP fork cheek",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "thumb_distal",
+    "bore": "IP tongue",
+    "boss_radius_mm": 3.6,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 2.05,
+    "pass": true
+   },
+   {
+    "body": "thumb_proximal",
+    "bore": "link1 A ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "thumb_distal",
+    "bore": "link1 E ear",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "thumb_link1",
+    "bore": "A end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   },
+   {
+    "body": "thumb_link1",
+    "bore": "E end",
+    "boss_radius_mm": 3.45,
+    "bore_radius_mm": 1.55,
+    "wall_mm": 1.9,
+    "pass": true
+   }
+  ]
+ },
+ "pinky_pip_wall_mesh_check": {
+  "pin_world_yz_mm": [
+   2.9912,
+   120.1894
+  ],
+  "sampled_radii_mm": [
+   1.6,
+   3.3
+  ],
+  "sample_angles": 24,
+  "pinky_middle_inside": "48/48",
+  "pinky_proximal_cheeks_inside": "93/93",
+  "pinky_proximal_samples_excluded_in_link2_B_bore": 3,
+  "excluded_samples": [
+   {
+    "dx": -4.2,
+    "r": 3.3,
+    "angle_deg": 105.0,
+    "excluded": "link2 B bore"
+   },
+   {
+    "dx": -4.2,
+    "r": 3.3,
+    "angle_deg": 120.0,
+    "excluded": "link2 B bore"
+   },
+   {
+    "dx": -4.2,
+    "r": 3.3,
+    "angle_deg": 135.0,
+    "excluded": "link2 B bore"
+   }
+  ],
+  "boss_radius_mm": 3.6,
+  "closed_wall_mm": 2.05,
+  "required_min_wall_mm": 1.7,
+  "note": "samples inside the neighboring link2 B pin bore are excluded; all remaining PIP boss wall samples must be solid",
+  "pass": true
+ },
+ "actuator_85deg_gates": {
   "per_finger": {
    "index": {
     "max_curl_deg": 85,
     "L_5deg_mm": 76.870613,
     "L_85deg_mm": 59.437895,
     "stroke_mm": 17.432718,
-    "s_motor_top_mm": 19.0,
-    "s_barrel_top_mm": 47.15,
+    "s_motor_top_mm": 16.5,
+    "s_barrel_top_mm": 44.55,
     "slot_span_mm": [
-     19.7173,
-     46.15
+     17.1173,
+     43.55
     ],
-    "slot_length_mm": 26.4327,
     "screw_span_mm": [
-     19.0,
-     43.15
+     16.5,
+     40.55
     ],
-    "pushrod_top_mm": 70.8706,
-    "bore_wall_mm": 1.5,
-    "exposed_rod_at_5deg_mm": 19.2206,
-    "exposed_rod_min_over_rom_mm": 1.7879,
-    "exposed_rod_at_85deg_mm": 1.7879,
+    "exposed_rod_at_5deg_mm": 21.8206,
+    "exposed_rod_min_over_rom_mm": 4.3879,
+    "exposed_rod_at_85deg_mm": 4.3879,
     "exposed_rod_required_min_mm": 1.5,
     "exposed_rod_pass": true,
-    "screw_tip_to_closed_bore_end_min_over_rom_mm": 8.7879,
+    "screw_tip_to_closed_bore_end_min_mm": 11.3879,
     "screw_tip_to_bore_required_min_mm": 1.0,
     "screw_tip_to_bore_pass": true,
     "nut_slot_margin_top_min_mm": 2.0,
     "nut_slot_margin_bottom_min_mm": 2.0,
     "nut_slot_margin_required_min_mm": 1.0,
-    "nut_and_key_slot_pass": true,
     "key_corner_clearance_top_min_mm": 1.5764,
-    "key_corner_clearance_bottom_min_mm": 1.5764
+    "key_corner_clearance_bottom_min_mm": 1.5764,
+    "nut_and_key_slot_pass": true
    },
    "middle": {
     "max_curl_deg": 85,
     "L_5deg_mm": 77.330633,
     "L_85deg_mm": 59.910386,
     "stroke_mm": 17.420247,
-    "s_motor_top_mm": 19.5,
-    "s_barrel_top_mm": 47.6,
+    "s_motor_top_mm": 17.0,
+    "s_barrel_top_mm": 45.0,
     "slot_span_mm": [
-     20.1798,
-     46.6
+     17.5798,
+     44.0
     ],
-    "slot_length_mm": 26.4202,
     "screw_span_mm": [
-     19.5,
-     43.6
+     17.0,
+     41.0
     ],
-    "pushrod_top_mm": 71.3306,
-    "bore_wall_mm": 1.5,
-    "exposed_rod_at_5deg_mm": 19.2306,
-    "exposed_rod_min_over_rom_mm": 1.8104,
-    "exposed_rod_at_85deg_mm": 1.8104,
+    "exposed_rod_at_5deg_mm": 21.8306,
+    "exposed_rod_min_over_rom_mm": 4.4104,
+    "exposed_rod_at_85deg_mm": 4.4104,
     "exposed_rod_required_min_mm": 1.5,
     "exposed_rod_pass": true,
-    "screw_tip_to_closed_bore_end_min_over_rom_mm": 8.8104,
+    "screw_tip_to_closed_bore_end_min_mm": 11.4104,
     "screw_tip_to_bore_required_min_mm": 1.0,
     "screw_tip_to_bore_pass": true,
     "nut_slot_margin_top_min_mm": 2.0,
     "nut_slot_margin_bottom_min_mm": 2.0,
     "nut_slot_margin_required_min_mm": 1.0,
-    "nut_and_key_slot_pass": true,
     "key_corner_clearance_top_min_mm": 1.5764,
-    "key_corner_clearance_bottom_min_mm": 1.5764
+    "key_corner_clearance_bottom_min_mm": 1.5764,
+    "nut_and_key_slot_pass": true
    },
    "ring": {
     "max_curl_deg": 85,
     "L_5deg_mm": 75.895122,
     "L_85deg_mm": 58.466958,
     "stroke_mm": 17.428164,
-    "s_motor_top_mm": 18.0,
-    "s_barrel_top_mm": 46.2,
+    "s_motor_top_mm": 15.5,
+    "s_barrel_top_mm": 43.6,
     "slot_span_mm": [
-     18.7718,
-     45.2
+     16.1718,
+     42.6
     ],
-    "slot_length_mm": 26.4282,
     "screw_span_mm": [
-     18.0,
-     42.2
+     15.5,
+     39.6
     ],
-    "pushrod_top_mm": 69.8951,
-    "bore_wall_mm": 1.5,
-    "exposed_rod_at_5deg_mm": 19.1951,
-    "exposed_rod_min_over_rom_mm": 1.767,
-    "exposed_rod_at_85deg_mm": 1.767,
+    "exposed_rod_at_5deg_mm": 21.7951,
+    "exposed_rod_min_over_rom_mm": 4.367,
+    "exposed_rod_at_85deg_mm": 4.367,
     "exposed_rod_required_min_mm": 1.5,
     "exposed_rod_pass": true,
-    "screw_tip_to_closed_bore_end_min_over_rom_mm": 8.767,
+    "screw_tip_to_closed_bore_end_min_mm": 11.367,
     "screw_tip_to_bore_required_min_mm": 1.0,
     "screw_tip_to_bore_pass": true,
     "nut_slot_margin_top_min_mm": 2.0,
     "nut_slot_margin_bottom_min_mm": 2.0,
     "nut_slot_margin_required_min_mm": 1.0,
-    "nut_and_key_slot_pass": true,
     "key_corner_clearance_top_min_mm": 1.5764,
-    "key_corner_clearance_bottom_min_mm": 1.5764
+    "key_corner_clearance_bottom_min_mm": 1.5764,
+    "nut_and_key_slot_pass": true
    },
    "pinky": {
     "max_curl_deg": 85,
@@ -3323,512 +1467,581 @@
      12.1693,
      38.6
     ],
-    "slot_length_mm": 26.4307,
     "screw_span_mm": [
      12.0,
      35.6
     ],
-    "pushrod_top_mm": 63.3675,
-    "bore_wall_mm": 1.5,
     "exposed_rod_at_5deg_mm": 19.2675,
     "exposed_rod_min_over_rom_mm": 1.8368,
     "exposed_rod_at_85deg_mm": 1.8368,
     "exposed_rod_required_min_mm": 1.5,
     "exposed_rod_pass": true,
-    "screw_tip_to_closed_bore_end_min_over_rom_mm": 8.8368,
+    "screw_tip_to_closed_bore_end_min_mm": 8.8368,
     "screw_tip_to_bore_required_min_mm": 1.0,
     "screw_tip_to_bore_pass": true,
     "nut_slot_margin_top_min_mm": 2.0,
     "nut_slot_margin_bottom_min_mm": 2.0,
     "nut_slot_margin_required_min_mm": 1.0,
-    "nut_and_key_slot_pass": true,
     "key_corner_clearance_top_min_mm": 1.5764,
-    "key_corner_clearance_bottom_min_mm": 1.5764
+    "key_corner_clearance_bottom_min_mm": 1.5764,
+    "nut_and_key_slot_pass": true
    }
   },
   "all_pass": true
  },
- "special_clearances": {
-  "pose2_precision_pinch": {
-   "index_pad_to_thumb_pad_gap_mm": 3.99998,
-   "index_pad_to_thumb_pad_target_mm": 4.0,
-   "pad_normal_alignment_deg": 0.373,
-   "gap_pass": true,
-   "contact": {
-    "index_pad|thumb_pad": {
-     "from": [
-      -34.65,
-      50.11252194723786,
-      81.79886255331076
-     ],
-     "to": [
-      -34.676635731732226,
-      46.11403480011341,
-      81.6928248905573
-     ]
-    },
-    "index_middle|index_pad": {
-     "from": [
-      -32.75,
-      51.187190825735364,
-      95.70651060666331
-     ],
-     "to": [
-      -32.75,
-      51.40013059396774,
-      89.41384458446308
-     ]
-    }
+ "pin_flush_audit": {
+  "requirement": "0.20 mm max protrusion beyond mating outer link/cheek/horn faces",
+  "pin_count": 36,
+  "max_protrusion_mm": 0.2,
+  "all_pass": true,
+  "rows": [
+   {
+    "scope": "index",
+    "pin": "MCP pin",
+    "span_x_local_mm": [
+     -7.75,
+     7.75
+    ],
+    "mating_outer_faces_x_mm": [
+     -7.75,
+     7.75
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "index",
+    "pin": "PIP pin",
+    "span_x_local_mm": [
+     -5.1,
+     5.1
+    ],
+    "mating_outer_faces_x_mm": [
+     -5.1,
+     5.1
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "index",
+    "pin": "DIP pin",
+    "span_x_local_mm": [
+     -5.1,
+     5.1
+    ],
+    "mating_outer_faces_x_mm": [
+     -5.1,
+     5.1
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "index",
+    "pin": "link1 A pin",
+    "span_x_local_mm": [
+     -10.0,
+     -5.7
+    ],
+    "mating_outer_faces_x_mm": [
+     -10.0,
+     -5.7
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "index",
+    "pin": "link1 E pin",
+    "span_x_local_mm": [
+     -10.0,
+     -5.6
+    ],
+    "mating_outer_faces_x_mm": [
+     -10.0,
+     -5.6
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "index",
+    "pin": "link2 B pin",
+    "span_x_local_mm": [
+     3.3,
+     9.2
+    ],
+    "mating_outer_faces_x_mm": [
+     3.3,
+     9.2
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "index",
+    "pin": "link2 E pin",
+    "span_x_local_mm": [
+     5.6,
+     9.2
+    ],
+    "mating_outer_faces_x_mm": [
+     5.6,
+     9.2
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "index",
+    "pin": "horn drive pin",
+    "span_x_local_mm": [
+     -3.45,
+     3.58
+    ],
+    "mating_outer_faces_x_mm": [
+     -3.47,
+     3.61
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true,
+    "note": "checked against actuator clevis outer faces over 5 to 85 deg sweep"
+   },
+   {
+    "scope": "middle",
+    "pin": "MCP pin",
+    "span_x_local_mm": [
+     -7.75,
+     7.75
+    ],
+    "mating_outer_faces_x_mm": [
+     -7.75,
+     7.75
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "middle",
+    "pin": "PIP pin",
+    "span_x_local_mm": [
+     -5.1,
+     5.1
+    ],
+    "mating_outer_faces_x_mm": [
+     -5.1,
+     5.1
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "middle",
+    "pin": "DIP pin",
+    "span_x_local_mm": [
+     -5.1,
+     5.1
+    ],
+    "mating_outer_faces_x_mm": [
+     -5.1,
+     5.1
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "middle",
+    "pin": "link1 A pin",
+    "span_x_local_mm": [
+     -10.0,
+     -5.7
+    ],
+    "mating_outer_faces_x_mm": [
+     -10.0,
+     -5.7
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "middle",
+    "pin": "link1 E pin",
+    "span_x_local_mm": [
+     -10.0,
+     -5.6
+    ],
+    "mating_outer_faces_x_mm": [
+     -10.0,
+     -5.6
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "middle",
+    "pin": "link2 B pin",
+    "span_x_local_mm": [
+     3.3,
+     9.2
+    ],
+    "mating_outer_faces_x_mm": [
+     3.3,
+     9.2
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "middle",
+    "pin": "link2 E pin",
+    "span_x_local_mm": [
+     5.6,
+     9.2
+    ],
+    "mating_outer_faces_x_mm": [
+     5.6,
+     9.2
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "middle",
+    "pin": "horn drive pin",
+    "span_x_local_mm": [
+     -3.555,
+     3.43
+    ],
+    "mating_outer_faces_x_mm": [
+     -3.58,
+     3.44
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true,
+    "note": "checked against actuator clevis outer faces over 5 to 85 deg sweep"
+   },
+   {
+    "scope": "ring",
+    "pin": "MCP pin",
+    "span_x_local_mm": [
+     -7.75,
+     7.75
+    ],
+    "mating_outer_faces_x_mm": [
+     -7.75,
+     7.75
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "ring",
+    "pin": "PIP pin",
+    "span_x_local_mm": [
+     -5.1,
+     5.1
+    ],
+    "mating_outer_faces_x_mm": [
+     -5.1,
+     5.1
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "ring",
+    "pin": "DIP pin",
+    "span_x_local_mm": [
+     -5.1,
+     5.1
+    ],
+    "mating_outer_faces_x_mm": [
+     -5.1,
+     5.1
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "ring",
+    "pin": "link1 A pin",
+    "span_x_local_mm": [
+     5.7,
+     10.0
+    ],
+    "mating_outer_faces_x_mm": [
+     5.7,
+     10.0
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "ring",
+    "pin": "link1 E pin",
+    "span_x_local_mm": [
+     5.6,
+     10.0
+    ],
+    "mating_outer_faces_x_mm": [
+     5.6,
+     10.0
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "ring",
+    "pin": "link2 B pin",
+    "span_x_local_mm": [
+     -9.2,
+     -3.3
+    ],
+    "mating_outer_faces_x_mm": [
+     -9.2,
+     -3.3
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "ring",
+    "pin": "link2 E pin",
+    "span_x_local_mm": [
+     -9.2,
+     -5.6
+    ],
+    "mating_outer_faces_x_mm": [
+     -9.2,
+     -5.6
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "ring",
+    "pin": "horn drive pin",
+    "span_x_local_mm": [
+     -3.455,
+     3.585
+    ],
+    "mating_outer_faces_x_mm": [
+     -3.47,
+     3.62
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true,
+    "note": "checked against actuator clevis outer faces over 5 to 85 deg sweep"
+   },
+   {
+    "scope": "pinky",
+    "pin": "MCP pin",
+    "span_x_local_mm": [
+     -7.75,
+     7.75
+    ],
+    "mating_outer_faces_x_mm": [
+     -7.75,
+     7.75
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "pinky",
+    "pin": "PIP pin",
+    "span_x_local_mm": [
+     -5.1,
+     5.1
+    ],
+    "mating_outer_faces_x_mm": [
+     -5.1,
+     5.1
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "pinky",
+    "pin": "DIP pin",
+    "span_x_local_mm": [
+     -5.1,
+     5.1
+    ],
+    "mating_outer_faces_x_mm": [
+     -5.1,
+     5.1
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "pinky",
+    "pin": "link1 A pin",
+    "span_x_local_mm": [
+     5.7,
+     10.0
+    ],
+    "mating_outer_faces_x_mm": [
+     5.7,
+     10.0
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "pinky",
+    "pin": "link1 E pin",
+    "span_x_local_mm": [
+     5.6,
+     10.0
+    ],
+    "mating_outer_faces_x_mm": [
+     5.6,
+     10.0
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "pinky",
+    "pin": "link2 B pin",
+    "span_x_local_mm": [
+     -9.2,
+     -3.3
+    ],
+    "mating_outer_faces_x_mm": [
+     -9.2,
+     -3.3
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "pinky",
+    "pin": "link2 E pin",
+    "span_x_local_mm": [
+     -9.2,
+     -5.6
+    ],
+    "mating_outer_faces_x_mm": [
+     -9.2,
+     -5.6
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "pinky",
+    "pin": "horn drive pin",
+    "span_x_local_mm": [
+     -3.59,
+     3.445
+    ],
+    "mating_outer_faces_x_mm": [
+     -3.62,
+     3.46
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true,
+    "note": "checked against actuator clevis outer faces over 5 to 85 deg sweep"
+   },
+   {
+    "scope": "thumb",
+    "pin": "CMC a2 pin",
+    "span_x_local_mm": [
+     -7.25,
+     7.25
+    ],
+    "mating_outer_faces_x_mm": [
+     -7.25,
+     7.25
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "thumb",
+    "pin": "IP pin",
+    "span_x_local_mm": [
+     -6.5,
+     6.5
+    ],
+    "mating_outer_faces_x_mm": [
+     -6.5,
+     6.5
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true
+   },
+   {
+    "scope": "thumb",
+    "pin": "link1 A pin",
+    "span_x_local_mm": [
+     -10.6,
+     -6.3
+    ],
+    "mating_outer_faces_x_mm": [
+     -10.6,
+     -6.5
+    ],
+    "max_protrusion_mm": 0.2,
+    "max_allowed_mm": 0.2,
+    "pass": true,
+    "note": "blind inner end recessed 0.20 mm"
+   },
+   {
+    "scope": "thumb",
+    "pin": "link1 E pin",
+    "span_x_local_mm": [
+     -10.6,
+     -6.9
+    ],
+    "mating_outer_faces_x_mm": [
+     -10.6,
+     -6.9
+    ],
+    "max_protrusion_mm": 0.0,
+    "max_allowed_mm": 0.2,
+    "pass": true,
+    "note": "blind inner end flush arm face"
    }
-  },
-  "pose3_humanoid_fist_thumb_wrap": {
-   "min_clearance_mm": 3.2041,
-   "min_clearance_pair": [
-    "index_link2",
-    "thumb_distal"
-   ],
-   "min_to_index_middle_mm": [
-    6.7626,
-    "index_middle",
-    "thumb_distal"
-   ],
-   "min_to_middle_middle_mm": [
-    7.8026,
-    "middle_middle",
-    "thumb_distal"
-   ],
-   "min_to_fingertips_mm": [
-    3.7219,
-    "index_distal",
-    "thumb_distal"
-   ],
-   "min_to_index_bodies_mm": [
-    3.2041,
-    "index_link2",
-    "thumb_distal"
-   ],
-   "min_to_middle_bodies_mm": [
-    7.6203,
-    "middle_distal",
-    "thumb_distal"
-   ],
-   "bbox": {
-    "index_middle": {
-     "max": [
-      -24.349999999999994,
-      48.45104604694377,
-      101.24476152004314
-     ],
-     "min": [
-      -35.750000000000064,
-      34.5717368583524,
-      69.06379839489385
-     ]
-    },
-    "index_distal": {
-     "max": [
-      -23.0,
-      47.15815089705825,
-      74.47826446287392
-     ],
-     "min": [
-      -35.500000000000014,
-      18.030159758648978,
-      58.42365794530413
-     ]
-    },
-    "middle_middle": {
-     "max": [
-      -4.849999999999997,
-      51.08113054495838,
-      105.83485268089697
-     ],
-     "min": [
-      -16.25,
-      37.12841398372127,
-      71.61069122070991
-     ]
-    },
-    "middle_distal": {
-     "max": [
-      -3.5,
-      49.91184697267198,
-      77.11787677115251
-     ],
-     "min": [
-      -16.0,
-      19.213530177789565,
-      60.542189449350715
-     ]
-    },
-    "thumb_distal": {
-     "max": [
-      -5.384013267662484,
-      69.28478877329573,
-      74.58515003773886
-     ],
-     "min": [
-      -31.609998353178966,
-      45.69077599863175,
-      46.499273080996765
-     ]
-    },
-    "thumb_pad": {
-     "max": [
-      -9.817548067800379,
-      69.3334858347105,
-      68.37659171072842
-     ],
-     "min": [
-      -27.083568793223336,
-      60.26062025629533,
-      51.70520930912198
-     ]
-    }
-   },
-   "pair_clearances_mm": {
-    "index_link2|thumb_distal": 3.2041,
-    "index_distal|thumb_distal": 3.7219,
-    "index_pins|thumb_distal": 4.4029,
-    "index_distal|thumb_proximal": 5.1622,
-    "index_link2|thumb_proximal": 5.5668,
-    "index_pins|thumb_proximal": 5.8419,
-    "index_middle|thumb_distal": 6.7626,
-    "middle_distal|thumb_distal": 7.6203,
-    "middle_middle|thumb_distal": 7.8026,
-    "middle_pins|thumb_distal": 8.0891,
-    "middle_link2|thumb_distal": 8.5368,
-    "index_middle|thumb_proximal": 8.8246,
-    "index_distal|thumb_link1": 11.5404,
-    "index_pins|thumb_link1": 12.2202,
-    "middle_distal|thumb_proximal": 12.2804,
-    "index_link2|thumb_link1": 12.8269,
-    "ring_link2|thumb_distal": 13.0733,
-    "index_middle|thumb_link1": 13.3897,
-    "index_link2|thumb_pad": 13.8665,
-    "ring_pins|thumb_distal": 14.0704,
-    "index_distal|thumb_pad": 14.1167,
-    "middle_middle|thumb_proximal": 14.5755,
-    "middle_pins|thumb_proximal": 14.9011,
-    "index_pins|thumb_pad": 14.9325,
-    "ring_distal|thumb_distal": 16.5063,
-    "index_middle|thumb_pad": 16.8796,
-    "index_pad|thumb_proximal": 16.915,
-    "ring_middle|thumb_distal": 17.4096,
-    "middle_distal|thumb_pad": 18.1203,
-    "index_pad|thumb_distal": 18.2493,
-    "middle_middle|thumb_pad": 18.3026,
-    "middle_link2|thumb_proximal": 18.3567,
-    "middle_pins|thumb_pad": 18.5891,
-    "middle_link2|thumb_pad": 19.0368,
-    "middle_middle|thumb_link1": 19.4437,
-    "middle_pad|thumb_distal": 19.5892,
-    "middle_distal|thumb_link1": 20.809,
-    "middle_pad|thumb_proximal": 20.9965,
-    "middle_pins|thumb_link1": 21.5633,
-    "ring_link2|thumb_proximal": 22.2131,
-    "ring_pins|thumb_proximal": 23.0158,
-    "ring_link2|thumb_pad": 23.2095,
-    "index_pad|thumb_link1": 23.4505,
-    "ring_distal|thumb_proximal": 23.697,
-    "ring_pins|thumb_pad": 24.2828,
-    "ring_distal|thumb_pad": 26.1047,
-    "middle_link2|thumb_link1": 26.4326,
-    "ring_middle|thumb_proximal": 26.8541,
-    "index_proximal|thumb_distal": 26.9498,
-    "ring_pad|thumb_distal": 27.3429,
-    "ring_middle|thumb_pad": 27.5668,
-    "middle_proximal|thumb_distal": 27.7281,
-    "index_pad|thumb_pad": 29.1361,
-    "middle_pad|thumb_link1": 29.6883,
-    "middle_pad|thumb_pad": 30.161,
-    "index_proximal|thumb_proximal": 30.17,
-    "ring_pad|thumb_proximal": 30.99,
-    "middle_link1|thumb_distal": 31.6973,
-    "pinky_link2|thumb_distal": 32.9346,
-    "index_link1|thumb_distal": 33.0317,
-    "ring_link2|thumb_link1": 33.2664,
-    "ring_proximal|thumb_distal": 33.3999,
-    "pinky_pins|thumb_distal": 33.6362,
-    "ring_pins|thumb_link1": 33.7503,
-    "index_proximal|thumb_link1": 34.3109,
-    "middle_proximal|thumb_proximal": 35.3571,
-    "pinky_middle|thumb_distal": 36.4682,
-    "index_proximal|thumb_pad": 36.6785,
-    "pinky_distal|thumb_distal": 36.9536,
-    "ring_middle|thumb_link1": 37.0947,
-    "ring_distal|thumb_link1": 37.1702,
-    "index_link1|thumb_proximal": 37.5278,
-    "ring_pad|thumb_pad": 37.7437,
-    "middle_proximal|thumb_pad": 37.9342,
-    "index_link1|thumb_link1": 38.8533,
-    "middle_proximal|thumb_link1": 39.2312,
-    "index_link1|thumb_pad": 39.9422,
-    "pinky_link2|thumb_proximal": 39.9454,
-    "pinky_pins|thumb_proximal": 40.4367,
-    "middle_link1|thumb_pad": 40.6061,
-    "ring_link1|thumb_distal": 41.3065,
-    "pinky_link2|thumb_pad": 41.5207,
-    "middle_link1|thumb_proximal": 41.917,
-    "pinky_distal|thumb_proximal": 42.1821,
-    "pinky_pins|thumb_pad": 42.3399,
-    "ring_proximal|thumb_proximal": 42.9124,
-    "pinky_pad|thumb_distal": 42.9992,
-    "ring_pad|thumb_link1": 43.0647,
-    "pinky_middle|thumb_proximal": 43.7998,
-    "ring_proximal|thumb_pad": 43.8553,
-    "middle_link1|thumb_link1": 44.2574,
-    "pinky_proximal|thumb_distal": 44.372,
-    "pinky_distal|thumb_pad": 45.1109,
-    "pinky_middle|thumb_pad": 45.2834,
-    "pinky_pad|thumb_proximal": 47.2266,
-    "ring_proximal|thumb_link1": 47.9925,
-    "ring_link1|thumb_pad": 51.0624,
-    "pinky_link1|thumb_distal": 51.5153,
-    "pinky_proximal|thumb_proximal": 52.1937,
-    "pinky_pad|thumb_pad": 52.3958,
-    "pinky_link2|thumb_link1": 54.0256,
-    "ring_link1|thumb_proximal": 54.4554,
-    "pinky_pins|thumb_link1": 54.486,
-    "pinky_proximal|thumb_pad": 54.5328,
-    "pinky_middle|thumb_link1": 57.3957,
-    "pinky_distal|thumb_link1": 57.7373,
-    "ring_link1|thumb_link1": 58.5283,
-    "pinky_link1|thumb_pad": 61.0875,
-    "pinky_pad|thumb_link1": 61.7378,
-    "pinky_proximal|thumb_link1": 62.9225,
-    "pinky_link1|thumb_proximal": 63.6339,
-    "pinky_link1|thumb_link1": 71.9889
-   },
-   "overall_clearance_required_min_mm": 1.0,
-   "clearance_pass": true,
-   "thumb_pad_outside_y_min_mm": 60.26062025629533,
-   "index_middle_y_max_mm": 48.45104604694377,
-   "middle_middle_y_max_mm": 51.08113054495838,
-   "thumb_dorsal_outside_pass": true
-  },
-  "pose4_thumbs_up_clear": {
-   "min_clearance_mm": 15.4853,
-   "min_clearance_pair": [
-    "index_distal",
-    "thumb_proximal"
-   ],
-   "min_to_index_middle_mm": [
-    18.1076,
-    "index_middle",
-    "thumb_proximal"
-   ],
-   "min_to_middle_middle_mm": [
-    36.7891,
-    "middle_middle",
-    "thumb_proximal"
-   ],
-   "min_to_fingertips_mm": [
-    15.4853,
-    "index_distal",
-    "thumb_proximal"
-   ],
-   "min_to_index_bodies_mm": [
-    15.4853,
-    "index_distal",
-    "thumb_proximal"
-   ],
-   "min_to_middle_bodies_mm": [
-    33.4755,
-    "middle_distal",
-    "thumb_proximal"
-   ],
-   "bbox": {
-    "index_middle": {
-     "max": [
-      -24.349999999999994,
-      48.45104604694377,
-      101.24476152004314
-     ],
-     "min": [
-      -35.750000000000064,
-      34.5717368583524,
-      69.06379839489385
-     ]
-    },
-    "index_distal": {
-     "max": [
-      -23.0,
-      47.15815089705825,
-      74.47826446287392
-     ],
-     "min": [
-      -35.500000000000014,
-      18.030159758648978,
-      58.42365794530413
-     ]
-    },
-    "middle_middle": {
-     "max": [
-      -4.849999999999997,
-      51.08113054495838,
-      105.83485268089697
-     ],
-     "min": [
-      -16.25,
-      37.12841398372127,
-      71.61069122070991
-     ]
-    },
-    "middle_distal": {
-     "max": [
-      -3.5,
-      49.91184697267198,
-      77.11787677115251
-     ],
-     "min": [
-      -16.0,
-      19.213530177789565,
-      60.542189449350715
-     ]
-    },
-    "thumb_distal": {
-     "max": [
-      -53.66109791377371,
-      57.89275978266082,
-      82.45028501538367
-     ],
-     "min": [
-      -75.03178427707432,
-      39.907348192354796,
-      52.30854564401265
-     ]
-    },
-    "thumb_pad": {
-     "max": [
-      -55.37802478262983,
-      58.81969005123439,
-      77.39505790476818
-     ],
-     "min": [
-      -72.61390356543622,
-      52.37673989575802,
-      61.28777191589344
-     ]
-    }
-   },
-   "pair_clearances_mm": {
-    "index_distal|thumb_proximal": 15.4853,
-    "index_pins|thumb_proximal": 17.5434,
-    "index_middle|thumb_proximal": 18.1076,
-    "index_middle|thumb_distal": 19.3039,
-    "index_pins|thumb_distal": 19.6202,
-    "index_distal|thumb_distal": 20.1115,
-    "index_pad|thumb_proximal": 20.336,
-    "index_middle|thumb_pad": 21.2523,
-    "index_pins|thumb_pad": 22.6868,
-    "index_pad|thumb_distal": 22.7679,
-    "index_distal|thumb_pad": 23.8473,
-    "index_link2|thumb_proximal": 26.9679,
-    "index_pad|thumb_pad": 29.0417,
-    "index_proximal|thumb_distal": 29.3309,
-    "index_link2|thumb_distal": 30.3703,
-    "index_proximal|thumb_proximal": 31.3305,
-    "index_link2|thumb_pad": 31.8744,
-    "index_link1|thumb_distal": 31.9942,
-    "index_distal|thumb_link1": 33.0872,
-    "middle_distal|thumb_proximal": 33.4755,
-    "index_proximal|thumb_pad": 33.9988,
-    "index_pins|thumb_link1": 34.9426,
-    "index_middle|thumb_link1": 34.9743,
-    "index_link1|thumb_pad": 35.1975,
-    "middle_pins|thumb_proximal": 36.2348,
-    "index_link1|thumb_proximal": 36.4507,
-    "middle_middle|thumb_proximal": 36.7891,
-    "middle_pad|thumb_proximal": 37.9893,
-    "middle_middle|thumb_distal": 38.6651,
-    "index_pad|thumb_link1": 38.7569,
-    "middle_pins|thumb_distal": 38.8974,
-    "middle_distal|thumb_distal": 38.9563,
-    "middle_middle|thumb_pad": 39.8706,
-    "middle_pins|thumb_pad": 40.4224,
-    "middle_distal|thumb_pad": 40.7973,
-    "middle_pad|thumb_distal": 41.154,
-    "index_link2|thumb_link1": 43.7179,
-    "middle_pad|thumb_pad": 44.5267,
-    "middle_link2|thumb_proximal": 45.6217,
-    "middle_proximal|thumb_distal": 47.7429,
-    "middle_proximal|thumb_proximal": 48.1345,
-    "index_proximal|thumb_link1": 48.4881,
-    "middle_link2|thumb_distal": 49.6102,
-    "middle_proximal|thumb_pad": 50.0063,
-    "ring_distal|thumb_proximal": 50.242,
-    "middle_link1|thumb_distal": 50.3638,
-    "middle_distal|thumb_link1": 50.6455,
-    "middle_link2|thumb_pad": 51.0013,
-    "ring_link2|thumb_proximal": 51.1033,
-    "middle_link1|thumb_proximal": 51.5167,
-    "ring_pins|thumb_proximal": 51.6428,
-    "middle_link1|thumb_pad": 52.4557,
-    "index_link1|thumb_link1": 52.5368,
-    "middle_pins|thumb_link1": 53.0199,
-    "middle_middle|thumb_link1": 53.5391,
-    "ring_pad|thumb_proximal": 54.6934,
-    "ring_middle|thumb_proximal": 55.0624,
-    "middle_pad|thumb_link1": 55.5053,
-    "ring_link2|thumb_distal": 56.5564,
-    "ring_pins|thumb_distal": 56.6993,
-    "ring_link2|thumb_pad": 58.0303,
-    "ring_pins|thumb_pad": 58.1665,
-    "ring_distal|thumb_distal": 58.4149,
-    "ring_middle|thumb_distal": 59.5398,
-    "ring_distal|thumb_pad": 60.3695,
-    "ring_pad|thumb_distal": 60.514,
-    "ring_middle|thumb_pad": 60.9331,
-    "ring_proximal|thumb_proximal": 62.2515,
-    "middle_link2|thumb_link1": 62.3768,
-    "ring_proximal|thumb_distal": 62.8794,
-    "ring_pad|thumb_pad": 63.179,
-    "ring_proximal|thumb_pad": 64.9135,
-    "middle_proximal|thumb_link1": 65.6359,
-    "ring_distal|thumb_link1": 66.8134,
-    "pinky_link2|thumb_proximal": 67.8266,
-    "ring_link2|thumb_link1": 67.856,
-    "pinky_distal|thumb_proximal": 68.2108,
-    "pinky_pins|thumb_proximal": 68.2738,
-    "ring_pins|thumb_link1": 68.393,
-    "middle_link1|thumb_link1": 69.0358,
-    "pinky_middle|thumb_proximal": 71.5399,
-    "ring_pad|thumb_link1": 71.6513,
-    "ring_middle|thumb_link1": 71.8124,
-    "pinky_pad|thumb_proximal": 71.8395,
-    "ring_link1|thumb_proximal": 74.1052,
-    "ring_link1|thumb_distal": 74.9502,
-    "pinky_link2|thumb_distal": 76.6163,
-    "ring_link1|thumb_pad": 76.7385,
-    "pinky_pins|thumb_distal": 76.8026,
-    "pinky_proximal|thumb_proximal": 76.8298,
-    "pinky_distal|thumb_distal": 78.2103,
-    "pinky_link2|thumb_pad": 78.4238,
-    "pinky_pins|thumb_pad": 78.6263,
-    "pinky_middle|thumb_distal": 79.6239,
-    "ring_proximal|thumb_link1": 79.7666,
-    "pinky_pad|thumb_distal": 80.3994,
-    "pinky_proximal|thumb_distal": 80.5035,
-    "pinky_distal|thumb_pad": 81.1194,
-    "pinky_middle|thumb_pad": 81.2859,
-    "pinky_proximal|thumb_pad": 83.0918,
-    "pinky_pad|thumb_pad": 83.364,
-    "pinky_distal|thumb_link1": 83.9628,
-    "pinky_link2|thumb_link1": 84.3022,
-    "pinky_pins|thumb_link1": 84.8395,
-    "pinky_middle|thumb_link1": 88.1737,
-    "pinky_pad|thumb_link1": 88.2224,
-    "pinky_link1|thumb_proximal": 88.3828,
-    "pinky_link1|thumb_distal": 91.7848,
-    "ring_link1|thumb_link1": 92.005,
-    "pinky_link1|thumb_pad": 93.2936,
-    "pinky_proximal|thumb_link1": 93.917,
-    "pinky_link1|thumb_link1": 105.0196
-   },
-   "min_clearance_required_mm": 1.0,
-   "clearance_pass": true
-  }
+  ]
  },
  "locked_revC_integrity": {
   "sha256": {
@@ -3859,17 +2072,16 @@
  "gates": {
   "no_feature_errors": true,
   "all_bodies_closed": true,
-  "body_count_65": true,
-  "palm_frame_static_unchanged": true,
+  "palm_frame_unchanged": true,
   "all_interference_samples_zero_overlap": true,
-  "all_samples_checked_65_bodies": true,
-  "pose2_pad_gap_4mm": true,
-  "pose3_thumb_wrap_clear_ge_1mm": true,
-  "pose3_thumb_dorsal_outside": true,
-  "pose4_thumb_clear_ge_1mm": true,
-  "tactile_pad_geometry": true,
-  "extended_pip100_dip75_relief": true,
+  "pose2_exact_4mm_centered_parallel_pinch": true,
+  "pose3_inward_fist_wrap": true,
+  "pose4_thumbs_up_clear_pad_plus_x": true,
+  "pinky_barrel_clearance": true,
+  "all_360_bore_walls_ge_1p70": true,
+  "pinky_pip_wall_mesh_check": true,
   "actuator_85deg_gates": true,
+  "all_pin_shafts_flush_within_0p20": true,
   "locked_revC_untouched": true
  },
  "all_gates_pass": true

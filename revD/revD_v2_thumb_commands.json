@@ -1,0 +1,2172 @@
+{
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_lug_boss_1",
+    "radius": "4.0 mm",
+    "height": "8 mm",
+    "base": [
+     "-4 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "thumb_swivel_lug"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RevDv2_thumb_lug_neck_2",
+    "length": "8.0 mm",
+    "width": "4.0 mm",
+    "height": "1.2 mm",
+    "center": [
+     0,
+     0,
+     "4.0 mm"
+    ],
+    "operation": "new",
+    "body_name": "RevDv2_thumb_lug_neck_body_3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_lug_journal_4",
+    "radius": "5.0 mm",
+    "height": "8.3 mm",
+    "base": [
+     "0 mm",
+     "0 mm",
+     "4.2 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "RevDv2_thumb_lug_journal_body_5"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevDv2_thumb_lug_join_6",
+    "target": "thumb_swivel_lug",
+    "tools": [
+     "RevDv2_thumb_lug_neck_body_3",
+     "RevDv2_thumb_lug_journal_body_5"
+    ],
+    "operation": "join",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_lug_bore_7",
+    "radius": "pin_bore_d / 2",
+    "height": "8.4 mm",
+    "base": [
+     "-4.2 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "thumb_swivel_lug"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_lug_swing_8",
+    "bodies": [
+     "thumb_swivel_lug"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_swing_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_lug_p1_9",
+    "bodies": [
+     "thumb_swivel_lug"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     -44.0,
+     39.75,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_lug_opp_10",
+    "bodies": [
+     "thumb_swivel_lug"
+    ],
+    "origin": [
+     -44.0,
+     14.0,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_q_opp_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_collar_low_11",
+    "radius": "7.0 mm",
+    "height": "2.0 mm",
+    "base": [
+     "0 mm",
+     "0 mm",
+     "6.8 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "thumb_pron_collar"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_collar_up_12",
+    "radius": "6.5 mm",
+    "height": "4.0 mm",
+    "base": [
+     "0 mm",
+     "0 mm",
+     "8.8 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "RevDv2_thumb_collar_up_body_13"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevDv2_thumb_collar_join_14",
+    "target": "thumb_pron_collar",
+    "tools": [
+     "RevDv2_thumb_collar_up_body_13"
+    ],
+    "operation": "join",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_collar_bore_15",
+    "radius": "5.05 mm",
+    "height": "6.4 mm",
+    "base": [
+     "0 mm",
+     "0 mm",
+     "6.6 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "thumb_pron_collar"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_collar_pron_16",
+    "bodies": [
+     "thumb_pron_collar"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "thumb_q_pron_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_collar_swing_17",
+    "bodies": [
+     "thumb_pron_collar"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_swing_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_collar_p1_18",
+    "bodies": [
+     "thumb_pron_collar"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     -44.0,
+     39.75,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_collar_opp_19",
+    "bodies": [
+     "thumb_pron_collar"
+    ],
+    "origin": [
+     -44.0,
+     14.0,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_q_opp_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-6.500000 mm",
+    "name": "RevDv2_thumb_prox_srect_sk_20"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "RevDv2_thumb_prox_srect_sk_20",
+    "points": [
+     [
+      -5.2,
+      15.0
+     ],
+     [
+      5.2,
+      15.0
+     ],
+     [
+      5.2,
+      30.0
+     ],
+     [
+      -5.2,
+      30.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_prox_srect_ex_21",
+    "sketch": "RevDv2_thumb_prox_srect_sk_20",
+    "distance": "13.000000 mm",
+    "operation": "new",
+    "body_name": "thumb_proximal"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-6.500000 mm",
+    "name": "RevDv2_thumb_prox_cheek0_boss_sk_23"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "sketch": "RevDv2_thumb_prox_cheek0_boss_sk_23",
+    "center": [
+     0.0,
+     36.0
+    ],
+    "radius": 3.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_prox_cheek0_boss_ex_24",
+    "sketch": "RevDv2_thumb_prox_cheek0_boss_sk_23",
+    "distance": "3.000000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_prox_cheek0_boss_t_22"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-6.500000 mm",
+    "name": "RevDv2_thumb_prox_cheek0_pal_sk_26"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "RevDv2_thumb_prox_cheek0_pal_sk_26",
+    "points": [
+     [
+      2.5455844122715714,
+      38.54558441227157
+     ],
+     [
+      5.2,
+      35.89116882454314
+     ],
+     [
+      5.2,
+      29.5
+     ],
+     [
+      -0.5,
+      29.5
+     ],
+     [
+      -0.5,
+      38.54558441227157
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_prox_cheek0_pal_ex_27",
+    "sketch": "RevDv2_thumb_prox_cheek0_pal_sk_26",
+    "distance": "3.000000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_prox_cheek0_pal_t_25"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-6.500000 mm",
+    "name": "RevDv2_thumb_prox_cheek0_dor_sk_29"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "RevDv2_thumb_prox_cheek0_dor_sk_29",
+    "points": [
+     [
+      -2.5455844122715714,
+      38.54558441227157
+     ],
+     [
+      -5.2,
+      35.89116882454314
+     ],
+     [
+      -5.2,
+      29.5
+     ],
+     [
+      0.5,
+      29.5
+     ],
+     [
+      0.5,
+      38.54558441227157
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_prox_cheek0_dor_ex_30",
+    "sketch": "RevDv2_thumb_prox_cheek0_dor_sk_29",
+    "distance": "3.000000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_prox_cheek0_dor_t_28"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "3.500000 mm",
+    "name": "RevDv2_thumb_prox_cheek1_boss_sk_32"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "sketch": "RevDv2_thumb_prox_cheek1_boss_sk_32",
+    "center": [
+     0.0,
+     36.0
+    ],
+    "radius": 3.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_prox_cheek1_boss_ex_33",
+    "sketch": "RevDv2_thumb_prox_cheek1_boss_sk_32",
+    "distance": "3.000000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_prox_cheek1_boss_t_31"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "3.500000 mm",
+    "name": "RevDv2_thumb_prox_cheek1_pal_sk_35"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "RevDv2_thumb_prox_cheek1_pal_sk_35",
+    "points": [
+     [
+      2.5455844122715714,
+      38.54558441227157
+     ],
+     [
+      5.2,
+      35.89116882454314
+     ],
+     [
+      5.2,
+      29.5
+     ],
+     [
+      -0.5,
+      29.5
+     ],
+     [
+      -0.5,
+      38.54558441227157
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_prox_cheek1_pal_ex_36",
+    "sketch": "RevDv2_thumb_prox_cheek1_pal_sk_35",
+    "distance": "3.000000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_prox_cheek1_pal_t_34"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "3.500000 mm",
+    "name": "RevDv2_thumb_prox_cheek1_dor_sk_38"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "RevDv2_thumb_prox_cheek1_dor_sk_38",
+    "points": [
+     [
+      -2.5455844122715714,
+      38.54558441227157
+     ],
+     [
+      -5.2,
+      35.89116882454314
+     ],
+     [
+      -5.2,
+      29.5
+     ],
+     [
+      0.5,
+      29.5
+     ],
+     [
+      0.5,
+      38.54558441227157
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_prox_cheek1_dor_ex_39",
+    "sketch": "RevDv2_thumb_prox_cheek1_dor_sk_38",
+    "distance": "3.000000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_prox_cheek1_dor_t_37"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_prox_flange_40",
+    "radius": "6.5 mm",
+    "height": "2.5 mm",
+    "base": [
+     "0 mm",
+     "0 mm",
+     "12.9 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "RevDv2_thumb_prox_flange_b_41"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-8.400000 mm",
+    "name": "RevDv2_thumb_prox_earm_sk_43"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "sketch": "RevDv2_thumb_prox_earm_sk_43",
+    "center": [
+     0.0,
+     17.5
+    ],
+    "radius": 3.45
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_prox_earm_ex_44",
+    "sketch": "RevDv2_thumb_prox_earm_sk_43",
+    "distance": "2.100000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_prox_earm_t_42"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevDv2_thumb_prox_join_45",
+    "target": "thumb_proximal",
+    "tools": [
+     "RevDv2_thumb_prox_cheek0_boss_t_22",
+     "RevDv2_thumb_prox_cheek0_pal_t_25",
+     "RevDv2_thumb_prox_cheek0_dor_t_28",
+     "RevDv2_thumb_prox_cheek1_boss_t_31",
+     "RevDv2_thumb_prox_cheek1_pal_t_34",
+     "RevDv2_thumb_prox_cheek1_dor_t_37",
+     "RevDv2_thumb_prox_flange_b_41",
+     "RevDv2_thumb_prox_earm_t_42"
+    ],
+    "operation": "join",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_prox_ip_bore_46",
+    "radius": "pin_bore_d / 2",
+    "height": "14.400000 mm",
+    "base": [
+     "-7.200000 mm",
+     "0.000000 mm",
+     "36.000000 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "thumb_proximal"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_prox_a_bore_47",
+    "radius": "pin_bore_d / 2",
+    "height": "4.300000 mm",
+    "base": [
+     "-10.600000 mm",
+     "0.000000 mm",
+     "17.500000 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "thumb_proximal"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_prox_pron_48",
+    "bodies": [
+     "thumb_proximal"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "thumb_q_pron_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_prox_swing_49",
+    "bodies": [
+     "thumb_proximal"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_swing_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_prox_p1_50",
+    "bodies": [
+     "thumb_proximal"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     -44.0,
+     39.75,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_prox_opp_51",
+    "bodies": [
+     "thumb_proximal"
+    ],
+    "origin": [
+     -44.0,
+     14.0,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_q_opp_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-3.000000 mm",
+    "name": "RevDv2_thumb_dist_tongue_boss_sk_52"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "sketch": "RevDv2_thumb_dist_tongue_boss_sk_52",
+    "center": [
+     0.0,
+     0.0
+    ],
+    "radius": 3.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_dist_tongue_boss_ex_53",
+    "sketch": "RevDv2_thumb_dist_tongue_boss_sk_52",
+    "distance": "6.000000 mm",
+    "operation": "new",
+    "body_name": "thumb_distal"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-3.000000 mm",
+    "name": "RevDv2_thumb_dist_tongue_pal_sk_55"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "RevDv2_thumb_dist_tongue_pal_sk_55",
+    "points": [
+     [
+      2.5455844122715714,
+      -2.545584412271571
+     ],
+     [
+      5.5,
+      0.4088311754568581
+     ],
+     [
+      5.5,
+      5.7
+     ],
+     [
+      -0.5,
+      5.7
+     ],
+     [
+      -0.5,
+      -2.545584412271571
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_dist_tongue_pal_ex_56",
+    "sketch": "RevDv2_thumb_dist_tongue_pal_sk_55",
+    "distance": "6.000000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_dist_tongue_pal_t_54"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-3.000000 mm",
+    "name": "RevDv2_thumb_dist_tongue_dor_sk_58"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "RevDv2_thumb_dist_tongue_dor_sk_58",
+    "points": [
+     [
+      -2.5455844122715714,
+      -2.545584412271571
+     ],
+     [
+      -5.5,
+      0.4088311754568581
+     ],
+     [
+      -5.5,
+      5.7
+     ],
+     [
+      0.5,
+      5.7
+     ],
+     [
+      0.5,
+      -2.545584412271571
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_dist_tongue_dor_ex_59",
+    "sketch": "RevDv2_thumb_dist_tongue_dor_sk_58",
+    "distance": "6.000000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_dist_tongue_dor_t_57"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-7.200000 mm",
+    "name": "RevDv2_thumb_dist_shaft_sk_61"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "RevDv2_thumb_dist_shaft_sk_61",
+    "points": [
+     [
+      -5.5,
+      5.5
+     ],
+     [
+      5.5,
+      5.5
+     ],
+     [
+      5.5,
+      30.0
+     ],
+     [
+      -5.5,
+      30.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_dist_shaft_ex_62",
+    "sketch": "RevDv2_thumb_dist_shaft_sk_61",
+    "distance": "14.400000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_dist_shaft_t_60"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-8.400000 mm",
+    "name": "RevDv2_thumb_dist_earm_sk_64"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "sketch": "RevDv2_thumb_dist_earm_sk_64",
+    "center": [
+     6.25,
+     8.0
+    ],
+    "radius": 3.45
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "RevDv2_thumb_dist_earm_ex_65",
+    "sketch": "RevDv2_thumb_dist_earm_sk_64",
+    "distance": "1.500000 mm",
+    "operation": "new",
+    "body_name": "RevDv2_thumb_dist_earm_t_63"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevDv2_thumb_dist_join_66",
+    "target": "thumb_distal",
+    "tools": [
+     "RevDv2_thumb_dist_tongue_pal_t_54",
+     "RevDv2_thumb_dist_tongue_dor_t_57",
+     "RevDv2_thumb_dist_shaft_t_60",
+     "RevDv2_thumb_dist_earm_t_63"
+    ],
+    "operation": "join",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RevDv2_thumb_pad_pocket_67",
+    "length": "13.8 mm",
+    "width": "3.358068 mm",
+    "height": "11.4 mm",
+    "center": [
+     0,
+     "4.320966 mm",
+     "21.633980 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "thumb_distal"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_dist_ip_bore_68",
+    "radius": "pin_bore_d / 2",
+    "height": "14.800000 mm",
+    "base": [
+     "-7.400000 mm",
+     "0.000000 mm",
+     "0.000000 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "thumb_distal"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_dist_e_bore_69",
+    "radius": "pin_bore_d / 2",
+    "height": "1.800000 mm",
+    "base": [
+     "-8.500000 mm",
+     "6.250000 mm",
+     "8.000000 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "thumb_distal"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_dist_flex_70",
+    "bodies": [
+     "thumb_distal"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_ip_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_dist_atip_71",
+    "bodies": [
+     "thumb_distal"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     0,
+     0,
+     "thumb_Lp"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_dist_pron_72",
+    "bodies": [
+     "thumb_distal"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "thumb_q_pron_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_dist_swing_73",
+    "bodies": [
+     "thumb_distal"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_swing_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_dist_p1_74",
+    "bodies": [
+     "thumb_distal"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     -44.0,
+     39.75,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_dist_opp_75",
+    "bodies": [
+     "thumb_distal"
+    ],
+    "origin": [
+     -44.0,
+     14.0,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_q_opp_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RevDv2_thumb_pad_box_76",
+    "length": "13.6 mm",
+    "width": "3.3 mm",
+    "height": "11.2 mm",
+    "center": [
+     0,
+     "4.291932 mm",
+     "21.633980 mm"
+    ],
+    "operation": "new",
+    "body_name": "thumb_pad"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "name": "RevDv2_thumb_pad_bevel_77",
+    "body": "thumb_pad",
+    "edges": [
+     [
+      0.0,
+      5.9419315699999995,
+      16.03398
+     ]
+    ],
+    "radius": "1.5 mm"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pad_flex_78",
+    "bodies": [
+     "thumb_pad"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_ip_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pad_atip_79",
+    "bodies": [
+     "thumb_pad"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     0,
+     0,
+     "thumb_Lp"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pad_pron_80",
+    "bodies": [
+     "thumb_pad"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "thumb_q_pron_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pad_swing_81",
+    "bodies": [
+     "thumb_pad"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_swing_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pad_p1_82",
+    "bodies": [
+     "thumb_pad"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     -44.0,
+     39.75,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pad_opp_83",
+    "bodies": [
+     "thumb_pad"
+    ],
+    "origin": [
+     -44.0,
+     14.0,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_q_opp_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RevDv2_thumb_link_bar_84",
+    "length": "2.2 mm",
+    "width": "6.9 mm",
+    "height": "thumb_link_len",
+    "center": [
+     0,
+     0,
+     "thumb_link_len / 2"
+    ],
+    "operation": "new",
+    "body_name": "thumb_link1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_link_end_a_85",
+    "radius": "3.45 mm",
+    "height": "2.2 mm",
+    "base": [
+     "-1.1 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "RevDv2_thumb_link_endb_a_86"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevDv2_thumb_link_join_a_87",
+    "target": "thumb_link1",
+    "tools": [
+     "RevDv2_thumb_link_endb_a_86"
+    ],
+    "operation": "join",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_link_end_b_88",
+    "radius": "3.45 mm",
+    "height": "2.2 mm",
+    "base": [
+     "-1.1 mm",
+     "0 mm",
+     "thumb_link_len"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "RevDv2_thumb_link_endb_b_89"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevDv2_thumb_link_join_b_90",
+    "target": "thumb_link1",
+    "tools": [
+     "RevDv2_thumb_link_endb_b_89"
+    ],
+    "operation": "join",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_link_bore_a_91",
+    "radius": "pin_bore_d / 2",
+    "height": "4 mm",
+    "base": [
+     "-2 mm",
+     "0 mm",
+     "0 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "thumb_link1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_link_bore_b_92",
+    "radius": "pin_bore_d / 2",
+    "height": "4 mm",
+    "base": [
+     "-2 mm",
+     "0 mm",
+     "thumb_link_len"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "thumb_link1"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_link_place_93",
+    "bodies": [
+     "thumb_link1"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_link_psi",
+    "translate": [
+     "-9.5 mm",
+     "thumb_link_A_y",
+     "thumb_link_A_z"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_link_after_pron_94",
+    "bodies": [
+     "thumb_link1"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "thumb_q_pron_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_link_after_swing_95",
+    "bodies": [
+     "thumb_link1"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_swing_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_link_after_p1_96",
+    "bodies": [
+     "thumb_link1"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     -44.0,
+     39.75,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_link_after_opp_97",
+    "bodies": [
+     "thumb_link1"
+    ],
+    "origin": [
+     -44.0,
+     14.0,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_q_opp_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_pin_make_ip_99",
+    "radius": "pin_d / 2",
+    "height": "13.0000 mm",
+    "base": [
+     "-6.5000 mm",
+     "0 mm",
+     "thumb_Lp"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "RevDv2_thumb_pin_ip_98"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_ip_pron_100",
+    "bodies": [
+     "RevDv2_thumb_pin_ip_98"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "thumb_q_pron_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_ip_swing_101",
+    "bodies": [
+     "RevDv2_thumb_pin_ip_98"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_swing_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_ip_p1_102",
+    "bodies": [
+     "RevDv2_thumb_pin_ip_98"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     -44.0,
+     39.75,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_ip_opp_103",
+    "bodies": [
+     "RevDv2_thumb_pin_ip_98"
+    ],
+    "origin": [
+     -44.0,
+     14.0,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_q_opp_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_pin_make_a_105",
+    "radius": "pin_d / 2",
+    "height": "4.3000 mm",
+    "base": [
+     "-10.6000 mm",
+     "thumb_link_A_y",
+     "thumb_link_A_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "RevDv2_thumb_pin_a_104"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_a_pron_106",
+    "bodies": [
+     "RevDv2_thumb_pin_a_104"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "thumb_q_pron_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_a_swing_107",
+    "bodies": [
+     "RevDv2_thumb_pin_a_104"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_swing_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_a_p1_108",
+    "bodies": [
+     "RevDv2_thumb_pin_a_104"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     -44.0,
+     39.75,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_a_opp_109",
+    "bodies": [
+     "RevDv2_thumb_pin_a_104"
+    ],
+    "origin": [
+     -44.0,
+     14.0,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_q_opp_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevDv2_thumb_pin_make_e_111",
+    "radius": "pin_d / 2",
+    "height": "3.8000 mm",
+    "base": [
+     "-10.6000 mm",
+     "thumb_link_Ey",
+     "thumb_link_Ez"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "RevDv2_thumb_pin_e_110"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_e_pron_112",
+    "bodies": [
+     "RevDv2_thumb_pin_e_110"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "thumb_q_pron_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_e_swing_113",
+    "bodies": [
+     "RevDv2_thumb_pin_e_110"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-thumb_q_swing_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_e_p1_114",
+    "bodies": [
+     "RevDv2_thumb_pin_e_110"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "0 deg",
+    "translate": [
+     -44.0,
+     39.75,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevDv2_thumb_pin_e_opp_115",
+    "bodies": [
+     "RevDv2_thumb_pin_e_110"
+    ],
+    "origin": [
+     -44.0,
+     14.0,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_q_opp_deg",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevDv2_thumb_pins_join_116",
+    "target": "thumb_pins",
+    "tools": [
+     "RevDv2_thumb_pin_ip_98",
+     "RevDv2_thumb_pin_a_104",
+     "RevDv2_thumb_pin_e_110"
+    ],
+    "operation": "join",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "thumb_swivel_lug",
+     "thumb_proximal",
+     "thumb_distal"
+    ],
+    "material": "Al 7075-T6 Satin"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "thumb_pron_collar",
+     "thumb_link1"
+    ],
+    "material": "Anodized 7075 Dark Gray"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "thumb_pad"
+    ],
+    "material": "Silicone Elastomer"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "thumb_pins"
+    ],
+    "material": "17-4PH Steel"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "thumb_cmc_housing",
+     "thumb_cmc_yoke"
+    ],
+    "material": "Al 7075-T6 Satin"
+   }
+  }
+ ]
+}
