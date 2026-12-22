@@ -5,10 +5,14 @@ import argparse
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from revD_v2_finger_build import build_distal_shaft, build_pad_pocket, R_LATERAL
 
 P0 = [-44.0, 14.0, 27.029711272137785]
 P1 = [-44.0, 39.75, 27.029711272137785]
-LP = 36.0
+LP = 40.5
 WH_T = 6.5
 YH_T = 5.2
 SLOT_T = 3.5
@@ -23,6 +27,12 @@ ARM_X0, ARM_X1 = -8.4, -6.3
 DIST_HALF = 7.2
 YH_D = 5.5
 L_DIST_T = 30.0
+R_TIP_T = 6.8
+PAD_HALF_T = 6.2
+PAD_THICK_T = 3.3
+PAD_PROUD_T = 1.3
+PAD_TIP_MARGIN_T = 2.4
+PAD_H_T = 11.2
 PAD_CY = 4.29193157
 PAD_CZ = 21.63398
 
@@ -173,35 +183,21 @@ def build_commands():
 
     # ================================================= THUMB DISTAL
     dist = "thumb_distal"
-    state = {"created": False}
+    dome = build_distal_shaft(B, "thumb_dist_dome", dist, L_DIST_T, DIST_HALF, R_TIP_T, R_LATERAL, 1.8)
+    state = {"created": True}
     pieces = []
     pieces += B.bone_yz(dist, state, "thumb_dist_tongue", -TONGUE_T, TONGUE_T, 0.0, 1, 5.7, R_IP, YH_D, 45.0)
-    b = B.new_piece(dist, state, "thumb_dist_shaft")
-    B.extrude_poly_yz(b, [(-YH_D, 5.5), (YH_D, 5.5), (YH_D, L_DIST_T), (-YH_D, L_DIST_T)], -DIST_HALF, DIST_HALF, "thumb_dist_shaft")
-    if b != dist:
-        pieces.append(b)
     b = B.new_piece(dist, state, "thumb_dist_earm")
     B.extrude_circle_yz(b, 6.25, 8.0, R_EAR_T, -8.4, -6.9, "thumb_dist_earm")
-    if b != dist:
-        pieces.append(b)
+    pieces.append(b)
     B.join(dist, pieces, "thumb_dist")
-    # pad pocket
-    pocket_floor = PAD_CY - 1.65
-    pocket_top = 6.0
-    pocket_width = pocket_top - pocket_floor
-    pocket_center_y = 0.5 * (pocket_top + pocket_floor)
-    B.add("solid.box", name=B.uname("thumb_pad_pocket"), length="13.8 mm", width=f"{pocket_width:.6f} mm",
-          height="11.4 mm", center=[0, f"{pocket_center_y:.6f} mm", f"{PAD_CZ:.6f} mm"], operation="cut", targets=[dist])
+    # conformal thumb pad, pocket, and soft perimeter radius
+    pad = "thumb_pad"
+    build_pad_pocket(B, "thumb_dist_pad", dist, pad, L_DIST_T, R_TIP_T, dome["yc"], dome["zc"],
+                     PAD_HALF_T, PAD_THICK_T, PAD_PROUD_T, PAD_H_T, PAD_TIP_MARGIN_T, 1.5)
     B.cut_x(dist, 0.0, 0.0, -7.4, 7.4, "thumb_dist_ip_bore")
     B.cut_x(dist, 6.25, 8.0, -8.5, -6.7, "thumb_dist_e_bore")
     B.rotate_x_chain([dist], "thumb_dist", pronate=True, flex=True, translate_ip=True)
-
-    # ================================================= THUMB PAD
-    pad = "thumb_pad"
-    B.add("solid.box", name=B.uname("thumb_pad_box"), length="13.6 mm", width="3.3 mm",
-          height="11.2 mm", center=[0, f"{PAD_CY:.6f} mm", f"{PAD_CZ:.6f} mm"], operation="new", body_name=pad)
-    B.add("solid.fillet", name=B.uname("thumb_pad_bevel"), body=pad,
-          edges=[[0.0, PAD_CY + 1.65, PAD_CZ - 5.6]], radius="1.5 mm")
     B.rotate_x_chain([pad], "thumb_pad", pronate=True, flex=True, translate_ip=True)
 
     # ================================================= THUMB LINK1
@@ -241,11 +237,37 @@ def build_commands():
           tools=pin_bodies, operation="join", keep_tools=False)
 
     # ================================================= MATERIALS
-    B.add("material.assign", bodies=[lug, prox, dist], material="Al 7075-T6 Satin")
-    B.add("material.assign", bodies=[collar, link], material="Anodized 7075 Dark Gray")
-    B.add("material.assign", bodies=[pad], material="Silicone Elastomer")
-    B.add("material.assign", bodies=["thumb_pins"], material="17-4PH Steel")
-    B.add("material.assign", bodies=["thumb_cmc_housing", "thumb_cmc_yoke"], material="Al 7075-T6 Satin")
+    fingers = ["index", "middle", "ring", "pinky"]
+    B.add("material.create", name="Al 7075-T6 Ceramic White", density_g_cm3=2.81,
+          color=[236, 238, 241])
+    B.add("material.create", name="Anodized 7075 Signal Red", density_g_cm3=2.81,
+          color=[196, 28, 36])
+    B.add("material.create", name="Silicone Elastomer Gray", density_g_cm3=1.15,
+          color=[150, 156, 164])
+    B.add("material.create", name="17-4PH Steel Bright", density_g_cm3=7.8,
+          color=[178, 182, 188])
+    white = ["palm_frame", "thumb_cmc_housing", "thumb_cmc_yoke", lug, prox, dist]
+    for fn in fingers:
+        white += [f"{fn}_proximal", f"{fn}_middle", f"{fn}_distal"]
+    red = [collar]
+    for i in range(1, 5):
+        red += [f"actuator_{i}_clevis", f"actuator_{i}_collar", f"actuator_{i}_nut"]
+    dark = [link, "thumb_link1"]
+    for fn in fingers:
+        dark += [f"{fn}_link1", f"{fn}_link2"]
+    for i in range(1, 5):
+        dark += [f"actuator_{i}_housing"]
+    pads = [pad] + [f"{fn}_pad" for fn in fingers]
+    bright = ["thumb_pins", "actuator_pins"]
+    for fn in fingers:
+        bright.append(f"{fn}_pins")
+    for i in range(1, 5):
+        bright += [f"actuator_{i}_{pp}" for pp in ("jam_nut", "screw", "slider_rod")]
+    B.add("material.assign", bodies=white, material="Al 7075-T6 Ceramic White")
+    B.add("material.assign", bodies=red, material="Anodized 7075 Signal Red")
+    B.add("material.assign", bodies=dark, material="Anodized 7075 Dark Gray")
+    B.add("material.assign", bodies=pads, material="Silicone Elastomer Gray")
+    B.add("material.assign", bodies=bright, material="17-4PH Steel Bright")
 
     return B.cmds
 

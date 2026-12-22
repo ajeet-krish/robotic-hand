@@ -46,6 +46,10 @@ def build_commands():
         cmds.append({"command": cmd, "params": p})
 
     add("timeline.delete", features=deletion_ids())
+    add("timeline.edit", feature="JoinCmcYoke",
+        set={"tools": ["cyv_riser_l", "cyv_riser_r", "cyv_eye_l", "cyv_eye_r"]})
+    add("timeline.suppress", feature="CmcYokeAnchorBore", suppressed=True)
+    add("timeline.suppress", feature="CmcYokeAnchorEar", suppressed=True)
 
     changes = {}
     for fn, (em, l1) in LINK1.items():
@@ -65,8 +69,8 @@ def build_commands():
         comment="Rev D v2 coaxial pronation about thumb long axis")
     add("parameters.add", name="thumb_q_ip_deg", expression="5 deg", unit="deg",
         comment="Rev D v2 thumb IP flexion in the pronated plane")
-    add("parameters.add", name="thumb_Lp", expression="36 mm", unit="mm",
-        comment="Rev D v2 P1 to thumb IP span")
+    add("parameters.add", name="thumb_Lp", expression="40.5 mm", unit="mm",
+        comment="Rev D final P1 to thumb IP span")
     add("parameters.add", name="thumb_link_A_y", expression="0 mm", unit="mm")
     add("parameters.add", name="thumb_link_A_z", expression="17.5 mm", unit="mm")
     add("parameters.add", name="thumb_link_Ey0", expression="6.25 mm", unit="mm")

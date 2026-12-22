@@ -309,6 +309,34 @@
    }
   },
   {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "JoinCmcYoke",
+    "set": {
+     "tools": [
+      "cyv_riser_l",
+      "cyv_riser_r",
+      "cyv_eye_l",
+      "cyv_eye_r"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "CmcYokeAnchorBore",
+    "suppressed": true
+   }
+  },
+  {
+   "command": "timeline.suppress",
+   "params": {
+    "feature": "CmcYokeAnchorEar",
+    "suppressed": true
+   }
+  },
+  {
    "command": "parameters.change",
    "params": {
     "changes": {
@@ -370,9 +398,9 @@
    "command": "parameters.add",
    "params": {
     "name": "thumb_Lp",
-    "expression": "36 mm",
+    "expression": "40.5 mm",
     "unit": "mm",
-    "comment": "Rev D v2 P1 to thumb IP span"
+    "comment": "Rev D final P1 to thumb IP span"
    }
   },
   {

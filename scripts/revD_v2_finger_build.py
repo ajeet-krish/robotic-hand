@@ -20,17 +20,26 @@ ED_BASE = (-3.079, -4.927)
 B_BASE = (3.920845, -1.91331836)
 
 WH = 5.1
-SLOT_HALF = 3.3
-TONGUE_HALF = 2.8
+PIP_FORK_HALF = 7.0
+SLOT_HALF = 3.25
+TONGUE_HALF = 3.0
 Y_HALF = 5.5
 R_HINGE = 3.6
 FLANK_DEG = 45.0
+R_TIP = {"index": 6.4, "middle": 6.5, "ring": 6.4, "pinky": 6.0}
+R_LATERAL = 5.0
+DOME_BASE_Z = 5.5
+BODY_FILLET_R = 1.6
+PAD_PROUD = 1.5
+PAD_THICK = 4.5
+PAD_TIP_MARGIN = 2.2
+PAD_FILLET_R = 1.5
 T_LINK_W = 2.2
 T_LINK_W_W = 6.9
 R_EAR = 3.45
 X_OFF_LINK1 = 8.9
 X_OFF_LINK2 = 8.1
-ARM1_X0, ARM1_X1 = 5.6, 7.75
+ARM1_X0, ARM1_X1 = 7.05, 7.75
 ARM2_X0, ARM2_X1 = 5.6, 6.95
 BEAR_X0, BEAR_X1 = 3.3, 6.95
 PIN_BORE_R = "pin_bore_d / 2"
@@ -143,6 +152,150 @@ class Builder:
                  operation="cut", targets=[target])
 
 
+def _solve_dorsal_angle(Y, R, yc, zc, z0):
+    def residual(a):
+        return yc - R * math.cos(a) + math.tan(a) * (z0 - (zc + R * math.sin(a))) + Y
+    lo, hi = math.radians(-45.0), math.radians(20.0)
+    flo, fhi = residual(lo), residual(hi)
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        fm = residual(mid)
+        if (flo <= 0.0) == (fm <= 0.0):
+            lo, flo = mid, fm
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def build_distal_shaft(B, tag, body, Ld, half_width, R, r_lat, fillet_r):
+    Y = Y_HALF
+    z0 = DOME_BASE_Z
+    zc = Ld - R
+    yc = Y - R
+    alpha = _solve_dorsal_angle(Y, R, yc, zc, z0)
+    yt = yc - R * math.cos(alpha)
+    zt = zc + R * math.sin(alpha)
+    # smooth side profile extruded across the phalanx width
+    sk = B.uname(tag + "_side_sk")
+    B.add("sketch.create", plane="YZ", offset=f"{-half_width:.6f} mm", name=sk)
+    B.add("sketch.line", sketch=sk, points=[[-Y, z0], [Y, z0], [Y, zc]])
+    B.add("sketch.line", sketch=sk, points=[[yt, zt], [-Y, z0]])
+    B.add("sketch.arc.center_point", sketch=sk, center=[yc, zc], start=[Y, zc], end=[yt, zt], clockwise=False)
+    B.add("sketch.finish")
+    B.add("solid.extrude", name=B.uname(tag + "_side_ex"), sketch=sk,
+          distance=f"{2.0 * half_width:.6f} mm", operation="new", body_name=body)
+    # transverse plan clip with rounded lateral tip corners
+    zcp = Ld - r_lat
+    cx = half_width - r_lat
+    sk2 = B.uname(tag + "_plan_sk")
+    B.add("sketch.create", plane="XZ", offset="-40 mm", name=sk2)
+    B.add("sketch.line", sketch=sk2, points=[[-half_width, -5.0], [half_width, -5.0], [half_width, -zcp]])
+    B.add("sketch.arc.center_point", sketch=sk2, center=[cx, -zcp], start=[half_width, -zcp],
+          end=[cx, -Ld], clockwise=True)
+    B.add("sketch.line", sketch=sk2, points=[[cx, -Ld], [-cx, -Ld]])
+    B.add("sketch.arc.center_point", sketch=sk2, center=[-cx, -zcp], start=[-cx, -Ld],
+          end=[-half_width, -zcp], clockwise=True)
+    B.add("sketch.line", sketch=sk2, points=[[-half_width, -zcp], [-half_width, -5.0]])
+    B.add("sketch.finish")
+    clip = B.uname(tag + "_plan_clip")
+    B.add("solid.extrude", name=B.uname(tag + "_plan_ex"), sketch=sk2,
+          distance="80 mm", operation="new", body_name=clip)
+    B.add("solid.combine", name=B.uname(tag + "_plan_cut"), target=body, tools=[clip],
+          operation="intersect", keep_tools=False)
+    # continuous edge fillets along dorsal crown and lateral ridges
+    theta_plan = math.asin(max(-1.0, min(1.0, (zcp - zc) / R)))
+    theta_side_pal = 0.5 * theta_plan
+    th_t = math.atan2(zt - zc, yt - yc)
+    if th_t < 0:
+        th_t += 2.0 * math.pi
+    th_dor_plan = math.pi - theta_plan
+    if th_t < th_dor_plan:
+        th_t += 2.0 * math.pi
+    theta_side_dor = 0.5 * (th_dor_plan + th_t)
+    px = half_width
+    picks = []
+    picks.append([-px, 0.5 * (-Y + yt), 0.5 * (z0 + zt)])
+    picks.append([px, 0.5 * (-Y + yt), 0.5 * (z0 + zt)])
+    for sg in (-1.0, 1.0):
+        picks.append([sg * px, yc + R * math.cos(theta_side_pal), zc + R * math.sin(theta_side_pal)])
+        picks.append([sg * px, yc + R * math.cos(theta_side_dor), zc + R * math.sin(theta_side_dor)])
+    zm = 0.5 * (zcp + Ld)
+    sy = math.sqrt(max(0.0, R * R - (zm - zc) ** 2))
+    sx = cx + math.sqrt(max(0.0, r_lat * r_lat - (zm - zcp) ** 2))
+    yp, yd = yc + sy, yc - sy
+    picks.append([-sx, yp, zm])
+    picks.append([-sx, yd, zm])
+    picks.append([sx, yd, zm])
+    picks.append([sx, yp, zm])
+    B.add("solid.fillet", name=B.uname(tag + "_dome_fillet"), body=body,
+          edges=picks, radius=f"{fillet_r:.4f} mm")
+    return {"yc": yc, "zc": zc, "alpha_deg": math.degrees(alpha), "yt": yt, "zt": zt}
+
+
+def build_pad_pocket(B, tag, body, pad_name, Ld, R, yc, zc, pad_half, pad_thick,
+                     proud, Hpad, margin, fillet_r):
+    Y = Y_HALF
+    z_end = Ld - margin
+    z_start = z_end - Hpad
+    zcp = z_end - pad_half
+    floor = Y + proud - pad_thick
+    clr = 0.10
+    # machined pocket: plan footprint expanded by 0.10 mm around the pad
+    rp = pad_half + clr
+    skp = B.uname(tag + "_pocket_sk")
+    B.add("sketch.create", plane="XZ", offset=f"{floor:.6f} mm", name=skp)
+    B.add("sketch.line", sketch=skp,
+          points=[[-rp, -(z_start - clr)], [rp, -(z_start - clr)], [rp, -zcp]])
+    B.add("sketch.arc.center_point", sketch=skp, center=[0.0, -zcp], start=[rp, -zcp],
+          end=[-rp, -zcp], clockwise=True)
+    B.add("sketch.line", sketch=skp, points=[[-rp, -zcp], [-rp, -(z_start - clr)]])
+    B.add("sketch.finish")
+    pocket = B.uname(tag + "_pocket_tool")
+    B.add("solid.extrude", name=B.uname(tag + "_pocket_ex"), sketch=skp,
+          distance="12 mm", operation="new", body_name=pocket)
+    B.add("solid.combine", name=B.uname(tag + "_pocket_cut"), target=body, tools=[pocket],
+          operation="cut", keep_tools=False)
+    # conformal silicone pad side profile
+    y_end = yc + proud + math.sqrt(max(0.0, R * R - (z_end - zc) ** 2))
+    sk = B.uname(tag + "_pad_side_sk")
+    B.add("sketch.create", plane="YZ", offset=f"{-(pad_half + 1.0):.6f} mm", name=sk)
+    B.add("sketch.line", sketch=sk,
+          points=[[floor, z_start], [Y + proud, z_start], [Y + proud, zc]])
+    B.add("sketch.arc.center_point", sketch=sk, center=[yc + proud, zc],
+          start=[Y + proud, zc], end=[y_end, z_end], clockwise=False)
+    B.add("sketch.line", sketch=sk, points=[[y_end, z_end], [floor, z_end], [floor, z_start]])
+    B.add("sketch.finish")
+    B.add("solid.extrude", name=B.uname(tag + "_pad_side_ex"), sketch=sk,
+          distance=f"{2.0 * (pad_half + 1.0):.6f} mm", operation="new", body_name=pad_name)
+    # plan clip with rounded distal end
+    sk2 = B.uname(tag + "_pad_plan_sk")
+    B.add("sketch.create", plane="XZ", offset="-20 mm", name=sk2)
+    B.add("sketch.line", sketch=sk2, points=[[-pad_half, -z_start], [pad_half, -z_start], [pad_half, -zcp]])
+    B.add("sketch.arc.center_point", sketch=sk2, center=[0.0, -zcp], start=[pad_half, -zcp],
+          end=[-pad_half, -zcp], clockwise=True)
+    B.add("sketch.line", sketch=sk2, points=[[-pad_half, -zcp], [-pad_half, -z_start]])
+    B.add("sketch.finish")
+    clip = B.uname(tag + "_pad_plan_clip")
+    B.add("solid.extrude", name=B.uname(tag + "_pad_plan_ex"), sketch=sk2,
+          distance="40 mm", operation="new", body_name=clip)
+    B.add("solid.combine", name=B.uname(tag + "_pad_plan_cut"), target=pad_name, tools=[clip],
+          operation="intersect", keep_tools=False)
+    # soft 1.5 mm perimeter radius on the exposed pad face
+    z_arc = zcp + pad_half * math.sqrt(0.5)
+    x_arc = pad_half * math.sqrt(0.5)
+    y_arc = (Y + proud) if z_arc <= zc else yc + proud + math.sqrt(max(0.0, R * R - (z_arc - zc) ** 2))
+    z_side = 0.5 * (z_start + zc)
+    picks = [
+        [0.0, Y + proud, z_start],
+        [-pad_half, Y + proud, z_side],
+        [pad_half, Y + proud, z_side],
+        [x_arc, y_arc, z_arc],
+    ]
+    B.add("solid.fillet", name=B.uname(tag + "_pad_fillet"), body=pad_name,
+          edges=picks, radius=f"{fillet_r:.4f} mm")
+    return {"z_start": z_start, "z_end": z_end, "floor": floor, "y_end": y_end}
+
+
 def x_expr(fn, off):
     if off >= 0:
         return f"{fn}_x + {off:.4f} mm"
@@ -173,10 +326,10 @@ def build_finger(B, fn, body_lists):
     pieces = []
     z_fork = Lp - 7.0
     pieces += B.bone_pieces(body, state, fn + "_prox_mcp", -WH, WH, 0.0, 1, z_fork)
-    for bi, (x0, x1) in enumerate((band(1, SLOT_HALF, WH), band(-1, SLOT_HALF, WH))):
+    for bi, (x0, x1) in enumerate((band(1, SLOT_HALF, PIP_FORK_HALF), band(-1, SLOT_HALF, PIP_FORK_HALF))):
         pieces += B.bone_pieces(body, state, f"{fn}_prox_pip_{bi}", x0, x1, Lp, -1, z_fork - 0.5)
-    # link2 B ear boss on side2
-    bx0, bx1 = band(s2, WH - 0.4, BEAR_X1)
+    # link2 B ear boss on side2, recessed 0.04 mm inside the 14 mm fork face
+    bx0, bx1 = band(s2, WH - 0.4, PIP_FORK_HALF - 0.04)
     bo0, bo1 = band(s2, BEAR_X0, BEAR_X1)
     pieces += B.circle_piece(body, state, By, Bz_local, R_EAR, bx0, bx1, fn + "_prox_bear")
     # horn lug on palmar side (local X +-2)
@@ -184,7 +337,7 @@ def build_finger(B, fn, body_lists):
     pieces += B.rect_piece(body, state, 4.0, 9.5, 5.5, 10.5, -2.0, 2.0, fn + "_horn_web")
     B.join_body(body, pieces, fn + "_prox_join")
     B.cut_cyl_x(body, 0.0, 0.0, -WH - 1.0, WH + 1.0, fn + "_prox_mcp_bore")
-    B.cut_cyl_x(body, 0.0, Lp, -WH - 1.0, WH + 1.0, fn + "_prox_pip_bore")
+    B.cut_cyl_x(body, 0.0, Lp, -PIP_FORK_HALF - 1.0, PIP_FORK_HALF + 1.0, fn + "_prox_pip_bore")
     B.cut_cyl_x(body, By, Bz_local, bo0 - 0.2, bo1 + 0.2, fn + "_prox_b_bore")
     B.cut_cyl_x(body, 11.0, 8.0, -2.5, 2.5, fn + "_prox_horn_bore")
     B.move([body], [1, 0, 0], f"-{fn}_curl_deg", [0, 0, 0],
@@ -219,36 +372,29 @@ def build_finger(B, fn, body_lists):
     # ====================================================== DISTAL
     body = f"{fn}_distal"
     state = {"created": False}
+    R_tip = R_TIP[fn]
+    dome = build_distal_shaft(B, fn + "_dist_dome", body, Ld, WH, R_tip, R_LATERAL, BODY_FILLET_R)
+    state["created"] = True
     pieces = []
     pieces += B.bone_pieces(body, state, fn + "_dist_dip", -TONGUE_HALF, TONGUE_HALF, 0.0, 1, 5.7)
-    pieces += B.rect_piece(body, state, -Y_HALF, Y_HALF, 5.5, Ld, -WH, WH, fn + "_dist_shaft")
+    # link2 E ear arm on side2
     ax0, ax1 = band(s2, ARM2_X0, ARM2_X1)
     c_ear_d = (ed_y, ed_z)
-    pieces += B.hull_two_circles(body, state, c_ear_d, R_EAR, c_top, 2.2, ax0, ax1, fn + "_dist_earm")
+    pieces += B.hull_two_circles(body, state, c_ear_d, R_EAR, (0.0, 9.5), 2.2, ax0, ax1, fn + "_dist_earm")
     tx0, tx1 = band(s2, 4.7, ARM2_X1)
     pieces += B.rect_piece(body, state, -4.0, 4.0, 5.5, 8.0, tx0, tx1, fn + "_dist_etab")
     B.join_body(body, pieces, fn + "_dist_join")
-    # pad pocket
+    # conformal pad pocket and silicone pad
     Hpad = 12.2 * (s / 0.94)
-    pad_z = Ld - 3.1 - Hpad / 2.0
-    pocket_z = Ld - 3.0 - (Hpad + 0.2) / 2.0
-    B.add("solid.box", name=B.uname(fn + "_pad_pocket"), length="10.4 mm", width="3.5 mm",
-          height=f"{Hpad + 0.2:.6f} mm", center=[0, "4.25 mm", f"{pocket_z:.6f} mm"],
-          operation="cut", targets=[body])
+    pad = f"{fn}_pad"
+    build_pad_pocket(B, fn + "_dist_pad", body, pad, Ld, R_tip, dome["yc"], dome["zc"],
+                     WH - 0.9, PAD_THICK, PAD_PROUD, Hpad, PAD_TIP_MARGIN, PAD_FILLET_R)
     B.cut_cyl_x(body, 0.0, 0.0, -WH - 1.0, WH + 1.0, fn + "_dist_dip_bore")
     B.cut_cyl_x(body, ed_y, ed_z, ax0 - 0.3, ax1 + 0.3, fn + "_dist_ebore")
     B.move([body], [1, 0, 0], f"-{fn}_delta", [0, 0, 0],
            [f"{fn}_x", f"{fn}_DIP_y", f"{fn}_DIP_z"], fn + "_dist_place")
     add_body(body, "phalanges")
-
     # ====================================================== PAD
-    pad = f"{fn}_pad"
-    z_start = Ld - 3.1 - Hpad
-    B.add("solid.box", name=B.uname(fn + "_pad_box"), length="10.2 mm", width="4.5 mm",
-          height=f"{Hpad:.6f} mm", center=[0, "4.75 mm", f"{pad_z:.6f} mm"],
-          operation="new", body_name=pad)
-    B.add("solid.fillet", name=B.uname(fn + "_pad_bevel"), body=pad,
-          edges=[[0.0, 7.0, z_start]], radius="1.5 mm")
     B.move([pad], [1, 0, 0], f"-{fn}_delta", [0, 0, 0],
            [f"{fn}_x", f"{fn}_DIP_y", f"{fn}_DIP_z"], fn + "_pad_place")
     add_body(pad, "pads")
@@ -282,7 +428,7 @@ def build_finger(B, fn, body_lists):
     pin_defs = []
     # name, local_x0, length, y_expr, z_expr
     pin_defs.append((fn + "_pin_mcp", -7.75, 15.5, "0 mm", f"{fn}_mcp_z"))
-    pin_defs.append((fn + "_pin_pip", -WH, 2 * WH, f"{fn}_PIP_y", f"{fn}_PIP_z"))
+    pin_defs.append((fn + "_pin_pip", -PIP_FORK_HALF, 2 * PIP_FORK_HALF, f"{fn}_PIP_y", f"{fn}_PIP_z"))
     pin_defs.append((fn + "_pin_dip", -WH, 2 * WH, f"{fn}_DIP_y", f"{fn}_DIP_z"))
     if s1 > 0:
         pin_defs.append((fn + "_pin_l1a", 5.7, 4.3, f"{fn}_L1_A_y", f"{fn}_L1_A_z"))

@@ -24,23 +24,27 @@ PARAMS = [
     "thumb_q_opp_deg", "thumb_q_swing_deg", "thumb_q_pron_deg", "thumb_q_ip_deg",
 ]
 SWEEP = [5.0, 25.0, 45.0, 65.0, 75.0, 85.0]
-POSE1 = [5.0, 5.0, 5.0, 5.0, -10.0, 5.0, -60.0, 5.0]
-POSE2 = [60.37926488, 20.0, 30.0, 40.0, 14.82846506, -0.16242244, 0.0, 0.16242244]
-POSE3 = [85.0, 85.0, 85.0, 85.0, 38.0, 34.0, -160.0, 35.0]
-POSE4 = [85.0, 85.0, 85.0, 85.0, -3.0, 5.0, -90.0, 5.0]
-MIDWAVE = [5.0, 35.0, 65.0, 85.0, -3.0, 5.0, -90.0, 5.0]
+POSE1 = [5.0, 5.0, 5.0, 5.0, -30.0, 5.0, -60.0, 5.0]
+POSE2 = [55.75, 20.0, 30.0, 40.0, 13.66, 12.70, 0.0, -27.77]
+POSE3 = [85.0, 85.0, 85.0, 85.0, 38.0, 26.0, -165.0, 20.0]
+POSE4 = [85.0, 85.0, 85.0, 85.0, -12.0, 0.0, -90.0, 15.0]
+MIDWAVE = [5.0, 35.0, 65.0, 85.0, -12.0, 0.0, -90.0, 15.0]
 THUMB_SWEEP = POSE1[4:]
 P0 = (-44.0, 14.0, 27.029711272137785)
 P1 = (-44.0, 39.75, 27.029711272137785)
-LP_T = 36.0
-PAD_CY = 4.29193157
-PAD_CZ = 21.63398
+LP_T = 40.5
+THUMB_PAD_Y = 6.8
+THUMB_PAD_Z = 22.0
+H_PAD_INDEX = 12.2
+PAD_TIP_MARGIN = 2.2
 FINGERS = ["index", "middle", "ring", "pinky"]
 SCALE = {"index": 0.94, "middle": 1.0, "ring": 0.95, "pinky": 0.78}
 SIDE1 = {"index": -1, "middle": -1, "ring": 1, "pinky": 1}
 WH = 5.1
-SLOT_HALF = 3.3
-ARM1_X0, ARM1_X1 = 5.6, 7.75
+SLOT_HALF = 3.25
+TONGUE_HALF = 3.0
+PIP_FORK_HALF = 7.0
+ARM1_X0, ARM1_X1 = 7.05, 7.75
 ARM2_X0, ARM2_X1 = 5.6, 6.95
 BEAR_X0, BEAR_X1 = 3.3, 6.95
 LINK1_XOFF = 8.9
@@ -107,7 +111,7 @@ def thumb_pad_normal(q_opp, q_swing, q_pron, q_ip):
 
 
 def thumb_pad_face_center(q_opp, q_swing, q_pron, q_ip):
-    v = [0.0, PAD_CY + 1.65, PAD_CZ]
+    v = [0.0, THUMB_PAD_Y, THUMB_PAD_Z]
     v = Rx(v, math.radians(-q_ip))
     v = vadd(v, [0.0, 0.0, LP_T])
     v = Rz(v, math.radians(q_pron))
@@ -132,7 +136,7 @@ def main():
     tmp = Path(tempfile.mkdtemp(prefix="revDv2_verify_"))
     audit = {
         "project": "Humanoid Dexterous Hand",
-        "revision": "Rev D v2 structural and kinematic cleanup",
+        "revision": "Rev D final anatomical polish, PIP fit, thumb stack cleanup, and reference palette",
         "date": "2026-12-22",
         "units": {"length": "mm", "angle": "deg", "volume": "mm3", "mass": "g"},
         "master": {
@@ -152,8 +156,12 @@ def main():
         },
         "design": {
             "phalange_yz_solid_core_mm": {"X_width": 10.2, "Y_thickness": 11.0},
-            "phalange_tongue_width_mm": 5.6,
-            "fork_cheek_width_mm": 1.8,
+            "pip_tongue_width_mm": 6.0,
+            "pip_fork_slot_width_mm": 6.5,
+            "pip_tongue_slot_side_clearance_mm": 0.25,
+            "pip_fork_outer_width_mm": 14.0,
+            "pip_pin_length_mm": 14.0,
+            "fork_cheek_width_mm": 1.85,
             "hinge_boss_radius_mm": 3.6,
             "ear_boss_radius_mm": 3.45,
             "horn_boss_radius_mm": 3.4,
@@ -162,6 +170,13 @@ def main():
             "pin_bore_radius_mm": 1.55,
             "link_width_mm": 6.9,
             "link_thickness_mm": 2.2,
+            "distal_tip_dome_radius_mm": {"index": 6.4, "middle": 6.5, "ring": 6.4, "pinky": 6.0, "thumb": 6.8},
+            "distal_dorsal_slope_deg": {"index": 10.1, "middle": 9.9, "ring": 9.9, "pinky": 8.4, "thumb": 8.6},
+            "distal_lateral_tip_radius_mm": 5.0,
+            "distal_edge_fillet_mm": {"fingers": 1.6, "thumb": 1.8},
+            "pad_face_perimeter_fillet_mm": 1.5,
+            "pad_proud_mm": {"fingers": 1.5, "thumb": 1.3},
+            "pad_perimeter_pocket_clearance_mm": 0.10,
             "thumb_swivel_lug_journal_od_mm": 10.0,
             "thumb_pron_collar_od_mm": 14.0,
             "thumb_pron_collar_length_mm": 6.0,
@@ -169,7 +184,15 @@ def main():
             "thumb_P0_mm": list(P0),
             "thumb_P1_mm": list(P1),
             "thumb_P1_to_IP_mm": LP_T,
+            "thumb_proximal_extension_mm": 4.5,
             "actuator_barrel_shortening_mm": {"index": 2.60, "middle": 2.60, "ring": 2.60, "pinky": 0.0},
+            "material_palette": {
+                "structural_white": "Al 7075-T6 Ceramic White",
+                "actuator_red_accents": "Anodized 7075 Signal Red",
+                "dark_gray_barrels_links": "Anodized 7075 Dark Gray",
+                "pads": "Silicone Elastomer Gray",
+                "pins_rods": "17-4PH Steel Bright",
+            },
         },
     }
 
@@ -269,7 +292,7 @@ def main():
             pip = [idx_x, round(float(epv["index_PIP_y"]), 4), round(float(epv["index_PIP_z"]), 4)]
             dip = [idx_x, round(float(epv["index_DIP_y"]), 4), round(float(epv["index_DIP_z"]), 4)]
             delta = float(epv["index_delta"])
-            zc_pad = float(epv["index_Ld"]) - 3.1 - Hpad_index / 2.0
+            zc_pad = float(epv["index_Ld"]) - PAD_TIP_MARGIN - Hpad_index / 2.0
             v = Rx([0.0, 7.0, zc_pad], -delta)
             i_face = [round(idx_x, 4), round(dip[1] + v[1], 4), round(dip[2] + v[2], 4)]
             i_norm = [round(x, 4) for x in Rx([0.0, 1.0, 0.0], -delta)]
@@ -285,6 +308,8 @@ def main():
                 "thumb_pad_normal": t_norm,
             }
     audit["pose_masses"] = masses
+    audit["body_masses_g"] = {b["name"]: round(float(b["mass_g"]), 6) for b in bd["bodies"]}
+    audit["total_mass_g"] = round(sum(float(b["mass_g"]) for b in bd["bodies"]), 4)
     audit["pose_coordinates"] = pose_coords
 
     # ------------------------------------------------ special clearance probes
@@ -402,6 +427,20 @@ def main():
         vals.sort()
         p3rec["min_to_fingertips_mm"] = round(vals[0][0], 4) if vals else None
         p3rec["min_to_fingertips_pair"] = [vals[0][1], vals[0][2]] if vals else None
+        im_m = p3rec.get("min_to_index_middle_mm")
+        mm_m = p3rec.get("min_to_middle_middle_mm")
+        tuck = min(v for v in (im_m, mm_m) if v is not None) if (im_m is not None or mm_m is not None) else None
+        p3rec["middle_phalanx_tuck_gap_mm"] = round(tuck, 4) if tuck is not None else None
+        p3rec["middle_phalanx_tuck_in_2_to_4_mm"] = bool(tuck is not None and 2.0 <= tuck <= 4.0)
+        p3rec["index_middle_clear_ge_2mm"] = bool(im_m is not None and im_m >= 2.0)
+        p3rec["middle_middle_clear_ge_2mm"] = bool(mm_m is not None and mm_m >= 2.0)
+        p3rec["pass"] = bool(
+            min_rec[0] >= 1.0 and nt3[1] <= -0.85
+            and x_min <= -29.25 and x_max >= -9.75
+            and tuck is not None and 2.0 <= tuck <= 4.0
+            and im_m is not None and im_m >= 2.0
+            and mm_m is not None and mm_m >= 2.0
+        )
     audit["pose3_thumb_wrap"] = p3rec
 
     # Pose 4 clearance
@@ -433,31 +472,89 @@ def main():
     nt1 = thumb_pad_normal(POSE1[4], POSE1[5], POSE1[6], POSE1[7])
     audit["pose1_open_pad_normal"] = [round(v, 4) for v in nt1]
 
-    # pinky barrel clearance at 85 deg
-    probe_pb = tmp / "probe_pb.json"
-    json.dump({"commands": [{"command": "inspect.clearance", "params": {"pairs": [
-        ["pinky_distal", "actuator_4_housing"], ["pinky_pad", "actuator_4_housing"],
-        ["pinky_distal", "actuator_4_collar"], ["pinky_pad", "actuator_4_collar"]
-    ], "clearance": 1000000, "nearest": 0}}]}, open(probe_pb, "w"))
-    rpb, eb = run_probe(REVD, POSE4, probe_pb, tmp / "out_pb.json")
-    if rpb is None:
-        pbrec = {"run_error": eb, "pass": False}
+    # rounded distal tip to slotted actuator barrel clearance at 85 deg
+    tb_pairs = []
+    for idx, fn in enumerate(FINGERS, 1):
+        tb_pairs += [[f"{fn}_distal", f"actuator_{idx}_housing"],
+                     [f"{fn}_distal", f"actuator_{idx}_collar"],
+                     [f"{fn}_pad", f"actuator_{idx}_housing"],
+                     [f"{fn}_pad", f"actuator_{idx}_collar"]]
+    probe_tb = tmp / "probe_tip_barrel.json"
+    json.dump({"commands": [{"command": "inspect.clearance", "params": {
+        "pairs": tb_pairs, "clearance": 1000000, "nearest": 0}}]}, open(probe_tb, "w"))
+    rtb, etb = run_probe(REVD, POSE4, probe_tb, tmp / "out_tip_barrel.json")
+    if rtb is None:
+        tbrec = {"run_error": etb, "pass": False}
     else:
         near = {}
-        for x in rpb[0].get("near", []):
+        for x in rtb[0].get("near", []):
             near["|".join(sorted([x["a"], x["b"]]))] = round(float(x["distance_mm"]), 4)
-        dark_vals = [v for k, v in near.items() if "actuator_4_housing" in k]
-        collar_vals = [v for k, v in near.items() if "actuator_4_collar" in k]
-        pbrec = {
-            "at_index_curl_middle_ring_pinky_deg": [85.0, 85.0, 85.0, 85.0],
-            "pinky_distal_to_dark_barrel_mm": near.get("actuator_4_housing|pinky_distal"),
-            "pinky_pad_to_dark_barrel_mm": near.get("actuator_4_housing|pinky_pad"),
-            "min_to_dark_barrel_mm": round(min(dark_vals), 4) if dark_vals else None,
-            "min_to_collar_mm": round(min(collar_vals), 4) if collar_vals else None,
-            "target_dark_barrel_min_mm": 1.5,
-            "pass": bool(dark_vals and min(dark_vals) >= 1.5 and collar_vals and min(collar_vals) >= 1.0),
+        per = {}
+        for idx, fn in enumerate(FINGERS, 1):
+            d_h = near.get("|".join(sorted([f"{fn}_distal", f"actuator_{idx}_housing"])))
+            d_c = near.get("|".join(sorted([f"{fn}_distal", f"actuator_{idx}_collar"])))
+            p_h = near.get("|".join(sorted([f"{fn}_pad", f"actuator_{idx}_housing"])))
+            p_c = near.get("|".join(sorted([f"{fn}_pad", f"actuator_{idx}_collar"])))
+            vals = [v for v in (d_h, d_c, p_h, p_c) if v is not None]
+            per[fn] = {
+                "distal_to_housing_mm": d_h,
+                "distal_to_collar_mm": d_c,
+                "pad_to_housing_mm": p_h,
+                "pad_to_collar_mm": p_c,
+                "min_tip_to_barrel_mm": round(min(vals), 4) if vals else None,
+                "pass": bool(d_h is not None and d_c is not None and min(d_h, d_c) >= 2.0),
+            }
+        all_min = min(v["min_tip_to_barrel_mm"] for v in per.values() if v["min_tip_to_barrel_mm"] is not None)
+        tbrec = {
+            "finger_curls_deg": [85.0, 85.0, 85.0, 85.0],
+            "per_finger": per,
+            "minimum_rounded_tip_to_barrel_mm": round(all_min, 4),
+            "required_min_mm": 2.0,
+            "pass": bool(all(v["pass"] for v in per.values()) and all_min >= 2.0),
         }
-    audit["pinky_barrel_clearance"] = pbrec
+    audit["tip_to_barrel_clearance_85deg"] = tbrec
+    # preserve pinky-focused alias fields for readers of the earlier audit
+    p5 = tbrec.get("per_finger", {}).get("pinky", {}) if isinstance(tbrec, dict) else {}
+    audit["pinky_barrel_clearance"] = {
+        "at_index_curl_middle_ring_pinky_deg": [85.0, 85.0, 85.0, 85.0],
+        "pinky_distal_to_dark_barrel_mm": p5.get("distal_to_housing_mm"),
+        "pinky_pad_to_dark_barrel_mm": p5.get("pad_to_housing_mm"),
+        "min_to_dark_barrel_mm": p5.get("min_tip_to_barrel_mm"),
+        "target_dark_barrel_min_mm": 2.0,
+        "pass": p5.get("pass", False),
+    }
+
+    # PIP fork/tongue and cheek clearance record
+    probe_pip = tmp / "probe_pip.json"
+    json.dump({"commands": [{"command": "inspect.clearance", "params": {
+        "pairs": [[f"{fn}_proximal", f"{fn}_middle"] for fn in FINGERS],
+        "clearance": 1000000, "nearest": 0}}]}, open(probe_pip, "w"))
+    rpip, epip = run_probe(REVD, POSE1, probe_pip, tmp / "out_pip.json")
+    pip_rec = {"run_error": epip, "pass": False}
+    if rpip is not None:
+        near = {}
+        for x in rpip[0].get("near", []):
+            near["|".join(sorted([x["a"], x["b"]]))] = round(float(x["distance_mm"]), 4)
+        per = {}
+        for fn in FINGERS:
+            d = near.get(f"{fn}_middle|{fn}_proximal")
+            per[fn] = {
+                "min_proximal_middle_clearance_mm": d,
+                "tongue_width_mm": 2.0 * TONGUE_HALF,
+                "slot_width_mm": 2.0 * SLOT_HALF,
+                "tongue_to_slot_side_clearance_mm": round(SLOT_HALF - TONGUE_HALF, 4),
+                "outer_fork_width_mm": 2.0 * PIP_FORK_HALF,
+                "pip_pin_length_mm": 2.0 * PIP_FORK_HALF,
+                "pass": bool(d is not None and d >= 0.04 and SLOT_HALF - TONGUE_HALF >= 0.20),
+            }
+        pip_rec = {
+            "parameter": dict(zip(PARAMS, POSE1)),
+            "per_finger": per,
+            "minimum_body_clearance_mm": round(min(v["min_proximal_middle_clearance_mm"] for v in per.values()), 4),
+            "required_tongue_slot_side_clearance_mm": 0.20,
+            "pass": all(v["pass"] for v in per.values()),
+        }
+    audit["pip_cheek_clearances"] = pip_rec
 
     # ------------------------------------------------ walls
     bore_rows = []
@@ -634,7 +731,7 @@ def main():
             xs = sorted([side * a, side * b])
             return xs[0], xs[1]
         add_pin(fn, "MCP pin", -7.75, 7.75, -7.75, 7.75)
-        add_pin(fn, "PIP pin", -WH, WH, -WH, WH)
+        add_pin(fn, "PIP pin", -PIP_FORK_HALF, PIP_FORK_HALF, -PIP_FORK_HALF, PIP_FORK_HALF, "flush to 14.00 mm outer fork cheeks")
         add_pin(fn, "DIP pin", -WH, WH, -WH, WH)
         a0, a1 = span_side(s1, 5.7, 10.0)
         add_pin(fn, "link1 A pin", a0, a1, a0, a1)
@@ -694,7 +791,8 @@ def main():
         "pose2_exact_4mm_centered_parallel_pinch": p2rec.get("pass", False),
         "pose3_inward_fist_wrap": p3rec.get("pass", False),
         "pose4_thumbs_up_clear_pad_plus_x": p4rec.get("pass", False),
-        "pinky_barrel_clearance": pbrec.get("pass", False),
+        "tip_to_barrel_clearance_85deg_ge_2p0": tbrec.get("pass", False),
+        "pip_tongue_slot_and_cheek_clearance": pip_rec.get("pass", False),
         "all_360_bore_walls_ge_1p70": audit["bore_wall_thickness"]["all_pass"],
         "pinky_pip_wall_mesh_check": pinky_check.get("pass", False),
         "actuator_85deg_gates": audit["actuator_85deg_gates"]["all_pass"],
