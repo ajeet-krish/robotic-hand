@@ -1,6 +1,6 @@
 {
  "project": "Humanoid Dexterous Hand",
- "revision": "Rev C animation-ready static palm chassis",
+ "revision": "Rev C exposed slotted lead-screw micro-actuator redesign",
  "date": "2026-12-21",
  "units": {
   "length": "mm",
@@ -10,10 +10,9 @@
  },
  "master": {
   "file": "dexterous_hand_revC.sc",
-  "sha256": "e11ab58795ffb01bcf57936e737ef82db4a12962e550d9368dbf031ee18f3faa",
+  "sha256": "07565a3bfa72fa0d7fe1dcdc75b0f42fc8ffce76d367c0a0ee9073b2e45a2588",
   "saved_pose": "Pose 1 Open (5,5,5,5, thumb_opp 80, thumb_curl 5)",
-  "locked_revB_master": "dexterous_hand_master.sc",
-  "body_count": 45,
+  "body_count": 65,
   "default_pose_params": {
    "index_curl_deg": "5 deg",
    "middle_curl_deg": "5 deg",
@@ -24,299 +23,1351 @@
   },
   "base_feature_errors": []
  },
- "approval_decisions": {
-  "wave_interpolation": "close-last/open-first; closeWave thumb (72,2), openWave thumb (78,4), mid-wave stagger [5,35,65,70] thumb (72,2)",
-  "polish_pass": "2026-12-21 outer dorsal rail tops trimmed flush to Index deck 83 (-X) and Pinky deck 77 (+X) with R4.0 outer corner blends; cheek webs filled between MCP and link1 pin lobes; palmar/dorsal render names corrected",
-  "pose2_thumb_curl_deg": 0.4259935485,
-  "artifact_layout": "new revC/ folder; existing Rev B docs/exports/drawings untouched",
-  "clearance_gate": "palm_frame vs all non-seat moving bodies >= 0.5 mm; 0 overlap all 45 bodies",
-  "cheek_wall": "MCP cheek axial 2.05 mm; radial wall around all \u00d83.10 bores >= 2.0 mm; link1 ear axial engagement 1.30 mm",
-  "pinky_actuator4_fix": "actuator_4 barrel shortened to 44 mm (pinky_barrel_len), rod length compensated",
-  "finger_sweep_thumb_clear_pose": {
-   "thumb_opp_deg": 80.0,
-   "thumb_curl_deg": -10.0
+ "actuator_redesign": {
+  "architecture": "stationary aiming sub-group (housing + slotted barrel, brass gland collar, steel lead screw) pivoting on the lower palm anchor pin, plus a translating sub-group (brass traveling nut + palmar key, hollow steel pushrod, steel hex jam nut, brass clevis yoke) sliding coaxially along u_act with the moving horn pin",
+  "new_body_count": 28,
+  "new_bodies": [
+   "actuator_1_clevis",
+   "actuator_1_collar",
+   "actuator_1_housing",
+   "actuator_1_jam_nut",
+   "actuator_1_nut",
+   "actuator_1_screw",
+   "actuator_1_slider_rod",
+   "actuator_2_clevis",
+   "actuator_2_collar",
+   "actuator_2_housing",
+   "actuator_2_jam_nut",
+   "actuator_2_nut",
+   "actuator_2_screw",
+   "actuator_2_slider_rod",
+   "actuator_3_clevis",
+   "actuator_3_collar",
+   "actuator_3_housing",
+   "actuator_3_jam_nut",
+   "actuator_3_nut",
+   "actuator_3_screw",
+   "actuator_3_slider_rod",
+   "actuator_4_clevis",
+   "actuator_4_collar",
+   "actuator_4_housing",
+   "actuator_4_jam_nut",
+   "actuator_4_nut",
+   "actuator_4_screw",
+   "actuator_4_slider_rod"
+  ],
+  "lead_screw_pitch_mm": 1.0,
+  "lead_screw_od_mm": 3.2,
+  "groove_depth_mm": 0.35,
+  "groove_count_per_screw": {
+   "index": 23,
+   "middle": 24,
+   "ring": 23,
+   "pinky": 20
   },
-  "cosmetic_chamfers_suppressed": [
-   "middle_proximal_chamfer0.74",
-   "pinky_proximal_chamfer0.74"
-  ]
+  "stack_by_finger": {
+   "index": {
+    "actuator_index": 1,
+    "max_curl_deg": 75,
+    "L_5deg_mm": 76.870613,
+    "L_max_curl_mm": 61.4929,
+    "stroke_mm": 15.377714,
+    "s_motor_top_mm": 20.0,
+    "s_barrel_top_mm": 48.5,
+    "gland_collar_span_mm": [
+     48.5,
+     51.0
+    ],
+    "slot_span_mm": [
+     23.122286,
+     47.5
+    ],
+    "slot_length_mm": 24.377714,
+    "slot_margin_top_at_5deg_mm": 2.0,
+    "slot_margin_bottom_at_max_curl_mm": 2.0,
+    "nut_span_at_5deg_mm": [
+     40.5,
+     45.5
+    ],
+    "nut_span_at_max_curl_mm": [
+     25.122286,
+     30.122286
+    ],
+    "nut_length_mm": 5.0,
+    "pushrod_span_mm": [
+     45.5,
+     70.870613
+    ],
+    "pushrod_length_mm": 25.370613,
+    "jam_nut_span_mm": [
+     68.870613,
+     70.870613
+    ],
+    "clevis_yoke_base_s_mm": 70.870613,
+    "screw_span_mm": [
+     20.0,
+     44.5
+    ],
+    "screw_top_below_yoke_at_max_curl_mm": 10.9929,
+    "exposed_rod_above_collar_at_max_curl_mm": 2.4929,
+    "hub_clearance_barrel_id_to_nut_od_mm": 0.2,
+    "hole_clearance_nut_bore_to_screw_od_mm": 0.1,
+    "rod_bore_radial_clearance_to_screw_mm": 0.1,
+    "collar_bore_radial_clearance_to_rod_mm": 0.15,
+    "key_width_mm": 2.9,
+    "slot_width_mm": 3.2,
+    "key_to_slot_side_clearance_mm": 0.15,
+    "key_proud_of_barrel_od_mm": 0.2,
+    "stroke_check": {
+     "slot_margin_top_min_over_rom_mm": 2.0,
+     "slot_margin_bottom_min_over_rom_mm": 2.0,
+     "key_corner_clearance_top_min_over_rom_mm": 1.576387,
+     "key_corner_clearance_bottom_min_over_rom_mm": 1.576387,
+     "exposed_rod_above_collar_min_over_rom_mm": 2.4929,
+     "nut_fully_inside_slot_all_rom": true,
+     "exposed_rod_gate_1p5mm": true
+    }
+   },
+   "middle": {
+    "actuator_index": 2,
+    "max_curl_deg": 75,
+    "L_5deg_mm": 77.330633,
+    "L_max_curl_mm": 61.738723,
+    "stroke_mm": 15.59191,
+    "s_motor_top_mm": 20.0,
+    "s_barrel_top_mm": 49.0,
+    "gland_collar_span_mm": [
+     49.0,
+     51.5
+    ],
+    "slot_span_mm": [
+     23.40809,
+     48.0
+    ],
+    "slot_length_mm": 24.59191,
+    "slot_margin_top_at_5deg_mm": 2.0,
+    "slot_margin_bottom_at_max_curl_mm": 2.0,
+    "nut_span_at_5deg_mm": [
+     41.0,
+     46.0
+    ],
+    "nut_span_at_max_curl_mm": [
+     25.40809,
+     30.40809
+    ],
+    "nut_length_mm": 5.0,
+    "pushrod_span_mm": [
+     46.0,
+     71.330633
+    ],
+    "pushrod_length_mm": 25.330633,
+    "jam_nut_span_mm": [
+     69.330633,
+     71.330633
+    ],
+    "clevis_yoke_base_s_mm": 71.330633,
+    "screw_span_mm": [
+     20.0,
+     45.0
+    ],
+    "screw_top_below_yoke_at_max_curl_mm": 10.738723,
+    "exposed_rod_above_collar_at_max_curl_mm": 2.238723,
+    "hub_clearance_barrel_id_to_nut_od_mm": 0.2,
+    "hole_clearance_nut_bore_to_screw_od_mm": 0.1,
+    "rod_bore_radial_clearance_to_screw_mm": 0.1,
+    "collar_bore_radial_clearance_to_rod_mm": 0.15,
+    "key_width_mm": 2.9,
+    "slot_width_mm": 3.2,
+    "key_to_slot_side_clearance_mm": 0.15,
+    "key_proud_of_barrel_od_mm": 0.2,
+    "stroke_check": {
+     "slot_margin_top_min_over_rom_mm": 2.0,
+     "slot_margin_bottom_min_over_rom_mm": 2.0,
+     "key_corner_clearance_top_min_over_rom_mm": 1.576387,
+     "key_corner_clearance_bottom_min_over_rom_mm": 1.576387,
+     "exposed_rod_above_collar_min_over_rom_mm": 2.238723,
+     "nut_fully_inside_slot_all_rom": true,
+     "exposed_rod_gate_1p5mm": true
+    }
+   },
+   "ring": {
+    "actuator_index": 3,
+    "max_curl_deg": 75,
+    "L_5deg_mm": 75.895122,
+    "L_max_curl_mm": 60.526738,
+    "stroke_mm": 15.368384,
+    "s_motor_top_mm": 20.0,
+    "s_barrel_top_mm": 48.0,
+    "gland_collar_span_mm": [
+     48.0,
+     50.5
+    ],
+    "slot_span_mm": [
+     22.631616,
+     47.0
+    ],
+    "slot_length_mm": 24.368384,
+    "slot_margin_top_at_5deg_mm": 2.0,
+    "slot_margin_bottom_at_max_curl_mm": 2.0,
+    "nut_span_at_5deg_mm": [
+     40.0,
+     45.0
+    ],
+    "nut_span_at_max_curl_mm": [
+     24.631616,
+     29.631616
+    ],
+    "nut_length_mm": 5.0,
+    "pushrod_span_mm": [
+     45.0,
+     69.895122
+    ],
+    "pushrod_length_mm": 24.895122,
+    "jam_nut_span_mm": [
+     67.895122,
+     69.895122
+    ],
+    "clevis_yoke_base_s_mm": 69.895122,
+    "screw_span_mm": [
+     20.0,
+     44.0
+    ],
+    "screw_top_below_yoke_at_max_curl_mm": 10.526738,
+    "exposed_rod_above_collar_at_max_curl_mm": 2.026738,
+    "hub_clearance_barrel_id_to_nut_od_mm": 0.2,
+    "hole_clearance_nut_bore_to_screw_od_mm": 0.1,
+    "rod_bore_radial_clearance_to_screw_mm": 0.1,
+    "collar_bore_radial_clearance_to_rod_mm": 0.15,
+    "key_width_mm": 2.9,
+    "slot_width_mm": 3.2,
+    "key_to_slot_side_clearance_mm": 0.15,
+    "key_proud_of_barrel_od_mm": 0.2,
+    "stroke_check": {
+     "slot_margin_top_min_over_rom_mm": 2.0,
+     "slot_margin_bottom_min_over_rom_mm": 2.0,
+     "key_corner_clearance_top_min_over_rom_mm": 1.576387,
+     "key_corner_clearance_bottom_min_over_rom_mm": 1.576387,
+     "exposed_rod_above_collar_min_over_rom_mm": 2.026738,
+     "nut_fully_inside_slot_all_rom": true,
+     "exposed_rod_gate_1p5mm": true
+    }
+   },
+   "pinky": {
+    "actuator_index": 4,
+    "max_curl_deg": 70,
+    "L_5deg_mm": 69.367524,
+    "L_max_curl_mm": 54.807008,
+    "stroke_mm": 14.560516,
+    "s_motor_top_mm": 18.0,
+    "s_barrel_top_mm": 42.4,
+    "gland_collar_span_mm": [
+     42.4,
+     44.9
+    ],
+    "slot_span_mm": [
+     19.039484,
+     41.6
+    ],
+    "slot_length_mm": 22.560516,
+    "slot_margin_top_at_5deg_mm": 1.5,
+    "slot_margin_bottom_at_max_curl_mm": 1.5,
+    "nut_span_at_5deg_mm": [
+     35.1,
+     40.1
+    ],
+    "nut_span_at_max_curl_mm": [
+     20.539484,
+     25.539484
+    ],
+    "nut_length_mm": 5.0,
+    "pushrod_span_mm": [
+     40.1,
+     63.367524
+    ],
+    "pushrod_length_mm": 23.267524,
+    "jam_nut_span_mm": [
+     61.367524,
+     63.367524
+    ],
+    "clevis_yoke_base_s_mm": 63.367524,
+    "screw_span_mm": [
+     18.0,
+     39.1
+    ],
+    "screw_top_below_yoke_at_max_curl_mm": 9.707008,
+    "exposed_rod_above_collar_at_max_curl_mm": 1.907008,
+    "hub_clearance_barrel_id_to_nut_od_mm": 0.2,
+    "hole_clearance_nut_bore_to_screw_od_mm": 0.1,
+    "rod_bore_radial_clearance_to_screw_mm": 0.1,
+    "collar_bore_radial_clearance_to_rod_mm": 0.15,
+    "key_width_mm": 2.9,
+    "slot_width_mm": 3.2,
+    "key_to_slot_side_clearance_mm": 0.15,
+    "key_proud_of_barrel_od_mm": 0.2,
+    "stroke_check": {
+     "slot_margin_top_min_over_rom_mm": 1.5,
+     "slot_margin_bottom_min_over_rom_mm": 1.5,
+     "key_corner_clearance_top_min_over_rom_mm": 1.076387,
+     "key_corner_clearance_bottom_min_over_rom_mm": 1.076387,
+     "exposed_rod_above_collar_min_over_rom_mm": 1.907008,
+     "nut_fully_inside_slot_all_rom": true,
+     "exposed_rod_gate_1p5mm": true
+    }
+   }
+  },
+  "rig_spec_file": "audit/revC_actuator_rig_spec.json"
+ },
+ "brep_checks": {
+  "body_count": 65,
+  "all_bodies_closed": true,
+  "single_shell_body_count": 59,
+  "multi_shell_body_groups": {
+   "index_pins": 8,
+   "middle_pins": 8,
+   "ring_pins": 8,
+   "pinky_pins": 8,
+   "actuator_pins": 4,
+   "thumb_pins": 4
+  },
+  "multi_shell_note": "The six multi-shell bodies are the unchanged locked pin groups (index/middle/ring/pinky pins, actuator_pins, thumb_pins), each a closed BRep of separate dowel pins as in the original Rev C master.",
+  "new_actuator_bodies_all_closed_single_shell": true,
+  "new_actuator_body_faces": {
+   "actuator_1_clevis": 20,
+   "actuator_1_collar": 8,
+   "actuator_1_housing": 22,
+   "actuator_1_jam_nut": 9,
+   "actuator_1_nut": 11,
+   "actuator_1_screw": 95,
+   "actuator_1_slider_rod": 4,
+   "actuator_2_clevis": 20,
+   "actuator_2_collar": 8,
+   "actuator_2_housing": 22,
+   "actuator_2_jam_nut": 9,
+   "actuator_2_nut": 11,
+   "actuator_2_screw": 99,
+   "actuator_2_slider_rod": 4,
+   "actuator_3_clevis": 20,
+   "actuator_3_collar": 8,
+   "actuator_3_housing": 22,
+   "actuator_3_jam_nut": 9,
+   "actuator_3_nut": 11,
+   "actuator_3_screw": 95,
+   "actuator_3_slider_rod": 4,
+   "actuator_4_clevis": 20,
+   "actuator_4_collar": 8,
+   "actuator_4_housing": 22,
+   "actuator_4_jam_nut": 9,
+   "actuator_4_nut": 11,
+   "actuator_4_screw": 83,
+   "actuator_4_slider_rod": 4
+  },
+  "timeline_feature_errors": 0,
+  "timeline_error_detail": [],
+  "timeline_feature_count": 652
+ },
+ "locked_interfaces_compare": {
+  "locked_body_count": 37,
+  "all_unchanged_vs_revC_palm_baseline": true,
+  "locked_body_names": [
+   "actuator_pins",
+   "index_distal",
+   "index_link1",
+   "index_link2",
+   "index_middle",
+   "index_pad",
+   "index_pins",
+   "index_proximal",
+   "middle_distal",
+   "middle_link1",
+   "middle_link2",
+   "middle_middle",
+   "middle_pad",
+   "middle_pins",
+   "middle_proximal",
+   "palm_frame",
+   "pinky_distal",
+   "pinky_link1",
+   "pinky_link2",
+   "pinky_middle",
+   "pinky_pad",
+   "pinky_pins",
+   "pinky_proximal",
+   "ring_distal",
+   "ring_link1",
+   "ring_link2",
+   "ring_middle",
+   "ring_pad",
+   "ring_pins",
+   "ring_proximal",
+   "thumb_cmc_housing",
+   "thumb_cmc_yoke",
+   "thumb_distal",
+   "thumb_link1",
+   "thumb_pad",
+   "thumb_pins",
+   "thumb_proximal"
+  ],
+  "detail": {
+   "actuator_pins": {
+    "volume_mm3": 268.606172,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 12,
+    "faces_match": true,
+    "mass_g": 2.095128,
+    "closed": true,
+    "pass": true
+   },
+   "index_distal": {
+    "volume_mm3": 2466.172925,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 42,
+    "faces_match": true,
+    "mass_g": 6.929946,
+    "closed": true,
+    "pass": true
+   },
+   "index_link1": {
+    "volume_mm3": 481.945533,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 8,
+    "faces_match": true,
+    "mass_g": 1.354267,
+    "closed": true,
+    "pass": true
+   },
+   "index_link2": {
+    "volume_mm3": 315.206583,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 8,
+    "faces_match": true,
+    "mass_g": 0.88573,
+    "closed": true,
+    "pass": true
+   },
+   "index_middle": {
+    "volume_mm3": 2307.832959,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 40,
+    "faces_match": true,
+    "mass_g": 6.485011,
+    "closed": true,
+    "pass": true
+   },
+   "index_pad": {
+    "volume_mm3": 670.68,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 6,
+    "faces_match": true,
+    "mass_g": 0.771282,
+    "closed": true,
+    "pass": true
+   },
+   "index_pins": {
+    "volume_mm3": 451.329055,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 24,
+    "faces_match": true,
+    "mass_g": 3.520367,
+    "closed": true,
+    "pass": true
+   },
+   "index_proximal": {
+    "volume_mm3": 3382.096403,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 59,
+    "faces_match": true,
+    "mass_g": 9.503691,
+    "closed": true,
+    "pass": true
+   },
+   "middle_distal": {
+    "volume_mm3": 2661.309209,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 44,
+    "faces_match": true,
+    "mass_g": 7.478279,
+    "closed": true,
+    "pass": true
+   },
+   "middle_link1": {
+    "volume_mm3": 515.254824,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 8,
+    "faces_match": true,
+    "mass_g": 1.447866,
+    "closed": true,
+    "pass": true
+   },
+   "middle_link2": {
+    "volume_mm3": 334.109654,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 8,
+    "faces_match": true,
+    "mass_g": 0.938848,
+    "closed": true,
+    "pass": true
+   },
+   "middle_middle": {
+    "volume_mm3": 2429.927136,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 40,
+    "faces_match": true,
+    "mass_g": 6.828095,
+    "closed": true,
+    "pass": true
+   },
+   "middle_pad": {
+    "volume_mm3": 670.68,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 6,
+    "faces_match": true,
+    "mass_g": 0.771282,
+    "closed": true,
+    "pass": true
+   },
+   "middle_pins": {
+    "volume_mm3": 451.329055,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 24,
+    "faces_match": true,
+    "mass_g": 3.520367,
+    "closed": true,
+    "pass": true
+   },
+   "middle_proximal": {
+    "volume_mm3": 3569.7797,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 55,
+    "faces_match": true,
+    "mass_g": 10.031081,
+    "closed": true,
+    "pass": true
+   },
+   "palm_frame": {
+    "volume_mm3": 95536.646342,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 230,
+    "faces_match": true,
+    "mass_g": 268.457976,
+    "closed": true,
+    "pass": true
+   },
+   "pinky_distal": {
+    "volume_mm3": 1946.089637,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 43,
+    "faces_match": true,
+    "mass_g": 5.468512,
+    "closed": true,
+    "pass": true
+   },
+   "pinky_link1": {
+    "volume_mm3": 393.19121,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 8,
+    "faces_match": true,
+    "mass_g": 1.104867,
+    "closed": true,
+    "pass": true
+   },
+   "pinky_link2": {
+    "volume_mm3": 264.798394,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 8,
+    "faces_match": true,
+    "mass_g": 0.744083,
+    "closed": true,
+    "pass": true
+   },
+   "pinky_middle": {
+    "volume_mm3": 1964.09379,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 39,
+    "faces_match": true,
+    "mass_g": 5.519104,
+    "closed": true,
+    "pass": true
+   },
+   "pinky_pad": {
+    "volume_mm3": 670.68,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 6,
+    "faces_match": true,
+    "mass_g": 0.771282,
+    "closed": true,
+    "pass": true
+   },
+   "pinky_pins": {
+    "volume_mm3": 451.329055,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 24,
+    "faces_match": true,
+    "mass_g": 3.520367,
+    "closed": true,
+    "pass": true
+   },
+   "pinky_proximal": {
+    "volume_mm3": 2882.914677,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 58,
+    "faces_match": true,
+    "mass_g": 8.10099,
+    "closed": true,
+    "pass": true
+   },
+   "ring_distal": {
+    "volume_mm3": 2498.652888,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 42,
+    "faces_match": true,
+    "mass_g": 7.021215,
+    "closed": true,
+    "pass": true
+   },
+   "ring_link1": {
+    "volume_mm3": 487.505688,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 8,
+    "faces_match": true,
+    "mass_g": 1.369891,
+    "closed": true,
+    "pass": true
+   },
+   "ring_link2": {
+    "volume_mm3": 318.357095,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 8,
+    "faces_match": true,
+    "mass_g": 0.894583,
+    "closed": true,
+    "pass": true
+   },
+   "ring_middle": {
+    "volume_mm3": 2328.454506,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 40,
+    "faces_match": true,
+    "mass_g": 6.542957,
+    "closed": true,
+    "pass": true
+   },
+   "ring_pad": {
+    "volume_mm3": 670.68,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 6,
+    "faces_match": true,
+    "mass_g": 0.771282,
+    "closed": true,
+    "pass": true
+   },
+   "ring_pins": {
+    "volume_mm3": 438.252175,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 24,
+    "faces_match": true,
+    "mass_g": 3.418367,
+    "closed": true,
+    "pass": true
+   },
+   "ring_proximal": {
+    "volume_mm3": 3413.352505,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 59,
+    "faces_match": true,
+    "mass_g": 9.591521,
+    "closed": true,
+    "pass": true
+   },
+   "thumb_cmc_housing": {
+    "volume_mm3": 4367.860986,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 4,
+    "faces_match": true,
+    "mass_g": 12.273689,
+    "closed": true,
+    "pass": true
+   },
+   "thumb_cmc_yoke": {
+    "volume_mm3": 1241.370963,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 20,
+    "faces_match": true,
+    "mass_g": 3.488252,
+    "closed": true,
+    "pass": true
+   },
+   "thumb_distal": {
+    "volume_mm3": 3848.706492,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 26,
+    "faces_match": true,
+    "mass_g": 10.814865,
+    "closed": true,
+    "pass": true
+   },
+   "thumb_link1": {
+    "volume_mm3": 492.693137,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 8,
+    "faces_match": true,
+    "mass_g": 1.384468,
+    "closed": true,
+    "pass": true
+   },
+   "thumb_pad": {
+    "volume_mm3": 506.352,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 6,
+    "faces_match": true,
+    "mass_g": 0.582305,
+    "closed": true,
+    "pass": true
+   },
+   "thumb_pins": {
+    "volume_mm3": 274.261039,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 12,
+    "faces_match": true,
+    "mass_g": 2.139236,
+    "closed": true,
+    "pass": true
+   },
+   "thumb_proximal": {
+    "volume_mm3": 4954.489279,
+    "volume_delta_vs_palm_baseline_mm3": 0.0,
+    "faces": 22,
+    "faces_match": true,
+    "mass_g": 13.922115,
+    "closed": true,
+    "pass": true
+   }
+  }
  },
  "palm_frame_static": {
-  "body_count": 1,
-  "closed": true,
-  "kernel_shells": 1,
-  "faces": 230,
-  "volume_mm3": 95536.6463,
+  "volume_mm3": 95536.646342,
   "mass_g": 268.458,
+  "faces": 230,
+  "shells": 1,
+  "closed": true,
   "volume_across_samples_min_mm3": 95536.646342,
   "volume_across_samples_max_mm3": 95536.646342,
   "volume_delta_across_samples_mm3": 0.0,
-  "mass_delta_across_samples_g": 0.0,
   "faces_set_across_samples": [
    230
   ],
   "shells_set_across_samples": [
    1
   ],
-  "closed_all_samples": true,
   "invariant_pass": true
  },
- "pose_targets": {
-  "pose2_index_pad_to_thumb_pad_gap_mm": 3.988,
-  "pose2_target_mm": 4.0,
-  "pose2_target_pass": true,
-  "pose3_thumb_to_finger_min_clearance_mm": 17.4221,
-  "pose3_min_pair": [
-   "middle_proximal",
-   "thumb_distal"
-  ],
-  "pose3_target_mm": 5.0,
-  "pose3_target_pass": true
- },
- "pinky_rod_bottom_out_audit": {
-  "curls_deg": [
-   60,
-   65,
-   70,
-   75
-  ],
-  "fork_to_barrel_rim_min_clearance_mm": {
-   "60": 1.9827,
-   "65": 1.6802,
-   "70": 1.1221,
-   "75": 0.484
+ "max_curl_checks": {
+  "exposed_rod_above_collar_mm": {
+   "index": 2.4929,
+   "middle": 2.23872,
+   "ring": 2.02674,
+   "pinky": 1.90701
   },
-  "fork_to_barrel_rim_definition": "Minimum Euclidean distance between the pinky actuator_4 clevis fork block (ear_l, ear_r, bridge boxes) and the nominal barrel top rim circle (R 5.5 mm at the barrel top end plane), ignoring the pose-driven barrel-minus-rod clearance pocket cut.",
-  "visible_rod_stickout_axial_mm": {
-   "60": 1.0115,
-   "65": 0.3446,
-   "70": -0.2159,
-   "75": -0.6623
+  "exposed_rod_pose": {
+   "index": "sweep_75deg",
+   "middle": "sweep_75deg",
+   "ring": "sweep_75deg",
+   "pinky": "sweep_70deg"
   },
-  "visible_rod_stickout_definition": "Minimum axial projection of the clevis fork block beyond the barrel top end plane, positive when a visible gold rod gap remains and negative when the fork block extends past the nominal top plane.",
-  "fork_to_barrel_top_face_min_clearance_mm": {
-   "60": 1.0136,
-   "65": 0.3461,
-   "70": 0.0,
-   "75": 0.0
+  "exposed_rod_gate_mm": 1.5,
+  "telescope_screw_to_pushrod_mm": {
+   "index": {
+    "distance_mm": 0.1,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "middle": {
+    "distance_mm": 0.1,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "ring": {
+    "distance_mm": 0.1,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "pinky": {
+    "distance_mm": 0.1,
+    "pose": "sweep_70deg",
+    "params": {
+     "index_curl_deg": 70.0,
+     "middle_curl_deg": 70.0,
+     "ring_curl_deg": 70.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   }
   },
-  "fork_to_barrel_top_face_definition": "Minimum Euclidean distance between the clevis fork block and the nominal barrel top end disk (R 5.5 mm); 0 where the fork block enters the nominal top disk envelope.",
-  "max_safe_animation_curl_deg": 60.08,
-  "max_safe_animation_curl_definition": "Highest pinky curl where at least 1.0 mm visible gold rod stick-out remains between the barrel top end plane and the clevis fork block (axial stick-out = 1.0 mm).",
-  "max_safe_curl_for_1mm_fork_to_rim_clearance_deg": 71.0,
-  "note": "At 75 deg the pinky fork ear enters the nominal barrel top envelope and touches the rod-clearance pocket; all-body interference remains 0 because the existing barrel-minus-rod clearance feature removes the intersecting barrel material. The rim-edge clearance is 0.4840 mm at 75 deg.",
+  "telescope_nut_to_screw_mm": {
+   "index": {
+    "distance_mm": 0.1,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "middle": {
+    "distance_mm": 0.1,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "ring": {
+    "distance_mm": 0.1,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "pinky": {
+    "distance_mm": 0.1,
+    "pose": "sweep_70deg",
+    "params": {
+     "index_curl_deg": 70.0,
+     "middle_curl_deg": 70.0,
+     "ring_curl_deg": 70.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   }
+  },
+  "nut_to_slot_wall_mm": {
+   "index": {
+    "distance_mm": 0.15,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "middle": {
+    "distance_mm": 0.15,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "ring": {
+    "distance_mm": 0.15,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "pinky": {
+    "distance_mm": 0.15,
+    "pose": "sweep_70deg",
+    "params": {
+     "index_curl_deg": 70.0,
+     "middle_curl_deg": 70.0,
+     "ring_curl_deg": 70.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   }
+  },
   "pass": true
- },
- "wall_checks": {
-  "dorsal_bridge": {
-   "nominal_thickness_mm": 10.0,
-   "measured_samples": [
-    {
-     "x": -5.0,
-     "z": 80.0,
-     "y_interval": [
-      -14.0,
-      -4.0
-     ],
-     "thickness_mm": 10.0
-    },
-    {
-     "x": 5.0,
-     "z": 78.0,
-     "y_interval": [
-      -14.0,
-      -4.0
-     ],
-     "thickness_mm": 10.0
-    },
-    {
-     "x": 29.25,
-     "z": 75.0,
-     "y_interval": [
-      -14.0,
-      -4.0
-     ],
-     "thickness_mm": 10.0
-    },
-    {
-     "x": -25.0,
-     "z": 78.0,
-     "y_interval": [
-      -14.0,
-      -4.0
-     ],
-     "thickness_mm": 10.0
-    }
-   ],
-   "measured_min_mm": 10.0,
-   "measured_max_mm": 10.0,
-   "pass": true
-  },
-  "outer_dorsal_rail_trim": {
-   "radial_side_x_minus": {
-    "adjacent_deck_mm": 83.0,
-    "measured_outer_rail_top_z_max_mm": 83.0,
-    "pass": true
-   },
-   "ulnar_side_x_plus": {
-    "adjacent_deck_mm": 77.0,
-    "measured_outer_rail_top_z_max_mm": 77.0,
-    "pass": true
-   },
-   "outer_corner_blend_radius_mm": 4.0,
-   "outer_corner_blend_features": 2,
-   "pass": true
-  },
-  "cheek_web_pinhole": {
-   "points_tested": [
-    [
-     -36.35,
-     2.02,
-     88.22
-    ],
-    [
-     -16.85,
-     2.02,
-     92.22
-    ],
-    [
-     16.85,
-     2.02,
-     89.22
-    ],
-    [
-     36.35,
-     2.02,
-     82.22
-    ]
-   ],
-   "classification": {
-    "index": "inside",
-    "middle": "inside",
-    "ring": "inside",
-    "pinky": "inside"
-   },
-   "requirement": "all formerly open triangular cheek-web points classify inside",
-   "pass": true
-  },
-  "radial_outer_rail_next_to_actuator_1": {
-   "nominal_wall_mm": 9.7,
-   "measured_at_z50p5_mm": 9.7061,
-   "measured_at_z60p5_mm": 9.6976,
-   "measured_min_z34p5_to_71p5_mm": 9.5968,
-   "measured_min_at_z": 36.5,
-   "locked_revB_reference_min_mm": 9.6005,
-   "delta_vs_locked_revB_mm": -0.0037,
-   "note": "9.70 mm nominal sketch wall (X -44.0 to -34.3) preserved; the lower window spline from locked Rev B has about +/-0.06 mm fit undulation, so the measured minimum over Z 34.5..71.5 matches the locked Rev B reference. No actuator relief was taken from the radial rail.",
-   "pass": true
-  },
-  "ulnar_outer_rail": {
-   "nominal_wall_mm": 9.7,
-   "measured_min_z34p5_to_71p5_mm": 9.4027,
-   "measured_min_at_z": 65.5,
-   "note": "local 0.30 mm inner-face relief at Z 65..72 clears actuator_4 barrel sweep; radial wall is untouched."
-  },
-  "mcp_clevis_cheeks": {
-   "nominal_axial_thickness_mm": 2.05,
-   "requirement_mm": 2.0,
-   "per_finger_measured": {
-    "index": {
-     "mcp_cheek_axial_interval_count": 2,
-     "mcp_cheek_axial_thickness_mm": [
-      2.05,
-      2.05
-     ],
-     "mcp_cheek_axial_min_mm": 2.05,
-     "mcp_bore_radial_wall_measured_mm": 2.7482,
-     "anchor_ear_radial_wall_measured_mm": 2.9549,
-     "mcp_bore_nominal_radial_wall_mm": 2.75,
-     "anchor_bore_nominal_radial_wall_mm": 2.95,
-     "link1_ear_axial_engagement_mm": 1.3
-    },
-    "middle": {
-     "mcp_cheek_axial_interval_count": 2,
-     "mcp_cheek_axial_thickness_mm": [
-      2.05,
-      2.05
-     ],
-     "mcp_cheek_axial_min_mm": 2.05,
-     "mcp_bore_radial_wall_measured_mm": 2.7482,
-     "anchor_ear_radial_wall_measured_mm": 2.9549,
-     "mcp_bore_nominal_radial_wall_mm": 2.75,
-     "anchor_bore_nominal_radial_wall_mm": 2.95,
-     "link1_ear_axial_engagement_mm": 1.3
-    },
-    "ring": {
-     "mcp_cheek_axial_interval_count": 2,
-     "mcp_cheek_axial_thickness_mm": [
-      2.05,
-      2.05
-     ],
-     "mcp_cheek_axial_min_mm": 2.05,
-     "mcp_bore_radial_wall_measured_mm": 2.7482,
-     "anchor_ear_radial_wall_measured_mm": 2.9549,
-     "mcp_bore_nominal_radial_wall_mm": 2.75,
-     "anchor_bore_nominal_radial_wall_mm": 2.95,
-     "link1_ear_axial_engagement_mm": 1.3
-    },
-    "pinky": {
-     "mcp_cheek_axial_interval_count": 2,
-     "mcp_cheek_axial_thickness_mm": [
-      2.05,
-      2.05
-     ],
-     "mcp_cheek_axial_min_mm": 2.05,
-     "mcp_bore_radial_wall_measured_mm": 2.7482,
-     "anchor_ear_radial_wall_measured_mm": 2.9549,
-     "mcp_bore_nominal_radial_wall_mm": 2.75,
-     "anchor_bore_nominal_radial_wall_mm": 2.95,
-     "link1_ear_axial_engagement_mm": 1.3
-    }
-   },
-   "pass": true,
-   "link1_slot_width_mm": 3.2,
-   "link1_slot_to_mcp_bore_min_gap_mm": {
-    "index": 0.8025,
-    "middle": 0.868,
-    "ring": 0.8137,
-    "pinky": 0.6054
-   },
-   "link1_ear_axial_engagement_mm": 1.3,
-   "link1_clearance_each_side_mm": 0.5
-  },
-  "fillets": {
-   "palmar_step_back_cove_radius_mm": 2.5,
-   "pedestal_root_radius_mm": 2.0,
-   "pedestal_root_fillet_feature_count": 32,
-   "outer_upper_corner_radius_mm": 4.0,
-   "outer_upper_corner_fillet_feature_count": 2
-  }
- },
- "brep_checks": {
-  "palm_mesh": {
-   "closed": true,
-   "shells": 1,
-   "triangles": 69514,
-   "non_manifold_edge_count": 0,
-   "degenerate_triangle_count": 0,
-   "edge_count": 104271
-  },
-  "step_export": "exports/revC/palm_frame_revC.step",
-  "step_roundtrip": {
-   "body_count": 1,
-   "name": "palm_frame",
-   "volume_mm3": 95536.6463,
-   "closed": true,
-   "kernel_shells": 1,
-   "faces": 230,
-   "volume_delta_vs_master_mm3": -0.0,
-   "pass": true
-  }
  },
  "samples": [
   {
-   "category": "keyframe",
-   "name": "hero_pose1_open",
+   "category": "angle_sweep",
+   "name": "sweep_05deg",
+   "params": {
+    "index_curl_deg": 5.0,
+    "middle_curl_deg": 5.0,
+    "ring_curl_deg": 5.0,
+    "pinky_curl_deg": 5.0,
+    "thumb_opp_deg": 80.0,
+    "thumb_curl_deg": -10.0
+   },
+   "interference_count": 0,
+   "overlaps": [],
+   "overlap_pass": true,
+   "palm_volume_mm3": 95536.646342,
+   "palm_faces": 230,
+   "palm_shells": 1,
+   "palm_closed": true,
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 17.87061,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 1.00499,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.26771,
+     "clevis_to_link1": 0.40415,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 17.83063,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 1.00499,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.27366,
+     "clevis_to_link1": 0.23306,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 17.39512,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 1.00499,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.2666,
+     "clevis_to_link1": 0.23589,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 16.46752,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 1.00499,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.26368,
+     "clevis_to_link1": 0.45291,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
+  },
+  {
+   "category": "angle_sweep",
+   "name": "sweep_20deg",
+   "params": {
+    "index_curl_deg": 20.0,
+    "middle_curl_deg": 20.0,
+    "ring_curl_deg": 20.0,
+    "pinky_curl_deg": 20.0,
+    "thumb_opp_deg": 80.0,
+    "thumb_curl_deg": -10.0
+   },
+   "interference_count": 0,
+   "overlaps": [],
+   "overlap_pass": true,
+   "palm_volume_mm3": 95536.646342,
+   "palm_faces": 230,
+   "palm_shells": 1,
+   "palm_closed": true,
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 15.03049,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.22881,
+     "clevis_to_link1": 0.33229,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 14.72991,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.18781,
+     "clevis_to_link1": 0.22864,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 14.56164,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23348,
+     "clevis_to_link1": 0.23229,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 13.38721,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.18129,
+     "clevis_to_link1": 0.36907,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
+  },
+  {
+   "category": "angle_sweep",
+   "name": "sweep_40deg",
+   "params": {
+    "index_curl_deg": 40.0,
+    "middle_curl_deg": 40.0,
+    "ring_curl_deg": 40.0,
+    "pinky_curl_deg": 40.0,
+    "thumb_opp_deg": 80.0,
+    "thumb_curl_deg": -10.0
+   },
+   "interference_count": 0,
+   "overlaps": [],
+   "overlap_pass": true,
+   "palm_volume_mm3": 95536.646342,
+   "palm_faces": 230,
+   "palm_shells": 1,
+   "palm_closed": true,
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 10.6175,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24438,
+     "clevis_to_link1": 0.29759,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 10.12364,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.261,
+     "clevis_to_link1": 0.23528,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 10.1548,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24242,
+     "clevis_to_link1": 0.23269,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 8.79707,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24739,
+     "clevis_to_link1": 0.30126,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
+  },
+  {
+   "category": "angle_sweep",
+   "name": "sweep_60deg",
+   "params": {
+    "index_curl_deg": 60.0,
+    "middle_curl_deg": 60.0,
+    "ring_curl_deg": 60.0,
+    "pinky_curl_deg": 60.0,
+    "thumb_opp_deg": 80.0,
+    "thumb_curl_deg": -10.0
+   },
+   "interference_count": 0,
+   "overlaps": [],
+   "overlap_pass": true,
+   "palm_volume_mm3": 95536.646342,
+   "palm_faces": 230,
+   "palm_shells": 1,
+   "palm_closed": true,
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 5.89816,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23636,
+     "clevis_to_link1": 0.29005,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 5.43921,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25552,
+     "clevis_to_link1": 0.36334,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 5.43609,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23409,
+     "clevis_to_link1": 0.35662,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 4.10458,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23998,
+     "clevis_to_link1": 0.2945,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
+  },
+  {
+   "category": "angle_sweep",
+   "name": "sweep_70deg",
+   "params": {
+    "index_curl_deg": 70.0,
+    "middle_curl_deg": 70.0,
+    "ring_curl_deg": 70.0,
+    "pinky_curl_deg": 70.0,
+    "thumb_opp_deg": 80.0,
+    "thumb_curl_deg": -10.0
+   },
+   "interference_count": 0,
+   "overlaps": [],
+   "overlap_pass": true,
+   "palm_volume_mm3": 95536.646342,
+   "palm_faces": 230,
+   "palm_shells": 1,
+   "palm_closed": true,
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 3.59551,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23326,
+     "clevis_to_link1": 0.28721,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 3.25509,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25393,
+     "clevis_to_link1": 0.42842,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 3.13115,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23085,
+     "clevis_to_link1": 0.42971,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 1.90701,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23771,
+     "clevis_to_link1": 0.29258,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
+  },
+  {
+   "category": "angle_sweep",
+   "name": "sweep_75deg",
+   "params": {
+    "index_curl_deg": 75.0,
+    "middle_curl_deg": 75.0,
+    "ring_curl_deg": 75.0,
+    "pinky_curl_deg": 70.0,
+    "thumb_opp_deg": 80.0,
+    "thumb_curl_deg": -10.0
+   },
+   "interference_count": 0,
+   "overlaps": [],
+   "overlap_pass": true,
+   "palm_volume_mm3": 95536.646342,
+   "palm_faces": 230,
+   "palm_shells": 1,
+   "palm_closed": true,
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 2.4929,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23207,
+     "clevis_to_link1": 0.28615,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 2.23872,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25354,
+     "clevis_to_link1": 0.46353,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 2.02674,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.2296,
+     "clevis_to_link1": 0.46665,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 1.90701,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23771,
+     "clevis_to_link1": 0.29258,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
+  },
+  {
+   "category": "pose",
+   "name": "pose1_open",
    "params": {
     "index_curl_deg": 5.0,
     "middle_curl_deg": 5.0,
@@ -328,55 +1379,141 @@
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 17.87061,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 1.00499,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.26771,
+     "clevis_to_link1": 0.40415,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 17.83063,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 1.00499,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.27366,
+     "clevis_to_link1": 0.23306,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 17.39512,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 1.00499,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.2666,
+     "clevis_to_link1": 0.23589,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 16.46752,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 1.00499,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.26368,
+     "clevis_to_link1": 0.45291,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "keyframe",
-   "name": "hero_pose2_pinch",
+   "category": "pose",
+   "name": "pose2_pinch",
    "params": {
     "index_curl_deg": 72.0,
     "middle_curl_deg": 20.0,
     "ring_curl_deg": 30.0,
     "pinky_curl_deg": 40.0,
     "thumb_opp_deg": 65.0,
-    "thumb_curl_deg": 0.4259935485
+    "thumb_curl_deg": 0.4259935
    },
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 3.14957,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23275,
+     "clevis_to_link1": 0.28676,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 14.72991,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.18781,
+     "clevis_to_link1": 0.22864,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 12.42746,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.1696,
+     "clevis_to_link1": 0.23057,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 8.79707,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24739,
+     "clevis_to_link1": 0.30126,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "keyframe",
-   "name": "hero_pose3_grasp",
+   "category": "pose",
+   "name": "pose3_grasp",
    "params": {
     "index_curl_deg": 60.0,
     "middle_curl_deg": 60.0,
@@ -388,25 +1525,68 @@
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 5.89816,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23636,
+     "clevis_to_link1": 0.29005,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 5.43921,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25552,
+     "clevis_to_link1": 0.36334,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 5.43609,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23409,
+     "clevis_to_link1": 0.35662,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 4.10458,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23998,
+     "clevis_to_link1": 0.2945,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "keyframe",
-   "name": "hero_pose4_thumbs_up",
+   "category": "pose",
+   "name": "pose4_thumbs_up",
    "params": {
     "index_curl_deg": 60.0,
     "middle_curl_deg": 60.0,
@@ -418,85 +1598,68 @@
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 5.89816,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23636,
+     "clevis_to_link1": 0.29005,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 5.43921,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25552,
+     "clevis_to_link1": 0.36334,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 5.43609,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23409,
+     "clevis_to_link1": 0.35662,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 4.10458,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23998,
+     "clevis_to_link1": 0.2945,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "keyframe",
-   "name": "wave_close_mid",
-   "params": {
-    "index_curl_deg": 15.0,
-    "middle_curl_deg": 35.0,
-    "ring_curl_deg": 55.0,
-    "pinky_curl_deg": 70.0,
-    "thumb_opp_deg": 72.0,
-    "thumb_curl_deg": 2.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "keyframe",
-   "name": "wave_open_mid",
-   "params": {
-    "index_curl_deg": 70.0,
-    "middle_curl_deg": 50.0,
-    "ring_curl_deg": 30.0,
-    "pinky_curl_deg": 10.0,
-    "thumb_opp_deg": 78.0,
-    "thumb_curl_deg": 4.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "keyframe",
-   "name": "mid_wave_stagger_5_35_65_70",
+   "category": "midwave",
+   "name": "mid_wave_5_35_65_70",
    "params": {
     "index_curl_deg": 5.0,
     "middle_curl_deg": 35.0,
@@ -508,415 +1671,141 @@
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 17.87061,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 1.00499,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.26771,
+     "clevis_to_link1": 0.40415,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 11.30404,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.26268,
+     "clevis_to_link1": 0.22433,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 4.27105,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23236,
+     "clevis_to_link1": 0.39322,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 1.90701,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23771,
+     "clevis_to_link1": 0.29258,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "transition",
-   "name": "hero_pose1_open_to_hero_pose2_pinch_25",
+   "category": "full_rom_sweep",
+   "name": "sweep_10deg",
    "params": {
-    "index_curl_deg": 21.75,
-    "middle_curl_deg": 8.75,
-    "ring_curl_deg": 11.25,
-    "pinky_curl_deg": 13.75,
-    "thumb_opp_deg": 76.25,
-    "thumb_curl_deg": 3.856498387125
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose1_open_to_hero_pose2_pinch_50",
-   "params": {
-    "index_curl_deg": 38.5,
-    "middle_curl_deg": 12.5,
-    "ring_curl_deg": 17.5,
-    "pinky_curl_deg": 22.5,
-    "thumb_opp_deg": 72.5,
-    "thumb_curl_deg": 2.71299677425
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose1_open_to_hero_pose2_pinch_75",
-   "params": {
-    "index_curl_deg": 55.25,
-    "middle_curl_deg": 16.25,
-    "ring_curl_deg": 23.75,
-    "pinky_curl_deg": 31.25,
-    "thumb_opp_deg": 68.75,
-    "thumb_curl_deg": 1.5694951613750003
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose2_pinch_to_hero_pose3_grasp_25",
-   "params": {
-    "index_curl_deg": 69.0,
-    "middle_curl_deg": 30.0,
-    "ring_curl_deg": 37.5,
-    "pinky_curl_deg": 45.0,
-    "thumb_opp_deg": 60.0,
-    "thumb_curl_deg": -2.1805048386249997
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose2_pinch_to_hero_pose3_grasp_50",
-   "params": {
-    "index_curl_deg": 66.0,
-    "middle_curl_deg": 40.0,
-    "ring_curl_deg": 45.0,
-    "pinky_curl_deg": 50.0,
-    "thumb_opp_deg": 55.0,
-    "thumb_curl_deg": -4.7870032257499995
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "pinky_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose2_pinch_to_hero_pose3_grasp_75",
-   "params": {
-    "index_curl_deg": 63.0,
-    "middle_curl_deg": 50.0,
-    "ring_curl_deg": 52.5,
-    "pinky_curl_deg": 55.0,
-    "thumb_opp_deg": 50.0,
-    "thumb_curl_deg": -7.393501612874999
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose3_grasp_to_hero_pose4_thumbs_up_25",
-   "params": {
-    "index_curl_deg": 60.0,
-    "middle_curl_deg": 60.0,
-    "ring_curl_deg": 60.0,
-    "pinky_curl_deg": 60.0,
-    "thumb_opp_deg": 53.75,
-    "thumb_curl_deg": -6.25
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose3_grasp_to_hero_pose4_thumbs_up_50",
-   "params": {
-    "index_curl_deg": 60.0,
-    "middle_curl_deg": 60.0,
-    "ring_curl_deg": 60.0,
-    "pinky_curl_deg": 60.0,
-    "thumb_opp_deg": 62.5,
-    "thumb_curl_deg": -2.5
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose3_grasp_to_hero_pose4_thumbs_up_75",
-   "params": {
-    "index_curl_deg": 60.0,
-    "middle_curl_deg": 60.0,
-    "ring_curl_deg": 60.0,
-    "pinky_curl_deg": 60.0,
-    "thumb_opp_deg": 71.25,
-    "thumb_curl_deg": 1.25
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose4_thumbs_up_to_hero_pose1_open_25",
-   "params": {
-    "index_curl_deg": 46.25,
-    "middle_curl_deg": 46.25,
-    "ring_curl_deg": 46.25,
-    "pinky_curl_deg": 46.25,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": 5.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose4_thumbs_up_to_hero_pose1_open_50",
-   "params": {
-    "index_curl_deg": 32.5,
-    "middle_curl_deg": 32.5,
-    "ring_curl_deg": 32.5,
-    "pinky_curl_deg": 32.5,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": 5.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "transition",
-   "name": "hero_pose4_thumbs_up_to_hero_pose1_open_75",
-   "params": {
-    "index_curl_deg": 18.75,
-    "middle_curl_deg": 18.75,
-    "ring_curl_deg": 18.75,
-    "pinky_curl_deg": 18.75,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": 5.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "finger_sweep",
-   "name": "finger_sweep_05deg",
-   "params": {
-    "index_curl_deg": 5.0,
-    "middle_curl_deg": 5.0,
-    "ring_curl_deg": 5.0,
-    "pinky_curl_deg": 5.0,
+    "index_curl_deg": 10.0,
+    "middle_curl_deg": 10.0,
+    "ring_curl_deg": 10.0,
+    "pinky_curl_deg": 10.0,
     "thumb_opp_deg": 80.0,
     "thumb_curl_deg": -10.0
    },
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 16.98011,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.14829,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25885,
+     "clevis_to_link1": 0.38223,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 16.84401,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.10089,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 28.3377,
+     "clevis_to_link1": 0.23168,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 16.50693,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.15,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25762,
+     "clevis_to_link1": 0.23467,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 15.48797,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.10207,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.26134,
+     "clevis_to_link1": 0.43489,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "finger_sweep",
-   "name": "finger_sweep_15deg",
+   "category": "full_rom_sweep",
+   "name": "sweep_15deg",
    "params": {
     "index_curl_deg": 15.0,
     "middle_curl_deg": 15.0,
@@ -928,25 +1817,68 @@
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 16.03169,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 26.03479,
+     "clevis_to_link1": 0.35365,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 15.80844,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.21243,
+     "clevis_to_link1": 0.23019,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 15.56074,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25393,
+     "clevis_to_link1": 0.23344,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 14.45929,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.2119,
+     "clevis_to_link1": 0.40873,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "finger_sweep",
-   "name": "finger_sweep_25deg",
+   "category": "full_rom_sweep",
+   "name": "sweep_25deg",
    "params": {
     "index_curl_deg": 25.0,
     "middle_curl_deg": 25.0,
@@ -958,25 +1890,141 @@
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 13.98213,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.18379,
+     "clevis_to_link1": 0.31945,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 13.61492,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24223,
+     "clevis_to_link1": 0.22707,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 13.5152,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.18799,
+     "clevis_to_link1": 0.2313,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 12.27795,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.21136,
+     "clevis_to_link1": 0.34002,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "finger_sweep",
-   "name": "finger_sweep_35deg",
+   "category": "full_rom_sweep",
+   "name": "sweep_30deg",
+   "params": {
+    "index_curl_deg": 30.0,
+    "middle_curl_deg": 30.0,
+    "ring_curl_deg": 30.0,
+    "pinky_curl_deg": 30.0,
+    "thumb_opp_deg": 80.0,
+    "thumb_curl_deg": -10.0
+   },
+   "interference_count": 0,
+   "overlaps": [],
+   "overlap_pass": true,
+   "palm_volume_mm3": 95536.646342,
+   "palm_faces": 230,
+   "palm_shells": 1,
+   "palm_closed": true,
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 12.8927,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.16601,
+     "clevis_to_link1": 0.3056,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 12.47047,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.26444,
+     "clevis_to_link1": 0.22553,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 12.42746,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.1696,
+     "clevis_to_link1": 0.23057,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 11.13825,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.2519,
+     "clevis_to_link1": 0.32377,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
+  },
+  {
+   "category": "full_rom_sweep",
+   "name": "sweep_35deg",
    "params": {
     "index_curl_deg": 35.0,
     "middle_curl_deg": 35.0,
@@ -988,25 +2036,68 @@
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 11.7688,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24482,
+     "clevis_to_link1": 0.29968,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 11.30404,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.26268,
+     "clevis_to_link1": 0.22433,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 11.30498,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.2447,
+     "clevis_to_link1": 0.2303,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 9.97535,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24961,
+     "clevis_to_link1": 0.30538,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "finger_sweep",
-   "name": "finger_sweep_45deg",
+   "category": "full_rom_sweep",
+   "name": "sweep_45deg",
    "params": {
     "index_curl_deg": 45.0,
     "middle_curl_deg": 45.0,
@@ -1018,25 +2109,141 @@
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "pinky_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 9.44643,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24223,
+     "clevis_to_link1": 0.29555,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 8.93776,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25942,
+     "clevis_to_link1": 0.26504,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 8.98449,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24019,
+     "clevis_to_link1": 0.24431,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 7.61172,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24529,
+     "clevis_to_link1": 0.29931,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "finger_sweep",
-   "name": "finger_sweep_55deg",
+   "category": "full_rom_sweep",
+   "name": "sweep_50deg",
+   "params": {
+    "index_curl_deg": 50.0,
+    "middle_curl_deg": 50.0,
+    "ring_curl_deg": 50.0,
+    "pinky_curl_deg": 50.0,
+    "thumb_opp_deg": 80.0,
+    "thumb_curl_deg": -10.0
+   },
+   "interference_count": 0,
+   "overlaps": [],
+   "overlap_pass": true,
+   "palm_volume_mm3": 95536.646342,
+   "palm_faces": 230,
+   "palm_shells": 1,
+   "palm_closed": true,
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 8.26368,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24015,
+     "clevis_to_link1": 0.29359,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 7.75538,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25795,
+     "clevis_to_link1": 0.29932,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 7.80212,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23803,
+     "clevis_to_link1": 0.28067,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 6.42818,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24332,
+     "clevis_to_link1": 0.2975,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
+  },
+  {
+   "category": "full_rom_sweep",
+   "name": "sweep_55deg",
    "params": {
     "index_curl_deg": 55.0,
     "middle_curl_deg": 55.0,
@@ -1048,25 +2255,68 @@
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 7.07789,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23818,
+     "clevis_to_link1": 0.29175,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 6.58592,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.25664,
+     "clevis_to_link1": 0.33179,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 6.6163,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23599,
+     "clevis_to_link1": 0.31918,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 5.25584,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.24154,
+     "clevis_to_link1": 0.29588,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   },
   {
-   "category": "finger_sweep",
-   "name": "finger_sweep_65deg",
+   "category": "full_rom_sweep",
+   "name": "sweep_65deg",
    "params": {
     "index_curl_deg": 65.0,
     "middle_curl_deg": 65.0,
@@ -1078,125 +2328,1074 @@
    "interference_count": 0,
    "overlaps": [],
    "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "ring_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
    "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
    "palm_faces": 230,
    "palm_shells": 1,
    "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
-  },
-  {
-   "category": "finger_sweep",
-   "name": "finger_sweep_75deg",
-   "params": {
-    "index_curl_deg": 75.0,
-    "middle_curl_deg": 75.0,
-    "ring_curl_deg": 75.0,
-    "pinky_curl_deg": 75.0,
-    "thumb_opp_deg": 80.0,
-    "thumb_curl_deg": -10.0
-   },
-   "interference_count": 0,
-   "overlaps": [],
-   "overlap_pass": true,
-   "palm_min_gated_clearance_mm": 0.5,
-   "palm_min_gated_clearance_body": "middle_link1",
-   "palm_gate_pass": true,
-   "palm_min_excluded_contact_mm": 0.0,
-   "palm_min_excluded_pair": [
-    "actuator_1_barrel",
-    "palm_frame"
-   ],
-   "palm_volume_mm3": 95536.646342,
-   "palm_mass_g": 268.458,
-   "palm_faces": 230,
-   "palm_shells": 1,
-   "palm_closed": true,
-   "feature_errors": 0,
-   "pass": true
+   "clearances_mm": {
+    "index": {
+     "exposed_rod_collar_to_jam_nut": 4.73404,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23471,
+     "clevis_to_link1": 0.28853,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "middle": {
+     "exposed_rod_collar_to_jam_nut": 4.32545,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.2546,
+     "clevis_to_link1": 0.39513,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "ring": {
+     "exposed_rod_collar_to_jam_nut": 4.27105,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23236,
+     "clevis_to_link1": 0.39322,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    },
+    "pinky": {
+     "exposed_rod_collar_to_jam_nut": 2.98473,
+     "collar_to_pushrod": 0.15,
+     "nut_to_screw": 0.1,
+     "pushrod_to_screw": 0.1,
+     "nut_to_housing": 0.15,
+     "jam_nut_to_clevis": 0.0,
+     "rod_to_jam_nut": 0.05,
+     "clevis_to_proximal": 0.23868,
+     "clevis_to_link1": 0.29338,
+     "palm_to_housing": 0.2,
+     "palm_to_actuator_min": 0.2
+    }
+   }
   }
  ],
  "sweep_summary": {
-  "sample_count": 27,
-  "finger_sweep_angles_deg": [
-   5,
-   15,
-   25,
-   35,
-   45,
-   55,
-   65,
-   75
+  "sample_count": 20,
+  "categories": [
+   "angle_sweep",
+   "full_rom_sweep",
+   "midwave",
+   "pose"
   ],
-  "finger_sweep_thumb_clear_pose": {
-   "thumb_opp_deg": 80.0,
-   "thumb_curl_deg": -10.0
-  },
-  "all_45_body_overlap_samples": 27,
-  "max_overlap_count": 0,
-  "min_gated_palm_clearance_mm": 0.5,
-  "min_gated_palm_clearance_pair": [
-   "ring_link1",
-   "keyframe",
-   "hero_pose1_open"
-  ],
-  "all_overlap_pass": true,
-  "all_palm_clearance_pass": true,
   "all_runs_ok": true,
-  "feature_errors_total": 0,
-  "finger_sweep_pass": true,
-  "keyframe_pass": true,
-  "transition_pass": true
- },
- "revB_integrity": {
-  "git_diff_clean": true,
-  "git_status_lines": [],
-  "sha256": {
-   "dexterous_hand_master.sc": "148bb4c2bd2346beccceff657b37ec684d607e04a868c2d9fa1ed1793425740f",
-   "exports/hand_pose1_open/hand_pose1_open.step": "4e95dd4029b2cb2b7986c3137d6038e2889837f28cf4a3581d638d241ec31503",
-   "exports/hand_pose2_pinch/hand_pose2_pinch.step": "560ce429e86265db4665103cdd43c0ce64ad763e6ef9bb3c8d4a2927ad82c06e",
-   "exports/hand_pose3_grasp/hand_pose3_grasp.step": "5b115cda091514e953c55203060d099d032df72f601d40a31c6151bafc426b99",
-   "drawings/dexterous_hand_revB.scdwg": "a54dcc5d1d6b822e7a9f3d0b0c18e4b857f5fc88f7f1fc8ee601e2816475e497",
-   "drawings/dexterous_hand_revB_drawings.pdf": "c95593cdb3c492bf1cf1a725743ef5f264b6f5974de74607e9c69553ac7bba71",
-   "drawings/dexterous_hand_revB_source.sc": "8c472244d6386a07846802ab719365588ab43f12f91804c73180c4bc217a7162",
-   "drawings/sheet1_assembly.png": "6945958fdee5824d75fdb05f56b90aa28dd3d8ab51ba8eeca5e8fb0798f2171f",
-   "drawings/sheet2_palm_frame.png": "bfd7fdefe0473325b2cb067b4c35d0a50d12b1410df57a249af954b3e8bad67a",
-   "drawings/sheet3_index_finger.png": "1614bc0c6957be738f362ce05c37c6a9ef2966ed6170bec56e01c275bd08479f",
-   "drawings/sheet4_thumb_cmc.png": "5117b2b1293d60437565f2e2a961045cdb479a9e56d16e5339c9e5f84e4ddd3f",
-   "README.md": "a590f2b54e9c8f4c50b15dc2e617188537a1b130d14897c932c657f0bbd371e4",
-   "AGENTS.md": "f8c2b52483cdb3c21cee85c80d05b6f50323a5d7320a47490b5aae08801ddaaf"
+  "all_samples_zero_overlap": true,
+  "max_overlap_count": 0,
+  "palm_volume_delta_across_samples_mm3": 0.0,
+  "palm_faces_set": [
+   230
+  ],
+  "palm_shells_set": [
+   1
+  ],
+  "palm_invariant": true,
+  "max_curl_exposed_rod_mm": {
+   "index": 2.4929,
+   "middle": 2.23872,
+   "ring": 2.02674,
+   "pinky": 1.90701
   },
-  "locked_exports_present": true
+  "max_curl_exposed_rod_pose": {
+   "index": "sweep_75deg",
+   "middle": "sweep_75deg",
+   "ring": "sweep_75deg",
+   "pinky": "sweep_70deg"
+  },
+  "max_curl_telescope_clearance_mm": {
+   "index": {
+    "distance_mm": 0.1,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "middle": {
+    "distance_mm": 0.1,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "ring": {
+    "distance_mm": 0.1,
+    "pose": "sweep_75deg",
+    "params": {
+     "index_curl_deg": 75.0,
+     "middle_curl_deg": 75.0,
+     "ring_curl_deg": 75.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   },
+   "pinky": {
+    "distance_mm": 0.1,
+    "pose": "sweep_70deg",
+    "params": {
+     "index_curl_deg": 70.0,
+     "middle_curl_deg": 70.0,
+     "ring_curl_deg": 70.0,
+     "pinky_curl_deg": 70.0,
+     "thumb_opp_deg": 80.0,
+     "thumb_curl_deg": -10.0
+    }
+   }
+  },
+  "minimum_clearances_over_all_samples_mm": {
+   "index:clevis_to_link1": 0.28615,
+   "index:clevis_to_proximal": 0.16601,
+   "index:collar_to_pushrod": 0.15,
+   "index:exposed_rod_collar_to_jam_nut": 2.4929,
+   "index:jam_nut_to_clevis": 0.0,
+   "index:nut_to_housing": 0.15,
+   "index:nut_to_screw": 0.1,
+   "index:palm_to_actuator_min": 0.2,
+   "index:palm_to_housing": 0.2,
+   "index:pushrod_to_screw": 0.1,
+   "index:rod_to_jam_nut": 0.05,
+   "middle:clevis_to_link1": 0.22433,
+   "middle:clevis_to_proximal": 0.18781,
+   "middle:collar_to_pushrod": 0.15,
+   "middle:exposed_rod_collar_to_jam_nut": 2.23872,
+   "middle:jam_nut_to_clevis": 0.0,
+   "middle:nut_to_housing": 0.15,
+   "middle:nut_to_screw": 0.1,
+   "middle:palm_to_actuator_min": 0.2,
+   "middle:palm_to_housing": 0.2,
+   "middle:pushrod_to_screw": 0.1,
+   "middle:rod_to_jam_nut": 0.05,
+   "pinky:clevis_to_link1": 0.29258,
+   "pinky:clevis_to_proximal": 0.18129,
+   "pinky:collar_to_pushrod": 0.15,
+   "pinky:exposed_rod_collar_to_jam_nut": 1.90701,
+   "pinky:jam_nut_to_clevis": 0.0,
+   "pinky:nut_to_housing": 0.15,
+   "pinky:nut_to_screw": 0.1,
+   "pinky:palm_to_actuator_min": 0.2,
+   "pinky:palm_to_housing": 0.2,
+   "pinky:pushrod_to_screw": 0.1,
+   "pinky:rod_to_jam_nut": 0.05,
+   "ring:clevis_to_link1": 0.2303,
+   "ring:clevis_to_proximal": 0.1696,
+   "ring:collar_to_pushrod": 0.15,
+   "ring:exposed_rod_collar_to_jam_nut": 2.02674,
+   "ring:jam_nut_to_clevis": 0.0,
+   "ring:nut_to_housing": 0.15,
+   "ring:nut_to_screw": 0.1,
+   "ring:palm_to_actuator_min": 0.2,
+   "ring:palm_to_housing": 0.2,
+   "ring:pushrod_to_screw": 0.1,
+   "ring:rod_to_jam_nut": 0.05
+  }
+ },
+ "mass_audit": {
+  "pose1_open": {
+   "body_count": 65,
+   "total_volume_mm3": 163606.7774,
+   "total_mass_g": 483.2093,
+   "components": {
+    "index_proximal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 3382.0964,
+     "mass_g": 9.50369
+    },
+    "index_middle": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2307.833,
+     "mass_g": 6.48501
+    },
+    "index_distal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2466.1729,
+     "mass_g": 6.92995
+    },
+    "index_pad": {
+     "material": "Silicone Elastomer",
+     "density_g_cm3": 1.15,
+     "volume_mm3": 670.68,
+     "mass_g": 0.77128
+    },
+    "index_link1": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 481.9455,
+     "mass_g": 1.35427
+    },
+    "index_link2": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 315.2066,
+     "mass_g": 0.88573
+    },
+    "index_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 451.3291,
+     "mass_g": 3.52037
+    },
+    "middle_proximal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 3569.7797,
+     "mass_g": 10.03108
+    },
+    "middle_middle": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2429.9271,
+     "mass_g": 6.8281
+    },
+    "middle_distal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2661.3092,
+     "mass_g": 7.47828
+    },
+    "middle_pad": {
+     "material": "Silicone Elastomer",
+     "density_g_cm3": 1.15,
+     "volume_mm3": 670.68,
+     "mass_g": 0.77128
+    },
+    "middle_link1": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 515.2548,
+     "mass_g": 1.44787
+    },
+    "middle_link2": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 334.1097,
+     "mass_g": 0.93885
+    },
+    "middle_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 451.3291,
+     "mass_g": 3.52037
+    },
+    "ring_proximal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 3413.3525,
+     "mass_g": 9.59152
+    },
+    "ring_middle": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2328.4545,
+     "mass_g": 6.54296
+    },
+    "ring_distal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2498.6529,
+     "mass_g": 7.02121
+    },
+    "ring_pad": {
+     "material": "Silicone Elastomer",
+     "density_g_cm3": 1.15,
+     "volume_mm3": 670.68,
+     "mass_g": 0.77128
+    },
+    "ring_link1": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 487.5057,
+     "mass_g": 1.36989
+    },
+    "ring_link2": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 318.3571,
+     "mass_g": 0.89458
+    },
+    "ring_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 438.2522,
+     "mass_g": 3.41837
+    },
+    "pinky_proximal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2882.9147,
+     "mass_g": 8.10099
+    },
+    "pinky_middle": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 1964.0938,
+     "mass_g": 5.5191
+    },
+    "pinky_distal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 1946.0896,
+     "mass_g": 5.46851
+    },
+    "pinky_pad": {
+     "material": "Silicone Elastomer",
+     "density_g_cm3": 1.15,
+     "volume_mm3": 670.68,
+     "mass_g": 0.77128
+    },
+    "pinky_link1": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 393.1912,
+     "mass_g": 1.10487
+    },
+    "pinky_link2": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 264.7984,
+     "mass_g": 0.74408
+    },
+    "pinky_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 451.3291,
+     "mass_g": 3.52037
+    },
+    "actuator_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 268.6062,
+     "mass_g": 2.09513
+    },
+    "palm_frame": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 95536.6463,
+     "mass_g": 268.45798
+    },
+    "thumb_cmc_housing": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 4367.861,
+     "mass_g": 12.27369
+    },
+    "thumb_cmc_yoke": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 1241.371,
+     "mass_g": 3.48825
+    },
+    "thumb_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 274.261,
+     "mass_g": 2.13924
+    },
+    "thumb_proximal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 4954.4893,
+     "mass_g": 13.92211
+    },
+    "thumb_distal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 3848.7065,
+     "mass_g": 10.81487
+    },
+    "thumb_pad": {
+     "material": "Silicone Elastomer",
+     "density_g_cm3": 1.15,
+     "volume_mm3": 506.352,
+     "mass_g": 0.5823
+    },
+    "thumb_link1": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 492.6931,
+     "mass_g": 1.38447
+    },
+    "actuator_1_housing": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2447.468,
+     "mass_g": 6.87739
+    },
+    "actuator_1_collar": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 102.866,
+     "mass_g": 0.87333
+    },
+    "actuator_1_screw": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 166.3557,
+     "mass_g": 1.29757
+    },
+    "actuator_1_nut": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 139.3885,
+     "mass_g": 1.18341
+    },
+    "actuator_1_slider_rod": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 209.8211,
+     "mass_g": 1.6366
+    },
+    "actuator_1_jam_nut": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 36.988,
+     "mass_g": 0.28851
+    },
+    "actuator_1_clevis": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 158.2899,
+     "mass_g": 1.34388
+    },
+    "actuator_2_housing": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2467.4532,
+     "mass_g": 6.93354
+    },
+    "actuator_2_collar": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 102.866,
+     "mass_g": 0.87333
+    },
+    "actuator_2_screw": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 169.0428,
+     "mass_g": 1.31853
+    },
+    "actuator_2_nut": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 139.3885,
+     "mass_g": 1.18341
+    },
+    "actuator_2_slider_rod": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 209.4905,
+     "mass_g": 1.63403
+    },
+    "actuator_2_jam_nut": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 36.988,
+     "mass_g": 0.28851
+    },
+    "actuator_2_clevis": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 158.2902,
+     "mass_g": 1.34388
+    },
+    "actuator_3_housing": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2426.4055,
+     "mass_g": 6.8182
+    },
+    "actuator_3_collar": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 102.866,
+     "mass_g": 0.87333
+    },
+    "actuator_3_screw": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 162.3345,
+     "mass_g": 1.26621
+    },
+    "actuator_3_nut": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 139.3885,
+     "mass_g": 1.18341
+    },
+    "actuator_3_slider_rod": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 205.8887,
+     "mass_g": 1.60593
+    },
+    "actuator_3_jam_nut": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 36.988,
+     "mass_g": 0.28851
+    },
+    "actuator_3_clevis": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 158.2897,
+     "mass_g": 1.34388
+    },
+    "actuator_4_housing": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2129.9563,
+     "mass_g": 5.98518
+    },
+    "actuator_4_collar": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 102.866,
+     "mass_g": 0.87333
+    },
+    "actuator_4_screw": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 143.0137,
+     "mass_g": 1.11551
+    },
+    "actuator_4_nut": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 139.3885,
+     "mass_g": 1.18341
+    },
+    "actuator_4_slider_rod": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 192.4281,
+     "mass_g": 1.50094
+    },
+    "actuator_4_jam_nut": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 36.988,
+     "mass_g": 0.28851
+    },
+    "actuator_4_clevis": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 158.2886,
+     "mass_g": 1.34387
+    }
+   }
+  },
+  "pose2_pinch": {
+   "body_count": 65,
+   "total_volume_mm3": 164062.4136,
+   "total_mass_g": 484.49337,
+   "components": {
+    "index_proximal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 3506.9434,
+     "mass_g": 9.85451
+    },
+    "index_middle": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2314.4173,
+     "mass_g": 6.50351
+    },
+    "index_distal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2488.6999,
+     "mass_g": 6.99325
+    },
+    "index_pad": {
+     "material": "Silicone Elastomer",
+     "density_g_cm3": 1.15,
+     "volume_mm3": 670.68,
+     "mass_g": 0.77128
+    },
+    "index_link1": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 481.9455,
+     "mass_g": 1.35427
+    },
+    "index_link2": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 315.2066,
+     "mass_g": 0.88573
+    },
+    "index_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 451.3291,
+     "mass_g": 3.52037
+    },
+    "middle_proximal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 3616.6787,
+     "mass_g": 10.16287
+    },
+    "middle_middle": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2432.5906,
+     "mass_g": 6.83558
+    },
+    "middle_distal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2675.3102,
+     "mass_g": 7.51762
+    },
+    "middle_pad": {
+     "material": "Silicone Elastomer",
+     "density_g_cm3": 1.15,
+     "volume_mm3": 670.68,
+     "mass_g": 0.77128
+    },
+    "middle_link1": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 515.2548,
+     "mass_g": 1.44787
+    },
+    "middle_link2": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 334.1097,
+     "mass_g": 0.93885
+    },
+    "middle_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 451.3291,
+     "mass_g": 3.52037
+    },
+    "ring_proximal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 3489.8775,
+     "mass_g": 9.80656
+    },
+    "ring_middle": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2334.2367,
+     "mass_g": 6.55921
+    },
+    "ring_distal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2522.3023,
+     "mass_g": 7.08767
+    },
+    "ring_pad": {
+     "material": "Silicone Elastomer",
+     "density_g_cm3": 1.15,
+     "volume_mm3": 670.68,
+     "mass_g": 0.77128
+    },
+    "ring_link1": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 487.5057,
+     "mass_g": 1.36989
+    },
+    "ring_link2": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 318.3571,
+     "mass_g": 0.89458
+    },
+    "ring_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 438.2522,
+     "mass_g": 3.41837
+    },
+    "pinky_proximal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2981.4035,
+     "mass_g": 8.37774
+    },
+    "pinky_middle": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 1969.0962,
+     "mass_g": 5.53316
+    },
+    "pinky_distal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 1977.7231,
+     "mass_g": 5.5574
+    },
+    "pinky_pad": {
+     "material": "Silicone Elastomer",
+     "density_g_cm3": 1.15,
+     "volume_mm3": 668.4047,
+     "mass_g": 0.76867
+    },
+    "pinky_link1": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 393.1912,
+     "mass_g": 1.10487
+    },
+    "pinky_link2": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 264.7984,
+     "mass_g": 0.74408
+    },
+    "pinky_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 451.3291,
+     "mass_g": 3.52037
+    },
+    "actuator_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 268.6062,
+     "mass_g": 2.09513
+    },
+    "palm_frame": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 95536.6463,
+     "mass_g": 268.45798
+    },
+    "thumb_cmc_housing": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 4367.861,
+     "mass_g": 12.27369
+    },
+    "thumb_cmc_yoke": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 1241.371,
+     "mass_g": 3.48825
+    },
+    "thumb_pins": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 274.261,
+     "mass_g": 2.13924
+    },
+    "thumb_proximal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 4954.4893,
+     "mass_g": 13.92211
+    },
+    "thumb_distal": {
+     "material": "Al 7075-T6 Satin",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 3848.7065,
+     "mass_g": 10.81487
+    },
+    "thumb_pad": {
+     "material": "Silicone Elastomer",
+     "density_g_cm3": 1.15,
+     "volume_mm3": 506.352,
+     "mass_g": 0.5823
+    },
+    "thumb_link1": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 492.0015,
+     "mass_g": 1.38252
+    },
+    "actuator_1_housing": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2447.472,
+     "mass_g": 6.8774
+    },
+    "actuator_1_collar": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 102.866,
+     "mass_g": 0.87333
+    },
+    "actuator_1_screw": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 166.3557,
+     "mass_g": 1.29757
+    },
+    "actuator_1_nut": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 139.3885,
+     "mass_g": 1.18341
+    },
+    "actuator_1_slider_rod": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 209.8211,
+     "mass_g": 1.6366
+    },
+    "actuator_1_jam_nut": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 36.988,
+     "mass_g": 0.28851
+    },
+    "actuator_1_clevis": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 158.286,
+     "mass_g": 1.34385
+    },
+    "actuator_2_housing": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2467.453,
+     "mass_g": 6.93354
+    },
+    "actuator_2_collar": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 102.866,
+     "mass_g": 0.87333
+    },
+    "actuator_2_screw": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 169.0428,
+     "mass_g": 1.31853
+    },
+    "actuator_2_nut": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 139.3885,
+     "mass_g": 1.18341
+    },
+    "actuator_2_slider_rod": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 209.4905,
+     "mass_g": 1.63403
+    },
+    "actuator_2_jam_nut": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 36.988,
+     "mass_g": 0.28851
+    },
+    "actuator_2_clevis": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 158.2896,
+     "mass_g": 1.34388
+    },
+    "actuator_3_housing": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2426.4056,
+     "mass_g": 6.8182
+    },
+    "actuator_3_collar": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 102.866,
+     "mass_g": 0.87333
+    },
+    "actuator_3_screw": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 162.3345,
+     "mass_g": 1.26621
+    },
+    "actuator_3_nut": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 139.3885,
+     "mass_g": 1.18341
+    },
+    "actuator_3_slider_rod": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 205.8887,
+     "mass_g": 1.60593
+    },
+    "actuator_3_jam_nut": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 36.988,
+     "mass_g": 0.28851
+    },
+    "actuator_3_clevis": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 158.2885,
+     "mass_g": 1.34387
+    },
+    "actuator_4_housing": {
+     "material": "Anodized 7075 Dark Gray",
+     "density_g_cm3": 2.81,
+     "volume_mm3": 2129.9604,
+     "mass_g": 5.98519
+    },
+    "actuator_4_collar": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 102.866,
+     "mass_g": 0.87333
+    },
+    "actuator_4_screw": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 143.0137,
+     "mass_g": 1.11551
+    },
+    "actuator_4_nut": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 139.3885,
+     "mass_g": 1.18341
+    },
+    "actuator_4_slider_rod": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 192.4281,
+     "mass_g": 1.50094
+    },
+    "actuator_4_jam_nut": {
+     "material": "17-4PH Steel",
+     "density_g_cm3": 7.8,
+     "volume_mm3": 36.988,
+     "mass_g": 0.28851
+    },
+    "actuator_4_clevis": {
+     "material": "C36000 Brass",
+     "density_g_cm3": 8.49,
+     "volume_mm3": 158.2864,
+     "mass_g": 1.34385
+    }
+   }
+  },
+  "pose_mass_delta_g": 1.28407,
+  "actuator_groups": {
+   "index": {
+    "actuator_index": 1,
+    "stator_bodies": [
+     "actuator_1_housing",
+     "actuator_1_collar",
+     "actuator_1_screw"
+    ],
+    "translator_bodies": [
+     "actuator_1_nut",
+     "actuator_1_slider_rod",
+     "actuator_1_jam_nut",
+     "actuator_1_clevis"
+    ],
+    "stator_mass_g": 9.04829,
+    "translator_mass_g": 4.4524,
+    "assembly_mass_g": 13.50069
+   },
+   "middle": {
+    "actuator_index": 2,
+    "stator_bodies": [
+     "actuator_2_housing",
+     "actuator_2_collar",
+     "actuator_2_screw"
+    ],
+    "translator_bodies": [
+     "actuator_2_nut",
+     "actuator_2_slider_rod",
+     "actuator_2_jam_nut",
+     "actuator_2_clevis"
+    ],
+    "stator_mass_g": 9.1254,
+    "translator_mass_g": 4.44983,
+    "assembly_mass_g": 13.57523
+   },
+   "ring": {
+    "actuator_index": 3,
+    "stator_bodies": [
+     "actuator_3_housing",
+     "actuator_3_collar",
+     "actuator_3_screw"
+    ],
+    "translator_bodies": [
+     "actuator_3_nut",
+     "actuator_3_slider_rod",
+     "actuator_3_jam_nut",
+     "actuator_3_clevis"
+    ],
+    "stator_mass_g": 8.95774,
+    "translator_mass_g": 4.42173,
+    "assembly_mass_g": 13.37947
+   },
+   "pinky": {
+    "actuator_index": 4,
+    "stator_bodies": [
+     "actuator_4_housing",
+     "actuator_4_collar",
+     "actuator_4_screw"
+    ],
+    "translator_bodies": [
+     "actuator_4_nut",
+     "actuator_4_slider_rod",
+     "actuator_4_jam_nut",
+     "actuator_4_clevis"
+    ],
+    "stator_mass_g": 7.97402,
+    "translator_mass_g": 4.31673,
+    "assembly_mass_g": 12.29075
+   }
+  },
+  "baseline_note": "Original Rev C master (plain barrel + rod actuators) total mass was 496.53401 g at Pose 1; the redesigned master mass is logged below. Pose 1 and Pose 2 totals differ slightly because the locked finger bodies keep their pre-existing pose-dependent link/pin clearance cuts (for example index_prox_link1_clear and index_prox_pins_clear), not because of the new actuator bodies."
  },
  "gates": {
-  "revC_master_built": true,
-  "static_palm_invariance": true,
-  "finger_sweep_zero_overlap": true,
-  "finger_sweep_clearance": true,
-  "animation_keyframes_zero_overlap": true,
-  "animation_transitions_zero_overlap": true,
-  "all_samples_zero_overlap": true,
-  "all_samples_palm_clearance_0p5": true,
-  "pose2_pad_gap_about_4mm": true,
-  "pose3_thumb_finger_clearance_ge_5mm": true,
-  "dorsal_bridge_thickness": true,
-  "outer_dorsal_rails_flush_with_decks": true,
-  "cheek_pinhole_filled": true,
-  "pinky_rod_bottom_out_audit_recorded": true,
-  "radial_outer_rail_wall": true,
-  "mcp_cheek_wall": true,
-  "palm_brep_closed_single_shell": true,
-  "step_roundtrip_matches": true,
-  "revB_locked_untouched": true
+  "watertight_topology_pass": true,
+  "palm_frame_invariance_pass": true,
+  "zero_overlap_full_rom_pass": true,
+  "exposed_rod_1p5mm_pass": true,
+  "nut_in_slot_all_rom_pass": true,
+  "telescoping_clearance_pass": true,
+  "slot_wall_clearance_pass": true,
+  "palm_housing_clearance_pass": true,
+  "clevis_finger_clearance_pass": true,
+  "locked_interfaces_unchanged_pass": true,
+  "pass": true
  },
  "all_gates_pass": true
 }

@@ -17,7 +17,11 @@ A right-handed five-finger dexterous robotic hand modeled as a parametric SolidC
   <img src="https://img.shields.io/badge/Validation-Solution_Verified-6C757D?style=flat-square" />
 </p>
 
-**Document status:** Rev C static dorsal-bridge chassis and animation-ready master (`dexterous_hand_revC.sc`) is the active release (45 component groups, 79 STEP solids, 4 verified pose states, collision-free ROM caps of 5 to 75 deg for Index/Middle/Ring and 5 to 70 deg for Pinky, and four-sheet Rev C drawings `HAND-REV-C-01` to `HAND-REV-C-04`). **Model credibility status:** solution-verified with equilibrium, 3-mesh convergence, analytical FBD/buckling/cantilever, and regression-test checks; not test-validated because no experimental hardware data exist in the project. All structural performance values in this README are taken directly from the executed CrucibleFEA study recorded in [`analysis/REPORT.md`](analysis/REPORT.md) and `analysis/results/`.
+**Document status:** Rev C static dorsal-bridge chassis and animation-ready master (`dexterous_hand_revC.sc`) is the active release (45 component groups, 79 STEP solids, 4 verified pose states, collision-free ROM caps of 5 to 75 deg for Index/Middle/Ring and 5 to 70 deg for Pinky, and four-sheet Rev C drawings `HAND-REV-C-01` to `HAND-REV-C-04`).
+
+> **Rev C actuator redesign (2026-12-21):** `dexterous_hand_revC.sc` now carries **65 closed bodies**: the eight plain barrel/rod actuator bodies were replaced by **28 exposed slotted lead-screw micro-actuator bodies** (`actuator_{1..4}_housing`, `_collar`, `_screw`, `_nut`, `_slider_rod`, `_jam_nut`, `_clevis`). `palm_frame`, the four-bar linkages, phalanges, dowel pins, Option 2 thumb CMC stack and ISO wrist flange are unchanged (37 locked bodies verified identical to the Rev C palm baseline). All 20 sweep/keyframe samples have 0 overlaps; `palm_frame` volume delta is `0.000000 mm^3`; max-curl exposed rods are 2.4929 / 2.2387 / 2.0267 / 1.9070 mm (Index/Middle/Ring/Pinky) and the lead screw telescopes inside the hollow pushrod at 0.10 mm radial clearance. Pose 1 total mass is 483.2093 g (Pose 2 484.4934 g). Evidence: `audit/revC_sweep_verification.json`, rig metadata: `audit/revC_actuator_rig_spec.json`, renders: `screenshots/revC_actuators/`, build commands: `scripts/revC_actuator_build.py` + `scripts/revC_build.sh`. 
+
+**Model credibility status:** solution-verified with equilibrium, 3-mesh convergence, analytical FBD/buckling/cantilever, and regression-test checks; not test-validated because no experimental hardware data exist in the project. All structural performance values in this README are taken directly from the executed CrucibleFEA study recorded in [`analysis/REPORT.md`](analysis/REPORT.md) and `analysis/results/`.
 
 | Document control | Value |
 |---|---|
@@ -250,7 +254,7 @@ The full 16-row static matrix, 3-mesh convergence tables, analytical checks, and
 | Four-bar linkages | Link1 and link2 coupler bars per finger, 2.20 mm x 5.50 mm section, Ø3.00 mm dowel pins in Ø3.10 H7 bores | Couple linear actuator pushrod motion to phalanx curl |
 | Thumb CMC stack | Orthogonal 2-DOF palmar-radial stack at seat (-44, 14, 27.0297) mm, outer axis +Y, inner hinge world X | Opposition and flexion of the thumb |
 | Thumb phalanges | Proximal 34.0 mm joint-to-joint, distal 26.0 mm pivot-to-tip, IP pin Ø3.0 x 15.0 mm flush, `thumb_link1` pitch 39.14 mm | Planar thumb IP chain and tactile contact |
-| Actuators 1 to 4 | Four COTS linear actuator barrels (`actuator_4_barrel` shortened to 44 mm) and rods with exposed upper clevis forks | Drive finger four-bar linkages through the palmar window |
+| Actuators 1 to 4 | Four coaxial exposed slotted lead-screw micro-actuators: dark motor/encoder can + slotted guide barrel (`OD 10.0`, `ID 6.8`, palmar slot 3.2 wide) + brass gland collar + steel lead screw (1.0 mm pitch, 0.35 mm annular grooves); brass traveling nut + key, hollow steel telescoping pushrod (OD 4.7, ID 3.4), steel hex jam nut (AF 6.5 x 2.0) and brass clevis yoke pinned to the horn | Drive finger four-bar linkages through the palmar window; nuts visibly ride the palmar slots |
 | Pins | Forty physical dowel pin solids, 17-4PH H900 steel, Ø3.0 mm nominal | Revolute joints and coupler pivots |
 | Tactile pads | Five replaceable silicone pads (4 finger + 1 thumb), 3.30 / 4.50 mm above pocket floor | Contact surface; excluded from FEA stiffness, retained as exact modal point masses |
 
@@ -263,10 +267,28 @@ The full 16-row static matrix, 3-mesh convergence tables, analytical checks, and
 | Palm reference envelope | 88.0 mm reference width (98.0 mm w/ CMC boss), 28.0 mm thickness, 10.0 mm dorsal bridge |
 | Finger pitch & scales | 19.5 mm pitch; index 0.94, middle 1.00, ring 0.95, pinky 0.78 |
 | Linkage bar section | 2.20 mm thick x 5.50 mm wide; pin bore Ø3.10 H7; dowel pin Ø3.00 mm |
-| Actuator 4 barrel (Rev C) | Shortened from 48.0 mm to 44.0 mm (`pinky_barrel_len`) for pinky clearance |
+| Actuator stack (Rev C redesign) | `s_barrel_top` 48.5 / 49.0 / 48.0 / 42.4 mm (Index/Middle/Ring/Pinky); strokes 15.378 / 15.592 / 15.368 / 14.561 mm; max-curl exposed rod 2.493 / 2.239 / 2.027 / 1.907 mm; lead screw pitch 1.0 mm/rev |
 | Thumb CMC seat | (-44.00, 14.00, 27.0297) mm; pivot offset 25.7524 mm along +Y |
 | Mass breakdown (Pose 2 STEP) | 495.69 g total (492.03 g structural + 3.66 g silicone pads) |
 | Drawing BOM mass (Pose 1) | 496.54 g total (`palm_frame` 268.46 g; index sub-assembly 29.45 g; thumb stack 44.59 g) |
+
+---
+
+## Exposed Slotted Lead-Screw Micro-Actuators (Rev C Redesign)
+
+Each finger `k` (1 = Index, 2 = Middle, 3 = Ring, 4 = Pinky) is driven by a two-sub-group coaxial actuator aligned on `u_act = (P_horn - P_rear) / ||P_horn - P_rear||` from the fixed lower palm anchor pin `P_rear` to the moving proximal horn pin `P_horn`:
+
+- **Stationary aiming sub-group (pivots on `P_rear`):** `actuator_k_housing` (Anodized 7075 Dark Gray) is a base clevis lug with an `Ø3.10 H7` bore on the anchor pin, a `Ø4.4` neck, a rear encoder endcap (Ø9.8) and seam groove, a micro-BLDC can (Ø9.9), a gearbox step collar (Ø10.2) and a slotted guide barrel (OD 10.0, ID 6.8) with a 3.2 mm wide longitudinal anti-rotation slot with rounded ends milled through the palmar (+Y) wall. `actuator_k_collar` (C36000 Brass) is the stepped gland collar / wiper bushing (Ø10.1 base flange, 2.5 mm tall, Ø5.0 bore = 0.15 mm radial clearance on the pushrod). `actuator_k_screw` (17-4PH Steel) is the Ø3.2 mm stationary lead screw with 23 / 23 / 23 / 20 annular trapezoidal thread grooves (1.0 mm pitch, 0.35 mm radial depth) and 0.10 mm radial clearance inside the hollow pushrod.
+- **Translating sub-group (slides along `u_act` with `P_horn`):** `actuator_k_nut` (C36000 Brass) is the 5.0 mm long traveling nut (Ø6.4 = 0.20 mm radial clearance in the barrel bore, Ø3.4 bore = 0.10 mm radial clearance on the screw) with an integral 2.9 mm wide palmar guide key 0.20 mm proud of the barrel OD. `actuator_k_slider_rod` (17-4PH Steel) is the hollow telescoping pushrod (OD 4.7, ID 3.4). `actuator_k_jam_nut` (17-4PH Steel) is the AF 6.5 x 2.0 mm hex locknut seated under the yoke. `actuator_k_clevis` (C36000 Brass) is the clevis yoke with a `Ø3.10 H7` bore on `P_horn` and a 6.0 mm base seat below the pin.
+
+| Finger | L(5 deg) mm | L(max curl) mm | Stroke mm | `s_motor_top` / `s_barrel_top` mm | Slot span mm | Max-curl exposed rod mm |
+|---|---:|---:|---:|---:|---:|---:|
+| Index | 76.871 | 61.493 (75 deg) | 15.378 | 20.0 / 48.5 | 23.122 to 47.500 | 2.493 |
+| Middle | 77.331 | 61.739 (75 deg) | 15.592 | 20.0 / 49.0 | 23.408 to 48.000 | 2.239 |
+| Ring | 75.895 | 60.527 (75 deg) | 15.368 | 20.0 / 48.0 | 22.632 to 47.000 | 2.027 |
+| Pinky | 69.368 | 54.807 (70 deg) | 14.561 | 18.0 / 42.4 | 19.039 to 41.600 | 1.907 |
+
+**Rig coupling.** All actuator bodies are modelled in a canonical frame (Z = `u_act`, +Y = palmar perpendicular, Z origin at `P_rear`) and rigidly placed at every rebuild by `R_y(atan2(ux, uz)) * R_x(-asin(uy))`, then translated by `P_rear` (stator) or `P_rear + u_act * dL` (translator) with `dL = L(curl) - L(5 deg)`. For Blender/video the screw spin is `theta_screw_deg = 360 * (L(curl) - L(5 deg)) / 1.0` (lead 1.0 mm/rev). Full rig metadata, per-body roles and stations are in `audit/revC_actuator_rig_spec.json`. Visual QA renders are in `screenshots/revC_actuators/` (palmar macro close-ups at Pose 1, mid-wave [5, 35, 65, 70] and Pose 3; YZ cutaways of Index at X = -29.25 and Pinky at X = +29.25 at 5 deg and max curl).
 
 ---
 

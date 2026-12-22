@@ -3,6 +3,10 @@
 #
 # Requires solidcraft-cli on PATH and python3. The locked Rev B files
 # (dexterous_hand_master.sc, exports/hand_pose*, drawings/*) are read only.
+#
+# Stage 1 applies the static palm redesign (revC_palm_build.py).
+# Stage 2 replaces the four plain barrel + rod actuators with the exposed
+# slotted lead-screw micro-actuators (revC_actuator_build.py).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -12,14 +16,24 @@ command -v solidcraft-cli >/dev/null || { echo "solidcraft-cli not found" >&2; e
 command -v python3 >/dev/null || { echo "python3 not found" >&2; exit 1; }
 [ -f dexterous_hand_master.sc ] || { echo "locked Rev B master missing" >&2; exit 1; }
 
-mkdir -p revC/renders exports/revC
+mkdir -p revC/renders exports/revC screenshots/revC_actuators
+
+PALM_STAGE="$(mktemp "${TMPDIR:-/tmp}/revC_palm_stage.XXXXXX.sc")"
 
 echo "[revC] generating palm command batch"
 python3 scripts/revC_palm_build.py --out revC/revC_palm_commands.json
 
-echo "[revC] building dexterous_hand_revC.sc from locked Rev B master"
+echo "[revC] building static palm stage from locked Rev B master"
 solidcraft-cli run --in dexterous_hand_master.sc revC/revC_palm_commands.json \
+  --save "$PALM_STAGE" --quiet
+
+echo "[revC] generating actuator command batch"
+python3 scripts/revC_actuator_build.py --out revC/revC_actuator_commands.json
+
+echo "[revC] building dexterous_hand_revC.sc with exposed lead-screw actuators"
+solidcraft-cli run --in "$PALM_STAGE" revC/revC_actuator_commands.json \
   --save dexterous_hand_revC.sc --quiet
+rm -f "$PALM_STAGE"
 
 echo "[revC] exporting STEP files"
 solidcraft-cli run --in dexterous_hand_revC.sc \
