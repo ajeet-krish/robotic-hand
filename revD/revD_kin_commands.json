@@ -1,0 +1,634 @@
+{
+ "commands": [
+  {
+   "command": "parameters.change",
+   "params": {
+    "changes": {
+     "index_em_y": "-2.457305 mm",
+     "index_em_z": "-6.751390 mm",
+     "index_link1_len": "39.601837 mm",
+     "middle_em_y": "-2.459820 mm",
+     "middle_em_z": "-6.758300 mm",
+     "middle_link1_len": "42.149889 mm",
+     "ring_em_y": "-2.457746 mm",
+     "ring_em_z": "-6.752601 mm",
+     "ring_link1_len": "40.025697 mm",
+     "pinky_em_y": "-2.448746 mm",
+     "pinky_em_z": "-6.727875 mm",
+     "pinky_link1_len": "32.876755 mm",
+     "link2_ed_y": "-3.079 mm",
+     "link2_ed_z": "-4.927 mm",
+     "link2_len_base": "26.04791016 mm"
+    }
+   }
+  },
+  {
+   "command": "sketch.edit",
+   "params": {
+    "sketch": "IndexLink1Profile"
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "IndexLink1Profile",
+    "point": "p2",
+    "to": [
+     2.75,
+     39.601837
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "IndexLink1Profile",
+    "point": "p3",
+    "to": [
+     -2.75,
+     39.601837
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "IndexLink1Profile",
+    "point": "a1.center",
+    "to": [
+     0.0,
+     39.601837
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "IndexLink1Profile",
+    "point": "p5",
+    "to": [
+     0.0,
+     19.8009185
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "index_link1_bore_E",
+    "set": {
+     "base": [
+      "-2 mm",
+      0.0,
+      39.601837
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.edit",
+   "params": {
+    "sketch": "IndexLink2Profile"
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "IndexLink2Profile",
+    "point": "p2",
+    "to": [
+     2.75,
+     24.4850355504
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "IndexLink2Profile",
+    "point": "p3",
+    "to": [
+     -2.75,
+     24.4850355504
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "IndexLink2Profile",
+    "point": "a1.center",
+    "to": [
+     0.0,
+     24.4850355504
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "IndexLink2Profile",
+    "point": "p5",
+    "to": [
+     0.0,
+     12.2425177752
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "index_link2_bore_E",
+    "set": {
+     "base": [
+      "-2 mm",
+      0.0,
+      24.4850355504
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.edit",
+   "params": {
+    "sketch": "MiddleLink1Profile"
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "MiddleLink1Profile",
+    "point": "p2",
+    "to": [
+     2.75,
+     42.149889
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "MiddleLink1Profile",
+    "point": "p3",
+    "to": [
+     -2.75,
+     42.149889
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "MiddleLink1Profile",
+    "point": "a1.center",
+    "to": [
+     0.0,
+     42.149889
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "MiddleLink1Profile",
+    "point": "p5",
+    "to": [
+     0.0,
+     21.0749445
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "middle_link1_bore_E",
+    "set": {
+     "base": [
+      "-2 mm",
+      0.0,
+      42.149889
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.edit",
+   "params": {
+    "sketch": "MiddleLink2Profile"
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "MiddleLink2Profile",
+    "point": "p2",
+    "to": [
+     2.75,
+     26.04791016
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "MiddleLink2Profile",
+    "point": "p3",
+    "to": [
+     -2.75,
+     26.04791016
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "MiddleLink2Profile",
+    "point": "a1.center",
+    "to": [
+     0.0,
+     26.04791016
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "MiddleLink2Profile",
+    "point": "p5",
+    "to": [
+     0.0,
+     13.02395508
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "middle_link2_bore_E",
+    "set": {
+     "base": [
+      "-2 mm",
+      0.0,
+      26.04791016
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.edit",
+   "params": {
+    "sketch": "RingLink1Profile"
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "RingLink1Profile",
+    "point": "p2",
+    "to": [
+     2.75,
+     40.025697
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "RingLink1Profile",
+    "point": "p3",
+    "to": [
+     -2.75,
+     40.025697
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "RingLink1Profile",
+    "point": "a1.center",
+    "to": [
+     0.0,
+     40.025697
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "RingLink1Profile",
+    "point": "p5",
+    "to": [
+     0.0,
+     20.0128485
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ring_link1_bore_E",
+    "set": {
+     "base": [
+      "-2 mm",
+      0.0,
+      40.025697
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.edit",
+   "params": {
+    "sketch": "RingLink2Profile"
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "RingLink2Profile",
+    "point": "p2",
+    "to": [
+     2.75,
+     24.745514652
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "RingLink2Profile",
+    "point": "p3",
+    "to": [
+     -2.75,
+     24.745514652
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "RingLink2Profile",
+    "point": "a1.center",
+    "to": [
+     0.0,
+     24.745514652
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "RingLink2Profile",
+    "point": "p5",
+    "to": [
+     0.0,
+     12.372757326
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ring_link2_bore_E",
+    "set": {
+     "base": [
+      "-2 mm",
+      0.0,
+      24.745514652
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.edit",
+   "params": {
+    "sketch": "PinkyLink1Profile"
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "PinkyLink1Profile",
+    "point": "p2",
+    "to": [
+     2.75,
+     32.876755
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "PinkyLink1Profile",
+    "point": "p3",
+    "to": [
+     -2.75,
+     32.876755
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "PinkyLink1Profile",
+    "point": "a1.center",
+    "to": [
+     0.0,
+     32.876755
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "PinkyLink1Profile",
+    "point": "p5",
+    "to": [
+     0.0,
+     16.4383775
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "pinky_link1_bore_E",
+    "set": {
+     "base": [
+      "-2 mm",
+      0.0,
+      32.876755
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.edit",
+   "params": {
+    "sketch": "PinkyLink2Profile"
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "PinkyLink2Profile",
+    "point": "p2",
+    "to": [
+     2.75,
+     20.3173699248
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "PinkyLink2Profile",
+    "point": "p3",
+    "to": [
+     -2.75,
+     20.3173699248
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "PinkyLink2Profile",
+    "point": "a1.center",
+    "to": [
+     0.0,
+     20.3173699248
+    ]
+   }
+  },
+  {
+   "command": "sketch.move_point",
+   "params": {
+    "sketch": "PinkyLink2Profile",
+    "point": "p5",
+    "to": [
+     0.0,
+     10.1586849624
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "pinky_link2_bore_E",
+    "set": {
+     "base": [
+      "-2 mm",
+      0.0,
+      20.3173699248
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "index_proximal_pip_slot",
+    "set": {
+     "length": "7 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "index_middle_dip_slot",
+    "set": {
+     "length": "7 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "middle_proximal_pip_slot",
+    "set": {
+     "length": "7 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "middle_middle_dip_slot",
+    "set": {
+     "length": "7 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ring_proximal_pip_slot",
+    "set": {
+     "length": "7 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ring_middle_dip_slot",
+    "set": {
+     "length": "7 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "pinky_proximal_pip_slot",
+    "set": {
+     "length": "7 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "pinky_middle_dip_slot",
+    "set": {
+     "length": "7 mm"
+    }
+   }
+  }
+ ]
+}

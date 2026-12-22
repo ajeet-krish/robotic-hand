@@ -1,0 +1,3787 @@
+{
+ "commands": [
+  {
+   "command": "timeline.delete",
+   "params": {
+    "features": [
+     "actuator_1_housing_neck",
+     "actuator_1_housing_cap",
+     "actuator_1_housing_seam",
+     "actuator_1_housing_can",
+     "actuator_1_housing_gearbox",
+     "actuator_1_housing_barrel_outer",
+     "actuator_1_housing_join",
+     "actuator_1_barrel_bore",
+     "actuator_1_slot_sketch",
+     "actuator_1_slot",
+     "actuator_1_collar_flange",
+     "actuator_1_collar_step",
+     "actuator_1_collar_wiper",
+     "actuator_1_collar_join",
+     "actuator_1_collar_bore",
+     "actuator_1_screw_main",
+     "actuator_1_thread_sketch",
+     "actuator_1_thread",
+     "actuator_1_threads",
+     "actuator_1_nut_main",
+     "actuator_1_key_sketch",
+     "actuator_1_key",
+     "actuator_1_nut_bore",
+     "actuator_1_slider_rod_main",
+     "actuator_1_slider_rod_bore",
+     "actuator_1_jam_nut_sketch",
+     "actuator_1_jam_nut",
+     "actuator_1_jam_nut_bore",
+     "actuator_1_clevis_base",
+     "a1_clevis_ear_l_sketch",
+     "actuator_1_clevis_ear_l",
+     "a1_clevis_ear_r_sketch",
+     "actuator_1_clevis_ear_r",
+     "actuator_1_clevis_join",
+     "actuator_1_orient_x",
+     "actuator_1_orient_y",
+     "actuator_1_place_stator",
+     "actuator_1_place_slider",
+     "actuator_1_lug",
+     "actuator_1_join_lug",
+     "actuator_1_anchor_bore",
+     "actuator_1_horn_bore",
+     "actuator_2_housing_neck",
+     "actuator_2_housing_cap",
+     "actuator_2_housing_seam",
+     "actuator_2_housing_can",
+     "actuator_2_housing_gearbox",
+     "actuator_2_housing_barrel_outer",
+     "actuator_2_housing_join",
+     "actuator_2_barrel_bore",
+     "actuator_2_slot_sketch",
+     "actuator_2_slot",
+     "actuator_2_collar_flange",
+     "actuator_2_collar_step",
+     "actuator_2_collar_wiper",
+     "actuator_2_collar_join",
+     "actuator_2_collar_bore",
+     "actuator_2_screw_main",
+     "actuator_2_thread_sketch",
+     "actuator_2_thread",
+     "actuator_2_threads",
+     "actuator_2_nut_main",
+     "actuator_2_key_sketch",
+     "actuator_2_key",
+     "actuator_2_nut_bore",
+     "actuator_2_slider_rod_main",
+     "actuator_2_slider_rod_bore",
+     "actuator_2_jam_nut_sketch",
+     "actuator_2_jam_nut",
+     "actuator_2_jam_nut_bore",
+     "actuator_2_clevis_base",
+     "a2_clevis_ear_l_sketch",
+     "actuator_2_clevis_ear_l",
+     "a2_clevis_ear_r_sketch",
+     "actuator_2_clevis_ear_r",
+     "actuator_2_clevis_join",
+     "actuator_2_orient_x",
+     "actuator_2_orient_y",
+     "actuator_2_place_stator",
+     "actuator_2_place_slider",
+     "actuator_2_lug",
+     "actuator_2_join_lug",
+     "actuator_2_anchor_bore",
+     "actuator_2_horn_bore",
+     "actuator_3_housing_neck",
+     "actuator_3_housing_cap",
+     "actuator_3_housing_seam",
+     "actuator_3_housing_can",
+     "actuator_3_housing_gearbox",
+     "actuator_3_housing_barrel_outer",
+     "actuator_3_housing_join",
+     "actuator_3_barrel_bore",
+     "actuator_3_slot_sketch",
+     "actuator_3_slot",
+     "actuator_3_collar_flange",
+     "actuator_3_collar_step",
+     "actuator_3_collar_wiper",
+     "actuator_3_collar_join",
+     "actuator_3_collar_bore",
+     "actuator_3_screw_main",
+     "actuator_3_thread_sketch",
+     "actuator_3_thread",
+     "actuator_3_threads",
+     "actuator_3_nut_main",
+     "actuator_3_key_sketch",
+     "actuator_3_key",
+     "actuator_3_nut_bore",
+     "actuator_3_slider_rod_main",
+     "actuator_3_slider_rod_bore",
+     "actuator_3_jam_nut_sketch",
+     "actuator_3_jam_nut",
+     "actuator_3_jam_nut_bore",
+     "actuator_3_clevis_base",
+     "a3_clevis_ear_l_sketch",
+     "actuator_3_clevis_ear_l",
+     "a3_clevis_ear_r_sketch",
+     "actuator_3_clevis_ear_r",
+     "actuator_3_clevis_join",
+     "actuator_3_orient_x",
+     "actuator_3_orient_y",
+     "actuator_3_place_stator",
+     "actuator_3_place_slider",
+     "actuator_3_lug",
+     "actuator_3_join_lug",
+     "actuator_3_anchor_bore",
+     "actuator_3_horn_bore",
+     "actuator_4_housing_neck",
+     "actuator_4_housing_cap",
+     "actuator_4_housing_seam",
+     "actuator_4_housing_can",
+     "actuator_4_housing_gearbox",
+     "actuator_4_housing_barrel_outer",
+     "actuator_4_housing_join",
+     "actuator_4_barrel_bore",
+     "actuator_4_slot_sketch",
+     "actuator_4_slot",
+     "actuator_4_collar_flange",
+     "actuator_4_collar_step",
+     "actuator_4_collar_wiper",
+     "actuator_4_collar_join",
+     "actuator_4_collar_bore",
+     "actuator_4_screw_main",
+     "actuator_4_thread_sketch",
+     "actuator_4_thread",
+     "actuator_4_threads",
+     "actuator_4_nut_main",
+     "actuator_4_key_sketch",
+     "actuator_4_key",
+     "actuator_4_nut_bore",
+     "actuator_4_slider_rod_main",
+     "actuator_4_slider_rod_bore",
+     "actuator_4_jam_nut_sketch",
+     "actuator_4_jam_nut",
+     "actuator_4_jam_nut_bore",
+     "actuator_4_clevis_base",
+     "a4_clevis_ear_l_sketch",
+     "actuator_4_clevis_ear_l",
+     "a4_clevis_ear_r_sketch",
+     "actuator_4_clevis_ear_r",
+     "actuator_4_clevis_join",
+     "actuator_4_orient_x",
+     "actuator_4_orient_y",
+     "actuator_4_place_stator",
+     "actuator_4_place_slider",
+     "actuator_4_lug",
+     "actuator_4_join_lug",
+     "actuator_4_anchor_bore",
+     "actuator_4_horn_bore"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_housing_neck",
+    "body_name": "a1_hsg_neck_tmp",
+    "radius": 2.2,
+    "height": 6.5,
+    "base": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_housing_cap",
+    "body_name": "a1_hsg_cap_tmp",
+    "radius": 4.9,
+    "height": 2.7,
+    "base": [
+     0.0,
+     0.0,
+     5.5
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_housing_seam",
+    "body_name": "a1_hsg_seam_tmp",
+    "radius": 4.55,
+    "height": 0.75,
+    "base": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_housing_can",
+    "body_name": "actuator_1_housing",
+    "radius": 4.95,
+    "height": "10.25",
+    "base": [
+     0.0,
+     0.0,
+     8.55
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_housing_gearbox",
+    "body_name": "a1_hsg_gearbox_tmp",
+    "radius": 5.1,
+    "height": 2.8,
+    "base": [
+     0.0,
+     0.0,
+     16.2
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_housing_barrel_outer",
+    "body_name": "a1_hsg_barrel_tmp",
+    "radius": 5.0,
+    "height": "28.75",
+    "base": [
+     0.0,
+     0.0,
+     18.4
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_1_housing_join",
+    "target": "actuator_1_housing",
+    "tools": [
+     "a1_hsg_neck_tmp",
+     "a1_hsg_cap_tmp",
+     "a1_hsg_seam_tmp",
+     "a1_hsg_gearbox_tmp",
+     "a1_hsg_barrel_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_barrel_bore",
+    "radius": 3.4,
+    "height": "29.15",
+    "base": [
+     0.0,
+     0.0,
+     19.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_1_housing"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "2.0 mm",
+    "name": "actuator_1_slot_sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "sketch": "actuator_1_slot_sketch",
+    "p0": [
+     0.0,
+     -46.15
+    ],
+    "p1": [
+     0.0,
+     -19.717282
+    ],
+    "width": 3.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_1_slot",
+    "sketch": "actuator_1_slot_sketch",
+    "distance": "4.2 mm",
+    "operation": "cut",
+    "targets": [
+     "actuator_1_housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_collar_flange",
+    "body_name": "actuator_1_collar",
+    "radius": 5.05,
+    "height": 0.9,
+    "base": [
+     0.0,
+     0.0,
+     47.15
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_collar_step",
+    "body_name": "a1_collar_step_tmp",
+    "radius": 4.35,
+    "height": 0.7,
+    "base": [
+     0.0,
+     0.0,
+     47.949999999999996
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_collar_wiper",
+    "body_name": "a1_collar_wiper_tmp",
+    "radius": 3.75,
+    "height": 1.1,
+    "base": [
+     0.0,
+     0.0,
+     48.55
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_1_collar_join",
+    "target": "actuator_1_collar",
+    "tools": [
+     "a1_collar_step_tmp",
+     "a1_collar_wiper_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_collar_bore",
+    "radius": 2.5,
+    "height": 2.9,
+    "base": [
+     0.0,
+     0.0,
+     46.949999999999996
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_1_collar"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_screw_main",
+    "body_name": "actuator_1_screw",
+    "radius": 1.6,
+    "height": "24.15",
+    "base": [
+     0.0,
+     0.0,
+     19.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "actuator_1_thread_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "actuator_1_thread_sketch",
+    "points": [
+     [
+      1.25,
+      19.86
+     ],
+     [
+      1.8,
+      19.64
+     ],
+     [
+      1.8,
+      20.36
+     ],
+     [
+      1.25,
+      20.14
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "name": "actuator_1_thread",
+    "sketch": "actuator_1_thread_sketch",
+    "axis": "Z",
+    "angle": "360 deg",
+    "operation": "cut",
+    "targets": [
+     "actuator_1_screw"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "name": "actuator_1_threads",
+    "features": [
+     "actuator_1_thread"
+    ],
+    "dir1": [
+     0,
+     0,
+     1
+    ],
+    "count1": 23,
+    "spacing1": "1 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_nut_main",
+    "body_name": "actuator_1_nut",
+    "radius": 3.2,
+    "height": 5.0,
+    "base": [
+     0.0,
+     0.0,
+     39.15
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "39.65 mm",
+    "name": "actuator_1_key_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "actuator_1_key_sketch",
+    "points": [
+     [
+      -1.45,
+      2.4
+     ],
+     [
+      -1.45,
+      4.82
+     ],
+     [
+      -1.0699999999999998,
+      5.2
+     ],
+     [
+      1.0699999999999998,
+      5.2
+     ],
+     [
+      1.45,
+      4.82
+     ],
+     [
+      1.45,
+      2.4
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_1_key",
+    "sketch": "actuator_1_key_sketch",
+    "distance": "4 mm",
+    "operation": "join",
+    "targets": [
+     "actuator_1_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_nut_bore",
+    "radius": 1.7,
+    "height": 5.4,
+    "base": [
+     0.0,
+     0.0,
+     38.949999999999996
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_1_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_slider_rod_main",
+    "body_name": "actuator_1_slider_rod",
+    "radius": 2.35,
+    "height": "26.720613",
+    "base": [
+     0.0,
+     0.0,
+     44.15
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_slider_rod_bore",
+    "radius": 1.7,
+    "height": "25.120613",
+    "base": [
+     0.0,
+     0.0,
+     44.05
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_1_slider_rod"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "68.870613 mm",
+    "name": "actuator_1_jam_nut_sketch"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "sketch": "actuator_1_jam_nut_sketch",
+    "center": [
+     0.0,
+     0.0
+    ],
+    "sides": 6,
+    "radius": 3.25,
+    "angle": 0.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_1_jam_nut",
+    "sketch": "actuator_1_jam_nut_sketch",
+    "distance": "2 mm",
+    "body_name": "actuator_1_jam_nut",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_jam_nut_bore",
+    "radius": 2.4,
+    "height": 2.4,
+    "base": [
+     0.0,
+     0.0,
+     68.67061347864491
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_1_jam_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "actuator_1_clevis_base",
+    "body_name": "actuator_1_clevis",
+    "length": 6.7,
+    "width": 7.9,
+    "height": 1.4,
+    "center": [
+     0.0,
+     0.0,
+     71.57061347864492
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-3.35 mm",
+    "name": "a1_clevis_ear_l_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "a1_clevis_ear_l_sketch",
+    "points": [
+     [
+      -4.15,
+      71.67061347864491
+     ],
+     [
+      3.1,
+      71.67061347864491
+     ],
+     [
+      3.1,
+      79.17061347864491
+     ],
+     [
+      -3.35,
+      79.17061347864491
+     ],
+     [
+      -4.15,
+      77.92061347864491
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_1_clevis_ear_l",
+    "sketch": "a1_clevis_ear_l_sketch",
+    "distance": "1.0 mm",
+    "body_name": "a1_clevis_ear_l_tmp",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "2.35 mm",
+    "name": "a1_clevis_ear_r_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "a1_clevis_ear_r_sketch",
+    "points": [
+     [
+      -4.15,
+      71.67061347864491
+     ],
+     [
+      3.1,
+      71.67061347864491
+     ],
+     [
+      3.1,
+      79.17061347864491
+     ],
+     [
+      -3.35,
+      79.17061347864491
+     ],
+     [
+      -4.15,
+      77.92061347864491
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_1_clevis_ear_r",
+    "sketch": "a1_clevis_ear_r_sketch",
+    "distance": "1.0 mm",
+    "body_name": "a1_clevis_ear_r_tmp",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_1_clevis_join",
+    "target": "actuator_1_clevis",
+    "tools": [
+     "a1_clevis_ear_l_tmp",
+     "a1_clevis_ear_r_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_1_orient_x",
+    "bodies": [
+     "actuator_1_housing",
+     "actuator_1_collar",
+     "actuator_1_screw",
+     "actuator_1_nut",
+     "actuator_1_slider_rod",
+     "actuator_1_jam_nut",
+     "actuator_1_clevis"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "index_drv_ax"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_1_orient_y",
+    "bodies": [
+     "actuator_1_housing",
+     "actuator_1_collar",
+     "actuator_1_screw",
+     "actuator_1_nut",
+     "actuator_1_slider_rod",
+     "actuator_1_jam_nut",
+     "actuator_1_clevis"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "index_drv_ay"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_1_place_stator",
+    "bodies": [
+     "actuator_1_housing",
+     "actuator_1_collar",
+     "actuator_1_screw"
+    ],
+    "translate": [
+     "index_rear_x",
+     "index_rear_y",
+     "index_rear_z"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_1_place_slider",
+    "bodies": [
+     "actuator_1_nut",
+     "actuator_1_slider_rod",
+     "actuator_1_jam_nut",
+     "actuator_1_clevis"
+    ],
+    "translate": [
+     "index_rear_x + index_drv_ux * index_drv_dL",
+     "index_rear_y + index_drv_uy * index_drv_dL",
+     "index_rear_z + index_drv_uz * index_drv_dL"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_lug",
+    "body_name": "a1_lug_tmp",
+    "radius": 4.25,
+    "height": 4.6,
+    "base": [
+     "index_rear_x - 2.3 mm",
+     "index_rear_y",
+     "index_rear_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_1_join_lug",
+    "target": "actuator_1_housing",
+    "tools": [
+     "a1_lug_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_anchor_bore",
+    "radius": 1.55,
+    "height": 8.0,
+    "base": [
+     "index_rear_x - 4 mm",
+     "index_rear_y",
+     "index_rear_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_1_housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_1_horn_bore",
+    "radius": 1.55,
+    "height": 8.0,
+    "base": [
+     "index_x - 4 mm",
+     "index_horn_y",
+     "index_horn_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_1_clevis"
+    ]
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_1_housing"
+    ],
+    "material": "Anodized 7075 Dark Gray"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_1_collar",
+     "actuator_1_nut",
+     "actuator_1_clevis"
+    ],
+    "material": "C36000 Brass"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_1_screw",
+     "actuator_1_slider_rod",
+     "actuator_1_jam_nut"
+    ],
+    "material": "17-4PH Steel"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_housing_neck",
+    "body_name": "a2_hsg_neck_tmp",
+    "radius": 2.2,
+    "height": 6.5,
+    "base": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_housing_cap",
+    "body_name": "a2_hsg_cap_tmp",
+    "radius": 4.9,
+    "height": 2.7,
+    "base": [
+     0.0,
+     0.0,
+     5.5
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_housing_seam",
+    "body_name": "a2_hsg_seam_tmp",
+    "radius": 4.55,
+    "height": 0.75,
+    "base": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_housing_can",
+    "body_name": "actuator_2_housing",
+    "radius": 4.95,
+    "height": "10.75",
+    "base": [
+     0.0,
+     0.0,
+     8.55
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_housing_gearbox",
+    "body_name": "a2_hsg_gearbox_tmp",
+    "radius": 5.1,
+    "height": 2.8,
+    "base": [
+     0.0,
+     0.0,
+     16.7
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_housing_barrel_outer",
+    "body_name": "a2_hsg_barrel_tmp",
+    "radius": 5.0,
+    "height": "28.7",
+    "base": [
+     0.0,
+     0.0,
+     18.9
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_2_housing_join",
+    "target": "actuator_2_housing",
+    "tools": [
+     "a2_hsg_neck_tmp",
+     "a2_hsg_cap_tmp",
+     "a2_hsg_seam_tmp",
+     "a2_hsg_gearbox_tmp",
+     "a2_hsg_barrel_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_barrel_bore",
+    "radius": 3.4,
+    "height": "29.1",
+    "base": [
+     0.0,
+     0.0,
+     19.5
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_2_housing"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "2.0 mm",
+    "name": "actuator_2_slot_sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "sketch": "actuator_2_slot_sketch",
+    "p0": [
+     0.0,
+     -46.6
+    ],
+    "p1": [
+     0.0,
+     -20.179753
+    ],
+    "width": 3.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_2_slot",
+    "sketch": "actuator_2_slot_sketch",
+    "distance": "4.2 mm",
+    "operation": "cut",
+    "targets": [
+     "actuator_2_housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_collar_flange",
+    "body_name": "actuator_2_collar",
+    "radius": 5.05,
+    "height": 0.9,
+    "base": [
+     0.0,
+     0.0,
+     47.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_collar_step",
+    "body_name": "a2_collar_step_tmp",
+    "radius": 4.35,
+    "height": 0.7,
+    "base": [
+     0.0,
+     0.0,
+     48.4
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_collar_wiper",
+    "body_name": "a2_collar_wiper_tmp",
+    "radius": 3.75,
+    "height": 1.1,
+    "base": [
+     0.0,
+     0.0,
+     49.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_2_collar_join",
+    "target": "actuator_2_collar",
+    "tools": [
+     "a2_collar_step_tmp",
+     "a2_collar_wiper_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_collar_bore",
+    "radius": 2.5,
+    "height": 2.9,
+    "base": [
+     0.0,
+     0.0,
+     47.4
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_2_collar"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_screw_main",
+    "body_name": "actuator_2_screw",
+    "radius": 1.6,
+    "height": "24.1",
+    "base": [
+     0.0,
+     0.0,
+     19.5
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "actuator_2_thread_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "actuator_2_thread_sketch",
+    "points": [
+     [
+      1.25,
+      20.36
+     ],
+     [
+      1.8,
+      20.14
+     ],
+     [
+      1.8,
+      20.86
+     ],
+     [
+      1.25,
+      20.64
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "name": "actuator_2_thread",
+    "sketch": "actuator_2_thread_sketch",
+    "axis": "Z",
+    "angle": "360 deg",
+    "operation": "cut",
+    "targets": [
+     "actuator_2_screw"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "name": "actuator_2_threads",
+    "features": [
+     "actuator_2_thread"
+    ],
+    "dir1": [
+     0,
+     0,
+     1
+    ],
+    "count1": 23,
+    "spacing1": "1 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_nut_main",
+    "body_name": "actuator_2_nut",
+    "radius": 3.2,
+    "height": 5.0,
+    "base": [
+     0.0,
+     0.0,
+     39.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "40.1 mm",
+    "name": "actuator_2_key_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "actuator_2_key_sketch",
+    "points": [
+     [
+      -1.45,
+      2.4
+     ],
+     [
+      -1.45,
+      4.82
+     ],
+     [
+      -1.0699999999999998,
+      5.2
+     ],
+     [
+      1.0699999999999998,
+      5.2
+     ],
+     [
+      1.45,
+      4.82
+     ],
+     [
+      1.45,
+      2.4
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_2_key",
+    "sketch": "actuator_2_key_sketch",
+    "distance": "4 mm",
+    "operation": "join",
+    "targets": [
+     "actuator_2_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_nut_bore",
+    "radius": 1.7,
+    "height": 5.4,
+    "base": [
+     0.0,
+     0.0,
+     39.4
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_2_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_slider_rod_main",
+    "body_name": "actuator_2_slider_rod",
+    "radius": 2.35,
+    "height": "26.730633",
+    "base": [
+     0.0,
+     0.0,
+     44.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_slider_rod_bore",
+    "radius": 1.7,
+    "height": "25.130633",
+    "base": [
+     0.0,
+     0.0,
+     44.5
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_2_slider_rod"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "69.330633 mm",
+    "name": "actuator_2_jam_nut_sketch"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "sketch": "actuator_2_jam_nut_sketch",
+    "center": [
+     0.0,
+     0.0
+    ],
+    "sides": 6,
+    "radius": 3.25,
+    "angle": 0.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_2_jam_nut",
+    "sketch": "actuator_2_jam_nut_sketch",
+    "distance": "2 mm",
+    "body_name": "actuator_2_jam_nut",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_jam_nut_bore",
+    "radius": 2.4,
+    "height": 2.4,
+    "base": [
+     0.0,
+     0.0,
+     69.1306332692385
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_2_jam_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "actuator_2_clevis_base",
+    "body_name": "actuator_2_clevis",
+    "length": 6.7,
+    "width": 7.9,
+    "height": 1.4,
+    "center": [
+     0.0,
+     0.0,
+     72.0306332692385
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-3.35 mm",
+    "name": "a2_clevis_ear_l_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "a2_clevis_ear_l_sketch",
+    "points": [
+     [
+      -4.15,
+      72.1306332692385
+     ],
+     [
+      3.1,
+      72.1306332692385
+     ],
+     [
+      3.1,
+      79.6306332692385
+     ],
+     [
+      -3.35,
+      79.6306332692385
+     ],
+     [
+      -4.15,
+      78.3806332692385
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_2_clevis_ear_l",
+    "sketch": "a2_clevis_ear_l_sketch",
+    "distance": "1.0 mm",
+    "body_name": "a2_clevis_ear_l_tmp",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "2.35 mm",
+    "name": "a2_clevis_ear_r_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "a2_clevis_ear_r_sketch",
+    "points": [
+     [
+      -4.15,
+      72.1306332692385
+     ],
+     [
+      3.1,
+      72.1306332692385
+     ],
+     [
+      3.1,
+      79.6306332692385
+     ],
+     [
+      -3.35,
+      79.6306332692385
+     ],
+     [
+      -4.15,
+      78.3806332692385
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_2_clevis_ear_r",
+    "sketch": "a2_clevis_ear_r_sketch",
+    "distance": "1.0 mm",
+    "body_name": "a2_clevis_ear_r_tmp",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_2_clevis_join",
+    "target": "actuator_2_clevis",
+    "tools": [
+     "a2_clevis_ear_l_tmp",
+     "a2_clevis_ear_r_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_2_orient_x",
+    "bodies": [
+     "actuator_2_housing",
+     "actuator_2_collar",
+     "actuator_2_screw",
+     "actuator_2_nut",
+     "actuator_2_slider_rod",
+     "actuator_2_jam_nut",
+     "actuator_2_clevis"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "middle_drv_ax"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_2_orient_y",
+    "bodies": [
+     "actuator_2_housing",
+     "actuator_2_collar",
+     "actuator_2_screw",
+     "actuator_2_nut",
+     "actuator_2_slider_rod",
+     "actuator_2_jam_nut",
+     "actuator_2_clevis"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "middle_drv_ay"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_2_place_stator",
+    "bodies": [
+     "actuator_2_housing",
+     "actuator_2_collar",
+     "actuator_2_screw"
+    ],
+    "translate": [
+     "middle_rear_x",
+     "middle_rear_y",
+     "middle_rear_z"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_2_place_slider",
+    "bodies": [
+     "actuator_2_nut",
+     "actuator_2_slider_rod",
+     "actuator_2_jam_nut",
+     "actuator_2_clevis"
+    ],
+    "translate": [
+     "middle_rear_x + middle_drv_ux * middle_drv_dL",
+     "middle_rear_y + middle_drv_uy * middle_drv_dL",
+     "middle_rear_z + middle_drv_uz * middle_drv_dL"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_lug",
+    "body_name": "a2_lug_tmp",
+    "radius": 4.25,
+    "height": 4.6,
+    "base": [
+     "middle_rear_x - 2.3 mm",
+     "middle_rear_y",
+     "middle_rear_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_2_join_lug",
+    "target": "actuator_2_housing",
+    "tools": [
+     "a2_lug_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_anchor_bore",
+    "radius": 1.55,
+    "height": 8.0,
+    "base": [
+     "middle_rear_x - 4 mm",
+     "middle_rear_y",
+     "middle_rear_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_2_housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_2_horn_bore",
+    "radius": 1.55,
+    "height": 8.0,
+    "base": [
+     "middle_x - 4 mm",
+     "middle_horn_y",
+     "middle_horn_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_2_clevis"
+    ]
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_2_housing"
+    ],
+    "material": "Anodized 7075 Dark Gray"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_2_collar",
+     "actuator_2_nut",
+     "actuator_2_clevis"
+    ],
+    "material": "C36000 Brass"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_2_screw",
+     "actuator_2_slider_rod",
+     "actuator_2_jam_nut"
+    ],
+    "material": "17-4PH Steel"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_housing_neck",
+    "body_name": "a3_hsg_neck_tmp",
+    "radius": 2.2,
+    "height": 6.5,
+    "base": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_housing_cap",
+    "body_name": "a3_hsg_cap_tmp",
+    "radius": 4.9,
+    "height": 2.7,
+    "base": [
+     0.0,
+     0.0,
+     5.5
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_housing_seam",
+    "body_name": "a3_hsg_seam_tmp",
+    "radius": 4.55,
+    "height": 0.75,
+    "base": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_housing_can",
+    "body_name": "actuator_3_housing",
+    "radius": 4.95,
+    "height": "9.25",
+    "base": [
+     0.0,
+     0.0,
+     8.55
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_housing_gearbox",
+    "body_name": "a3_hsg_gearbox_tmp",
+    "radius": 5.1,
+    "height": 2.8,
+    "base": [
+     0.0,
+     0.0,
+     15.2
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_housing_barrel_outer",
+    "body_name": "a3_hsg_barrel_tmp",
+    "radius": 5.0,
+    "height": "28.8",
+    "base": [
+     0.0,
+     0.0,
+     17.4
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_3_housing_join",
+    "target": "actuator_3_housing",
+    "tools": [
+     "a3_hsg_neck_tmp",
+     "a3_hsg_cap_tmp",
+     "a3_hsg_seam_tmp",
+     "a3_hsg_gearbox_tmp",
+     "a3_hsg_barrel_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_barrel_bore",
+    "radius": 3.4,
+    "height": "29.2",
+    "base": [
+     0.0,
+     0.0,
+     18.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_3_housing"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "2.0 mm",
+    "name": "actuator_3_slot_sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "sketch": "actuator_3_slot_sketch",
+    "p0": [
+     0.0,
+     -45.2
+    ],
+    "p1": [
+     0.0,
+     -18.771836
+    ],
+    "width": 3.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_3_slot",
+    "sketch": "actuator_3_slot_sketch",
+    "distance": "4.2 mm",
+    "operation": "cut",
+    "targets": [
+     "actuator_3_housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_collar_flange",
+    "body_name": "actuator_3_collar",
+    "radius": 5.05,
+    "height": 0.9,
+    "base": [
+     0.0,
+     0.0,
+     46.2
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_collar_step",
+    "body_name": "a3_collar_step_tmp",
+    "radius": 4.35,
+    "height": 0.7,
+    "base": [
+     0.0,
+     0.0,
+     47.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_collar_wiper",
+    "body_name": "a3_collar_wiper_tmp",
+    "radius": 3.75,
+    "height": 1.1,
+    "base": [
+     0.0,
+     0.0,
+     47.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_3_collar_join",
+    "target": "actuator_3_collar",
+    "tools": [
+     "a3_collar_step_tmp",
+     "a3_collar_wiper_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_collar_bore",
+    "radius": 2.5,
+    "height": 2.9,
+    "base": [
+     0.0,
+     0.0,
+     46.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_3_collar"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_screw_main",
+    "body_name": "actuator_3_screw",
+    "radius": 1.6,
+    "height": "24.2",
+    "base": [
+     0.0,
+     0.0,
+     18.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "actuator_3_thread_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "actuator_3_thread_sketch",
+    "points": [
+     [
+      1.25,
+      18.86
+     ],
+     [
+      1.8,
+      18.64
+     ],
+     [
+      1.8,
+      19.36
+     ],
+     [
+      1.25,
+      19.14
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "name": "actuator_3_thread",
+    "sketch": "actuator_3_thread_sketch",
+    "axis": "Z",
+    "angle": "360 deg",
+    "operation": "cut",
+    "targets": [
+     "actuator_3_screw"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "name": "actuator_3_threads",
+    "features": [
+     "actuator_3_thread"
+    ],
+    "dir1": [
+     0,
+     0,
+     1
+    ],
+    "count1": 23,
+    "spacing1": "1 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_nut_main",
+    "body_name": "actuator_3_nut",
+    "radius": 3.2,
+    "height": 5.0,
+    "base": [
+     0.0,
+     0.0,
+     38.2
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "38.7 mm",
+    "name": "actuator_3_key_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "actuator_3_key_sketch",
+    "points": [
+     [
+      -1.45,
+      2.4
+     ],
+     [
+      -1.45,
+      4.82
+     ],
+     [
+      -1.0699999999999998,
+      5.2
+     ],
+     [
+      1.0699999999999998,
+      5.2
+     ],
+     [
+      1.45,
+      4.82
+     ],
+     [
+      1.45,
+      2.4
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_3_key",
+    "sketch": "actuator_3_key_sketch",
+    "distance": "4 mm",
+    "operation": "join",
+    "targets": [
+     "actuator_3_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_nut_bore",
+    "radius": 1.7,
+    "height": 5.4,
+    "base": [
+     0.0,
+     0.0,
+     38.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_3_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_slider_rod_main",
+    "body_name": "actuator_3_slider_rod",
+    "radius": 2.35,
+    "height": "26.695122",
+    "base": [
+     0.0,
+     0.0,
+     43.2
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_slider_rod_bore",
+    "radius": 1.7,
+    "height": "25.095122",
+    "base": [
+     0.0,
+     0.0,
+     43.1
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_3_slider_rod"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "67.895122 mm",
+    "name": "actuator_3_jam_nut_sketch"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "sketch": "actuator_3_jam_nut_sketch",
+    "center": [
+     0.0,
+     0.0
+    ],
+    "sides": 6,
+    "radius": 3.25,
+    "angle": 0.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_3_jam_nut",
+    "sketch": "actuator_3_jam_nut_sketch",
+    "distance": "2 mm",
+    "body_name": "actuator_3_jam_nut",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_jam_nut_bore",
+    "radius": 2.4,
+    "height": 2.4,
+    "base": [
+     0.0,
+     0.0,
+     67.69512189695861
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_3_jam_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "actuator_3_clevis_base",
+    "body_name": "actuator_3_clevis",
+    "length": 6.7,
+    "width": 7.9,
+    "height": 1.4,
+    "center": [
+     0.0,
+     0.0,
+     70.59512189695862
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-3.35 mm",
+    "name": "a3_clevis_ear_l_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "a3_clevis_ear_l_sketch",
+    "points": [
+     [
+      -4.15,
+      70.69512189695861
+     ],
+     [
+      3.1,
+      70.69512189695861
+     ],
+     [
+      3.1,
+      78.19512189695861
+     ],
+     [
+      -3.35,
+      78.19512189695861
+     ],
+     [
+      -4.15,
+      76.94512189695861
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_3_clevis_ear_l",
+    "sketch": "a3_clevis_ear_l_sketch",
+    "distance": "1.0 mm",
+    "body_name": "a3_clevis_ear_l_tmp",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "2.35 mm",
+    "name": "a3_clevis_ear_r_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "a3_clevis_ear_r_sketch",
+    "points": [
+     [
+      -4.15,
+      70.69512189695861
+     ],
+     [
+      3.1,
+      70.69512189695861
+     ],
+     [
+      3.1,
+      78.19512189695861
+     ],
+     [
+      -3.35,
+      78.19512189695861
+     ],
+     [
+      -4.15,
+      76.94512189695861
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_3_clevis_ear_r",
+    "sketch": "a3_clevis_ear_r_sketch",
+    "distance": "1.0 mm",
+    "body_name": "a3_clevis_ear_r_tmp",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_3_clevis_join",
+    "target": "actuator_3_clevis",
+    "tools": [
+     "a3_clevis_ear_l_tmp",
+     "a3_clevis_ear_r_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_3_orient_x",
+    "bodies": [
+     "actuator_3_housing",
+     "actuator_3_collar",
+     "actuator_3_screw",
+     "actuator_3_nut",
+     "actuator_3_slider_rod",
+     "actuator_3_jam_nut",
+     "actuator_3_clevis"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "ring_drv_ax"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_3_orient_y",
+    "bodies": [
+     "actuator_3_housing",
+     "actuator_3_collar",
+     "actuator_3_screw",
+     "actuator_3_nut",
+     "actuator_3_slider_rod",
+     "actuator_3_jam_nut",
+     "actuator_3_clevis"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "ring_drv_ay"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_3_place_stator",
+    "bodies": [
+     "actuator_3_housing",
+     "actuator_3_collar",
+     "actuator_3_screw"
+    ],
+    "translate": [
+     "ring_rear_x",
+     "ring_rear_y",
+     "ring_rear_z"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_3_place_slider",
+    "bodies": [
+     "actuator_3_nut",
+     "actuator_3_slider_rod",
+     "actuator_3_jam_nut",
+     "actuator_3_clevis"
+    ],
+    "translate": [
+     "ring_rear_x + ring_drv_ux * ring_drv_dL",
+     "ring_rear_y + ring_drv_uy * ring_drv_dL",
+     "ring_rear_z + ring_drv_uz * ring_drv_dL"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_lug",
+    "body_name": "a3_lug_tmp",
+    "radius": 4.25,
+    "height": 4.6,
+    "base": [
+     "ring_rear_x - 2.3 mm",
+     "ring_rear_y",
+     "ring_rear_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_3_join_lug",
+    "target": "actuator_3_housing",
+    "tools": [
+     "a3_lug_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_anchor_bore",
+    "radius": 1.55,
+    "height": 8.0,
+    "base": [
+     "ring_rear_x - 4 mm",
+     "ring_rear_y",
+     "ring_rear_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_3_housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_3_horn_bore",
+    "radius": 1.55,
+    "height": 8.0,
+    "base": [
+     "ring_x - 4 mm",
+     "ring_horn_y",
+     "ring_horn_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_3_clevis"
+    ]
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_3_housing"
+    ],
+    "material": "Anodized 7075 Dark Gray"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_3_collar",
+     "actuator_3_nut",
+     "actuator_3_clevis"
+    ],
+    "material": "C36000 Brass"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_3_screw",
+     "actuator_3_slider_rod",
+     "actuator_3_jam_nut"
+    ],
+    "material": "17-4PH Steel"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_housing_neck",
+    "body_name": "a4_hsg_neck_tmp",
+    "radius": 2.2,
+    "height": 6.5,
+    "base": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_housing_cap",
+    "body_name": "a4_hsg_cap_tmp",
+    "radius": 4.9,
+    "height": 2.7,
+    "base": [
+     0.0,
+     0.0,
+     5.5
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_housing_seam",
+    "body_name": "a4_hsg_seam_tmp",
+    "radius": 4.55,
+    "height": 0.75,
+    "base": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_housing_can",
+    "body_name": "actuator_4_housing",
+    "radius": 4.95,
+    "height": "3.25",
+    "base": [
+     0.0,
+     0.0,
+     8.55
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_housing_gearbox",
+    "body_name": "a4_hsg_gearbox_tmp",
+    "radius": 5.1,
+    "height": 2.8,
+    "base": [
+     0.0,
+     0.0,
+     9.2
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_housing_barrel_outer",
+    "body_name": "a4_hsg_barrel_tmp",
+    "radius": 5.0,
+    "height": "28.2",
+    "base": [
+     0.0,
+     0.0,
+     11.4
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_4_housing_join",
+    "target": "actuator_4_housing",
+    "tools": [
+     "a4_hsg_neck_tmp",
+     "a4_hsg_cap_tmp",
+     "a4_hsg_seam_tmp",
+     "a4_hsg_gearbox_tmp",
+     "a4_hsg_barrel_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_barrel_bore",
+    "radius": 3.4,
+    "height": "28.6",
+    "base": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_4_housing"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "2.0 mm",
+    "name": "actuator_4_slot_sketch"
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "sketch": "actuator_4_slot_sketch",
+    "p0": [
+     0.0,
+     -38.6
+    ],
+    "p1": [
+     0.0,
+     -12.169253
+    ],
+    "width": 3.2
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_4_slot",
+    "sketch": "actuator_4_slot_sketch",
+    "distance": "4.2 mm",
+    "operation": "cut",
+    "targets": [
+     "actuator_4_housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_collar_flange",
+    "body_name": "actuator_4_collar",
+    "radius": 5.05,
+    "height": 0.9,
+    "base": [
+     0.0,
+     0.0,
+     39.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_collar_step",
+    "body_name": "a4_collar_step_tmp",
+    "radius": 4.35,
+    "height": 0.7,
+    "base": [
+     0.0,
+     0.0,
+     40.4
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_collar_wiper",
+    "body_name": "a4_collar_wiper_tmp",
+    "radius": 3.75,
+    "height": 1.1,
+    "base": [
+     0.0,
+     0.0,
+     41.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_4_collar_join",
+    "target": "actuator_4_collar",
+    "tools": [
+     "a4_collar_step_tmp",
+     "a4_collar_wiper_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_collar_bore",
+    "radius": 2.5,
+    "height": 2.9,
+    "base": [
+     0.0,
+     0.0,
+     39.4
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_4_collar"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_screw_main",
+    "body_name": "actuator_4_screw",
+    "radius": 1.6,
+    "height": "23.6",
+    "base": [
+     0.0,
+     0.0,
+     12.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "actuator_4_thread_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "actuator_4_thread_sketch",
+    "points": [
+     [
+      1.25,
+      12.86
+     ],
+     [
+      1.8,
+      12.64
+     ],
+     [
+      1.8,
+      13.36
+     ],
+     [
+      1.25,
+      13.14
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "name": "actuator_4_thread",
+    "sketch": "actuator_4_thread_sketch",
+    "axis": "Z",
+    "angle": "360 deg",
+    "operation": "cut",
+    "targets": [
+     "actuator_4_screw"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "name": "actuator_4_threads",
+    "features": [
+     "actuator_4_thread"
+    ],
+    "dir1": [
+     0,
+     0,
+     1
+    ],
+    "count1": 22,
+    "spacing1": "1 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_nut_main",
+    "body_name": "actuator_4_nut",
+    "radius": 3.2,
+    "height": 5.0,
+    "base": [
+     0.0,
+     0.0,
+     31.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "32.1 mm",
+    "name": "actuator_4_key_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "actuator_4_key_sketch",
+    "points": [
+     [
+      -1.45,
+      2.4
+     ],
+     [
+      -1.45,
+      4.82
+     ],
+     [
+      -1.0699999999999998,
+      5.2
+     ],
+     [
+      1.0699999999999998,
+      5.2
+     ],
+     [
+      1.45,
+      4.82
+     ],
+     [
+      1.45,
+      2.4
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_4_key",
+    "sketch": "actuator_4_key_sketch",
+    "distance": "4 mm",
+    "operation": "join",
+    "targets": [
+     "actuator_4_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_nut_bore",
+    "radius": 1.7,
+    "height": 5.4,
+    "base": [
+     0.0,
+     0.0,
+     31.400000000000002
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_4_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_slider_rod_main",
+    "body_name": "actuator_4_slider_rod",
+    "radius": 2.35,
+    "height": "26.767524",
+    "base": [
+     0.0,
+     0.0,
+     36.6
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_slider_rod_bore",
+    "radius": 1.7,
+    "height": "25.167524",
+    "base": [
+     0.0,
+     0.0,
+     36.5
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_4_slider_rod"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "61.367524 mm",
+    "name": "actuator_4_jam_nut_sketch"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "sketch": "actuator_4_jam_nut_sketch",
+    "center": [
+     0.0,
+     0.0
+    ],
+    "sides": 6,
+    "radius": 3.25,
+    "angle": 0.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_4_jam_nut",
+    "sketch": "actuator_4_jam_nut_sketch",
+    "distance": "2 mm",
+    "body_name": "actuator_4_jam_nut",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_jam_nut_bore",
+    "radius": 2.4,
+    "height": 2.4,
+    "base": [
+     0.0,
+     0.0,
+     61.16752360571407
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_4_jam_nut"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "actuator_4_clevis_base",
+    "body_name": "actuator_4_clevis",
+    "length": 6.7,
+    "width": 7.9,
+    "height": 1.4,
+    "center": [
+     0.0,
+     0.0,
+     64.06752360571407
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "-3.35 mm",
+    "name": "a4_clevis_ear_l_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "a4_clevis_ear_l_sketch",
+    "points": [
+     [
+      -4.15,
+      64.16752360571407
+     ],
+     [
+      3.1,
+      64.16752360571407
+     ],
+     [
+      3.1,
+      71.66752360571407
+     ],
+     [
+      -3.35,
+      71.66752360571407
+     ],
+     [
+      -4.15,
+      70.41752360571407
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_4_clevis_ear_l",
+    "sketch": "a4_clevis_ear_l_sketch",
+    "distance": "1.0 mm",
+    "body_name": "a4_clevis_ear_l_tmp",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "offset": "2.35 mm",
+    "name": "a4_clevis_ear_r_sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "sketch": "a4_clevis_ear_r_sketch",
+    "points": [
+     [
+      -4.15,
+      64.16752360571407
+     ],
+     [
+      3.1,
+      64.16752360571407
+     ],
+     [
+      3.1,
+      71.66752360571407
+     ],
+     [
+      -3.35,
+      71.66752360571407
+     ],
+     [
+      -4.15,
+      70.41752360571407
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "actuator_4_clevis_ear_r",
+    "sketch": "a4_clevis_ear_r_sketch",
+    "distance": "1.0 mm",
+    "body_name": "a4_clevis_ear_r_tmp",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_4_clevis_join",
+    "target": "actuator_4_clevis",
+    "tools": [
+     "a4_clevis_ear_l_tmp",
+     "a4_clevis_ear_r_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_4_orient_x",
+    "bodies": [
+     "actuator_4_housing",
+     "actuator_4_collar",
+     "actuator_4_screw",
+     "actuator_4_nut",
+     "actuator_4_slider_rod",
+     "actuator_4_jam_nut",
+     "actuator_4_clevis"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "pinky_drv_ax"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_4_orient_y",
+    "bodies": [
+     "actuator_4_housing",
+     "actuator_4_collar",
+     "actuator_4_screw",
+     "actuator_4_nut",
+     "actuator_4_slider_rod",
+     "actuator_4_jam_nut",
+     "actuator_4_clevis"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "pinky_drv_ay"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_4_place_stator",
+    "bodies": [
+     "actuator_4_housing",
+     "actuator_4_collar",
+     "actuator_4_screw"
+    ],
+    "translate": [
+     "pinky_rear_x",
+     "pinky_rear_y",
+     "pinky_rear_z"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "actuator_4_place_slider",
+    "bodies": [
+     "actuator_4_nut",
+     "actuator_4_slider_rod",
+     "actuator_4_jam_nut",
+     "actuator_4_clevis"
+    ],
+    "translate": [
+     "pinky_rear_x + pinky_drv_ux * pinky_drv_dL",
+     "pinky_rear_y + pinky_drv_uy * pinky_drv_dL",
+     "pinky_rear_z + pinky_drv_uz * pinky_drv_dL"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_lug",
+    "body_name": "a4_lug_tmp",
+    "radius": 4.25,
+    "height": 4.6,
+    "base": [
+     "pinky_rear_x - 2.3 mm",
+     "pinky_rear_y",
+     "pinky_rear_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "actuator_4_join_lug",
+    "target": "actuator_4_housing",
+    "tools": [
+     "a4_lug_tmp"
+    ],
+    "operation": "join",
+    "keep_tools": false,
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_anchor_bore",
+    "radius": 1.55,
+    "height": 8.0,
+    "base": [
+     "pinky_rear_x - 4 mm",
+     "pinky_rear_y",
+     "pinky_rear_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_4_housing"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "actuator_4_horn_bore",
+    "radius": 1.55,
+    "height": 8.0,
+    "base": [
+     "pinky_x - 4 mm",
+     "pinky_horn_y",
+     "pinky_horn_z"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "actuator_4_clevis"
+    ]
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_4_housing"
+    ],
+    "material": "Anodized 7075 Dark Gray"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_4_collar",
+     "actuator_4_nut",
+     "actuator_4_clevis"
+    ],
+    "material": "C36000 Brass"
+   }
+  },
+  {
+   "command": "material.assign",
+   "params": {
+    "bodies": [
+     "actuator_4_screw",
+     "actuator_4_slider_rod",
+     "actuator_4_jam_nut"
+    ],
+    "material": "17-4PH Steel"
+   }
+  }
+ ]
+}

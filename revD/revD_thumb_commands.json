@@ -1,0 +1,799 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "thumb_opp_map",
+    "expression": "thumb_opp_offset - 80 deg + 1.75 * (thumb_opp_deg - 80 deg)",
+    "unit": "deg",
+    "comment": "Rev D opposition angle: 80 deg open unchanged, 95 to 105 deg wraps across the fist"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "CmcYokeOppose",
+    "set": {
+     "angle": "thumb_opp_map"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ThumbPinMCPOppose",
+    "set": {
+     "angle": "thumb_opp_map"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ThumbV4ProxOppose",
+    "set": {
+     "angle": "thumb_opp_map"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ThumbV4DistOppose",
+    "set": {
+     "angle": "thumb_opp_map"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ThumbV4PadOppose",
+    "set": {
+     "angle": "thumb_opp_map"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ThumbV4Link1Oppose",
+    "set": {
+     "angle": "thumb_opp_map"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ThumbV4PinIPOppose",
+    "set": {
+     "angle": "thumb_opp_map"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ThumbV4PinAnchorOppose",
+    "set": {
+     "angle": "thumb_opp_map"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "ThumbV4PinEarOppose",
+    "set": {
+     "angle": "thumb_opp_map"
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevD_thumb_ip_boss_l_make",
+    "body_name": "RevD_thumb_ip_boss_l",
+    "radius": "6.0 mm",
+    "height": "3.75 mm",
+    "base": [
+     "-7.5 mm",
+     0,
+     "34 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_ip_boss_l_mv0",
+    "bodies": [
+     "RevD_thumb_ip_boss_l"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "thumb_hinge_offset - thumb_curl_deg",
+    "translate": [
+     0,
+     0,
+     "thumb_qz"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_ip_boss_l_mv1",
+    "bodies": [
+     "RevD_thumb_ip_boss_l"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-90 deg",
+    "translate": [
+     -44,
+     14,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_ip_boss_l_mv2",
+    "bodies": [
+     "RevD_thumb_ip_boss_l"
+    ],
+    "origin": [
+     -44,
+     14,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_opp_map",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevD_thumb_ip_boss_l_join",
+    "target": "thumb_proximal",
+    "tools": [
+     "RevD_thumb_ip_boss_l"
+    ],
+    "operation": "join",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevD_thumb_ip_boss_r_make",
+    "body_name": "RevD_thumb_ip_boss_r",
+    "radius": "6.0 mm",
+    "height": "3.75 mm",
+    "base": [
+     "3.75 mm",
+     0,
+     "34 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_ip_boss_r_mv0",
+    "bodies": [
+     "RevD_thumb_ip_boss_r"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "thumb_hinge_offset - thumb_curl_deg",
+    "translate": [
+     0,
+     0,
+     "thumb_qz"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_ip_boss_r_mv1",
+    "bodies": [
+     "RevD_thumb_ip_boss_r"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-90 deg",
+    "translate": [
+     -44,
+     14,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_ip_boss_r_mv2",
+    "bodies": [
+     "RevD_thumb_ip_boss_r"
+    ],
+    "origin": [
+     -44,
+     14,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_opp_map",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevD_thumb_ip_boss_r_join",
+    "target": "thumb_proximal",
+    "tools": [
+     "RevD_thumb_ip_boss_r"
+    ],
+    "operation": "join",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevD_thumb_ip_bore_tool_make",
+    "body_name": "RevD_thumb_ip_bore_tool",
+    "radius": "(pin_bore_d) / 2",
+    "height": "16 mm",
+    "base": [
+     "-8 mm",
+     0,
+     "34 mm"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_ip_bore_tool_mv0",
+    "bodies": [
+     "RevD_thumb_ip_bore_tool"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "thumb_hinge_offset - thumb_curl_deg",
+    "translate": [
+     0,
+     0,
+     "thumb_qz"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_ip_bore_tool_mv1",
+    "bodies": [
+     "RevD_thumb_ip_bore_tool"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-90 deg",
+    "translate": [
+     -44,
+     14,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_ip_bore_tool_mv2",
+    "bodies": [
+     "RevD_thumb_ip_bore_tool"
+    ],
+    "origin": [
+     -44,
+     14,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_opp_map",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevD_thumb_ip_bore_cut",
+    "target": "thumb_proximal",
+    "tools": [
+     "RevD_thumb_ip_bore_tool"
+    ],
+    "operation": "cut",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RevD_thumb_dist_ip_tool_trimbox",
+    "body_name": "RevD_thumb_dist_ip_tool",
+    "length": "30 mm",
+    "width": "30 mm",
+    "height": "11 mm",
+    "center": [
+     0,
+     0,
+     "-0.5 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "RevD_thumb_dist_ip_tool_k0_f",
+    "body_name": "RevD_thumb_dist_ip_tool_k0",
+    "radius": "5.5 mm",
+    "height": "34 mm",
+    "base": [
+     "-17 mm",
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RevD_thumb_dist_ip_tool_k1_f",
+    "body_name": "RevD_thumb_dist_ip_tool_k1",
+    "length": "34 mm",
+    "width": "6.0 mm",
+    "height": "5 mm",
+    "center": [
+     0,
+     0,
+     "2.5 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevD_thumb_dist_ip_tool_joinkeep",
+    "target": "RevD_thumb_dist_ip_tool_k0",
+    "tools": [
+     "RevD_thumb_dist_ip_tool_k1"
+    ],
+    "operation": "join",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevD_thumb_dist_ip_tool_sub",
+    "target": "RevD_thumb_dist_ip_tool",
+    "tools": [
+     "RevD_thumb_dist_ip_tool_k0"
+    ],
+    "operation": "cut",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_dist_ip_tool_mv0",
+    "bodies": [
+     "RevD_thumb_dist_ip_tool"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "thumb_hinge_offset - thumb_v4_theta",
+    "translate": [
+     0,
+     "thumb_dip_y",
+     "thumb_dip_z + thumb_qz"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_dist_ip_tool_mv1",
+    "bodies": [
+     "RevD_thumb_dist_ip_tool"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-90 deg",
+    "translate": [
+     -44,
+     14,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_dist_ip_tool_mv2",
+    "bodies": [
+     "RevD_thumb_dist_ip_tool"
+    ],
+    "origin": [
+     -44,
+     14,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_opp_map",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevD_thumb_dist_ip_cut",
+    "target": "thumb_distal",
+    "tools": [
+     "RevD_thumb_dist_ip_tool"
+    ],
+    "operation": "cut",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RevD_thumb_dist_ip_tool_side_p_f",
+    "body_name": "RevD_thumb_dist_ip_tool_side_p",
+    "length": "10 mm",
+    "width": "40 mm",
+    "height": "2.2 mm",
+    "center": [
+     "8.5500 mm",
+     0,
+     "5.6 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_dist_ip_tool_side_p_mv0",
+    "bodies": [
+     "RevD_thumb_dist_ip_tool_side_p"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "thumb_hinge_offset - thumb_v4_theta",
+    "translate": [
+     0,
+     "thumb_dip_y",
+     "thumb_dip_z + thumb_qz"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_dist_ip_tool_side_p_mv1",
+    "bodies": [
+     "RevD_thumb_dist_ip_tool_side_p"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-90 deg",
+    "translate": [
+     -44,
+     14,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_dist_ip_tool_side_p_mv2",
+    "bodies": [
+     "RevD_thumb_dist_ip_tool_side_p"
+    ],
+    "origin": [
+     -44,
+     14,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_opp_map",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevD_thumb_dist_main_trim_p",
+    "target": "thumb_distal",
+    "tools": [
+     "RevD_thumb_dist_ip_tool_side_p"
+    ],
+    "operation": "cut",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RevD_thumb_dist_ip_tool_side_n_f",
+    "body_name": "RevD_thumb_dist_ip_tool_side_n",
+    "length": "10 mm",
+    "width": "40 mm",
+    "height": "2.2 mm",
+    "center": [
+     "-8.5500 mm",
+     0,
+     "5.6 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_dist_ip_tool_side_n_mv0",
+    "bodies": [
+     "RevD_thumb_dist_ip_tool_side_n"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "thumb_hinge_offset - thumb_v4_theta",
+    "translate": [
+     0,
+     "thumb_dip_y",
+     "thumb_dip_z + thumb_qz"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_dist_ip_tool_side_n_mv1",
+    "bodies": [
+     "RevD_thumb_dist_ip_tool_side_n"
+    ],
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "-90 deg",
+    "translate": [
+     -44,
+     14,
+     27.029711272137785
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "RevD_RevD_thumb_dist_ip_tool_side_n_mv2",
+    "bodies": [
+     "RevD_thumb_dist_ip_tool_side_n"
+    ],
+    "origin": [
+     -44,
+     14,
+     27.029711272137785
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "thumb_opp_map",
+    "translate": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "RevD_thumb_dist_main_trim_n",
+    "target": "thumb_distal",
+    "tools": [
+     "RevD_thumb_dist_ip_tool_side_n"
+    ],
+    "operation": "cut",
+    "keep_tools": false
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "name": "RevD_thumb_pad_prox_bevel",
+    "body": "thumb_pad",
+    "edges": [
+     [
+      -41.969460530695535,
+      51.36750007190088,
+      69.57628262193538
+     ]
+    ],
+    "radius": "1.5 mm"
+   }
+  }
+ ]
+}
