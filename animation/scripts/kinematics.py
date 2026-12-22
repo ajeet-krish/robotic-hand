@@ -9,6 +9,7 @@ Base Pose 1 Open: (5.0, 5.0, 5.0, 5.0, 80.0, 5.0)
 """
 
 import argparse
+import json
 import math
 import sys
 from pathlib import Path
@@ -85,6 +86,28 @@ def rot_x(deg: float) -> np.ndarray:
     a = math.radians(deg)
     c, s = math.cos(a), math.sin(a)
     return np.array([[1.0, 0.0, 0.0], [0.0, c, -s], [0.0, s, c]], dtype=np.float64)
+
+
+def rot_y(deg: float) -> np.ndarray:
+    a = math.radians(deg)
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]], dtype=np.float64)
+
+
+def rot_z(deg: float) -> np.ndarray:
+    a = math.radians(deg)
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]], dtype=np.float64)
+
+
+def act_canonical_rot(u: np.ndarray) -> np.ndarray:
+    """Exact canonical actuator frame from revC_actuator_rig_spec.json:
+    ax = -asin(uy), ay = atan2(ux, uz), R = R_y(ay) @ R_x(ax).
+    """
+    ux, uy, uz = float(u[0]), float(u[1]), float(u[2])
+    ax = -math.degrees(math.asin(max(-1.0, min(1.0, uy))))
+    ay = math.degrees(math.atan2(ux, uz))
+    return rot_y(ay) @ rot_x(ax)
 
 
 def rot_axis_angle(axis: np.ndarray, deg: float) -> np.ndarray:
@@ -234,7 +257,17 @@ _BASE_FINGERS = {f: finger_state(f, BASE_PARAMS[i]) for i, f in enumerate(FINGER
 # ------------------------------------------------------------------ Full Pose Solver
 
 
-def solve_pose(params, pin_base_centroids=None):
+_LEADSCREW_SPEC = None
+
+
+def _get_leadscrew_spec():
+    global _LEADSCREW_SPEC
+    if _LEADSCREW_SPEC is None:
+        _LEADSCREW_SPEC = json.loads((ROOT / "audit" / "revC_actuator_rig_spec.json").read_text())
+    return _LEADSCREW_SPEC
+
+
+def solve_pose(params, pin_base_centroids=None, leadscrew: bool = False):
     """Return (body_transforms, pin_transforms) mapping base Pose 1 Open -> params.
 
     body_transforms: dict[body_name -> 4x4 np.ndarray]
@@ -242,6 +275,7 @@ def solve_pose(params, pin_base_centroids=None):
     """
     body_M = {}
     body_M["palm_frame"] = np.eye(4, dtype=np.float64)
+    ls_spec = _get_leadscrew_spec() if leadscrew else None
 
     # ---- 4 fingers & actuators 1..4
     for i, f in enumerate(FINGERS):
@@ -267,15 +301,40 @@ def solve_pose(params, pin_base_centroids=None):
             b["L2_B"], rot_x(-b["L2_psi"]), t["L2_B"], rot_x(-t["L2_psi"])
         )
 
-        # Actuator barrel is seated on the lower rail (fixed in palm frame to within <0.65 mm)
         idx = FINGER_CFG[f]["idx"]
-        body_M[f"actuator_{idx}_barrel"] = np.eye(4, dtype=np.float64)
-        # Actuator rod: stays locked to the moving horn pin and aims back toward the rear pin
-        rear_pin_actual = np.array([c_x := FINGER_CFG[f]["rear"][0], FINGER_CFG[f]["rear"][1], 24.0 if f in ("index", "pinky") else 26.0])
-        u_rod_0 = b["horn"] - rear_pin_actual
-        u_rod_1 = t["horn"] - rear_pin_actual
-        R_rod = vec_align_rot(u_rod_0, u_rod_1)
-        body_M[f"actuator_{idx}_rod"] = make_rt(R_rod, t["horn"] - R_rod @ b["horn"])
+        if leadscrew:
+            fspec = ls_spec["fingers"][f]
+            p_rear = np.array(fspec["pins"]["P_rear_mm"], dtype=np.float64)
+            v0 = b["horn"] - p_rear
+            v1 = t["horn"] - p_rear
+            L0 = float(np.linalg.norm(v0))
+            L1 = float(np.linalg.norm(v1))
+            u0 = v0 / L0
+            u1 = v1 / L1
+            dL = L1 - L0
+            R0 = act_canonical_rot(u0)
+            R1 = act_canonical_rot(u1)
+            R_rel = R1 @ R0.T
+            M_stator = make_rt(R_rel, p_rear - R_rel @ p_rear)
+            theta_screw = 360.0 * dL / float(fspec["lead_screw_rig"]["lead_mm_per_rev"])
+            R_screw = R1 @ rot_z(theta_screw) @ R0.T
+            M_screw = make_rt(R_screw, p_rear - R_screw @ p_rear)
+            M_trans = make_rt(R_rel, (p_rear + u1 * dL) - R_rel @ p_rear)
+            body_M[f"actuator_{idx}_housing"] = M_stator
+            body_M[f"actuator_{idx}_collar"] = M_stator.copy()
+            body_M[f"actuator_{idx}_screw"] = M_screw
+            body_M[f"actuator_{idx}_nut"] = M_trans
+            body_M[f"actuator_{idx}_slider_rod"] = M_trans.copy()
+            body_M[f"actuator_{idx}_jam_nut"] = M_trans.copy()
+            body_M[f"actuator_{idx}_clevis"] = M_trans.copy()
+        else:
+            # Legacy barrel/rod rig
+            body_M[f"actuator_{idx}_barrel"] = np.eye(4, dtype=np.float64)
+            rear_pin_actual = np.array([FINGER_CFG[f]["rear"][0], FINGER_CFG[f]["rear"][1], 24.0 if f in ("index", "pinky") else 26.0])
+            u_rod_0 = b["horn"] - rear_pin_actual
+            u_rod_1 = t["horn"] - rear_pin_actual
+            R_rod = vec_align_rot(u_rod_0, u_rod_1)
+            body_M[f"actuator_{idx}_rod"] = make_rt(R_rod, t["horn"] - R_rod @ b["horn"])
 
     # ---- Thumb V5 orthogonal 2-DOF CMC stack
     thumb_opp = float(params[4])
@@ -385,7 +444,7 @@ def solve_pose(params, pin_base_centroids=None):
 # ------------------------------------------------------------------ Verification
 
 
-def verify_against_glbs(rev_c: bool = False):
+def verify_against_glbs(rev_c: bool = False, leadscrew: bool = False):
     sys.path.insert(0, str(ANIM / "scripts"))
     from solve_transforms import (
         SurfaceIndex,
@@ -396,7 +455,13 @@ def verify_against_glbs(rev_c: bool = False):
         welded_components,
     )
 
-    if rev_c:
+    if leadscrew:
+        base_path = ANIM / "assets" / "geo" / "hand_revC_leadscrew_open.glb"
+        tests = [
+            ("RevC LeadScrew Pose 2 Pinch", ANIM / "build" / "revC_keys" / "revC_ls_pinch.glb", (72.0, 20.0, 30.0, 40.0, 65.0, 0.4259935485)),
+            ("RevC LeadScrew Pose 3 Grasp", ANIM / "build" / "revC_keys" / "revC_ls_grasp.glb", (70.0, 70.0, 70.0, 65.0, 45.0, -10.0)),
+        ]
+    elif rev_c:
         base_path = ANIM / "assets" / "geo" / "hand_revC_open.glb"
         tests = [
             ("RevC Pose 2 Pinch", ANIM / "build" / "revC_keys" / "revC_pinch.glb", (72.0, 20.0, 30.0, 40.0, 65.0, 0.4259935485)),
@@ -424,7 +489,7 @@ def verify_against_glbs(rev_c: bool = False):
     for label, path, params in tests:
         print(f"\n=== Verifying {label} ({path.name}) ===")
         tgt_glb = read_glb(path)
-        body_M, pin_M = solve_pose(params, pin_base_centroids)
+        body_M, pin_M = solve_pose(params, pin_base_centroids, leadscrew=leadscrew)
 
         worst_body = ("", 0.0)
         over = []
@@ -472,6 +537,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--revC", action="store_true")
+    ap.add_argument("--leadscrew", action="store_true")
     args = ap.parse_args()
     if args.verify:
-        verify_against_glbs(rev_c=args.revC)
+        verify_against_glbs(rev_c=args.revC, leadscrew=args.leadscrew)
