@@ -597,10 +597,10 @@ def eval_camera_at_time(t: float):
         u = ease_io((t - 3.5) / 5.5)
         return lerp(-34.0, -16.0, u), lerp(15.0, 12.0, u), lerp(360.0, 375.0, u), C_MACRO, 95.0, 7.1
 
-    # Shot 3 (9.0 - 13.0 s): 70-deg Power Grasp hero orbit
+    # Shot 3 (9.0 - 13.0 s): 70-deg Power Grasp hero orbit (tighter 1:1 fill)
     if t < 13.0:
         u = ease_io((t - 9.0) / 4.0)
-        return lerp(18.0, -24.0, u), lerp(14.0, 11.0, u), 600.0, C_HAND, 85.0, 6.3
+        return lerp(18.0, -24.0, u), lerp(14.0, 11.0, u), 530.0, C_HAND, 85.0, 6.3
 
     # Shot 4 (13.0 - 17.5 s): Radial side profile (-X) macro 4.00 mm pinch
     if t < 17.5:

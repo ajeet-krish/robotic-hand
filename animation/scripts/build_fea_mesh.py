@@ -9,6 +9,7 @@ Outputs:
     vm_mpa: (V,)   float32 von Mises stress in MPa
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -24,6 +25,11 @@ OUT_PATH = ROOT / "animation" / "assets" / "geo" / "fea_pinch40_surface.npz"
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(OUT_PATH))
+    args = ap.parse_args()
+    out_path = Path(args.out)
+
     coords, tets = mt.parse_msh(MSH_PATH)
     with open(BIN_PATH, "rb") as f:
         nm = np.fromfile(f, dtype=np.int32, count=2)
@@ -50,10 +56,10 @@ def main():
     verts_m = (coords[used_nodes] * 0.001).astype(np.float32)
     vm_mpa = vm[used_nodes].astype(np.float32)
 
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(OUT_PATH, verts=verts_m, tris=tris_compact, vm_mpa=vm_mpa)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(out_path, verts=verts_m, tris=tris_compact, vm_mpa=vm_mpa)
 
-    print(f"Wrote {OUT_PATH} ({OUT_PATH.stat().st_size / 1e6:.2f} MB)")
+    print(f"Wrote {out_path} ({out_path.stat().st_size / 1e6:.2f} MB)")
     print(f"  Vertices : {len(verts_m):,}")
     print(f"  Triangles: {len(tris_compact):,}")
     print(f"  VM MPa   : min={vm_mpa.min():.2f}, p95={np.percentile(vm_mpa, 95):.2f}, max={vm_mpa.max():.2f}")
