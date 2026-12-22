@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Render Rev C visual QA images into revC/renders/ (1600x1200 PNG).
-# Uses solidcraft-cli snapshot. Actuator rods (clevis forks) are displayed TiN
-# gold in renders to match the product demo video; the CAD materials stay as
-# assigned in the model.
+# Uses solidcraft-cli snapshot. Actuator materials come straight from the CAD
+# model (C36000 Brass clevises, nuts and collars; dark slotted housings;
+# 17-4PH steel screws and hollow pushrods).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -11,12 +11,6 @@ OUT="$ROOT/revC/renders"
 mkdir -p "$OUT"
 [ -f dexterous_hand_revC.sc ] || { echo "dexterous_hand_revC.sc missing; run scripts/revC_build.sh" >&2; exit 1; }
 
-GOLD=(
-  --body actuator_1_rod:color=#D4AF37
-  --body actuator_2_rod:color=#D4AF37
-  --body actuator_3_rod:color=#D4AF37
-  --body actuator_4_rod:color=#D4AF37
-)
 COMMON=(--no-grid --no-axes --quality fine --width 1600 --height 1200)
 
 # Cameras: yaw ~2.55 looks at the palmar (+Y) side (tactile pads, thumb, gold
@@ -33,7 +27,7 @@ render_knuckle() {
   local out="$1"; local cam="$2"; shift 2
   echo "[render] $(basename "$out")"
   solidcraft-cli snapshot --in dexterous_hand_revC.sc --out "$out" \
-    "$@" --camera "$cam" "${GOLD[@]}" "${COMMON[@]}" >/dev/null
+    "$@" --camera "$cam" "${COMMON[@]}" >/dev/null
 }
 
 # 1. Palmar 3/4 knuckle closeups (hero video angle, front side with gold clevises)
@@ -75,8 +69,8 @@ render_index_section() {
     --param "index_curl_deg=${curl} deg" --param 'middle_curl_deg=5 deg' \
     --param 'ring_curl_deg=5 deg' --param 'pinky_curl_deg=5 deg' \
     --param 'thumb_opp_deg=80 deg' --param 'thumb_curl_deg=-10 deg' \
-    --section 'x=-29.25' --camera "$CAM_SECTION_INDEX" \
-    "${GOLD[@]}" "${COMMON[@]}" >/dev/null
+    --section 'x=-29.25,flip' --camera "$CAM_SECTION_INDEX" \
+    "${COMMON[@]}" >/dev/null
 }
 render_pinky_section() {
   local curl="$1"
@@ -88,8 +82,8 @@ render_pinky_section() {
     --param 'index_curl_deg=5 deg' --param 'middle_curl_deg=5 deg' \
     --param 'ring_curl_deg=5 deg' --param "pinky_curl_deg=${curl} deg" \
     --param 'thumb_opp_deg=80 deg' --param 'thumb_curl_deg=-10 deg' \
-    --section 'x=29.25,flip' --camera "$CAM_SECTION_PINKY" \
-    "${GOLD[@]}" "${COMMON[@]}" >/dev/null
+    --section 'x=29.25' --camera "$CAM_SECTION_PINKY" \
+    "${COMMON[@]}" >/dev/null
 }
 for c in 5 45 75; do
   render_index_section "$c"
@@ -112,15 +106,15 @@ render_full_pose() {
   echo "[render] full_${pose}_palmar_iso.png"
   solidcraft-cli snapshot --in dexterous_hand_revC.sc --out "$OUT/full_${pose}_palmar_iso.png" \
     "${params[@]}" --camera "$CAM_PALMAR_ISO" \
-    "${GOLD[@]}" "${COMMON[@]}" >/dev/null
+    "${COMMON[@]}" >/dev/null
   echo "[render] full_${pose}_dorsal_iso.png"
   solidcraft-cli snapshot --in dexterous_hand_revC.sc --out "$OUT/full_${pose}_dorsal_iso.png" \
     "${params[@]}" --camera "$CAM_DORSAL_ISO" \
-    "${GOLD[@]}" "${COMMON[@]}" >/dev/null
+    "${COMMON[@]}" >/dev/null
   echo "[render] full_${pose}_side_yz.png"
   solidcraft-cli snapshot --in dexterous_hand_revC.sc --out "$OUT/full_${pose}_side_yz.png" \
     "${params[@]}" --camera "$CAM_SIDE_YZ" \
-    "${GOLD[@]}" "${COMMON[@]}" >/dev/null
+    "${COMMON[@]}" >/dev/null
 }
 render_full_pose pose1_open 5 5 5 5 80 5
 render_full_pose pose2_pinch 72 20 30 40 65 0.4259935485
