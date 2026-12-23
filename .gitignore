@@ -1,5 +1,8 @@
 backups/
 .DS_Store
 *.tmp
+__pycache__/
+.~*.lock
+animation/build/
 
 archive/

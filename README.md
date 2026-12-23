@@ -21,6 +21,13 @@ A right-handed five-finger dexterous robotic hand modeled as a parametric SolidC
 
 ## Visual Overview
 
+### Design Iteration History
+
+| Master / V2 (Dec 17) | Rev C (Dec 21) | Rev D (current, Dec 23) |
+|---|---|---|
+| ![Master / V2](docs/iterations/1_master_v2_palmar_iso.png) | ![Rev C](docs/iterations/2_revC_palmar_iso.png) | ![Rev D](docs/iterations/3_revD_palmar_3q.png) |
+| 45 closed bodies. Square window-frame palm, internal actuator barrels, palmar-base thumb, three poses. | 65 closed bodies. Exposed slotted lead-screw micro-actuators, revised palm and thumb chain, fourth thumbs-up pose, first drawing package. | 67 closed bodies. Shortened slotted actuators, humanoid fist kinematics, rounded joints and fingertip domes, 8-DOF thumb with coaxial pronation swivel, 4.0 mm exact pinch, five-sheet ASME Y14.5 drawing package, 487.45 g BOM, CrucibleFEA verification study. |
+
 ### Rev D Pose Gallery
 
 | Pose 1 Open | Pose 2 4.0 mm Pinch |
