@@ -30,39 +30,27 @@
   ]
  },
  "materials": {
-  "17-4PH Steel Bright": {
-   "density_g_cm3": "7.8",
+  "17-4PH H900 Steel": {
+   "density_g_cm3": "7.800",
    "volume_mm3": "4130.7783",
    "mass_g": "32.2201",
    "bodies": 18
   },
-  "Al 7075-T6 Ceramic White": {
-   "density_g_cm3": "2.81",
-   "volume_mm3": "142034.4718",
-   "mass_g": "399.1169",
-   "bodies": 17
+  "Al 7075-T6": {
+   "density_g_cm3": "2.810",
+   "volume_mm3": "161080.5761",
+   "mass_g": "452.6364",
+   "bodies": 44
   },
-  "Anodized 7075 Dark Gray": {
-   "density_g_cm3": "2.81",
-   "volume_mm3": "17085.8337",
-   "mass_g": "48.0112",
-   "bodies": 14
-  },
-  "Anodized 7075 Signal Red": {
-   "density_g_cm3": "2.81",
-   "volume_mm3": "1960.2706",
-   "mass_g": "5.5084",
-   "bodies": 13
-  },
-  "Silicone Elastomer Gray": {
-   "density_g_cm3": "1.15",
+  "Silicone Elastomer": {
+   "density_g_cm3": "1.150",
    "volume_mm3": "2255.2213",
    "mass_g": "2.5935",
    "bodies": 5
   }
  },
  "cruciblefea_material_classes": {
-  "17-4PH": {
+  "17-4PH H900 Steel": {
    "rho_kg_m3": 7800,
    "volume_mm3": "4130.7783",
    "mass_g": "32.2201",

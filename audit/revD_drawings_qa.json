@@ -22,7 +22,7 @@
    297.0
   ]
  ],
- "overlaps": [
+ "word_overlaps": [
   {
    "page": 1,
    "count": 0,
@@ -49,9 +49,144 @@
    "examples": []
   }
  ],
- "overlap_total": 0,
+ "word_overlap_total": 0,
+ "word_overlaps_sheets_2_5": [
+  0,
+  0,
+  0,
+  0
+ ],
  "title_block_crossings": [],
  "outside_border": [],
+ "line_word_crossings": [
+  {
+   "page": 1,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 2,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 3,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 4,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 5,
+   "count": 0,
+   "examples": []
+  }
+ ],
+ "line_word_crossing_total": 0,
+ "diagonal_leader_crossings": [
+  {
+   "page": 1,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 2,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 3,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 4,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 5,
+   "count": 0,
+   "examples": []
+  }
+ ],
+ "diagonal_leader_crossing_total": 0,
+ "explicit_leader_checks": {
+  "sheet1_balloons_22_24": {
+   "words_found": [
+    "24",
+    "22"
+   ],
+   "crossing_count": 0,
+   "circumference": {
+    "found_symbol": true,
+    "balloons": {
+     "22": {
+      "found": true,
+      "center": [
+       93.0,
+       237.0
+      ],
+      "radius": 2.3,
+      "endpoint_distance_mm": 2.3,
+      "endpoint_delta_mm": 0.0,
+      "min_leader_distance_mm": 2.3,
+      "on_circumference": true,
+      "outside_interior": true,
+      "ok": true
+     },
+     "24": {
+      "found": true,
+      "center": [
+       93.0,
+       245.0
+      ],
+      "radius": 2.3,
+      "endpoint_distance_mm": 2.3,
+      "endpoint_delta_mm": 0.0,
+      "min_leader_distance_mm": 2.3,
+      "on_circumference": true,
+      "outside_interior": true,
+      "ok": true
+     }
+    }
+   }
+  },
+  "sheet2_bore": {
+   "words_found": 2,
+   "crossing_count": 0
+  },
+  "sheet3_detail_ab_callouts": {
+   "block_lines": 12,
+   "target_words_found": 98,
+   "crossing_count": 0
+  },
+  "sheet4_thumb_header": {
+   "words_found": 2,
+   "crossing_count": 0
+  },
+  "sheet5_section_header": {
+   "words_found": 1,
+   "crossing_count": 0
+  }
+ },
+ "forbidden_occurrences": {
+  "pdf": {
+   "legacy_white_finish": 0,
+   "truncated_measured_gap": 0
+  },
+  "scdwg": {
+   "legacy_white_finish": 0,
+   "truncated_measured_gap": 0
+  },
+  "builder": {
+   "legacy_white_finish": 0,
+   "truncated_measured_gap": 0
+  }
+ },
  "sheet_numbers_ok": [
   true,
   true,
@@ -80,16 +215,69 @@
    "AXIAL COAXIALITY:"
   ]
  ],
+ "bom_rows_parsed": 25,
+ "bom_material_errors": [],
+ "sheet2_title_block_material": "Al 7075-T6 (Type III Dark Gunmetal)",
+ "bom_item9_row": [
+  "9",
+  "Actuator anchor pins (4x \u00d83.00)",
+  "4",
+  "17-4PH H900 Steel (Polished)",
+  "0.53",
+  "2.10",
+  "3-axis CNC"
+ ],
+ "measured_4_000_present": true,
+ "bom_total_row_padding_pt": {
+  "top": 2.75,
+  "bottom": 2.749,
+  "total_row_height_mm": 3.74
+ },
+ "title_block_zone_note_table": {
+  "violations_below_635pt": 0,
+  "examples": [],
+  "min_topdown_pt_in_zone": 345.4
+ },
+ "detail_notes_leading": {
+  "NOTES_S3": {
+   "lines": 13,
+   "expected_lines": 13,
+   "leading_pt_min": 8.646,
+   "leading_pt_max": 8.646,
+   "ok": true
+  },
+  "NOTES_S4": {
+   "lines": 15,
+   "expected_lines": 15,
+   "leading_pt_min": 8.646,
+   "leading_pt_max": 8.646,
+   "ok": true
+  },
+  "NOTES_S5": {
+   "lines": 12,
+   "expected_lines": 12,
+   "leading_pt_min": 8.646,
+   "leading_pt_max": 8.646,
+   "ok": true
+  }
+ },
+ "sheet4_notes_clearance": {
+  "bottom_topdown_pt": 571.3,
+  "title_block_border_pt": 640.6,
+  "clearance_pt": 69.3,
+  "below_630pt": true,
+  "clearance_ge_10pt": true
+ },
  "bom_box_mm": [
   156.0,
-  75.76,
+  77.14,
   401.0,
   161.0
  ],
  "bom_total_row_bbox_mm": [
   157.0,
-  77.98,
-  392.59,
+  77.59,
+  398.59,
   83.23
  ],
  "bom_total_row_enclosed": true,
@@ -149,39 +337,27 @@
    ]
   },
   "materials": {
-   "17-4PH Steel Bright": {
-    "density_g_cm3": "7.8",
+   "17-4PH H900 Steel": {
+    "density_g_cm3": "7.800",
     "volume_mm3": "4130.7783",
     "mass_g": "32.2201",
     "bodies": 18
    },
-   "Al 7075-T6 Ceramic White": {
-    "density_g_cm3": "2.81",
-    "volume_mm3": "142034.4718",
-    "mass_g": "399.1169",
-    "bodies": 17
+   "Al 7075-T6": {
+    "density_g_cm3": "2.810",
+    "volume_mm3": "161080.5761",
+    "mass_g": "452.6364",
+    "bodies": 44
    },
-   "Anodized 7075 Dark Gray": {
-    "density_g_cm3": "2.81",
-    "volume_mm3": "17085.8337",
-    "mass_g": "48.0112",
-    "bodies": 14
-   },
-   "Anodized 7075 Signal Red": {
-    "density_g_cm3": "2.81",
-    "volume_mm3": "1960.2706",
-    "mass_g": "5.5084",
-    "bodies": 13
-   },
-   "Silicone Elastomer Gray": {
-    "density_g_cm3": "1.15",
+   "Silicone Elastomer": {
+    "density_g_cm3": "1.150",
     "volume_mm3": "2255.2213",
     "mass_g": "2.5935",
     "bodies": 5
    }
   },
   "cruciblefea_material_classes": {
-   "17-4PH": {
+   "17-4PH H900 Steel": {
     "rho_kg_m3": 7800,
     "volume_mm3": "4130.7783",
     "mass_g": "32.2201",
@@ -472,6 +648,16 @@
   "pass": true
  },
  "mass_problems": [],
+ "mass_decomposition": {
+  "total": "487.45",
+  "palm": "268.46",
+  "actuators": "43.21",
+  "fingers": "133.43",
+  "thumb": "42.35",
+  "sum_parts": "487.45",
+  "difference": "0.00",
+  "ok": true
+ },
  "missing_required_text": {},
  "pngs": {
   "sheet1_assembly_revD.png": {
@@ -538,16 +724,20 @@
   "exports/revD/hand_revD_pose4_thumbs_up.step": true,
   "exports/revD/palm_frame_revD.step": true,
   "drawings/dexterous_hand_revB.scdwg": true,
-  "drawings/dexterous_hand_revC.scdwg": true
+  "drawings/dexterous_hand_revB_drawings.pdf": true,
+  "drawings/dexterous_hand_revB_source.sc": true,
+  "drawings/dexterous_hand_revC.scdwg": true,
+  "drawings/dexterous_hand_revC_drawings.pdf": true,
+  "drawings/dexterous_hand_revC_source.sc": true
  },
  "outputs": {
-  "dexterous_hand_revD_drawings.pdf": 1043482,
-  "dexterous_hand_revD.scdwg": 27077,
-  "sheet1_assembly_revD.png": 1164770,
-  "sheet2_palm_frame_revD.png": 720064,
-  "sheet3_index_finger_revD.png": 719732,
-  "sheet4_thumb_cmc_revD.png": 844539,
-  "sheet5_actuator_detail_revD.png": 641537
+  "dexterous_hand_revD_drawings.pdf": 1050435,
+  "dexterous_hand_revD.scdwg": 27297,
+  "sheet1_assembly_revD.png": 1211576,
+  "sheet2_palm_frame_revD.png": 726605,
+  "sheet3_index_finger_revD.png": 688261,
+  "sheet4_thumb_cmc_revD.png": 843667,
+  "sheet5_actuator_detail_revD.png": 662199
  },
  "pass": true,
  "problems": []

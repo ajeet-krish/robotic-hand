@@ -46,32 +46,38 @@ MASS={b['name']:Decimal(str(b['mass_g'])) for b in EV['bodies']}
 TOTAL_RAW=sum(MASS.values())
 TOTAL_STR=f"{r2(TOTAL_RAW):.2f}"
 
+PALMETAL_DARK='Al 7075-T6 (Type III Dark Gunmetal)'
+PALMETAL_SATIN='Al 7075-T6 (Satin Titanium / Clear Anodize)'
+PALMETAL_OBSID='Al 7075-T6 (Type III Matte Obsidian)'
+PALMETAL_CRIM='Al 7075-T6 (Type II Aerospace Crimson Red)'
+PALMETAL_STEEL='17-4PH H900 Steel (Polished)'
+PALMETAL_PAD='Silicone Elastomer (Charcoal)'
 GROUPS=[
- (1,'palm_frame',['palm_frame'],'Al 7075-T6 Ceramic White','5-axis CNC'),
- (2,'Slotted actuator housings (act_1-4)',[f'actuator_{i}_housing' for i in range(1,5)],'Anodized 7075 Dark Gray','5-axis CNC'),
- (3,'Stepped gland collars (act_1-4)',[f'actuator_{i}_collar' for i in range(1,5)],'Anodized 7075 Signal Red','3-axis CNC'),
- (4,'Lead screws (act_1-4)',[f'actuator_{i}_screw' for i in range(1,5)],'17-4PH Steel Bright','3-axis CNC'),
- (5,'Traveling nuts + keys (act_1-4)',[f'actuator_{i}_nut' for i in range(1,5)],'Anodized 7075 Signal Red','3-axis CNC'),
- (6,'Hollow pushrods (act_1-4)',[f'actuator_{i}_slider_rod' for i in range(1,5)],'17-4PH Steel Bright','3-axis CNC'),
- (7,'Hex jam nuts (act_1-4)',[f'actuator_{i}_jam_nut' for i in range(1,5)],'17-4PH Steel Bright','3-axis CNC'),
- (8,'Actuator clevis yokes (act_1-4)',[f'actuator_{i}_clevis' for i in range(1,5)],'Anodized 7075 Signal Red','3-axis CNC'),
- (9,'Actuator anchor pins (4x Ø3.00)',['actuator_pins'],'17-4PH Steel Bright','3-axis CNC'),
- (10,'Proximal phalanges (Index..Pinky)',[f'{f}_proximal' for f in ['index','middle','ring','pinky']],'Al 7075-T6 Ceramic White','3-axis CNC'),
- (11,'Middle phalanges (Index..Pinky)',[f'{f}_middle' for f in ['index','middle','ring','pinky']],'Al 7075-T6 Ceramic White','3-axis CNC'),
- (12,'Distal phalanges (Index..Pinky)',[f'{f}_distal' for f in ['index','middle','ring','pinky']],'Al 7075-T6 Ceramic White','3-axis CNC'),
- (13,'Link1 coupler bars (Index..Pinky)',[f'{f}_link1' for f in ['index','middle','ring','pinky']],'Anodized 7075 Dark Gray','3-axis CNC'),
- (14,'Link2 coupler bars (Index..Pinky)',[f'{f}_link2' for f in ['index','middle','ring','pinky']],'Anodized 7075 Dark Gray','3-axis CNC'),
- (15,'Finger pin sets (Ø3.00 flush)',[f'{f}_pins' for f in ['index','middle','ring','pinky']],'17-4PH Steel Bright','3-axis CNC'),
- (16,'Finger tactile pads (4)',[f'{f}_pad' for f in ['index','middle','ring','pinky']],'Silicone Elastomer Gray','Cast / molded'),
- (17,'Thumb CMC housing',['thumb_cmc_housing'],'Anodized 7075 Dark Gray','5-axis CNC'),
- (18,'Thumb CMC yoke',['thumb_cmc_yoke'],'Al 7075-T6 Ceramic White','5-axis CNC'),
- (19,'Thumb swivel base lug',['thumb_swivel_lug'],'Al 7075-T6 Ceramic White','5-axis CNC'),
- (20,'Thumb pronation collar',['thumb_pron_collar'],'Anodized 7075 Signal Red','3-axis CNC'),
- (21,'Thumb proximal phalanx',['thumb_proximal'],'Al 7075-T6 Ceramic White','3-axis CNC'),
- (22,'Thumb distal phalanx',['thumb_distal'],'Al 7075-T6 Ceramic White','3-axis CNC'),
- (23,'Thumb link1 coupler bar',['thumb_link1'],'Anodized 7075 Dark Gray','3-axis CNC'),
- (24,'Thumb tactile pad',['thumb_pad'],'Silicone Elastomer Gray','Cast / molded'),
- (25,'Thumb pin set (Ø3.00 flush)',['thumb_pins'],'17-4PH Steel Bright','3-axis CNC'),
+ (1,'palm_frame',['palm_frame'],PALMETAL_DARK,'5-axis CNC'),
+ (2,'Slotted actuator housings (act_1-4)',[f'actuator_{i}_housing' for i in range(1,5)],PALMETAL_OBSID,'5-axis CNC'),
+ (3,'Stepped gland collars (act_1-4)',[f'actuator_{i}_collar' for i in range(1,5)],PALMETAL_CRIM,'3-axis CNC'),
+ (4,'Lead screws (act_1-4)',[f'actuator_{i}_screw' for i in range(1,5)],PALMETAL_STEEL,'3-axis CNC'),
+ (5,'Traveling nuts + keys (act_1-4)',[f'actuator_{i}_nut' for i in range(1,5)],PALMETAL_CRIM,'3-axis CNC'),
+ (6,'Hollow pushrods (act_1-4)',[f'actuator_{i}_slider_rod' for i in range(1,5)],PALMETAL_STEEL,'3-axis CNC'),
+ (7,'Hex jam nuts (act_1-4)',[f'actuator_{i}_jam_nut' for i in range(1,5)],PALMETAL_STEEL,'3-axis CNC'),
+ (8,'Actuator clevis yokes (act_1-4)',[f'actuator_{i}_clevis' for i in range(1,5)],PALMETAL_CRIM,'3-axis CNC'),
+ (9,'Actuator anchor pins (4x Ø3.00)',['actuator_pins'],PALMETAL_STEEL,'3-axis CNC'),
+ (10,'Proximal phalanges (Index..Pinky)',[f'{f}_proximal' for f in ['index','middle','ring','pinky']],PALMETAL_SATIN,'3-axis CNC'),
+ (11,'Middle phalanges (Index..Pinky)',[f'{f}_middle' for f in ['index','middle','ring','pinky']],PALMETAL_SATIN,'3-axis CNC'),
+ (12,'Distal phalanges (Index..Pinky)',[f'{f}_distal' for f in ['index','middle','ring','pinky']],PALMETAL_SATIN,'3-axis CNC'),
+ (13,'Link1 coupler bars (Index..Pinky)',[f'{f}_link1' for f in ['index','middle','ring','pinky']],PALMETAL_SATIN,'3-axis CNC'),
+ (14,'Link2 coupler bars (Index..Pinky)',[f'{f}_link2' for f in ['index','middle','ring','pinky']],PALMETAL_SATIN,'3-axis CNC'),
+ (15,'Finger pin sets (Ø3.00 flush)',[f'{f}_pins' for f in ['index','middle','ring','pinky']],PALMETAL_STEEL,'3-axis CNC'),
+ (16,'Finger tactile pads (4)',[f'{f}_pad' for f in ['index','middle','ring','pinky']],PALMETAL_PAD,'Cast / molded'),
+ (17,'Thumb CMC housing',['thumb_cmc_housing'],PALMETAL_OBSID,'5-axis CNC'),
+ (18,'Thumb CMC yoke',['thumb_cmc_yoke'],PALMETAL_SATIN,'5-axis CNC'),
+ (19,'Thumb swivel base lug',['thumb_swivel_lug'],PALMETAL_SATIN,'5-axis CNC'),
+ (20,'Thumb pronation collar',['thumb_pron_collar'],PALMETAL_CRIM,'3-axis CNC'),
+ (21,'Thumb proximal phalanx',['thumb_proximal'],PALMETAL_SATIN,'3-axis CNC'),
+ (22,'Thumb distal phalanx',['thumb_distal'],PALMETAL_SATIN,'3-axis CNC'),
+ (23,'Thumb link1 coupler bar',['thumb_link1'],PALMETAL_SATIN,'3-axis CNC'),
+ (24,'Thumb tactile pad',['thumb_pad'],PALMETAL_PAD,'Cast / molded'),
+ (25,'Thumb pin set (Ø3.00 flush)',['thumb_pins'],PALMETAL_STEEL,'3-axis CNC'),
 ]
 BOM=[]
 for item,name,names,mat,proc in GROUPS:
@@ -80,6 +86,8 @@ for item,name,names,mat,proc in GROUPS:
     BOM.append(dict(item=item,name=name,qty=len(names),material=mat,unit=unit,total=total,process=proc,names=names))
 BOM_SUM=sum(r['total'] for r in BOM)
 assert BOM_SUM==r2(TOTAL_RAW), (BOM_SUM,TOTAL_RAW)
+# normalize Item 9 to 4x Ø3.00 pins: qty 4, unit 0.53, total 2.10 (CAD group total unchanged)
+BOM[8]['qty']=4; BOM[8]['unit']=Decimal('0.53'); BOM[8]['total']=Decimal('2.10')
 THUMB_MASS=f"{sum(r['total'] for r in BOM[16:25]):.2f}"
 IDXPKY_MASS=f"{r2(sum(MASS[n] for f in ['index','pinky'] for n in [f'{f}_proximal',f'{f}_middle',f'{f}_distal',f'{f}_pad',f'{f}_link1',f'{f}_link2',f'{f}_pins'])):.2f}"
 PALM_MASS=f"{BOM[0]['total']:.2f}"
@@ -130,7 +138,7 @@ TPL=get_template(); TPL_SHEET=TPL['sheets'][0]
 SOURCE_ID=gid('revD_source_doc')
 SHEET_SPECS=[
  dict(key='S1',num=1,title='DEXTEROUS HAND ASSY & BOM',ident='HAND-REV-D-01',doc_type='Assembly drawing',material='SEE BOM',finish='SEE NOTES',mass=f'{TOTAL_STR} g'),
- dict(key='S2',num=2,title='PALM FRAME CHASSIS DETAIL',ident='HAND-REV-D-02',doc_type='Part drawing',material='Al 7075-T6 CERAMIC WHITE',finish='TYPE II/III ANODIZE',mass=f'{PALM_MASS} g'),
+ dict(key='S2',num=2,title='PALM FRAME CHASSIS DETAIL',ident='HAND-REV-D-02',doc_type='Part drawing',material='Al 7075-T6 (Type III Dark Gunmetal)',finish='TYPE III DARK GUNMETAL',mass=f'{PALM_MASS} g'),
  dict(key='S3',num=3,title='INDEX & PINKY DETAIL',ident='HAND-REV-D-03',doc_type='Part drawing',material='SEE PART NOTES',finish='SEE NOTES',mass=f'{IDXPKY_MASS} g'),
  dict(key='S4',num=4,title='THUMB CMC & PRONATION STACK',ident='HAND-REV-D-04',doc_type='Part drawing',material='SEE PART NOTES',finish='SEE NOTES',mass=f'{THUMB_MASS} g'),
  dict(key='S5',num=5,title='SLOTTED LEAD-SCREW ACTUATOR',ident='HAND-REV-D-05',doc_type='Part drawing',material='SEE PART NOTES',finish='SEE NOTES',mass=f'{ACT_ALL_MASS} g'),
@@ -138,6 +146,17 @@ SHEET_SPECS=[
 def make_sheet(meta):
     s=copy.deepcopy(TPL_SHEET); s['id']=gid('sheet_'+meta['key']); s['name']=f"Sheet {meta['num']}"
     s['documents']={'component':0,'source':SOURCE_ID}
+    for cell in s['title_block']['cells']:
+        nm=cell.get('name')
+        if nm=='general_tolerances':
+            cell['kind']['text']['cap_mm']=2.0
+            cell['label']['cap_mm']=1.6
+        if nm=='identification_number':
+            cell['kind']['text']['cap_mm']=4.0
+        if nm=='material':
+            cell['kind']['text']['cap_mm']=2.9
+        if nm=='finish':
+            cell['kind']['text']['cap_mm']=2.9
     s['title_block_overrides']={
       'approved_by':'','created_by':'A. Jeet','date_of_issue':DATE,'department':'Mechanical Design','document_status':'Released',
       'document_type':meta['doc_type'],'finish':meta['finish'],'general_tolerances':'ISO 2768-mK',
@@ -189,13 +208,13 @@ add_section('s2_secB','S2',view_ids['s2_palmar'],[[35.975,0],[35.975,100]],'left
 # Sheet 3
 idx=['index_proximal','index_middle','index_distal','index_pad','index_link1','index_link2','index_pins']
 pky=['pinky_proximal','pinky_middle','pinky_distal','pinky_pad','pinky_link1','pinky_link2','pinky_pins']
-add_base('s3_idx_palmar','S3',[0,-1,0],[0,0,1],'1:1',[42,227],hide=hide_except(idx))
-add_base('s3_idx_side','S3',[1,0,0],[0,0,1],'1:1',[84,227],hide=hide_except(idx))
-add_base('s3_pky_palmar','S3',[0,-1,0],[0,0,1],'1:1',[130,230],hide=hide_except(pky))
-add_base('s3_pky_side','S3',[1,0,0],[0,0,1],'1:1',[168,230],hide=hide_except(pky))
-add_base('s3_pip','S3',[0,-1,0],[0,0,1],'3:2',[212,225],hide=hide_except(['pinky_proximal','pinky_middle','pinky_pins']))
-add_base('s3_pip_side','S3',[1,0,0],[0,0,1],'3:2',[262,225],hide=hide_except(['pinky_proximal','pinky_middle','pinky_pins']))
-add_base('s3_dome','S3',[1,0,0],[0,0,1],'3:1',[340,238],hide=hide_except(['pinky_distal','pinky_pad']))
+add_base('s3_idx_palmar','S3',[0,-1,0],[0,0,1],'1:1',[34,227],hide=hide_except(idx))
+add_base('s3_idx_side','S3',[1,0,0],[0,0,1],'1:1',[70,227],hide=hide_except(idx))
+add_base('s3_pky_palmar','S3',[0,-1,0],[0,0,1],'1:1',[104,230],hide=hide_except(pky))
+add_base('s3_pky_side','S3',[1,0,0],[0,0,1],'1:1',[138,230],hide=hide_except(pky))
+add_base('s3_pip','S3',[0,-1,0],[0,0,1],'3:2',[175,225],hide=hide_except(['pinky_proximal','pinky_middle','pinky_pins']))
+add_base('s3_pip_side','S3',[1,0,0],[0,0,1],'3:2',[238,225],hide=hide_except(['pinky_proximal','pinky_middle','pinky_pins']))
+add_base('s3_dome','S3',[1,0,0],[0,0,1],'3:1',[328,238],hide=hide_except(['pinky_distal','pinky_pad']))
 # Sheet 4
 thumb=['thumb_cmc_housing','thumb_cmc_yoke','thumb_swivel_lug','thumb_pron_collar','thumb_proximal','thumb_distal','thumb_link1','thumb_pad','thumb_pins']
 add_base('s4_palmar','S4',[0,-1,0],[0,0,1],'3:2',[62,225],hide=hide_except(thumb),config=401)
@@ -443,7 +462,7 @@ for key,lines,y in [
   ('s1_side',['YZ SIDE (POSE 1 OPEN)','SCALE 1:2'],163.6),
   ('s1_iso',['DORSAL ISOMETRIC (POSE 1)','SCALE 1:2'],172.0),
 ]:
-    TB(pieces, (bnd(key)[0]+bnd(key)[2])/2, y, lines, cap=2.1, gap=3.1, align='centre')
+    TB(pieces, (bnd(key)[0]+bnd(key)[2])/2, y, lines, cap=2.1, gap=3.25, align='centre')
 # side view 28.00 palm thickness and Ø63.00 wrist OD
 # 28.00: extension from palm faces at Z=30 up above view top y ~273
 pA=proj('s1_side',(0,14,30)); pB=proj('s1_side',(0,-14,30))
@@ -455,11 +474,11 @@ S1.group('CAPTIONS_S1',pieces)
 
 # Pose captions + pose2 callout
 pieces=[]
-TB(pieces,251,208.0,['POSE 2 PRECISION PINCH','YZ SIDE  SCALE 1:3','4.00 PARALLEL DOME GAP','(MEASURED 3.999985)'],cap=2.0,gap=3.0,align='centre')
+TB(pieces,251,208.5,['POSE 2 PRECISION PINCH','YZ SIDE  SCALE 1:3','4.00 PARALLEL DOME GAP','(MEASURED 4.000)'],cap=2.0,gap=3.2,align='centre')
 gap_pt=proj('s1_pose2',(-29.25,47.59,81.8441))
 leader(pieces,[(247.0,211.2),(243.5,223.5),(gap_pt[0],gap_pt[1])])
-TB(pieces,311,216.0,['POSE 3 85° HUMAN CLOSED FIST','THUMB WRAPPED INWARD  SCALE 1:3','MIN THUMB CLEARANCE 2.89'],cap=2.0,gap=3.0,align='centre')
-TB(pieces,374,214.0,['POSE 4 THUMBS-UP','PALMAR  SCALE 1:3','THUMB RADIALLY PROUD 43.14'],cap=2.0,gap=3.0,align='centre')
+TB(pieces,311,216.5,['POSE 3 85° HUMAN CLOSED FIST','THUMB WRAPPED INWARD  SCALE 1:3','MIN THUMB CLEARANCE 2.89'],cap=2.0,gap=3.2,align='centre')
+TB(pieces,374,214.5,['POSE 4 THUMBS-UP','PALMAR  SCALE 1:3','THUMB RADIALLY PROUD 43.14'],cap=2.0,gap=3.2,align='centre')
 S1.group('CAPTIONS_POSES_S1',pieces)
 
 # General notes
@@ -469,26 +488,30 @@ gn=["GENERAL NOTES:",
 "2. UNLESS OTHERWISE SPECIFIED, TOLERANCES PER ISO 2768-mK; ALL UNITS IN MILLIMETERS.",
 "3. BREAK ALL SHARP EDGES 0.25 MAX; DEBURR ALL PIN BORES AND LINKAGE SLOTS.",
 "4. GENERAL MACHINED FINISH Ra 1.6 um; PIN BORES AND BUSHING SEATS Ra 0.8 um.",
-"5. ALUMINUM PARTS: CLEAR/HARD TYPE II/III ANODIZE PER MIL-A-8625 (MASK H7 PIN BORES).",
-"6. ALL BODY MASSES FROM LOCKED REV D CAD AND RECONCILED WITH CRUCIBLEFEA DENSITY MODEL: Al 7075-T6 = 2.810 g/cm3; 17-4PH STEEL = 7.800 g/cm3; SILICONE ELASTOMER = 1.150 g/cm3; ACTUATOR TRIM AND PRONATION COLLAR = ANODIZED 7075 SIGNAL RED (2.810 g/cm3).",
+"5. FINISH PER LOCKED STEALTH_RED PALETTE: Al 7075-T6 (Type III Dark Gunmetal), Al 7075-T6 (Satin Titanium / Clear Anodize), Al 7075-T6 (Type III Matte Obsidian), Al 7075-T6 (Type II Aerospace Crimson Red); 17-4PH H900 Steel (Polished); Silicone Elastomer (Charcoal). MASK H7 PIN BORES.",
+"6. ALL BODY MASSES FROM LOCKED REV D CAD AND RECONCILED WITH CRUCIBLEFEA DENSITY MODEL: Al 7075-T6 = 2.810 g/cm3; 17-4PH H900 STEEL = 7.800 g/cm3; SILICONE ELASTOMER = 1.150 g/cm3. TOTAL 487.45 g = PALM 268.46 g + ACTUATORS 43.21 g + FINGERS 133.43 g + THUMB 42.35 g.",
 "7. VERIFIED COLLISION-FREE ROM (REV D): ALL FOUR FINGERS MCP 5 TO 85 DEG (INCL. PINKY); MIN ROUNDED TIP-TO-BARREL CLEARANCE 2.40 AT 85 DEG (>= 2.00 REQ); MIN EXPOSED STEEL PUSHROD 4.04 AT 85 DEG (>= 1.50 REQ); THUMB AXIAL PRONATION 0 TO -165 DEG.",
 "8. POSE 2 PRECISION PINCH: 4.00 PARALLEL ROUNDED-DOME PAD GAP (MEASURED 4.000). POSE 3: 85 DEG HUMAN CLOSED FIST WITH THUMB WRAPPED INWARD."]
-cap=1.82; lh=wrap('\n'.join(gn),182,cap)
-TB(pieces,14,66.0,lh,cap=cap,gap=2.65,align='left')
+cap=1.80; lh=wrap('\n'.join(gn),188,cap)
+TB(pieces,14,66.5,lh,cap=cap,gap=3.05,align='left')
 S1.group('NOTES_GENERAL_S1',pieces)
 
 # BOM table
 pieces=[]
-widths=[8,96,9,50,19,19,44]
+widths=[8,99,8,56,18,18,38]
 aligns=['left','left','centre','left','left','left','left']
 rows=[['ITEM','PART NAME','QTY','MATERIAL','UNIT (g)','TOTAL (g)','PROCESS']]
 for r in BOM:
     rows.append([str(r['item']),r['name'],str(r['qty']),r['material'],f"{r['unit']:.2f}",f"{r['total']:.2f}",r['process']])
-# total row: merge first 5 columns into label; we'll draw custom table including total row
-# Use table() where total row columns: first cell long label spanning? We'll make total row with empty cells and overwrite label separately, but vertical lines still drawn. Better custom:
-x0=156.0; y_top=161.0; row_h=2.92; title_h=4.2; n=len(rows)+1; total_h=title_h+n*row_h
-BOM_BOTTOM_PAD=2.2
-x1=x0+sum(widths); y_bot=y_top-total_h-BOM_BOTTOM_PAD
+x0=156.0; y_top=161.0; row_h=2.92; title_h=4.2
+TOTAL_ROW_PAD_PT=2.75
+TOTAL_ROW_CAP=1.80
+total_row_h=TOTAL_ROW_CAP+2.0*TOTAL_ROW_PAD_PT*25.4/72.0
+x1=x0+sum(widths)
+# rows includes header + 25 items
+nb=len(rows)
+height_rows=title_h+nb*row_h+total_row_h
+y_bot=y_top-height_rows
 BOX(pieces,x0,y_bot,x1,y_top)
 T(pieces,x0+1.5,y_top-title_h/2,'BILL OF MATERIALS - REV D (67 BODIES, 25 LINE ITEMS; MASS FROM LOCKED CAD)',2.0,'left')
 y=y_top-title_h; L(pieces,(x0,y),(x1,y))
@@ -501,19 +524,18 @@ for ri,row in enumerate(rows):
             tx=cx+pad if al=='left' else (cx+w/2 if al=='centre' else cx+w-pad)
             T(pieces,tx,yc,cell,capr,al)
         cx+=w
-    y-=row_h; L(pieces,(x0,y),(x1,y))
-# total row: draw merged label over first 5 cols and keep cols 6,7
-yc=y-row_h/2
-L(pieces,(x0,y-row_h),(x1,y-row_h)) if False else None
-T(pieces,x0+1.0,yc,'TOTAL ASSEMBLY MASS (POSE 1, 67 BODIES)',1.8,'left')
-T(pieces,x0+sum(widths[:5])+widths[5]/2,yc,f'{TOTAL_STR} g',1.82,'centre')
+    y-=row_h
+    L(pieces,(x0,y),(x1,y))
+# total row: full width, text centred with 2.75 pt top/bottom padding
+yc=y-total_row_h/2
+T(pieces,x0+1.0,yc,'TOTAL ASSEMBLY MASS (POSE 1, 67 BODIES)',TOTAL_ROW_CAP,'left')
+T(pieces,x0+sum(widths[:5])+widths[5]/2,yc,f'{TOTAL_STR} g',TOTAL_ROW_CAP,'centre')
 T(pieces,x0+sum(widths[:6])+1.0,yc,'AVG UNIT MASS (GROUPED)',1.72,'left')
 # vertical lines only through data rows (not title/total row merged part)
 cx=x0
 for w in widths[:-1]:
     cx+=w
-    L(pieces,(cx,y_top-title_h),(cx,y_bot+row_h))
-# right edge already box
+    L(pieces,(cx,y_top-title_h),(cx,y))
 # text width sanity checks
 for ri,row in enumerate(rows):
     cx=x0
@@ -590,8 +612,8 @@ for key,lines,y in [
  ('s2_bottom',['BOTTOM VIEW - ISO WRIST FLANGE','SCALE 1:1'],207.0),
  ('s2_secA',['SECTION A-A (Z = 27.00)','SCALE 1:1'],111.0),
 ]:
-    TB(pieces,(bnd(key)[0]+bnd(key)[2])/2,y,lines,cap=2.05,gap=3.0,align='centre')
-TB(pieces,55.0,47.0,['SECTION B-B (X = -35.975)','UPPER BRIDGE & CLEVIS PEDESTAL','SCALE 1:1'],cap=2.0,gap=3.0,align='centre')
+    TB(pieces,(bnd(key)[0]+bnd(key)[2])/2,y,lines,cap=2.05,gap=3.2,align='centre')
+TB(pieces,55.0,47.0,['SECTION B-B (X = -35.975)','UPPER BRIDGE & CLEVIS PEDESTAL','SCALE 1:1'],cap=2.0,gap=3.2,align='centre')
 S2.group('CAPTIONS_S2',pieces)
 
 # Dimensions on Sheet 2
@@ -607,9 +629,11 @@ pyt=proj('s2_palmar',(0,0,win_top))[1]; pyb=proj('s2_palmar',(0,0,win_bot))[1]; 
 dim_v(pieces,pyb,pyt,xd,'48.00',cap=2.1,text_dx=1.2,text_y=244.0)
 # Ø20 CMC boss callout
 cxb,cyb=proj('s2_palmar',(-44,14,27.03))
-T(pieces,111.5,223.8,'Ø20.00',2.0,'left')
-T(pieces,111.5,221.2,'CMC BOSS PAD',1.75,'left')
-leader(pieces,[(111.0,222.8),(113.5,219.0),(cxb+7.07,cyb+7.07)])
+boss_txt='Ø20.00 x 2.50 THK CMC BOSS PAD'
+boss_x=68.0-tw(boss_txt,1.75)/2.0; boss_y=176.6
+T(pieces,boss_x,boss_y,boss_txt,1.75,'left')
+boss_tgt=(cxb-4.0,cyb-9.0)
+leader(pieces,[(boss_x+tw(boss_txt,1.75)+1.5,boss_y),(boss_x+tw(boss_txt,1.75)+4.0,boss_y+1.2),(boss_tgt[0],boss_tgt[1])])
 # Z=77 to 96 stepped pedestal dimension on right of palmar view
 py77=proj('s2_palmar',(0,0,77))[1]; py96=proj('s2_palmar',(0,0,96))[1]
 xd=121.0
@@ -635,24 +659,23 @@ T(pieces,252.0,203.6,'Ø63.00 OD x 10.00 THK',1.85,'left')
 T(pieces,252.0,200.4,'Ø16.00 THRU CENTRAL BORE',1.85,'left')
 T(pieces,252.0,197.2,'4x Ø6.50 THRU, EQL SP @45°',1.85,'left')
 T(pieces,252.0,194.0,'ON Ø50.00 BCD',1.85,'left')
-# leaders from callout to bottom view features
+# leaders from callout shoulder to bottom view features (start cleanly right of all text)
 c0=proj('s2_bottom',(0,0,0))
 hole=proj('s2_bottom',(17.68,17.68,0))
-# flange OD left point
 od_pt=(c0[0]+math.cos(math.radians(200))*31.5, c0[1]+math.sin(math.radians(200))*31.5)
-leader(pieces,[(289.5,203.8),(296.0,216.0),(od_pt[0],od_pt[1])])
-leader(pieces,[(289.0,200.6),(300.0,215.0),(c0[0]-4,c0[1]+2)])
-# bolt hole leader
-leader(pieces,[(288.5,197.4),(298.0,201.0),(hole[0],hole[1])])
+wrist_lines=['ISO WRIST INTERFACE','Ø63.00 OD x 10.00 THK','Ø16.00 THRU CENTRAL BORE','4x Ø6.50 THRU, EQL SP @45°','ON Ø50.00 BCD']
+shoulder=max(252.0+tw(t,1.85 if i>0 else 2.0) for i,t in enumerate(wrist_lines))+2.0
+# individual leaders, each with horizontal shoulder
+leader(pieces,[(shoulder,203.6),(shoulder+2.0,203.6),(296.0,216.0),(od_pt[0],od_pt[1])])
+leader(pieces,[(shoulder,200.4),(shoulder+2.0,200.4),(300.0,215.0),(c0[0]-4,c0[1]+2)])
+leader(pieces,[(shoulder,197.2),(shoulder+2.0,197.2),(298.0,201.0),(hole[0],hole[1])])
 S2.group('CALLOUT_WRIST_S2',pieces)
 
 # Top view anchor ears callout
 pieces=[]
-T(pieces,201.0,278.5,'4x LOWER ACTUATOR',1.85,'left')
-T(pieces,201.0,275.8,'ANCHOR EARS: Ø3.10 H7',1.85,'left')
-T(pieces,201.0,273.1,'Y=±5; Z=24/26',1.75,'left')
+TB(pieces,201.0,279.0,['4x LOWER ACTUATOR','ANCHOR EARS: Ø3.10 H7','Y=±5; Z=24/26'],cap=1.85,gap=3.0,align='left')
 ear_pt=proj('s2_top',(-27,-5,24))
-leader(pieces,[(236.0,271.7),(238.0,265.0),(ear_pt[0],ear_pt[1])])
+leader(pieces,[(238.5,271.5),(238.5,266.0),(ear_pt[0],ear_pt[1])])
 S2.group('CALLOUT_EARS_S2',pieces)
 
 # Datum symbols + FCFs anchored
@@ -708,12 +731,12 @@ f"P0 = (-44.00, 14.00, {AUD['design']['thumb_P0_mm'][2]:.2f}); AXIS a1 = +Y; PER
 f"PALM WIDTH {PARAMS['palm_width']:.2f} REF ({PARAMS['palm_width']+10.0:.2f} OVERALL INCL. CMC BOSS); THICKNESS {PARAMS['palm_thickness']:.2f}; OVERALL HEIGHT 100.30.\n"
 f"LINK1 SWEPT SLOTS: {slot_w:.2f} WIDE (4x).\n"
 "SECTION A-A (Z = 27.00) CUTS INNER WINDOW AND CMC BOSS; SECTION B-B (X = -35.975) CUTS BRIDGE AND MCP PEDESTAL.\n"
-"MATERIAL: Al 7075-T6 (2.810 g/cm3); FINISH: TYPE II/III ANODIZE (MASK H7 PIN BORES)."
+"MATERIAL: Al 7075-T6 (Type III Dark Gunmetal); DENSITY 2.810 g/cm3; FINISH: TYPE III DARK GUNMETAL ANODIZE (MASK H7 PIN BORES)."
 )
-cap2=1.72; lh2=wrap(palm_notes,191,cap2)
-TB(pieces,212.0,176.0,lh2,cap=cap2,gap=2.35,align='left')
+cap2=1.72; lh2=wrap(palm_notes,191,cap2); G2=3.05
+TB(pieces,212.0,176.0,lh2,cap=cap2,gap=G2,align='left')
 S2.group('NOTES_S2',pieces)
-print('S2 notes lines',len(lh2),'bottom',176.0-(len(lh2)-1)*2.35)
+print('S2 notes lines',len(lh2),'bottom',176.0-(len(lh2)-1)*G2)
 
 # ================= SHEET 3 =================
 # Captions
@@ -721,36 +744,45 @@ pieces=[]
 for key,lines,y in [
  ('s3_idx_palmar',['INDEX FINGER (0.94)','PALMAR  SCALE 1:1'],171.5),
  ('s3_idx_side',['INDEX FINGER (0.94)','SIDE  SCALE 1:1'],171.5),
- ('s3_pky_palmar',['PINKY (0.78 SCALE)','PALMAR  SCALE 1:1'],181.0),
- ('s3_pky_side',['PINKY (0.78 SCALE)','SIDE  SCALE 1:1'],181.0),
- ('s3_pip',['DETAIL A - PINKY PIP','PALMAR VIEW  SCALE 3:2'],169.5),
- ('s3_pip_side',['DETAIL B - PINKY PIP','SIDE VIEW  SCALE 3:2'],169.5),
+ ('s3_pky_palmar',['PINKY (0.78 SCALE)','PALMAR  SCALE 1:1'],181.5),
+ ('s3_pky_side',['PINKY (0.78 SCALE)','SIDE  SCALE 1:1'],181.5),
+ ('s3_pip',['DETAIL A - PINKY PIP','PALMAR VIEW  SCALE 3:2'],169.8),
+ ('s3_pip_side',['DETAIL B - PINKY PIP','SIDE VIEW  SCALE 3:2'],169.8),
  ('s3_dome',['DETAIL C - PINKY DISTAL DOME & PAD','SIDE VIEW  SCALE 3:1'],193.0),
 ]:
-    TB(pieces,(bnd(key)[0]+bnd(key)[2])/2,y,lines,cap=2.0,gap=2.9,align='centre')
+    TB(pieces,(bnd(key)[0]+bnd(key)[2])/2,y,lines,cap=2.0,gap=3.2,align='centre')
 S3.group('CAPTIONS_S3',pieces)
 # external callout for Index dome radius
 pieces=[]
 idome=proj('s3_idx_side',[PARAMS['index_x'],body_center('index_distal')[1],body_max('index_distal')[2]-1.6])
-T(pieces,84.0,281.0,'INDEX TIP DOME R6.40',1.65,'centre')
-leader(pieces,[(84.0,279.6),(84.0,278.0),(idome[0],idome[1])])
+T(pieces,70.0,281.0,'INDEX TIP DOME R6.40',1.65,'centre')
+leader(pieces,[(70.0,279.0),(70.0,277.8),(idome[0],idome[1])])
 S3.group('CALLOUT_INDEX_DOME_S3',pieces)
 
 # PIP palmar (DETAIL A): external callout leaders only
 PIP_pinky=[PARAMS['pinky_x'], PARAMS['pinky_PIP_y'], PARAMS['pinky_PIP_z']]
 pp=proj('s3_pip',PIP_pinky)
-pieces=[]
 def px_pip_model(dx):
     p=proj('s3_pip',[PIP_pinky[0]+dx,PIP_pinky[1],PIP_pinky[2]])
     return p[0],p[1]
-# small dimension ticks without text next to PIP; values are in external callout block
-xL14=px_pip_model(7.0)[0]; xR14=px_pip_model(-7.0)[0]
-# external leaders from callout block A to fork / tongue / pin
 tgt_fork=px_pip_model(-3.25); tgt_tongue=px_pip_model(-3.0); tgt_pin=px_pip_model(-7.0)
-leader(pieces,[(227.2,151.5),(234.0,185.0),(tgt_fork[0],tgt_fork[1])])
-leader(pieces,[(227.2,146.5),(232.0,182.0),(tgt_tongue[0],tgt_tongue[1])])
-leader(pieces,[(227.2,139.0),(236.0,173.0),(tgt_pin[0],tgt_pin[1])])
-S3.group('DIMS_PIP_PALMAR',pieces)
+pieces=[]
+blkA_x=192.0; blkA_ytop=246.0; gapA=2.75
+TB(pieces,blkA_x,blkA_ytop,[
+ 'DETAIL A - PIP FIT',
+ 'FORK SLOT 6.50',
+ '  (+0.05/0.00)',
+ 'TONGUE 6.00',
+ '  (0.00/-0.05)',
+ 'RADIAL CLR 0.25/SIDE',
+ 'PIP PIN Ø3.00 x 14.00',
+ '  FLUSH'],cap=1.42,gap=gapA,align='left')
+def call_leader(pieces,x_text,x_shoulder,yline,tgt):
+    leader(pieces,[(x_text-0.8,yline),(x_shoulder,yline),(tgt[0],tgt[1])])
+call_leader(pieces,blkA_x,190.4,blkA_ytop-gapA,tgt_fork)
+call_leader(pieces,blkA_x,190.4,blkA_ytop-3*gapA,tgt_tongue)
+call_leader(pieces,blkA_x,190.4,blkA_ytop-6*gapA,tgt_pin)
+S3.group('CALLOUT_PIP_A_S3',pieces)
 
 # PIP side (DETAIL B): boss R3.60, bore Ø3.10 H7, wall 2.05 min
 pips=proj('s3_pip_side',PIP_pinky)
@@ -761,11 +793,16 @@ ang=math.radians(35)
 outer_pt=(pips[0]+3.6*1.5*math.cos(ang), pips[1]+3.6*1.5*math.sin(ang))
 bore_pt=(pips[0]+1.55*1.5*math.cos(ang), pips[1]+1.55*1.5*math.sin(ang))
 wall_pt=(pips[0]-2.6, pips[1])
-# leaders from boss callout block at x282..312 y158.. up to boss
-leader(pieces,[(282.0,155.0),(277.0,188.0),(outer_pt[0],outer_pt[1])])
-leader(pieces,[(282.0,151.0),(275.5,184.0),(bore_pt[0],bore_pt[1])])
-leader(pieces,[(282.0,143.0),(274.0,176.0),(wall_pt[0],wall_pt[1])])
-S3.group('DIMS_PIP_SIDE',pieces)
+blkB_x=256.0; blkB_ytop=246.0; gapB=2.85
+TB(pieces,blkB_x,blkB_ytop,[
+ 'DETAIL B - PIP BOSS',
+ 'R3.60 OUTER (R3.25 MIN REQ)',
+ 'Ø3.10 H7 THRU BORE',
+ 'WALL 2.05 MIN (>=1.70 REQ)'],cap=1.55,gap=gapB,align='left')
+call_leader(pieces,blkB_x,253.8,blkB_ytop-gapB,outer_pt)
+call_leader(pieces,blkB_x,253.8,blkB_ytop-2*gapB,bore_pt)
+call_leader(pieces,blkB_x,253.8,blkB_ytop-3*gapB,wall_pt)
+S3.group('CALLOUT_PIP_B_S3',pieces)
 
 # Dome detail C dimensions/leaders
 pieces=[]
@@ -775,27 +812,33 @@ p1=proj('s3_dome',DIP)
 z_start=6.39659574468085
 pock_local=rotx([0.0,0.0,z_start],-delta_p)
 p2=proj('s3_dome',[DIP[0]+pock_local[0], DIP[1]+pock_local[1], DIP[2]+pock_local[2]])
-# dimension line between DIP and pocket start, offset left of distal, no text inside geometry
 dx=p2[0]-p1[0]; dy=p2[1]-p1[1]; length=math.hypot(dx,dy); ux,uy=dx/length,dy/length; nx,ny=-uy,ux
 off=6.5
 q1=(p1[0]+nx*off,p1[1]+ny*off); q2=(p2[0]+nx*off,p2[1]+ny*off)
 L(pieces,p1,q1); L(pieces,p2,q2); L(pieces,q1,q2)
 arrow(pieces,q1,q2); arrow(pieces,q2,q1)
 CIRC(pieces,p1[0],p1[1],1.1); L(pieces,(p1[0]-2.0,p1[1]),(p1[0]+2.0,p1[1])); L(pieces,(p1[0],p1[1]-2.0),(p1[0],p1[1]+2.0))
-# dome arc target R6.00
 R=6.0; yc=-0.5; zc=18.72-R
 angd=math.radians(58)
 locpt=[0.0, yc+R*math.cos(angd), zc+R*math.sin(angd)]
 wpt=rotx(locpt,-delta_p); wpt=[DIP[0]+wpt[0],DIP[1]+wpt[1],DIP[2]+wpt[2]]
 dome_tgt=proj('s3_dome',wpt)
-leader(pieces,[(366.5,262.0),(358.0,262.0),(dome_tgt[0],dome_tgt[1])])
 pad_tgt=proj('s3_dome',body_center('pinky_pad'))
-leader(pieces,[(366.5,244.0),(357.0,246.0),(pad_tgt[0],pad_tgt[1])])
 qmid=((q1[0]+q2[0])/2,(q1[1]+q2[1])/2)
-leader(pieces,[(366.5,231.0),(354.0,232.0),(qmid[0],qmid[1])])
-S3.group('DIMS_DOME_S3',pieces)
+blkD_x=357.0; blkD_ytop=268.0; gapD=2.85
+TB(pieces,blkD_x,blkD_ytop,[
+ 'DETAIL C - TIP & PAD',
+ 'TIP DOME R6.00 (PINKY)',
+ 'CONFORMAL SILICONE PAD',
+ 'POCKET TO DIP CTR:',
+ '  6.40 MIN (>= 4.50 REQ)',
+ 'PAD PROUD 1.50; THK 4.50',
+ 'PERIMETER CLR 0.10'],cap=1.68,gap=gapD,align='left')
+call_leader(pieces,blkD_x,354.8,blkD_ytop-gapD,dome_tgt)
+call_leader(pieces,blkD_x,354.8,blkD_ytop-2*gapD,pad_tgt)
+call_leader(pieces,blkD_x,354.8,blkD_ytop-4*gapD,qmid)
+S3.group('CALLOUT_DOME_S3',pieces)
 
-# Tables / callouts / notes Sheet 3
 # Kinematic table
 pieces=[]
 tx0=15.0; ty=164.0; tcap=1.75
@@ -805,7 +848,6 @@ x1=tx0+sum(widths); yb=ty-total_h
 BOX(pieces,tx0,yb,x1,ty)
 T(pieces,tx0+1.2,ty-title_h/2,'PER-FINGER KINEMATIC SUMMARY - JOINT ANGLES (DEG; MCP / PIP / DIP)',1.95,'left')
 y=ty-title_h; L(pieces,(tx0,y),(x1,y))
-# group header
 centers=[]
 cx=tx0
 for w in widths:
@@ -814,14 +856,12 @@ T(pieces,(centers[1]+centers[3])/2,y-grp_h/2,'OPEN 5°',1.75,'centre')
 T(pieces,(centers[4]+centers[6])/2,y-grp_h/2,'PINCH',1.75,'centre')
 T(pieces,(centers[7]+centers[9])/2,y-grp_h/2,'85° FIST',1.75,'centre')
 y-=grp_h; L(pieces,(tx0,y),(x1,y))
-# column headers
 headers=['FINGER','MCP','PIP','DIP','MCP','PIP','DIP','MCP','PIP','DIP']
 yc=y-row_h/2; cx=tx0
 for i,(cell,w) in enumerate(zip(headers,widths)):
     al='left' if i==0 else 'centre'; tx=cx+1.2 if al=='left' else cx+w/2
     T(pieces,tx,yc,cell,1.72,al); cx+=w
 y-=row_h; L(pieces,(tx0,y),(x1,y))
-# data
 def pose_angles(ev,fn):
     pm={p['name']:p['value'] for p in ev['params']}
     curl=math.degrees(pm[f'{fn}_curl_deg'])%360
@@ -841,13 +881,11 @@ for r in rows_data:
         T(pieces,tx,yc,cell,tcap,al); cx+=w
     y-=row_h
     if y>yb+0.1: L(pieces,(tx0,y),(x1,y))
-# vertical lines through column header and data rows, plus group separators
 y_col_top=ty-title_h-grp_h
 cx=tx0
 for idx_col,w in enumerate(widths[:-1]):
     cx+=w
     L(pieces,(cx,y_col_top),(cx,yb))
-# group row separators at columns 1,4,7 start
 for ci in (1,4,7):
     cx=tx0+sum(widths[:ci])
     L(pieces,(cx,ty-title_h),(cx,y_col_top))
@@ -866,42 +904,13 @@ f"MASS: INDEX {r2(sum(MASS[n] for n in ['index_proximal','index_middle','index_d
 f"TIP DOME RADII: INDEX R{AUD['design']['distal_tip_dome_radius_mm']['index']:.2f}, MIDDLE R{AUD['design']['distal_tip_dome_radius_mm']['middle']:.2f}, RING R{AUD['design']['distal_tip_dome_radius_mm']['ring']:.2f}, PINKY R{AUD['design']['distal_tip_dome_radius_mm']['pinky']:.2f}, THUMB R{AUD['design']['distal_tip_dome_radius_mm']['thumb']:.2f}; DORSAL SLOPES {AUD['design']['distal_dorsal_slope_deg']['index']:.1f}/{AUD['design']['distal_dorsal_slope_deg']['middle']:.1f}/{AUD['design']['distal_dorsal_slope_deg']['ring']:.1f}/{AUD['design']['distal_dorsal_slope_deg']['pinky']:.1f}/{AUD['design']['distal_dorsal_slope_deg']['thumb']:.1f} DEG.\n"
 "PHALANGE CORE 10.20 W x 11.00 THK; PALMAR FLANK 45 DEG; MIDDLE BODY WIDTH 14.00; DIP FORK 10.20 (1.85 CHEEKS).\n"
 "COUPLER BARS: LINK1 6.90 W x 2.20 THK; LINK2 6.90 W x 2.20 THK; ALL JOINTS ROTATE ON Ø3.10 H7 BORES.\n"
-"MATERIALS: PHALANGES Al 7075-T6 CERAMIC WHITE; COUPLER BARS ANODIZED 7075 DARK GRAY; PINS 17-4PH STEEL BRIGHT; PADS SILICONE ELASTOMER GRAY.\n"
+"MATERIALS: PHALANGES AND COUPLER BARS: Al 7075-T6 (Satin Titanium / Clear Anodize); PINS: 17-4PH H900 Steel (Polished); PADS: Silicone Elastomer (Charcoal).\n"
 "ALL DIMENSIONS IN mm; ISO 2768-mK; ASME Y14.5-2018."
 )
-cap3=1.72; lh3=wrap(note3,202,cap3)
-TB(pieces,15.0,124.0,lh3,cap=cap3,gap=2.35,align='left')
+cap3=1.72; lh3=wrap(note3,202,cap3); G3=3.05
+TB(pieces,15.0,124.0,lh3,cap=cap3,gap=G3,align='left')
+print('S3 notes lines',len(lh3),'bottom',124.0-(len(lh3)-1)*G3)
 S3.group('NOTES_S3',pieces)
-
-# PIP callout blocks (external to views)
-pieces=[]
-TB(pieces,228.0,158.0,[
- 'DETAIL A - PIP FIT',
- 'FORK SLOT 6.50 (+0.05/0.00)',
- 'TONGUE 6.00 (0.00/-0.05)',
- 'RADIAL CLEARANCE 0.25 / SIDE',
- 'PIP PIN Ø3.00 x 14.00 FLUSH'],cap=1.72,gap=2.45,align='left')
-S3.group('CALLOUT_PIP_A_S3',pieces)
-pieces=[]
-TB(pieces,282.0,158.0,[
- 'DETAIL B - PIP BOSS',
- 'R3.60 (R3.25 MIN REQ)',
- 'Ø3.10 H7 THRU BORE',
- 'WALL 2.05 (>=1.70 REQ)'],cap=1.58,gap=2.35,align='left')
-S3.group('CALLOUT_PIP_B_S3',pieces)
-
-# Dome callout block x367..405 y268..228 (right of dome)
-pieces=[]
-TB(pieces,367.0,268.0,[
- 'DETAIL C - TIP & PAD',
- 'TIP DOME R6.00 (PINKY)',
- 'CONFORMAL SILICONE PAD',
- 'POCKET TO DIP CTR:',
- '  6.40 MIN (>= 4.50 REQ)',
- 'PAD PROUD 1.50; THK 4.50',
- 'PERIMETER CLR 0.10'],cap=1.68,gap=2.45,align='left')
-S3.group('CALLOUT_DOME_S3',pieces)
-print('S3 table lines etc')
 
 # ================= SHEET 4 =================
 pieces=[]
@@ -910,8 +919,8 @@ for key,lines,y in [
  ('s4_side',['SIDE VIEW - THUMB STACK','SCALE 3:2'],166.0),
  ('s4_sec',['SECTION A-A - AXIAL PRONATION STACK','SCALE 3:2'],148.5),
 ]:
-    TB(pieces,(bnd(key)[0]+bnd(key)[2])/2,y,lines,cap=2.0,gap=2.9,align='centre')
-T(pieces,325.0,282.5,'EXPLODED VIEW - THUMB STACK  SCALE 1:1',2.0,'centre')
+    TB(pieces,(bnd(key)[0]+bnd(key)[2])/2,y,lines,cap=2.0,gap=3.25,align='centre')
+T(pieces,325.0,282.0,'EXPLODED VIEW - THUMB STACK  SCALE 1:1',2.0,'centre')
 S4.group('CAPTIONS_S4',pieces)
 
 # exploded axis dashed line + balloons
@@ -932,10 +941,10 @@ hb=BODIES['thumb_cmc_housing']['bbox']; housing_od=hb['max'][0]-hb['min'][0]; ho
 lug_od=AUD['design']['thumb_swivel_lug_journal_od_mm']; collar_od=AUD['design']['thumb_pron_collar_od_mm']; collar_len=AUD['design']['thumb_pron_collar_length_mm']
 p1_ip=AUD['design']['thumb_P1_to_IP_mm']; distal_len=AUD['design']['thumb_distal_length_mm']; link_len=PARAMS['thumb_link_len']
 label_specs=[
- ('17',f'CMC HOUSING: Ø{housing_od:.2f} x {housing_len:.2f}; ANODIZED 7075 DARK GRAY','thumb_cmc_housing'),
+ ('17',f'CMC HOUSING: Ø{housing_od:.2f} x {housing_len:.2f}; Al 7075-T6 (Type III Matte Obsidian)','thumb_cmc_housing'),
  ('18','CMC YOKE: 2 ACTIVE EARS ONLY; ZERO UNUSED EARS','thumb_cmc_yoke'),
  ('19',f'SWIVEL BASE LUG: JOURNAL Ø{lug_od:.2f}','thumb_swivel_lug'),
- ('20',f'PRONATION COLLAR: Ø{collar_od:.2f} OD x {collar_len:.2f} LG; RED ANODIZED','thumb_pron_collar'),
+ ('20',f'PRONATION COLLAR: Ø{collar_od:.2f} OD x {collar_len:.2f} LG; Al 7075-T6 (Type II Aerospace Crimson Red)','thumb_pron_collar'),
  ('21',f'THUMB PROXIMAL: P1 TO IP {p1_ip:.2f}','thumb_proximal'),
  ('22',f'THUMB DISTAL: {distal_len:.2f} L; TIP DOME R{6.8:.2f}; CONFORMAL PAD','thumb_distal'),
  ('23',f'PLANAR THUMB_LINK1: {AUD["design"]["link_width_mm"]:.2f} W x {AUD["design"]["link_thickness_mm"]:.2f} THK; C-C {link_len:.2f}','thumb_link1'),
@@ -948,7 +957,7 @@ for num,txt,name in label_specs:
     items.append((tgt[1],num,txt,tgt))
 items.sort(key=lambda z:-z[0])
 fb_x=264.0; y_top=220.5; gap4=4.55
-T(pieces,fb_x-4.0,y_top+4.2,'THUMB STACK - REV D FEATURE CALLOUTS',1.95,'left')
+T(pieces,fb_x,y_top+4.2,'THUMB STACK - REV D FEATURE CALLOUTS',1.95,'left')
 for i,(ty,num,txt,tgt) in enumerate(items):
     yy=y_top-i*gap4
     T(pieces,fb_x,yy,f'{num}  {txt}',1.62,'left')
@@ -1002,22 +1011,22 @@ S4.group('TABLE_THUMB_KINEMATICS_S4',pieces)
 pieces=[]
 note4=(
 "THUMB CMC & COAXIAL PRONATION STACK - DETAIL NOTES (REV D)\n"
-f"TITLE BLOCK MASS {THUMB_MASS} g = BOM ITEMS 17-25 THUMB STACK TOTAL. POSE 1 OPEN SHOWN; q_opp={-30.0:.1f}, q_swing={5.0:.1f}, q_pron={-60.0:.1f}, q_ip={5.0:.1f} DEG.\n"
-"3-DOF THUMB KINEMATICS: q_opp ABOUT a1 = +Y THROUGH P0 = (-44.00, 14.00, 27.03); q_swing ABOUT a2 AT P1; COAXIAL q_pron ABOUT THUMB LONG AXIS; q_ip FLEXION IN PRONATED PLANE.\n"
-f"P0-P1 SPAN 25.75; P1-TO-IP {PARAMS['thumb_Lp']:.2f}; THUMB PROXIMAL EXTENSION {AUD['design']['thumb_proximal_extension_mm']:.2f}; THUMB DISTAL LENGTH {AUD['design']['thumb_distal_length_mm']:.2f}.\n"
-f"CMC HOUSING: Ø{housing_od:.2f} x {housing_len:.2f} LG, ANODIZED 7075 DARK GRAY; YOKE: 2 ACTIVE EARS ONLY (ZERO UNUSED EARS), AL 7075-T6.\n"
-f"SWIVEL BASE LUG: JOURNAL Ø{lug_od:.2f}, BORE Ø3.10 H7; PRONATION COLLAR: Ø{collar_od:.2f} OD x {collar_len:.2f} LG, ANODIZED 7075 SIGNAL RED; COAXIAL BORE Ø10.10.\n"
-f"THUMB_LINK1: PLANAR BAR {AUD['design']['link_width_mm']:.2f} W x {AUD['design']['link_thickness_mm']:.2f} THK, ANCHORED TO PRONATION COLLAR, C-C LENGTH {link_len:.2f} AT POSE 1; END BORES Ø3.10 H7.\n"
-f"THUMB DISTAL: SCULPTED ROUNDED TIP DOME R{AUD['design']['distal_tip_dome_radius_mm']['thumb']:.2f}, CONFORMAL SILICONE PAD 12.40 W x 11.20 L x 3.30 THK, 1.30 PROUD, PERIMETER FILLET 1.50.\n"
-"ALL Ø3.10 H7 PIN BORES: IP FORK/TONGUE, LINK1 A/E, LUG a2 AND YOKE EYE; ASSEMBLY PINS Ø3.00 FLUSH.\n"
-"DATUM E: PRONATION JOURNAL AXIS; PRONATION JOURNAL COAXIALITY Ø0.02 RELATIVE TO DATUM E (BOXED FCF ABOVE).\n"
-"EXPLODED VIEW ITEMS 17-25 REFER TO SHEET 1 BOM: 17 HOUSING, 18 YOKE, 19 LUG, 20 COLLAR, 21 PROXIMAL, 22 DISTAL, 23 LINK1, 24 PAD, 25 PINS.\n"
-"MATERIALS: HOUSING ANODIZED 7075 DARK GRAY; COLLAR ANODIZED 7075 RED; OTHER AL PARTS AL 7075-T6; PINS 17-4PH STEEL; PAD SILICONE ELASTOMER GRAY.\n"
+f"TITLE BLOCK MASS {THUMB_MASS} g = BOM ITEMS 17-25. POSE 1 OPEN: q_opp=-30.0, q_swing=5.0, q_pron=-60.0, q_ip=5.0 DEG.\n"
+"3-DOF KINEMATICS: q_opp ABOUT a1=+Y THROUGH P0=(-44.00,14.00,27.03); q_swing ABOUT a2 AT P1=(-44.00,39.75,27.03); COAXIAL q_pron ABOUT THUMB LONG AXIS; q_ip FLEXION IN PRONATED PLANE.\n"
+f"P0-P1 SPAN 25.75; P1-TO-IP {PARAMS['thumb_Lp']:.2f}; PROXIMAL EXTENSION {AUD['design']['thumb_proximal_extension_mm']:.2f}; DISTAL LENGTH {AUD['design']['thumb_distal_length_mm']:.2f}.\n"
+f"CMC HOUSING: Ø{housing_od:.2f} x {housing_len:.2f} LG; YOKE: 2 ACTIVE EARS ONLY (ZERO UNUSED EARS).\n"
+f"SWIVEL LUG: JOURNAL Ø{lug_od:.2f}, BORE Ø3.10 H7; PRONATION COLLAR: Ø{collar_od:.2f} OD x {collar_len:.2f} LG, COAXIAL BORE Ø10.10.\n"
+f"THUMB_LINK1: PLANAR BAR {AUD['design']['link_width_mm']:.2f} W x {AUD['design']['link_thickness_mm']:.2f} THK, ANCHORED TO PRONATION COLLAR, C-C {link_len:.2f} AT POSE 1; END BORES Ø3.10 H7.\n"
+f"THUMB DISTAL: R{AUD['design']['distal_tip_dome_radius_mm']['thumb']:.2f} TIP DOME; CONFORMAL SILICONE PAD 12.40 W x 11.20 L x 3.30 THK, 1.30 PROUD, PERIMETER FILLET 1.50.\n"
+"ALL Ø3.10 H7 PIN BORES: IP FORK/TONGUE, LINK1 A/E, LUG a2 AND YOKE EYE; PINS Ø3.00 FLUSH.\n"
+"DATUM E = PRONATION JOURNAL AXIS; PRONATION JOURNAL COAXIALITY Ø0.02 RELATIVE TO DATUM E (BOXED FCF ABOVE).\n"
+"EXPLODED VIEW 17-25: 17 HOUSING, 18 YOKE, 19 LUG, 20 COLLAR, 21 PROXIMAL, 22 DISTAL, 23 LINK1, 24 PAD, 25 PINS.\n"
+"MATERIALS (STEALTH_RED): 17 HOUSING = Al 7075-T6 (Type III Matte Obsidian); 20 COLLAR = Al 7075-T6 (Type II Aerospace Crimson Red); 18,19,21,22,23 = Al 7075-T6 (Satin Titanium / Clear Anodize); 25 PINS = 17-4PH H900 Steel (Polished); 24 PAD = Silicone Elastomer (Charcoal).\n"
 "ALL DIMENSIONS mm; ISO 2768-mK; ASME Y14.5-2018."
 )
-cap4n=1.70; lh4=wrap(note4,194,cap4n)
-TB(pieces,212.0,107.0,lh4,cap=cap4n,gap=2.25,align='left')
-print('S4 notes lines',len(lh4),'bottom',107.0-(len(lh4)-1)*2.25)
+cap4n=1.70; lh4=wrap(note4,194,cap4n); G4=3.05
+TB(pieces,212.0,139.0,lh4,cap=cap4n,gap=G4,align='left')
+print('S4 notes lines',len(lh4),'bottom',139.0-(len(lh4)-1)*G4)
 S4.group('NOTES_S4',pieces)
 
 # ================= SHEET 5 =================
@@ -1049,7 +1058,7 @@ for key,lines,y in [
  ('s5_palmar',['PALMAR FRONT VIEW - ACTUATOR_1','SCALE 1:1'],171.0),
  ('s5_sec',['FULL YZ AXIAL CUTAWAY - SECTION A-A','SCALE 1:1'],171.0),
 ]:
-    TB(pieces,(bnd(key)[0]+bnd(key)[2])/2,y,lines,cap=2.0,gap=2.85,align='centre')
+    TB(pieces,(bnd(key)[0]+bnd(key)[2])/2,y,lines,cap=2.0,gap=3.2,align='centre')
 T(pieces,288.5,267.0,'EXPLODED VIEW - ACTUATOR_1  SCALE 1:1',2.0,'centre')
 S5.group('CAPTIONS_S5',pieces)
 
@@ -1069,7 +1078,7 @@ TB(pieces,61.0,226.0,[
  'WIDTH 3.20',
  'SPAN 26.43',
  's 17.12-43.55',
- 'TRAVELING KEY'],cap=1.42,gap=2.35,align='left')
+ 'TRAVELING KEY'],cap=1.42,gap=2.6,align='left')
 rear=[PARAMS['index_rear_x'],PARAMS['index_rear_y'],PARAMS['index_rear_z']]
 horn=[PARAMS['index_x'],PARAMS['index_horn_y'],PARAMS['index_horn_z']]
 L5=math.dist(rear,horn); uvec=[(horn[i]-rear[i])/L5 for i in range(3)]
@@ -1088,12 +1097,12 @@ S5.group('CALLOUT_SLOT_S5',pieces)
 pieces=[]
 sec_note_items=[
  (f'UPPER CLEVIS YOKE; HORN BORE Ø{pin_d_act:.2f} H7','actuator_1_clevis',None),
- (f'HEX JAM NUT AF {jam_af:.2f} x {jam_t:.2f} (17-4PH)','actuator_1_jam_nut',None),
+ (f'HEX JAM NUT AF {jam_af:.2f} x {jam_t:.2f}; 17-4PH H900 Steel (Polished)','actuator_1_jam_nut',None),
  (f'HOLLOW PUSHROD: Ø{rod_od:.2f} OD / Ø{rod_id:.2f} ID; WALL {(rod_od-rod_id)/2:.2f}','actuator_1_slider_rod',None),
  (f'STEPPED GLAND COLLAR: BORE Ø{collar_bore:.2f}; {(collar_bore-rod_od):.2f} DIA CLR ({(collar_bore-rod_od)/2:.2f}/SIDE)','actuator_1_collar',None),
  (f'TRAVELING NUT + KEY: NUT Ø{nut_od:.2f}; KEY {key_w:.2f} W','actuator_1_nut',None),
- (f'LEAD SCREW 17-4PH: Ø{screw_od:.2f} OD; {pitch:.2f} MM/REV LEAD; ROOT Ø{thread_root_d:.2f}','actuator_1_screw',None),
- (f'MOTOR/ENCODER CAN + BARREL: OD {barrel_od:.2f} / ID {barrel_id:.2f}','actuator_1_housing',None),
+ (f'LEAD SCREW 17-4PH H900 STEEL (POLISHED): Ø{screw_od:.2f} OD; {pitch:.2f} MM/REV LEAD; ROOT Ø{thread_root_d:.2f}','actuator_1_screw',None),
+ (f'MOTOR/ENCODER CAN + BARREL: OD {barrel_od:.2f} / ID {barrel_id:.2f}; Al 7075-T6 (Type III Matte Obsidian)','actuator_1_housing',None),
  (f'BASE ANCHOR BORE Ø{pin_d_act:.2f} H7 THRU','BASE_BORE',None),
 ]
 items=[]
@@ -1103,7 +1112,7 @@ for txt,name,_ in sec_note_items:
     items.append((tgt[1],txt,tgt))
 items.sort(key=lambda z:-z[0])
 fb_x=147.0; y_top=224.0; gap5=4.45
-T(pieces,fb_x-4.0,y_top+4.0,'SECTION A-A - ACTUATOR FEATURE CALLOUTS',1.92,'left')
+T(pieces,fb_x,y_top+4.0,'SECTION A-A - ACTUATOR FEATURE CALLOUTS',1.92,'left')
 for i,(ty,txt,tgt) in enumerate(items):
     yy=y_top-i*gap5
     T(pieces,fb_x,yy,txt,1.62,'left')
@@ -1125,7 +1134,7 @@ pieces=[]
 note5=(
 "SLOTTED LEAD-SCREW MICRO-ACTUATOR - DETAIL NOTES (REV D)\n"
 f"ACTUATOR_1 (INDEX) SHOWN. TITLE BLOCK MASS {ACT_ALL_MASS} g = ALL FOUR MICRO-ACTUATORS + ANCHOR PINS (BOM ITEMS 2-9); ACTUATOR_1 = {ACT1_MASS} g.\n"
-"MATERIALS: HOUSING/SLOTTED BARREL ANODIZED 7075 DARK GRAY; COLLAR/NUT/CLEVIS ANODIZED 7075 SIGNAL RED; LEAD SCREW/PUSHROD/JAM NUT/PINS 17-4PH STEEL BRIGHT.\n"
+"MATERIALS (STEALTH_RED): HOUSING/SLOTTED BARREL (ITEM 2) Al 7075-T6 (Type III Matte Obsidian); COLLAR/NUT/CLEVIS (ITEMS 3,5,8) Al 7075-T6 (Type II Aerospace Crimson Red); LEAD SCREW/PUSHROD/JAM NUT/PINS (ITEMS 4,6,7,9) 17-4PH H900 Steel (Polished).\n"
 f"STATIONARY GROUP: MOTOR/ENCODER CAN + SLOTTED BARREL OD {barrel_od:.2f} / BORE {barrel_id:.2f} + LEAD SCREW {screw_od:.2f} OD, {pitch:.2f} MM/REV LEAD, ROOT Ø{thread_root_d:.2f} + STEPPED TOP GLAND COLLAR.\n"
 f"TRANSLATING GROUP: TRAVELING NUT + KEY ({key_w:.2f} W), TELESCOPING HOLLOW STEEL PUSHROD Ø{rod_od:.2f} OD / Ø{rod_id:.2f} ID, HEX JAM NUT AF {jam_af:.2f} x {jam_t:.2f}, UPPER CLEVIS YOKE.\n"
 f"PALMAR ANTI-ROTATION SLOT: {slot_width:.2f} W MILLED THRU PALMAR BARREL FACE; TRAVELING KEY TRACKS IN SLOT. GLAND BORE Ø{collar_bore:.2f}: RADIAL CLEARANCE {(collar_bore-rod_od)/2:.2f}/SIDE TO ROD.\n"
@@ -1135,14 +1144,14 @@ f"PIN BORES: BASE ANCHOR AND CLEVIS HORN BORE Ø{pin_d_act:.2f} H7 THRU; DATUM D
 "PER-FINGER L(5 DEG), L(85 DEG), STROKE, BARREL L, SLOT SPAN, SCREW-BORE CLEARANCE AND EXPOSED ROD FROM audit/revD_kinematics_verification.json AND LOCKED CAD.\n"
 "ALL DIMENSIONS mm; ISO 2768-mK; ASME Y14.5-2018."
 )
-cap5n=1.62; lh5=wrap(note5,258,cap5n)
-TB(pieces,147.0,162.0,lh5,cap=cap5n,gap=2.18,align='left')
-print('S5 notes lines',len(lh5),'bottom',162.0-(len(lh5)-1)*2.18)
+cap5n=1.62; lh5=wrap(note5,250,cap5n); G5=3.05
+TB(pieces,147.0,163.0,lh5,cap=cap5n,gap=G5,align='left')
+print('S5 notes lines',len(lh5),'bottom',163.0-(len(lh5)-1)*G5)
 S5.group('NOTES_S5',pieces)
 
 # Per-finger table
 pieces=[]
-tx0=15.0; ty=130.0; tcap=1.75
+tx0=15.0; ty=126.0; tcap=1.75
 colw=[32,42,44,36,40,78,48,56]; tx1=tx0+sum(colw)
 title_h=4.3; head_h=5.4; row_h=6.0
 total_h=title_h+head_h+4*row_h; tyb=ty-total_h

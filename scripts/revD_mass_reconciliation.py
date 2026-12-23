@@ -56,20 +56,25 @@ bom_sum=Decimal('0')
 for item,names in groups:
     raw=sum(bm[n] for n in names); tot=r2(raw); bom_sum+=tot
     bom_rows.append({'item':int(item),'bodies':names,'qty':len(names),'raw_mass_g':str(r4(raw)),'total_g':str(tot)})
-# material totals using CrucibleFEA density model
+# material-class totals using the locked CAD densities (density model)
+def density_class(dens_g_cm3):
+    d=float(dens_g_cm3)
+    if abs(d-2.81)<1e-6: return 'Al 7075-T6',2.810,2810
+    if abs(d-7.80)<1e-6: return '17-4PH H900 Steel',7.800,7800
+    if abs(d-1.15)<1e-6: return 'Silicone Elastomer',1.150,1150
+    raise ValueError(f'unexpected density {d}')
 mat_tot={}
 for n,b in bodies.items():
-    mat=b['material']; dens=Decimal(str(b['density_g_cm3']))
-    m=mat_tot.setdefault(mat,{'density_g_cm3':str(dens),'volume_mm3':Decimal('0'),'mass_g':Decimal('0'),'bodies':0})
+    cls,rho,rho_si=density_class(b['density_g_cm3'])
+    m=mat_tot.setdefault(cls,{'density_g_cm3':f'{rho:.3f}','volume_mm3':Decimal('0'),'mass_g':Decimal('0'),'bodies':0})
     m['volume_mm3']+=Decimal(str(b['volume_mm3'])); m['mass_g']+=Decimal(str(b['mass_g'])); m['bodies']+=1
 for m in mat_tot.values():
     m['volume_mm3']=str(r4(m['volume_mm3'])); m['mass_g']=str(r4(m['mass_g']))
 # CrucibleFEA material class grouping
-fea_class={'Al 7075-T6 Ceramic White':'Al 7075-T6','Anodized 7075 Dark Gray':'Al 7075-T6','Anodized 7075 Signal Red':'Al 7075-T6','17-4PH Steel Bright':'17-4PH','Silicone Elastomer Gray':'Silicone Elastomer'}
 fea_tot={}
 for n,b in bodies.items():
-    cls=fea_class[b['material']]
-    f=fea_tot.setdefault(cls,{'rho_kg_m3':int(round(float(b['density_g_cm3'])*1000)),'volume_mm3':Decimal('0'),'mass_g':Decimal('0'),'bodies':0})
+    cls,rho,rho_si=density_class(b['density_g_cm3'])
+    f=fea_tot.setdefault(cls,{'rho_kg_m3':rho_si,'volume_mm3':Decimal('0'),'mass_g':Decimal('0'),'bodies':0})
     f['volume_mm3']+=Decimal(str(b['volume_mm3'])); f['mass_g']+=Decimal(str(b['mass_g'])); f['bodies']+=1
 for f in fea_tot.values():
     f['volume_mm3']=str(r4(f['volume_mm3'])); f['mass_g']=str(r4(f['mass_g']))
