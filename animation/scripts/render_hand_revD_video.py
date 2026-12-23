@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Build and render the prop-free 11.5-second (7-cut, seamless loop) Rev D stealth_red dexterity reel.
+"""Build the prop-free 11.5-second (7-cut, seamless loop) Rev D stealth_red dexterity reel.
 
 Features:
   - Locked Rev D geometry (dexterous_hand_revD.sc NOT modified; loads hand_revD_open.glb)
   - Prop-free (no hex nut, stand pin, or knurled bar)
   - Locked stealth_red dark-frame palette:
       * thumb_cmc_housing -> anodized_obsidian (#1c2026, metallic 0.72, roughness 0.38)
-      * dowel pins        -> brushed 17-4PH (#dde2e8, metallic 1.0, roughness 0.22)
+      * dowel pins        -> brushed 17-4PH (#d4dae2, metallic 0.95, roughness 0.24)
       * tactile pads      -> matte charcoal elastomer linear (0.015, 0.017, 0.022), roughness 0.82
-  - Seamless dark matte cyclorama (#12141a, roughness 0.62, spec IOR 0.20)
-  - Key light raised 20 deg & softened (-20%) to eliminate floor glare & knuckle clipping
+  - 2x seamless dark matte cyclorama (#12141a, roughness 0.75, spec IOR 0.10)
+  - Palmar key softened 20% (9.8 -> 7.84 W) and a further 0.3 stop exposure trim (-1.00 -> -1.30)
+    so satin titanium highlights stay crisp without clipping white
+  - Loop seam: frame 1 == frame 346 in exact Pose 1 Open, camera, and lighting
+  - Cut 1 snaps from Pose 1 Open to the 85 deg fist within 0.45 s
+  - Cut 4 OK pinch: index_pad to thumb_pad 0.887 mm clean kiss (zero overlap), 55 mm full-hand framing
+  - Cut 6 thumbs-up: palmar front-3/4 camera (-8 to -18 deg azimuth, 50 mm) for the clear radial thumb silhouette
+  - Continuous 10 to 12 deg camera orbits through Cuts 3, 4, 5, and 6 (smoothstep)
   - Motion blur OFF, DoF OFF on every cut, non-spinning coaxial lead screws (spin_screw=False)
   - Snappy servo curve f(t) = 1 - (1 - t)^3.5
 
@@ -52,7 +58,10 @@ POSE1_OPEN = np.array([5.0, 5.0, 5.0, 5.0, -30.0, 5.0, -60.0, 5.0])
 POSE3_FIST = np.array([85.0, 85.0, 85.0, 85.0, 38.0, 26.0, -165.0, 20.0])
 POSE_POINT = np.array([5.0, 85.0, 85.0, 85.0, 32.0, 20.0, -150.0, 14.0])
 POSE_OK_PRE = np.array([30.0, 15.0, 28.0, 42.0, -12.0, 2.0, -18.0, 4.0])
-POSE_OK_PINCH = np.array([60.37926488, 15.0, 28.0, 42.0, 15.061, 3.5, 0.0, 19.5])
+# Clean OK kiss: index curl 60.379 -> 57.879 (-2.5 deg), thumb swing 3.5 -> -0.5 (-4.0 deg),
+# thumb IP 19.5 -> 17.5 (-2.0 deg). SolidCraft clearance index_pad to thumb_pad 0.8865 mm,
+# next closest pair 2.0179 mm, zero interpenetration.
+POSE_OK_PINCH = np.array([57.87926488, 15.0, 28.0, 42.0, 15.061, -0.5, 0.0, 17.5])
 POSE_BAR_GRIP = np.array(grips.BAR_GRIP_ARRAY, dtype=np.float64)
 BAR_CENTER_MM = np.array(grips.BAR_AXIS_CENTER_MM, dtype=np.float64)
 PINCH_CENTER_MM = np.array([-29.237025, 44.80446, 79.990564], dtype=np.float64)
@@ -64,8 +73,10 @@ PIN_BODIES = kin.PIN_BODIES
 
 def hex_to_linear(hex_str: str):
     h = hex_str.lstrip("#")
-    rgb = [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
-    return tuple(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb)
+    rgb = [int(h[i : i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    return tuple(
+        c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb
+    )
 
 
 def servo_ease(u: float) -> float:
@@ -74,20 +85,32 @@ def servo_ease(u: float) -> float:
     return 1.0 - (1.0 - u) ** 3.5
 
 
+def smoothstep(u: float) -> float:
+    """Smooth symmetric 0..1 easing for continuous camera orbits."""
+    u = max(0.0, min(1.0, float(u)))
+    return u * u * (3.0 - 2.0 * u)
+
+
 def lerp(a, b, u: float):
     return a + (b - a) * u
 
 
 def quat_from_mat3(R: np.ndarray) -> Quaternion:
-    m = Matrix(((R[0, 0], R[0, 1], R[0, 2]),
-                (R[1, 0], R[1, 1], R[1, 2]),
-                (R[2, 0], R[2, 1], R[2, 2])))
+    m = Matrix(
+        (
+            (R[0, 0], R[0, 1], R[0, 2]),
+            (R[1, 0], R[1, 1], R[1, 2]),
+            (R[2, 0], R[2, 1], R[2, 2]),
+        )
+    )
     return m.to_quaternion()
 
 
 def orbit_camera(az_deg: float, el_deg: float, dist_mm: float, center_mm: np.ndarray):
     az, el = math.radians(az_deg), math.radians(el_deg)
-    d = np.array([math.cos(el) * math.sin(az), math.cos(el) * math.cos(az), math.sin(el)])
+    d = np.array(
+        [math.cos(el) * math.sin(az), math.cos(el) * math.cos(az), math.sin(el)]
+    )
     pos = Vector((center_mm + d * dist_mm) * 0.001)
     tgt = Vector(center_mm * 0.001)
     q = (tgt - pos).to_track_quat("-Z", "Y")
@@ -161,8 +184,9 @@ def setup_scene(res: int = 720, samples: int = 48):
         sc.view_settings.look = "AgX - Medium High Contrast"
     except Exception:
         pass
-    # Lowered 0.3 stop (-0.70 -> -1.00) to eliminate extended phalanx highlight clipping
-    sc.view_settings.exposure = -1.00
+    # Additional 0.3 stop trim (-1.00 -> -1.30) plus the 20% key softening removes all
+    # extended titanium phalanx white clipping in Cut 7 while keeping metallic gradients.
+    sc.view_settings.exposure = -1.30
     sc.view_settings.gamma = 1.0
     return sc
 
@@ -170,9 +194,18 @@ def setup_scene(res: int = 720, samples: int = 48):
 # ------------------------------------------------------------------ Locked stealth_red Materials
 
 
-def make_pbr_material(name: str, hex_color: str, metallic: float, roughness: float,
-                      coat: float = 0.0, bump: float = 0.0, bump_scale: float = 1200.0,
-                      bevel_r: float = 0.00018, linear_color=None, spec_ior: float = 0.5):
+def make_pbr_material(
+    name: str,
+    hex_color: str,
+    metallic: float,
+    roughness: float,
+    coat: float = 0.0,
+    bump: float = 0.0,
+    bump_scale: float = 1200.0,
+    bevel_r: float = 0.00018,
+    linear_color=None,
+    spec_ior: float = 0.5,
+):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -182,7 +215,7 @@ def make_pbr_material(name: str, hex_color: str, metallic: float, roughness: flo
     nt.links.new(bsdf.outputs[0], out.inputs[0])
 
     def setin(keys, val):
-        for k in (keys if isinstance(keys, (list, tuple)) else [keys]):
+        for k in keys if isinstance(keys, (list, tuple)) else [keys]:
             if k in bsdf.inputs:
                 bsdf.inputs[k].default_value = val
                 return
@@ -225,31 +258,100 @@ def make_pbr_material(name: str, hex_color: str, metallic: float, roughness: flo
 
 def build_stealth_red_materials():
     return {
-        "palm": make_pbr_material("SR_Palm_Gunmetal", "#2b303a", 0.80, 0.36, coat=0.08, bump=0.02, bevel_r=0.00022),
-        "titanium": make_pbr_material("SR_Satin_Titanium", "#8d95a0", 0.92, 0.25, coat=0.06, bump=0.018, bevel_r=0.00020),
-        "obsidian": make_pbr_material("SR_Obsidian_Anod", "#1c2026", 0.72, 0.38, coat=0.10, bump=0.024, bevel_r=0.00018),
-        "crimson": make_pbr_material("SR_Crimson_Anod", "#c82333", 0.86, 0.24, coat=0.22, bump=0.016, bevel_r=0.00016),
-        "steel": make_pbr_material("SR_Steel_17_4PH", "#dde2e8", 1.00, 0.11, coat=0.10, bump=0.010, bevel_r=0.00015),
+        "palm": make_pbr_material(
+            "SR_Palm_Gunmetal",
+            "#2b303a",
+            0.80,
+            0.36,
+            coat=0.08,
+            bump=0.02,
+            bevel_r=0.00022,
+        ),
+        "titanium": make_pbr_material(
+            "SR_Satin_Titanium",
+            "#8d95a0",
+            0.92,
+            0.25,
+            coat=0.06,
+            bump=0.018,
+            bevel_r=0.00020,
+        ),
+        "obsidian": make_pbr_material(
+            "SR_Obsidian_Anod",
+            "#1c2026",
+            0.72,
+            0.38,
+            coat=0.10,
+            bump=0.024,
+            bevel_r=0.00018,
+        ),
+        "crimson": make_pbr_material(
+            "SR_Crimson_Anod",
+            "#c82333",
+            0.86,
+            0.24,
+            coat=0.22,
+            bump=0.016,
+            bevel_r=0.00016,
+        ),
+        "steel": make_pbr_material(
+            "SR_Steel_17_4PH",
+            "#dde2e8",
+            1.00,
+            0.11,
+            coat=0.10,
+            bump=0.010,
+            bevel_r=0.00015,
+        ),
         # Shared brushed dowel pin steel (mirrors the stills: #d4dae2, 0.95, 0.24)
-        "pin_steel": make_pbr_material("SR_Pin_Brushed_17_4PH", "#d4dae2", 0.95, 0.24, coat=0.02, bump=0.014, bevel_r=0.00015),
-        "pad": make_pbr_material("SR_Silicone_Pad", "#22252b", 0.00, 0.82, bump=0.045, bump_scale=650.0, bevel_r=0.00015, linear_color=(0.015, 0.017, 0.022), spec_ior=0.25),
+        "pin_steel": make_pbr_material(
+            "SR_Pin_Brushed_17_4PH",
+            "#d4dae2",
+            0.95,
+            0.24,
+            coat=0.02,
+            bump=0.014,
+            bevel_r=0.00015,
+        ),
+        "pad": make_pbr_material(
+            "SR_Silicone_Pad",
+            "#22252b",
+            0.00,
+            0.82,
+            bump=0.045,
+            bump_scale=650.0,
+            bevel_r=0.00015,
+            linear_color=(0.015, 0.017, 0.022),
+            spec_ior=0.25,
+        ),
     }
 
 
 def assign_stealth_red(body: str, mats: dict):
     if body == "palm_frame":
         return mats["palm"]
-    if body == "thumb_cmc_housing" or (body.startswith("actuator_") and body.endswith("_housing")):
+    if body == "thumb_cmc_housing" or (
+        body.startswith("actuator_") and body.endswith("_housing")
+    ):
         return mats["obsidian"]
     if body.startswith("actuator_") and body.endswith("_jam_nut"):
         return mats["steel"]
-    if body == "thumb_pron_collar" or (body.startswith("actuator_") and (body.endswith("_nut") or body.endswith("_collar") or body.endswith("_clevis"))):
+    if body == "thumb_pron_collar" or (
+        body.startswith("actuator_")
+        and (
+            body.endswith("_nut")
+            or body.endswith("_collar")
+            or body.endswith("_clevis")
+        )
+    ):
         return mats["crimson"]
     if body.endswith("_pad"):
         return mats["pad"]
     if body.endswith("_pins"):
         return mats["pin_steel"]
-    if body.startswith("actuator_") and (body.endswith("_screw") or body.endswith("_slider_rod")):
+    if body.startswith("actuator_") and (
+        body.endswith("_screw") or body.endswith("_slider_rod")
+    ):
         return mats["steel"]
     return mats["titanium"]
 
@@ -297,8 +399,8 @@ def read_glb(path):
     off = 12
     gltf, binary = None, None
     while off < length:
-        clen, ctype = struct.unpack("<I4s", data[off:off + 8])
-        chunk = data[off + 8:off + 8 + clen]
+        clen, ctype = struct.unpack("<I4s", data[off : off + 8])
+        chunk = data[off + 8 : off + 8 + clen]
         if ctype == b"JSON":
             gltf = json.loads(chunk.decode("utf-8"))
         elif ctype == b"BIN\x00":
@@ -309,9 +411,13 @@ def read_glb(path):
         acc = gltf["accessors"][idx]
         bv = gltf["bufferViews"][acc["bufferView"]]
         start = bv.get("byteOffset", 0) + acc.get("byteOffset", 0)
-        comp = {5126: np.float32, 5125: np.uint32, 5123: np.uint16}[acc["componentType"]]
+        comp = {5126: np.float32, 5125: np.uint32, 5123: np.uint16}[
+            acc["componentType"]
+        ]
         ncomp = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[acc["type"]]
-        return np.frombuffer(binary, dtype=comp, count=acc["count"] * ncomp, offset=start).reshape(-1, ncomp)
+        return np.frombuffer(
+            binary, dtype=comp, count=acc["count"] * ncomp, offset=start
+        ).reshape(-1, ncomp)
 
     out = {}
     for node in gltf["nodes"]:
@@ -329,8 +435,8 @@ def solve_kin_grip_solvers():
 
     Returns placement/clearance dictionaries identical in rules to the stills
     pipeline. The current 11.5 s reel is prop-free, so these values are logged
-    and kept ready for any prop cut; POSE_OK_PINCH and the camera target use
-    the same solved sideways-nut pinch pose as still 05.
+    and kept ready for any prop cut. POSE_OK_PINCH is tuned for a 0.887 mm
+    index_pad to thumb_pad clean kiss with zero mesh overlap.
     """
     glb = read_glb(GEO / "hand_revD_open.glb")
 
@@ -388,7 +494,13 @@ def build_geometry(mats: dict):
         mat = assign_stealth_red(body, mats)
         if body in PIN_BODIES:
             comps = [cylinder_fit(V, c) for c in welded_components(V, T)]
-            comps.sort(key=lambda c: (round(c["centroid"][0], 2), round(c["centroid"][1], 2), round(c["centroid"][2], 2)))
+            comps.sort(
+                key=lambda c: (
+                    round(c["centroid"][0], 2),
+                    round(c["centroid"][1], 2),
+                    round(c["centroid"][2], 2),
+                )
+            )
             pin_base_centroids[body] = [c["centroid"] for c in comps]
             for j, c in enumerate(comps):
                 comp_faces = c["faces"]
@@ -403,7 +515,12 @@ def build_geometry(mats: dict):
         else:
             ob = add_mesh_object(body, V * 0.001, T, mat)
             objects[body] = {"ob": ob, "body": body, "kind": "body"}
-            if body in ("thumb_cmc_housing", "palm_frame", "thumb_pron_collar", "index_pad"):
+            if body in (
+                "thumb_cmc_housing",
+                "palm_frame",
+                "thumb_pron_collar",
+                "index_pad",
+            ):
                 print(f"  MAT CHECK: {body:20s} -> {mat.name}")
 
     print(f"Built {len(objects)} hand mesh objects (61 rigid bodies + 40 pins)")
@@ -414,17 +531,20 @@ def build_geometry(mats: dict):
 
 
 def build_cyclorama_and_lights(sc):
-    n_seg = 64
-    r_flat = 0.70
-    r_wall = 1.60
+    # 2x scaled seamless cyclorama: wall radius 3.2 m sits far outside every camera frustum.
+    n_seg = 96
+    r_flat = 1.40
+    r_wall = 3.20
     z_floor = -0.0003
     cove_r = r_wall - r_flat
-    z_top = 2.40
+    z_top = 4.80
 
     profile = [(0.0, z_floor), (r_flat, z_floor)]
     for s in range(1, 20):
         ang = (math.pi * 0.5) * (s / 19.0)
-        profile.append((r_flat + cove_r * math.sin(ang), z_floor + cove_r * (1.0 - math.cos(ang))))
+        profile.append(
+            (r_flat + cove_r * math.sin(ang), z_floor + cove_r * (1.0 - math.cos(ang)))
+        )
     profile.append((r_wall, z_top))
 
     verts = [(0.0, 0.0, z_floor)]
@@ -437,7 +557,9 @@ def build_cyclorama_and_lights(sc):
             verts.append((r * math.cos(th), r * math.sin(th), z))
         ring_indices.append(ring)
 
-    faces = [(0, ring_indices[0][i], ring_indices[0][(i + 1) % n_seg]) for i in range(n_seg)]
+    faces = [
+        (0, ring_indices[0][i], ring_indices[0][(i + 1) % n_seg]) for i in range(n_seg)
+    ]
     for k in range(len(ring_indices) - 1):
         a, b = ring_indices[k], ring_indices[k + 1]
         for i in range(n_seg):
@@ -458,10 +580,10 @@ def build_cyclorama_and_lights(sc):
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.inputs["Base Color"].default_value = (*hex_to_linear("#12141a"), 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.85
+    bsdf.inputs["Roughness"].default_value = 0.75
     bsdf.inputs["Metallic"].default_value = 0.0
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.05
+        bsdf.inputs["Specular IOR Level"].default_value = 0.10
     nt.links.new(bsdf.outputs[0], out.inputs[0])
     ob.data.materials.append(mat)
 
@@ -494,16 +616,31 @@ def build_cyclorama_and_lights(sc):
         lo = bpy.data.objects.new(name, ld)
         sc.collection.objects.link(lo)
         lo.location = loc
-        lo.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        lo.rotation_euler = (
+            (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        )
         return lo
 
     tgt = (-0.005, 0.015, 0.090)
-    # Key raised & softened to eliminate floor hotspot and knuckle/phalanx clipping
-    add_area("Key", (-0.42, 0.42, 0.72), tgt, 9.8, (1.0, 0.97, 0.93), 0.92, 0.72)
+    # Key softened 20% (9.8 -> 7.84 W) so extended satin titanium phalanges keep crisp
+    # metallic gradients in Cut 7 without clipping white. Constant for an exact loop seam.
+    add_area("Key", (-0.42, 0.42, 0.72), tgt, 7.84, (1.0, 0.97, 0.93), 0.92, 0.72)
     add_area("Fill", (0.58, 0.46, 0.32), tgt, 6.0, (0.84, 0.90, 1.0), 0.82, 0.60)
-    add_area("RimL_6500K", (-0.46, -0.46, 0.40), tgt, 28.0, (0.85, 0.93, 1.0), 0.12, 0.72)
-    add_area("RimR_6500K", (0.48, -0.42, 0.36), tgt, 24.0, (0.87, 0.94, 1.0), 0.12, 0.66)
-    add_area("SlotCatchlight", (0.16, 0.46, 0.12), (-0.005, 0.005, 0.060), 12.0, (1.0, 0.95, 0.88), 0.28, 0.22)
+    add_area(
+        "RimL_6500K", (-0.46, -0.46, 0.40), tgt, 28.0, (0.85, 0.93, 1.0), 0.12, 0.72
+    )
+    add_area(
+        "RimR_6500K", (0.48, -0.42, 0.36), tgt, 24.0, (0.87, 0.94, 1.0), 0.12, 0.66
+    )
+    add_area(
+        "SlotCatchlight",
+        (0.16, 0.46, 0.12),
+        (-0.005, 0.005, 0.060),
+        12.0,
+        (1.0, 0.95, 0.88),
+        0.28,
+        0.22,
+    )
     add_area("TopSoft", (0.0, 0.08, 0.98), tgt, 6.0, (0.94, 0.97, 1.0), 0.68, 0.56)
 
 
@@ -511,12 +648,12 @@ def build_cyclorama_and_lights(sc):
 
 
 def eval_pose_at_time(t: float) -> np.ndarray:
-    # Cut 1 (0.00 - 1.30 s): Instant Fist Hook (Pose 1 Open -> 85 deg fist by 0.55 s, hold to 1.30 s)
+    # Cut 1 (0.00 - 1.30 s): exact Pose 1 Open at t=0.00, brisk snap to the 85 deg fist by 0.45 s
     if t < 1.30:
-        if t < 0.03:
+        if t < 0.02:
             return POSE1_OPEN.copy()
-        u = servo_ease((t - 0.03) / 0.52)
-        ut = servo_ease(max(0.0, (t - 0.14) / 0.41))
+        u = servo_ease((t - 0.02) / 0.43)
+        ut = servo_ease(max(0.0, (t - 0.06) / 0.39))
         p = lerp(POSE1_OPEN, POSE3_FIST, u)
         p[4:] = lerp(POSE1_OPEN[4:], POSE3_FIST[4:], ut)
         return p
@@ -528,7 +665,9 @@ def eval_pose_at_time(t: float) -> np.ndarray:
         starts = [(0, 1.40), (1, 1.72), (2, 2.04), (3, 2.36)]
         for idx, t0 in starts:
             if t > t0:
-                p[idx] = lerp(POSE3_FIST[idx], POSE1_OPEN[idx], servo_ease((t - t0) / 0.30))
+                p[idx] = lerp(
+                    POSE3_FIST[idx], POSE1_OPEN[idx], servo_ease((t - t0) / 0.30)
+                )
         if t > 2.68:
             p[4:] = lerp(POSE3_FIST[4:], POSE1_OPEN[4:], servo_ease((t - 2.68) / 0.32))
         return p
@@ -559,7 +698,9 @@ def eval_pose_at_time(t: float) -> np.ndarray:
     # Fast 0.55 s ripple unrolling Index -> Middle -> Ring -> Pinky while thumb abducts back to Pose 1 Open
     for idx, t0 in [(0, 9.75), (1, 9.88), (2, 10.01), (3, 10.14)]:
         if t > t0:
-            p[idx] = lerp(POSE4_THUMBS_UP[idx], POSE1_OPEN[idx], servo_ease((t - t0) / 0.38))
+            p[idx] = lerp(
+                POSE4_THUMBS_UP[idx], POSE1_OPEN[idx], servo_ease((t - t0) / 0.38)
+            )
     if t > 9.95:
         p[4:] = lerp(POSE4_THUMBS_UP[4:], POSE1_OPEN[4:], servo_ease((t - 9.95) / 0.45))
     if t >= 11.20:
@@ -571,43 +712,89 @@ def eval_camera_at_time(t: float):
     C_HERO = np.array([-4.0, 18.0, 92.0])
     C_MACRO = np.array([-4.0, 12.0, 72.0])
     C_DORSAL = np.array([0.0, 12.0, 94.0])
-    C_OK = np.array(PINCH_CENTER_MM, dtype=np.float64)
+    # Full OK hand silhouette (index/thumb aperture + stepped middle/ring/pinky) with top headroom.
+    C_OK = np.array([-5.0, 17.5, 95.0])
     C_PEACE = np.array([-4.0, 18.0, 102.0])
-    C_THUMB = np.array([-16.0, 26.0, 78.0])
+    # Palmar front-3/4 framing for the upright Pose 4 thumb against open dark background.
+    C_THUMB = np.array([-20.0, 10.1, 56.0])
 
     # Cut 1 (0.00 - 1.30 s): Palmar 3/4 hero (50 mm, 22 -> 12 deg push-in)
     if t < 1.30:
         u = servo_ease(t / 1.30)
-        return lerp(-22.0, -12.0, u), lerp(11.0, 12.5, u), lerp(355.0, 325.0, u), C_HERO, 50.0
+        return (
+            lerp(-22.0, -12.0, u),
+            lerp(11.0, 12.5, u),
+            lerp(355.0, 325.0, u),
+            C_HERO,
+            50.0,
+        )
 
     # Cut 2 (1.30 - 3.20 s): Macro pulled back ~12% (85 mm, clean headroom & lower palm margin)
     if t < 3.20:
         u = servo_ease((t - 1.30) / 1.90)
-        return lerp(-14.0, 4.0, u), lerp(10.0, 12.0, u), lerp(368.0, 354.0, u), C_MACRO, 85.0
+        return (
+            lerp(-14.0, 4.0, u),
+            lerp(10.0, 12.0, u),
+            lerp(368.0, 354.0, u),
+            C_MACRO,
+            85.0,
+        )
 
-    # Cut 3 (3.20 - 4.80 s): Dorsal-radial 3/4 (50 mm, orbiting 20 deg)
+    # Cut 3 (3.20 - 4.80 s): Dorsal-radial 3/4 (50 mm, smooth 12 deg continuous orbit)
     if t < 4.80:
-        u = servo_ease((t - 3.20) / 1.60)
-        return lerp(-142.0, -122.0, u), lerp(18.0, 22.0, u), lerp(345.0, 330.0, u), C_DORSAL, 50.0
+        u = smoothstep((t - 3.20) / 1.60)
+        return (
+            lerp(-140.0, -128.0, u),
+            lerp(18.0, 22.0, u),
+            lerp(345.0, 330.0, u),
+            C_DORSAL,
+            50.0,
+        )
 
-    # Cut 4 (4.80 - 6.50 s): Mutual "OK" Pinch macro (85 mm, 8 deg orbit during hold)
+    # Cut 4 (4.80 - 6.50 s): Mutual "OK" pinch, 55 mm medium-close full-hand frame,
+    # 20 deg palmar-of-radial midpoint with a smooth 10 deg orbit.
     if t < 6.50:
-        u = servo_ease((t - 4.80) / 1.70)
-        return lerp(-70.0, -62.0, u), lerp(9.0, 11.0, u), lerp(245.0, 232.0, u), C_OK, 85.0
+        u = smoothstep((t - 4.80) / 1.70)
+        return (
+            lerp(-75.0, -65.0, u),
+            lerp(10.5, 11.5, u),
+            lerp(405.0, 395.0, u),
+            C_OK,
+            55.0,
+        )
 
-    # Cut 5 (6.50 - 7.90 s): Peace / Victory (50 mm, shifted down with clean top fingertip headroom)
+    # Cut 5 (6.50 - 7.90 s): Peace / Victory (50 mm, smooth 10 deg orbit, clean top headroom)
     if t < 7.90:
-        u = servo_ease((t - 6.50) / 1.40)
-        return lerp(20.0, 12.0, u), lerp(10.0, 12.0, u), lerp(365.0, 350.0, u), C_PEACE, 50.0
+        u = smoothstep((t - 6.50) / 1.40)
+        return (
+            lerp(20.0, 10.0, u),
+            lerp(10.0, 12.0, u),
+            lerp(365.0, 350.0, u),
+            C_PEACE,
+            50.0,
+        )
 
-    # Cut 6 (7.90 - 9.70 s): Thumbs-Up radial side-3/4 (52 -> 58 deg off palmar front, 50 mm)
+    # Cut 6 (7.90 - 9.70 s): Thumbs-Up palmar front-3/4 (10 to 15 deg azimuth, 50 mm,
+    # smooth 10 deg orbit) so the upright thumb clears the curled fist against dark background.
     if t < 9.70:
-        u = servo_ease((t - 7.90) / 1.80)
-        return lerp(-52.0, -58.0, u), lerp(10.0, 12.0, u), lerp(322.0, 312.0, u), C_THUMB, 50.0
+        u = smoothstep((t - 7.90) / 1.80)
+        return (
+            lerp(-8.0, -18.0, u),
+            lerp(10.0, 12.0, u),
+            lerp(305.0, 295.0, u),
+            C_THUMB,
+            50.0,
+        )
 
     # Cut 7 (9.70 - 11.50 s): Palmar 3/4 returning smoothly to exact 00:00.0 transform
     u = servo_ease(min(1.0, (t - 9.70) / 1.45))
-    return lerp(-58.0, -22.0, u), lerp(12.0, 11.0, u), lerp(312.0, 355.0, u), lerp(C_THUMB, C_HERO, u), 50.0
+    return (
+        lerp(-18.0, -22.0, u),
+        lerp(12.0, 11.0, u),
+        lerp(295.0, 355.0, u),
+        lerp(C_THUMB, C_HERO, u),
+        50.0,
+    )
 
 
 def bake_animation(sc, objects, pin_base_centroids):
@@ -640,7 +827,11 @@ def bake_animation(sc, objects, pin_base_centroids):
         pose = eval_pose_at_time(t)
         body_M, pin_M = kin.solve_pose(pose, pin_base_centroids, spin_screw=False)
         for name, o in objects.items():
-            M = pin_M[o["body"]][o["pin_idx"]] if o["kind"] == "pin" else body_M[o["body"]]
+            M = (
+                pin_M[o["body"]][o["pin_idx"]]
+                if o["kind"] == "pin"
+                else body_M[o["body"]]
+            )
             loc = Vector(M[:3, 3] * 0.001)
             q = quat_from_mat3(M[:3, :3])
             if name in prev_obj_q and q.dot(prev_obj_q[name]) < 0:
@@ -655,11 +846,21 @@ def bake_animation(sc, objects, pin_base_centroids):
 
 
 def main():
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
-    ap.add_argument("--check-stills", action="store_true", help="Render 4 key 720x720 48spp diagnostic stills")
-    ap.add_argument("--animatic", action="store_true", help="Build blend for 720x720 48spp 345-frame animatic")
-    ap.add_argument("--master", action="store_true", help="Build blend for 1080x1080 128spp master")
+    ap.add_argument(
+        "--check-stills",
+        action="store_true",
+        help="Render 4 key 720x720 48spp diagnostic stills",
+    )
+    ap.add_argument(
+        "--animatic",
+        action="store_true",
+        help="Build blend for 720x720 48spp 345-frame animatic",
+    )
+    ap.add_argument(
+        "--master", action="store_true", help="Build blend for 1080x1080 128spp master"
+    )
     args = ap.parse_args(argv)
 
     res = 1080 if args.master else 720
@@ -669,22 +870,26 @@ def main():
     build_cyclorama_and_lights(sc)
     solved = solve_kin_grip_solvers()
     global PINCH_CENTER_MM
-    PINCH_CENTER_MM = np.array(solved["nut_placement"]["nut_center_mm"], dtype=np.float64)
+    PINCH_CENTER_MM = np.array(
+        solved["nut_placement"]["nut_center_mm"], dtype=np.float64
+    )
     np_place = solved["nut_placement"]
     print(
-        "Sideways M4 solver: pad parallelism %.3f deg, plane gap %.4f mm, "
-        "nut AF %.4f mm, axis %s"
+        "OK pinch solver: pad parallelism %.3f deg, plane gap %.4f mm, min Y gap %.4f mm"
         % (
             np_place["parallel_angle_deg"],
             np_place["plane_separation_mm"],
-            np_place["across_flats_mesh_mm"],
-            np.round(np_place["bore_axis_toward_camera"], 5).tolist(),
+            np_place["min_y_gap_mm"],
         )
     )
     bc = solved["bar_clearance"]
     print(
         "Bar enclosure solver: min clearance %.4f mm (%s), tangent contacts %s"
-        % (bc["min_clearance_mm"], bc["min_body"], [t["body"] for t in bc["tangent_bodies"]])
+        % (
+            bc["min_clearance_mm"],
+            bc["min_body"],
+            [t["body"] for t in bc["tangent_bodies"]],
+        )
     )
     objects, pin_base_centroids = build_geometry(mats)
     bake_animation(sc, objects, pin_base_centroids)
@@ -695,19 +900,32 @@ def main():
     print(f"Saved {blend_out}")
 
     if args.check_stills:
-        RENDERS.mkdir(parents=True, exist_ok=True)
+        check_dir = RENDERS / "revD_final_check"
+        check_dir.mkdir(parents=True, exist_ok=True)
         stills = [
-            (28, RENDERS / "check_11s_fist.png"),       # ~00:00.90 Fist hook
-            (72, RENDERS / "check_11s_count.png"),      # ~00:02.37 Actuator macro counting
-            (178, RENDERS / "check_11s_ok_pinch.png"),  # ~00:05.90 Mutual OK pinch
-            (265, RENDERS / "check_11s_thumbsup.png"),  # ~00:08.80 Radial Thumbs-Up
+            (
+                1,
+                check_dir / "check_00.00s_pose1_loop_start.png",
+            ),  # exact Pose 1 Open + loop seam
+            (
+                169,
+                check_dir / "check_05.60s_ok_pinch.png",
+            ),  # Cut 4 full OK, 0.887 mm pad kiss
+            (
+                265,
+                check_dir / "check_08.80s_thumbsup.png",
+            ),  # Cut 6 palmar-front thumbs-up
+            (346, check_dir / "check_11.50s_loop_end.png"),  # exact match with 00:00.0
         ]
         for frame_no, out_path in stills:
             t0 = time.time()
             sc.frame_set(frame_no)
             sc.render.filepath = str(out_path)
             bpy.ops.render.render(write_still=True)
-            print(f"Rendered frame {frame_no} -> {out_path} in {time.time() - t0:.1f}s", flush=True)
+            print(
+                f"Rendered frame {frame_no} -> {out_path} in {time.time() - t0:.1f}s",
+                flush=True,
+            )
 
 
 if __name__ == "__main__":
