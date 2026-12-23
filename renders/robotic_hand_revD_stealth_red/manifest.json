@@ -1,0 +1,1107 @@
+{
+ "project": "Rev D Dexterous Robotic Hand - stealth_red dark-frame studio stills",
+ "colorway": "stealth_red",
+ "cad_master": "dexterous_hand_revD.sc",
+ "cad_master_sha256": "0a52f38b6c0920c0f0ffd258fb8331322aef9fc9d969e1ac555be8131122ddf8",
+ "geometry_manifest": "geometry/manifest.json",
+ "geometry_manifest_sha256": "b1a47bd8dc379bed74bb588dee20de1a85a76a06d6b50c09618c4247b3173e86",
+ "driver": "render_hand_revD_stills.py",
+ "framework": "scripts/studio_base.py (geometry/camera helpers, patched presets)",
+ "render_settings": {
+  "mode": "final",
+  "blender_version": "5.2.3 LTS",
+  "engine": "CYCLES",
+  "device": "GPU",
+  "compute_device_type": "METAL",
+  "samples_final": 256,
+  "adaptive_threshold_final": 0.012,
+  "adaptive_min_samples_final": 16,
+  "samples_verify64": 64,
+  "samples_preview": 24,
+  "denoiser": "OPENIMAGEDENOISE",
+  "denoising_input_passes": "RGB_ALBEDO_NORMAL",
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "motion_blur": false,
+  "lead_screws_stationary": true,
+  "key_exposure_stops": -0.78,
+  "key_power_factor": 0.582367,
+  "world_reflection_dome": "Light Path.Is Camera Ray -> Mix Shader",
+  "world_reflection_dome_strength": 0.28,
+  "sample_clamp_direct": 0.75,
+  "sample_clamp_indirect": 0.9,
+  "lead_screw_spin_rotation_deg": 0.0,
+  "lead_screw_animation_data": "none",
+  "overhead_key_exposure_trim_note": "key and top softboxes scaled by 2^-0.78 (-0.78 EV)",
+  "backdrops": {
+   "dark_studio": "#12141a cyclorama, floor roughness 0.42",
+   "light_editorial": "#eceef2 warm industrial cyclorama"
+  },
+  "webp_quality": 90
+ },
+ "materials": {
+  "palm_frame": "anodized_gunmetal_dark #2b303a, metallic 0.80, roughness 0.36",
+  "phalanges_links_yoke_swivel": "titanium_satin #8d95a0, metallic 0.92, roughness 0.25",
+  "actuator_barrels_motor_cans_thumb_cmc_housing": "anodized_obsidian #1c2026, metallic 0.72, roughness 0.38",
+  "traveling_keys_collars_clevis_pron_collar": "anodized_crimson #c82333, metallic 0.86, roughness 0.24",
+  "lead_screws_pushrods_jam_nuts_pins": "steel_17_4ph_polished #dde2e8, metallic 1.0, roughness 0.11",
+  "tactile_pads": "silicone_charcoal #1b1e24, metallic 0.0, roughness 0.78",
+  "prop_m8_jam_nut": "brass_m8 #d4a64a, metallic 0.95, roughness 0.24",
+  "prop_knurled_bar": "bar_black_oxide #22262d, metallic 0.82, roughness 0.34; 17-4PH end chamfers",
+  "micro_bevel_mm": "0.15 to 0.25 ShaderNodeBevel on all machined metal bodies"
+ },
+ "props": {
+  "iso4035_m8_jam_nut": {
+   "nominal_thickness_mm": 4.0,
+   "mesh_thickness_mm": 3.99978,
+   "across_flats_mm": 13.0,
+   "bore_major_mm": 8.0,
+   "thread_pitch_mm": 1.25,
+   "thread_ridges": "helical internal M8 x 1.25 ridges, 3.400 mm active length",
+   "placement_center_mm": [
+    -29.4186,
+    47.5899,
+    81.8586
+   ],
+   "pad_gap_mm": 3.99998,
+   "axial_clearance_total_mm": 0.0002,
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": "pose2 index_pad and thumb_pad opposing plane centers"
+  },
+  "diamond_knurled_steel_bar": {
+   "diameter_mm": 30.0,
+   "length_mm": 220.0,
+   "grip_zone_mm": 120.0,
+   "knurl": "geometric diamond knurl pitch 3.0 mm depth 0.55 mm + material bump",
+   "end_chamfer_mm": "1.5 x 1.5 at 45 deg, bright 17-4PH steel",
+   "axis_center_mm": [
+    -5.0,
+    64.5,
+    91.5
+   ],
+   "axis": "X",
+   "grip_pose": "bar_grip: MCP index 77, middle 82, ring 78, pinky 69 deg; thumb 38/26/-165/20 deg",
+   "clearance_check": {
+    "axis_center_mm": [
+     -5.0,
+     64.5,
+     91.5
+    ],
+    "axis": "X",
+    "radius_mm": 15.0,
+    "min_clearance_mm": 0.015604371309034804,
+    "closest_bodies": [
+     {
+      "body": "middle_middle",
+      "clearance_mm": 0.0156
+     },
+     {
+      "body": "thumb_distal",
+      "clearance_mm": 0.0353
+     },
+     {
+      "body": "pinky_link2",
+      "clearance_mm": 0.097
+     },
+     {
+      "body": "pinky_distal",
+      "clearance_mm": 0.0998
+     },
+     {
+      "body": "index_middle",
+      "clearance_mm": 0.3011
+     },
+     {
+      "body": "ring_middle",
+      "clearance_mm": 0.3015
+     },
+     {
+      "body": "index_distal",
+      "clearance_mm": 0.5518
+     },
+     {
+      "body": "index_link2",
+      "clearance_mm": 0.7687
+     }
+    ],
+    "penetrating_bodies": []
+   }
+  }
+ },
+ "shots": {
+  "01": {
+   "shot": "01",
+   "outputs": {
+    "4x3": {
+     "png": "01_hero_palmar_wave.png",
+     "webp": "01_hero_palmar_wave.webp",
+     "resolution": [
+      2400,
+      1800
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 50.0,
+      "az_deg": -18.0,
+      "el_deg": -6.0,
+      "distance_m": 0.43883490485568677,
+      "fstop": null,
+      "target_m": [
+       -0.01762,
+       0.0222,
+       0.08776
+      ],
+      "location_m": [
+       -0.15249,
+       0.43727,
+       0.04189
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.3881,
+       "height": 0.7705,
+       "x_min": 0.3058,
+       "x_max": 0.6939,
+       "y_min": 0.115,
+       "y_max": 0.8855,
+       "resolution": [
+        2400,
+        1800
+       ]
+      },
+      "light_factor": 0.8,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    },
+    "1x1": {
+     "png": "01_hero_palmar_wave_1x1.png",
+     "webp": "01_hero_palmar_wave_1x1.webp",
+     "resolution": [
+      1920,
+      1920
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 50.0,
+      "az_deg": -18.0,
+      "el_deg": -6.0,
+      "distance_m": 0.33169482001789485,
+      "fstop": null,
+      "target_m": [
+       -0.01842,
+       0.02179,
+       0.08644
+      ],
+      "location_m": [
+       -0.12036,
+       0.33552,
+       0.05177
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.5203,
+       "height": 0.7704,
+       "x_min": 0.2396,
+       "x_max": 0.7599,
+       "y_min": 0.1151,
+       "y_max": 0.8855,
+       "resolution": [
+        1920,
+        1920
+       ]
+      },
+      "light_factor": 0.8,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    },
+    "transparent_4x3": {
+     "png": "transparent/01_hero_palmar_wave_transparent.png",
+     "webp": "transparent/01_hero_palmar_wave_transparent.webp",
+     "resolution": [
+      2400,
+      1800
+     ],
+     "transparent": true,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 50.0,
+      "az_deg": -18.0,
+      "el_deg": -6.0,
+      "distance_m": 0.43883490485568677,
+      "fstop": null,
+      "target_m": [
+       -0.01762,
+       0.0222,
+       0.08776
+      ],
+      "location_m": [
+       -0.15249,
+       0.43727,
+       0.04189
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.3881,
+       "height": 0.7705,
+       "x_min": 0.3058,
+       "x_max": 0.6939,
+       "y_min": 0.115,
+       "y_max": 0.8855,
+       "resolution": [
+        2400,
+        1800
+       ]
+      },
+      "light_factor": 0.7,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    }
+   },
+   "name": "01_hero_palmar_wave",
+   "preset": "dark_studio"
+  },
+  "02a": {
+   "shot": "02a",
+   "outputs": {
+    "4x3": {
+     "png": "02a_hero_bar_power_grip.png",
+     "webp": "02a_hero_bar_power_grip.webp",
+     "resolution": [
+      2400,
+      1800
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 50.0,
+      "az_deg": -50.0,
+      "el_deg": 6.0,
+      "distance_m": 0.36258185877061755,
+      "fstop": null,
+      "target_m": [
+       0.05087,
+       0.01099,
+       0.04738
+      ],
+      "location_m": [
+       -0.22536,
+       0.24278,
+       0.08528
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.94,
+      "fill_measured": {
+       "width": 0.9141,
+       "height": 0.7674,
+       "x_min": 0.0422,
+       "x_max": 0.9562,
+       "y_min": 0.1162,
+       "y_max": 0.8836,
+       "resolution": [
+        2400,
+        1800
+       ]
+      },
+      "light_factor": 0.8,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    },
+    "1x1": {
+     "png": "02a_hero_bar_power_grip_1x1.png",
+     "webp": "02a_hero_bar_power_grip_1x1.webp",
+     "resolution": [
+      1920,
+      1920
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 50.0,
+      "az_deg": -62.0,
+      "el_deg": 6.0,
+      "distance_m": 0.3093239746772926,
+      "fstop": null,
+      "target_m": [
+       0.04964,
+       0.00116,
+       0.04603
+      ],
+      "location_m": [
+       -0.22198,
+       0.14558,
+       0.07836
+      ],
+      "fill_height": 0.79,
+      "fill_width": 0.96,
+      "fill_measured": {
+       "width": 0.9477,
+       "height": 0.7551,
+       "x_min": 0.0246,
+       "x_max": 0.9723,
+       "y_min": 0.1223,
+       "y_max": 0.8774,
+       "resolution": [
+        1920,
+        1920
+       ]
+      },
+      "light_factor": 0.8,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    }
+   },
+   "name": "02a_hero_bar_power_grip",
+   "preset": "dark_studio"
+  },
+  "02b": {
+   "shot": "02b",
+   "outputs": {
+    "4x3": {
+     "png": "02b_hero_fist_inward_wrap.png",
+     "webp": "02b_hero_fist_inward_wrap.webp",
+     "resolution": [
+      2400,
+      1800
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 50.0,
+      "az_deg": -32.0,
+      "el_deg": 8.0,
+      "distance_m": 0.2981475501340236,
+      "fstop": null,
+      "target_m": [
+       -0.0124,
+       0.01456,
+       0.05139
+      ],
+      "location_m": [
+       -0.16886,
+       0.26494,
+       0.09289
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.5378,
+       "height": 0.7695,
+       "x_min": 0.2311,
+       "x_max": 0.769,
+       "y_min": 0.1151,
+       "y_max": 0.8846,
+       "resolution": [
+        2400,
+        1800
+       ]
+      },
+      "light_factor": 0.7,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    },
+    "1x1": {
+     "png": "02b_hero_fist_inward_wrap_1x1.png",
+     "webp": "02b_hero_fist_inward_wrap_1x1.webp",
+     "resolution": [
+      1920,
+      1920
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 50.0,
+      "az_deg": -32.0,
+      "el_deg": 8.0,
+      "distance_m": 0.23256981995694892,
+      "fstop": null,
+      "target_m": [
+       -0.01211,
+       0.01466,
+       0.05184
+      ],
+      "location_m": [
+       -0.13415,
+       0.20998,
+       0.08421
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.6867,
+       "height": 0.769,
+       "x_min": 0.1568,
+       "x_max": 0.8434,
+       "y_min": 0.1153,
+       "y_max": 0.8843,
+       "resolution": [
+        1920,
+        1920
+       ]
+      },
+      "light_factor": 0.7,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    }
+   },
+   "name": "02b_hero_fist_inward_wrap",
+   "preset": "dark_studio"
+  },
+  "03": {
+   "shot": "03",
+   "outputs": {
+    "4x3": {
+     "png": "03_dorsal_bridge_open.png",
+     "webp": "03_dorsal_bridge_open.webp",
+     "resolution": [
+      2400,
+      1800
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 50.0,
+      "az_deg": 205.0,
+      "el_deg": 15.0,
+      "distance_m": 0.506828955759817,
+      "fstop": null,
+      "target_m": [
+       -0.01702,
+       0.01055,
+       0.08847
+      ],
+      "location_m": [
+       -0.22392,
+       -0.43314,
+       0.21965
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.4129,
+       "height": 0.7702,
+       "x_min": 0.2935,
+       "x_max": 0.7064,
+       "y_min": 0.1149,
+       "y_max": 0.8851,
+       "resolution": [
+        2400,
+        1800
+       ]
+      },
+      "light_factor": 0.8,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    }
+   },
+   "name": "03_dorsal_bridge_open",
+   "preset": "dark_studio"
+  },
+  "04": {
+   "shot": "04",
+   "outputs": {
+    "4x3": {
+     "png": "04_macro_slotted_actuators.png",
+     "webp": "04_macro_slotted_actuators.webp",
+     "resolution": [
+      2400,
+      1800
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 85.0,
+      "az_deg": -10.0,
+      "el_deg": -2.0,
+      "distance_m": 0.35115143918124087,
+      "fstop": 14.0,
+      "target_m": [
+       0.0003,
+       0.0039,
+       0.06157
+      ],
+      "location_m": [
+       -0.06064,
+       0.34951,
+       0.04931
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.468,
+       "height": 0.7703,
+       "x_min": 0.266,
+       "x_max": 0.7341,
+       "y_min": 0.1148,
+       "y_max": 0.8852,
+       "resolution": [
+        2400,
+        1800
+       ]
+      },
+      "light_factor": 0.6,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    }
+   },
+   "name": "04_macro_slotted_actuators",
+   "preset": "dark_studio"
+  },
+  "05": {
+   "shot": "05",
+   "outputs": {
+    "4x3": {
+     "png": "05_macro_pinch_nut.png",
+     "webp": "05_macro_pinch_nut.webp",
+     "resolution": [
+      2400,
+      1800
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 85.0,
+      "az_deg": -72.0,
+      "el_deg": 4.0,
+      "distance_m": 0.359018112051287,
+      "fstop": 12.0,
+      "target_m": [
+       -0.03486,
+       0.03267,
+       0.0789
+      ],
+      "location_m": [
+       -0.37548,
+       0.14334,
+       0.10394
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.441,
+       "height": 0.7703,
+       "x_min": 0.2795,
+       "x_max": 0.7205,
+       "y_min": 0.1148,
+       "y_max": 0.8852,
+       "resolution": [
+        2400,
+        1800
+       ]
+      },
+      "light_factor": 0.04,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    }
+   },
+   "name": "05_macro_pinch_nut",
+   "preset": "dark_studio"
+  },
+  "06": {
+   "shot": "06",
+   "outputs": {
+    "4x3": {
+     "png": "06_macro_thumb_3dof_stack.png",
+     "webp": "06_macro_thumb_3dof_stack.webp",
+     "resolution": [
+      2400,
+      1800
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 85.0,
+      "az_deg": -55.0,
+      "el_deg": 8.0,
+      "distance_m": 0.27672371101376214,
+      "fstop": 12.0,
+      "target_m": [
+       -0.05378,
+       0.04153,
+       0.05132
+      ],
+      "location_m": [
+       -0.27826,
+       0.19871,
+       0.08984
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.3823,
+       "height": 0.7704,
+       "x_min": 0.3087,
+       "x_max": 0.691,
+       "y_min": 0.1149,
+       "y_max": 0.8853,
+       "resolution": [
+        2400,
+        1800
+       ]
+      },
+      "light_factor": 0.66,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    }
+   },
+   "name": "06_macro_thumb_3dof_stack",
+   "preset": "dark_studio"
+  },
+  "07": {
+   "shot": "07",
+   "outputs": {
+    "16x9": {
+     "png": "07_four_pose_lineup.png",
+     "webp": "07_four_pose_lineup.webp",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 40.0,
+      "az_deg": 8.0,
+      "el_deg": 10.0,
+      "distance_m": 0.753893867075464,
+      "fstop": null,
+      "target_m": [
+       -0.00231,
+       0.0094,
+       0.09361
+      ],
+      "location_m": [
+       0.10101,
+       0.74462,
+       0.22453
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.96,
+      "fill_measured": {
+       "width": 0.9482,
+       "height": 0.5169,
+       "x_min": 0.0259,
+       "x_max": 0.9741,
+       "y_min": 0.2416,
+       "y_max": 0.7585,
+       "resolution": [
+        2560,
+        1440
+       ]
+      },
+      "light_factor": 0.86,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    }
+   },
+   "name": "07_four_pose_lineup",
+   "preset": "dark_studio"
+  },
+  "08": {
+   "shot": "08",
+   "outputs": {
+    "light_16x9": {
+     "png": "08_exploded_full_light.png",
+     "webp": "08_exploded_full_light.webp",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 40.0,
+      "az_deg": -24.0,
+      "el_deg": 20.0,
+      "distance_m": 0.8808342954819647,
+      "fstop": null,
+      "target_m": [
+       -0.01685,
+       0.10805,
+       0.10365
+      ],
+      "location_m": [
+       -0.35351,
+       0.8642,
+       0.40491
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.92,
+      "fill_measured": {
+       "width": 0.8183,
+       "height": 0.7701,
+       "x_min": 0.09,
+       "x_max": 0.9083,
+       "y_min": 0.1155,
+       "y_max": 0.8856,
+       "resolution": [
+        2560,
+        1440
+       ]
+      },
+      "light_factor": 0.72,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    },
+    "light_transparent_16x9": {
+     "png": "transparent/08_exploded_full_light_transparent.png",
+     "webp": "transparent/08_exploded_full_light_transparent.webp",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "transparent": true,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 40.0,
+      "az_deg": -24.0,
+      "el_deg": 20.0,
+      "distance_m": 0.8808342954819647,
+      "fstop": null,
+      "target_m": [
+       -0.01685,
+       0.10805,
+       0.10365
+      ],
+      "location_m": [
+       -0.35351,
+       0.8642,
+       0.40491
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.92,
+      "fill_measured": {
+       "width": 0.8183,
+       "height": 0.7701,
+       "x_min": 0.09,
+       "x_max": 0.9083,
+       "y_min": 0.1155,
+       "y_max": 0.8856,
+       "resolution": [
+        2560,
+        1440
+       ]
+      },
+      "light_factor": 0.72,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    },
+    "dark_16x9": {
+     "png": "08_exploded_full_dark.png",
+     "webp": "08_exploded_full_dark.webp",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 40.0,
+      "az_deg": -24.0,
+      "el_deg": 20.0,
+      "distance_m": 0.8808342954819647,
+      "fstop": null,
+      "target_m": [
+       -0.01685,
+       0.10805,
+       0.10365
+      ],
+      "location_m": [
+       -0.35351,
+       0.8642,
+       0.40491
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.92,
+      "fill_measured": {
+       "width": 0.8183,
+       "height": 0.7701,
+       "x_min": 0.09,
+       "x_max": 0.9083,
+       "y_min": 0.1155,
+       "y_max": 0.8856,
+       "resolution": [
+        2560,
+        1440
+       ]
+      },
+      "light_factor": 1.75,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    },
+    "dark_transparent_16x9": {
+     "png": "transparent/08_exploded_full_dark_transparent.png",
+     "webp": "transparent/08_exploded_full_dark_transparent.webp",
+     "resolution": [
+      2560,
+      1440
+     ],
+     "transparent": true,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 40.0,
+      "az_deg": -24.0,
+      "el_deg": 20.0,
+      "distance_m": 0.8808342954819647,
+      "fstop": null,
+      "target_m": [
+       -0.01685,
+       0.10805,
+       0.10365
+      ],
+      "location_m": [
+       -0.35351,
+       0.8642,
+       0.40491
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.92,
+      "fill_measured": {
+       "width": 0.8183,
+       "height": 0.7701,
+       "x_min": 0.09,
+       "x_max": 0.9083,
+       "y_min": 0.1155,
+       "y_max": 0.8856,
+       "resolution": [
+        2560,
+        1440
+       ]
+      },
+      "light_factor": 1.75,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    }
+   },
+   "name": "08_exploded_full_light_dark",
+   "preset": "light_editorial + dark_studio"
+  },
+  "09": {
+   "shot": "09",
+   "outputs": {
+    "part_palm_frame": {
+     "png": "09_parts/part_palm_frame.png",
+     "webp": "09_parts/part_palm_frame.webp",
+     "resolution": [
+      1920,
+      1920
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 85.0,
+      "az_deg": -145.0,
+      "el_deg": 20.0,
+      "distance_m": 0.40170924488707654,
+      "fstop": 14.0,
+      "target_m": [
+       -0.00136,
+       -0.00136,
+       0.04495
+      ],
+      "location_m": [
+       -0.21787,
+       -0.31058,
+       0.18234
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.7148,
+       "height": 0.7707,
+       "x_min": 0.1426,
+       "x_max": 0.8574,
+       "y_min": 0.115,
+       "y_max": 0.8857,
+       "resolution": [
+        1920,
+        1920
+       ]
+      },
+      "light_factor": 1.0,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    },
+    "part_slotted_actuator_cutaway": {
+     "png": "09_parts/part_slotted_actuator_cutaway.png",
+     "webp": "09_parts/part_slotted_actuator_cutaway.webp",
+     "resolution": [
+      1920,
+      1920
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 85.0,
+      "az_deg": -52.0,
+      "el_deg": 8.0,
+      "distance_m": 0.25624096611892394,
+      "fstop": 12.0,
+      "target_m": [
+       -0.00041,
+       -0.00055,
+       0.04129
+      ],
+      "location_m": [
+       -0.20036,
+       0.15567,
+       0.07695
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.9,
+      "fill_measured": {
+       "width": 0.1929,
+       "height": 0.7704,
+       "x_min": 0.4036,
+       "x_max": 0.5965,
+       "y_min": 0.1146,
+       "y_max": 0.8851,
+       "resolution": [
+        1920,
+        1920
+       ]
+      },
+      "light_factor": 0.78,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    },
+    "part_index_4bar_revD": {
+     "png": "09_parts/part_index_4bar_revD.png",
+     "webp": "09_parts/part_index_4bar_revD.webp",
+     "resolution": [
+      1920,
+      1920
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 85.0,
+      "az_deg": -68.0,
+      "el_deg": 12.0,
+      "distance_m": 0.217996133812341,
+      "fstop": 12.0,
+      "target_m": [
+       0.0008,
+       -0.00084,
+       0.0266
+      ],
+      "location_m": [
+       -0.1969,
+       0.07904,
+       0.07193
+      ],
+      "fill_height": 0.79,
+      "fill_width": 0.92,
+      "fill_measured": {
+       "width": 0.909,
+       "height": 0.752,
+       "x_min": 0.0458,
+       "x_max": 0.9548,
+       "y_min": 0.1242,
+       "y_max": 0.8762,
+       "resolution": [
+        1920,
+        1920
+       ]
+      },
+      "light_factor": 0.78,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    },
+    "part_thumb_3dof_stack": {
+     "png": "09_parts/part_thumb_3dof_stack.png",
+     "webp": "09_parts/part_thumb_3dof_stack.webp",
+     "resolution": [
+      1920,
+      1920
+     ],
+     "transparent": false,
+     "samples": 256,
+     "camera": {
+      "type": "PERSP",
+      "lens_mm": 85.0,
+      "az_deg": -55.0,
+      "el_deg": 10.0,
+      "distance_m": 0.21141454021214573,
+      "fstop": 12.0,
+      "target_m": [
+       0.00357,
+       0.00513,
+       0.03387
+      ],
+      "location_m": [
+       -0.16698,
+       0.12455,
+       0.07058
+      ],
+      "fill_height": 0.78,
+      "fill_width": 0.88,
+      "fill_measured": {
+       "width": 0.509,
+       "height": 0.7702,
+       "x_min": 0.2453,
+       "x_max": 0.7543,
+       "y_min": 0.115,
+       "y_max": 0.8852,
+       "resolution": [
+        1920,
+        1920
+       ]
+      },
+      "light_factor": 0.42,
+      "motion_blur": false,
+      "lead_screws_stationary": true
+     }
+    }
+   },
+   "name": "09_parts",
+   "preset": "light_editorial"
+  }
+ }
+}
