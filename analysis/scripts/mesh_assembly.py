@@ -1,216 +1,142 @@
 #!/usr/bin/env python3
-"""Build merged Tet10 assembly meshes from the locked STEP exports.
+"""Build Rev D full-hand and actuator submodel Tet10 meshes directly via Gmsh 4.15.2 OCC.
 
-The palm frame contains a small self-intersecting boolean sliver in the exported
-BRep that prevents direct 3D meshing. It is meshed from its exact surface
-triangulation, repaired with pymeshfix (local self-intersection cleanup only),
-and tetrahedralized with TetGen; all other structural components are meshed
-directly by Gmsh. Tactile pads are excluded from the structural mesh and their
-mass is retained for modal analysis by the study driver.
+All structural bodies are meshed directly from the locked STEP exports as
+straight-sided quadratic Tet10 elements (positive Jacobians verified). The five
+silicone pads are excluded from the structural mesh; their exact CAD masses are
+retained for modal analysis.
 
-Outputs:
-  analysis/meshes/hand_<pose>_<level>.msh       (SI units, meters, T10)
-  analysis/meshes/hand_<pose>_<level>_meta.json
+Full-hand meshes: pose1_open medium, pose2_pinch medium, pose3_fist
+coarse/medium/fine, pose4_thumbs_up medium.
+Actuator submodel: pose3_fist Index actuator (7 bodies) coarse/medium/fine.
 """
 
 import argparse
 import json
-import math
+import sys
 import time
 from pathlib import Path
 
-import gmsh
-import numpy as np
-import pymeshfix
-import tetgen
-
-import extract_bom as eb
+sys.path.insert(0, "/opt/homebrew/lib")
+import gmsh  # noqa: E402
+import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MESH_DIR = ROOT / "analysis" / "meshes"
 MESH_DIR.mkdir(parents=True, exist_ok=True)
+RES = ROOT / "analysis" / "results"
 
 POSES = {
-    "pose1_open": ROOT / "exports" / "revC" / "hand_revC_pose1_open.step",
-    "pose2_pinch": ROOT / "exports" / "revC" / "hand_revC_pose2_pinch.step",
-    "pose3_grasp": ROOT / "exports" / "revC" / "hand_revC_pose3_grasp.step",
+    "pose1_open": ROOT / "exports" / "revD" / "hand_revD_pose1_open.step",
+    "pose2_pinch": ROOT / "exports" / "revD" / "hand_revD_pose2_pinch.step",
+    "pose3_fist": ROOT / "exports" / "revD" / "hand_revD_pose3_fist.step",
+    "pose4_thumbs_up": ROOT / "exports" / "revD" / "hand_revD_pose4_thumbs_up.step",
 }
 
-# Mesh level factors relative to the medium base sizes.
 LEVELS = {
-    "coarse": {"factor": 1.75, "palm_surface": 6.5, "palm_maxvol": 16.0},
-    "medium": {"factor": 1.20, "palm_surface": 5.0, "palm_maxvol": 7.0},
-    "fine": {"factor": 0.92, "palm_surface": 3.0, "palm_maxvol": 2.0},
+    "coarse": {"factor": 1.45, "palm_surface": 6.8, "sub_factor": 1.35},
+    "medium": {"factor": 1.10, "palm_surface": 5.3, "sub_factor": 1.00},
+    "fine": {"factor": 0.90, "palm_surface": 4.2, "sub_factor": 0.78},
 }
 
 
 def base_size(name):
-    """Medium-level target size in mm."""
+    """Medium-level target size in mm for a structural component."""
     if name.endswith("_pad"):
         return None
     if name == "palm_frame":
         return None
-    if "_pins_" in name or name.startswith("actuator_pins"):
-        return 1.0
+    if "_pins_" in name:
+        return 1.1
     if "_link" in name:
-        return 1.25
-    if name.endswith("_rod"):
-        return 1.4
-    if name.endswith("_barrel") or name == "thumb_cmc_housing":
-        return 2.5
-    if name == "thumb_cmc_yoke":
         return 1.5
-    return 2.8
+    if name.endswith("_housing"):
+        return 3.0
+    if name.endswith("_screw"):
+        return 1.3
+    if name.endswith("_slider_rod"):
+        return 1.8
+    if name.endswith("_collar") or name.endswith("_nut") or name.endswith("_jam_nut"):
+        return 1.6
+    if name.endswith("_clevis"):
+        return 1.6
+    if name == "thumb_cmc_housing":
+        return 2.8
+    if name == "thumb_cmc_yoke":
+        return 1.7
+    if name == "thumb_pron_collar":
+        return 1.6
+    if name == "thumb_swivel_lug":
+        return 2.0
+    if name == "thumb_link1":
+        return 1.5
+    return 2.9
 
 
-def read_step_raw(step_path):
+def sub_base_size(name):
+    """Medium-level target size in mm for the actuator submodel."""
+    if name.endswith("_housing"):
+        return 1.15
+    if name.endswith("_collar"):
+        return 0.74
+    if name.endswith("_screw"):
+        return 0.54
+    if name.endswith("_nut"):
+        return 0.54
+    if name.endswith("_slider_rod"):
+        return 0.74
+    if name.endswith("_jam_nut"):
+        return 0.61
+    if name.endswith("_clevis"):
+        return 0.61
+    return 0.8
+
+
+def map_tags(step_path, geom_pose):
+    """Return tag -> component mapping from the geometry JSON and verify volumes."""
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
-    gmsh.model.add("raw")
+    gmsh.model.add("map")
     gmsh.model.occ.importShapes(str(step_path))
     gmsh.model.occ.synchronize()
     raw = []
     for dim, tag in gmsh.model.getEntities(3):
-        nm = gmsh.model.getEntityName(dim, tag) or ""
-        vol = gmsh.model.occ.getMass(dim, tag)
-        com = gmsh.model.occ.getCenterOfMass(dim, tag)
-        bb = gmsh.model.getBoundingBox(dim, tag)
         raw.append(
-            {
-                "tag": tag,
-                "occ_name": nm,
-                "volume_mm3": float(vol),
-                "center": [float(c) for c in com],
-                "bbox_min": [float(bb[i]) for i in range(3)],
-                "bbox_max": [float(bb[i + 3]) for i in range(3)],
-            }
-        )
-    return raw
-
-
-def signed_vol6(p0, p1, p2, p3):
-    a = p1 - p0
-    b = p2 - p0
-    c = p3 - p0
-    return float(np.dot(a, np.cross(b, c)))
-
-
-def mesh_nonpalm(pose, level):
-    """Mesh all non-pad, non-palm solids simultaneously with Gmsh."""
-    factor = LEVELS[level]["factor"]
-    gmsh.initialize()
-    gmsh.option.setNumber("General.Terminal", 0)
-    gmsh.model.add(f"{pose}_{level}")
-    gmsh.model.occ.importShapes(str(POSES[pose]))
-    gmsh.model.occ.synchronize()
-    raw = []
-    for dim, tag in gmsh.model.getEntities(3):
-        nm = gmsh.model.getEntityName(dim, tag) or ""
-        vol = gmsh.model.occ.getMass(dim, tag)
-        com = gmsh.model.occ.getCenterOfMass(dim, tag)
-        bb = gmsh.model.getBoundingBox(dim, tag)
-        raw.append(
-            {
-                "tag": tag,
-                "occ_name": nm,
-                "volume_mm3": float(vol),
-                "center": [float(c) for c in com],
-                "bbox_min": [float(bb[i]) for i in range(3)],
-                "bbox_max": [float(bb[i + 3]) for i in range(3)],
-            }
-        )
-    comps = eb.classify_volumes(pose, raw)
-
-    remove = []
-    active = []
-    isolated = []
-    # One pin volume has a periodic cylindrical surface that can trip Gmsh's
-    # combined mesher at intermediate sizes; mesh it alone for every level so
-    # all convergence meshes use the same deterministic strategy.
-    isolated_names = {"middle_pins_2"}
-    for c in comps:
-        name = c["component"]
-        sz = base_size(name)
-        if sz is None:
-            remove.append((3, c["tag"]))
-            continue
-        if name in isolated_names:
-            isolated.append((c, sz * factor))
-            remove.append((3, c["tag"]))
-            continue
-        active.append(c)
-    gmsh.model.occ.remove(remove, recursive=True)
-    gmsh.model.occ.synchronize()
-    # Apply per-point mesh sizes after the OCC removal so every retained volume
-    # keeps its deterministic target size.
-    for c in active:
-        sz = base_size(c["component"]) * factor
-        pts = [
-            p
-            for p in gmsh.model.getBoundary([(3, c["tag"])], recursive=True)
-            if p[0] == 0
-        ]
-        if not pts:
-            raise RuntimeError(f"{c['component']}: no boundary points after OCC cleanup")
-        gmsh.model.mesh.setSize(pts, sz)
-    gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 1)
-    gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 1)
-    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0)
-    gmsh.option.setNumber("Mesh.MeshSizeMin", 0.08)
-    gmsh.option.setNumber("Mesh.MeshSizeMax", 12.0)
-    gmsh.option.setNumber("Mesh.Algorithm3D", 1)
-    gmsh.option.setNumber("Mesh.Optimize", 1)
-    import os as _os
-
-    if _os.environ.get("HAND_MSH_ALGO"):
-        gmsh.option.setNumber("Mesh.Algorithm", int(_os.environ["HAND_MSH_ALGO"]))
-    t0 = time.time()
-    try:
-        gmsh.model.mesh.generate(3)
-    except Exception as exc:
-        print(
-            f"[warn] combined Gmsh meshing failed for {pose} {level}: {exc}; "
-            f"falling back to isolated component meshing",
-            flush=True,
-        )
-        gmsh.finalize()
-        parts = []
-        for c in active:
-            parts.append(mesh_single_gmsh(pose, c, base_size(c["component"]) * factor))
-        return parts, time.time() - t0
-    gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
-    gmsh.model.mesh.setOrder(2)
-    gen_s = time.time() - t0
-
-    nt, co, _ = gmsh.model.mesh.getNodes()
-    co = np.asarray(co, dtype=np.float64).reshape(-1, 3)
-    tag_to_global = {int(t): i for i, t in enumerate(nt)}
-
-    parts = []
-    missing = []
-    for c in active:
-        etypes, etags, enodes = gmsh.model.mesh.getElements(3, c["tag"])
-        if len(etypes) == 0:
-            missing.append(c)
-            continue
-        if len(etypes) != 1 or int(etypes[0]) != 11:
-            raise RuntimeError(
-                f"{c['component']}: expected one T10 block, got {etypes}"
+            (
+                int(tag),
+                float(gmsh.model.occ.getMass(dim, tag)),
+                [float(x) for x in gmsh.model.occ.getCenterOfMass(dim, tag)],
             )
-        conn_tags = np.asarray(enodes[0], dtype=np.int64).reshape(-1, 10)
-        if len(conn_tags) == 0:
-            missing.append(c)
-            continue
-        parts.append(make_part(c, conn_tags, co, tag_to_global))
+        )
     gmsh.finalize()
-    for c in missing:
-        parts.append(mesh_single_gmsh(pose, c, base_size(c["component"]) * factor))
-    for c, sz in isolated:
-        parts.append(mesh_single_gmsh(pose, c, sz))
-    return parts, gen_s
+    out = {}
+    used = set()
+    for s in geom_pose["solids"]:
+        best = None
+        for tag, vol, com in raw:
+            if tag in used:
+                continue
+            d = abs(vol - s["volume_mm3"]) + sum(
+                (com[i] - s["center"][i]) ** 2 for i in range(3)
+            )
+            if s["component"] == "palm_frame":
+                if vol < 50000.0:
+                    continue
+            if best is None or d < best[0]:
+                best = (d, tag, vol)
+        if best is None:
+            raise RuntimeError(f"no STEP volume for {s['component']}")
+        d, tag, vol = best
+        if s["component"] != "palm_frame" and d > 0.5:
+            raise RuntimeError(
+                f"tag match poor for {s['component']}: d={d} vol={vol} vs {s['volume_mm3']}"
+            )
+        out[tag] = s["component"]
+        used.add(tag)
+    return out
 
 
-def make_part(c, conn_tags, co, tag_to_global):
+def make_part(name, conn_tags, co, tag_to_global):
     uniq, inv = np.unique(conn_tags, return_inverse=True)
     conn = inv.reshape(-1, 10)
     coords = co[np.vectorize(tag_to_global.get)(uniq)]
@@ -226,209 +152,80 @@ def make_part(c, conn_tags, co, tag_to_global):
     if np.any(neg):
         conn[neg] = conn[neg][:, [0, 2, 1, 3, 6, 5, 4, 7, 9, 8]]
         vol6 = np.abs(vol6)
+    min_det = float(np.min(vol6))
+    if min_det <= 0.0:
+        raise RuntimeError(f"{name}: non-positive Tet10 Jacobian min_det6={min_det}")
     return {
-        "name": c["component"],
+        "name": name,
         "coords_mm": coords,
         "conn": conn,
         "tets": int(len(conn)),
         "nodes": int(len(coords)),
         "mesh_volume_mm3": float(np.sum(vol6) / 6.0),
-        "cad_volume_mm3": float(c["volume_mm3"]),
-        "min_det6": float(np.min(vol6)),
+        "min_det6": min_det,
     }
 
 
-def mesh_single_gmsh(pose, target, size_mm):
-    """Fallback: mesh one component in an isolated Gmsh model."""
+def mesh_model(step_path, geom_pose, selected_names, level, size_fn, palm_surface=None, factor=None):
+    if factor is None:
+        factor = LEVELS[level]["factor"]
+    tag_map = map_tags(step_path, geom_pose)
+    active = [
+        (tag, name)
+        for tag, name in tag_map.items()
+        if name in selected_names and not name.endswith("_pad")
+    ]
+    if not active:
+        raise RuntimeError("no active volumes")
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
-    gmsh.model.add(target["component"])
-    gmsh.model.occ.importShapes(str(POSES[pose]))
+    gmsh.model.add("revd_mesh")
+    gmsh.model.occ.importShapes(str(step_path))
     gmsh.model.occ.synchronize()
-    best = None
-    for dim, tag in gmsh.model.getEntities(3):
-        vol = gmsh.model.occ.getMass(dim, tag)
-        com = gmsh.model.occ.getCenterOfMass(dim, tag)
-        d = abs(vol - target["volume_mm3"]) + sum(
-            (com[i] - target["center"][i]) ** 2 for i in range(3)
-        )
-        if best is None or d < best[0]:
-            best = (d, tag)
-    ptag = best[1]
-    gmsh.model.occ.remove(
-        [(3, t) for _, t in gmsh.model.getEntities(3) if t != ptag], recursive=True
-    )
-    gmsh.model.occ.synchronize()
-    pts = [p for p in gmsh.model.getBoundary([(3, ptag)], recursive=True) if p[0] == 0]
-    gmsh.model.mesh.setSize(pts, size_mm)
+    keep_tags = {tag for tag, _ in active}
+    remove = [(3, t) for _, t in gmsh.model.getEntities(3) if t not in keep_tags]
+    if remove:
+        gmsh.model.occ.remove(remove, recursive=True)
+        gmsh.model.occ.synchronize()
+    for tag, name in active:
+        sz = size_fn(name)
+        if name == "palm_frame":
+            sz = palm_surface if palm_surface is not None else 5.0
+        else:
+            sz = sz * factor
+        pts = [
+            p for p in gmsh.model.getBoundary([(3, tag)], recursive=True) if p[0] == 0
+        ]
+        if not pts:
+            raise RuntimeError(f"{name}: no boundary points")
+        gmsh.model.mesh.setSize(pts, sz)
     gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 1)
     gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 1)
     gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0)
-    gmsh.option.setNumber("Mesh.MeshSizeMin", 0.08)
-    gmsh.option.setNumber("Mesh.MeshSizeMax", max(2.0, size_mm))
+    gmsh.option.setNumber("Mesh.MeshSizeMin", 0.06)
+    gmsh.option.setNumber("Mesh.MeshSizeMax", 12.0)
     gmsh.option.setNumber("Mesh.Algorithm3D", 1)
     gmsh.option.setNumber("Mesh.Optimize", 1)
+    t0 = time.time()
     gmsh.model.mesh.generate(3)
     gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
     gmsh.model.mesh.setOrder(2)
+    gen_s = time.time() - t0
     nt, co, _ = gmsh.model.mesh.getNodes()
     co = np.asarray(co, dtype=np.float64).reshape(-1, 3)
     tag_to_global = {int(t): i for i, t in enumerate(nt)}
-    etypes, _, enodes = gmsh.model.mesh.getElements(3, ptag)
-    if len(etypes) != 1 or int(etypes[0]) != 11:
-        gmsh.finalize()
-        raise RuntimeError(f"{target['component']}: isolated mesh failed")
-    conn_tags = np.asarray(enodes[0], dtype=np.int64).reshape(-1, 10)
-    out = make_part(target, conn_tags, co, tag_to_global)
+    parts = []
+    for tag, name in sorted(active, key=lambda x: x[1]):
+        etypes, etags, enodes = gmsh.model.mesh.getElements(3, tag)
+        if len(etypes) != 1 or int(etypes[0]) != 11:
+            raise RuntimeError(f"{name}: expected T10 block, got {etypes}")
+        conn_tags = np.asarray(enodes[0], dtype=np.int64).reshape(-1, 10)
+        parts.append(make_part(name, conn_tags, co, tag_to_global))
     gmsh.finalize()
-    return out
-
-
-def mesh_palm(pose, level, target_component):
-    """Mesh palm directly with Gmsh OCC 3D Tet10; fall back to pymeshfix+TetGen only if OCC fails."""
-    surf_sz = LEVELS[level]["palm_surface"]
-    maxvol = LEVELS[level]["palm_maxvol"]
-    gmsh.initialize()
-    gmsh.option.setNumber("General.Terminal", 0)
-    gmsh.model.add("palm")
-    gmsh.model.occ.importShapes(str(POSES[pose]))
-    gmsh.model.occ.synchronize()
-    # Palm is the unique volume above 50000 mm3.
-    ptag = None
-    for _, tag in gmsh.model.getEntities(3):
-        if gmsh.model.occ.getMass(3, tag) > 50000.0:
-            ptag = tag
-            break
-    if ptag is None:
-        gmsh.finalize()
-        raise RuntimeError("palm volume not found")
-    gmsh.model.occ.remove(
-        [(3, t) for _, t in gmsh.model.getEntities(3) if t != ptag], recursive=True
-    )
-    gmsh.model.occ.synchronize()
-    pts = [p for p in gmsh.model.getBoundary([(3, ptag)], recursive=True) if p[0] == 0]
-    gmsh.model.mesh.setSize(pts, surf_sz)
-    gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 1)
-    gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 1)
-    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0)
-    gmsh.option.setNumber("Mesh.MeshSizeMin", 0.5)
-    gmsh.option.setNumber("Mesh.MeshSizeMax", surf_sz)
-    gmsh.option.setNumber("Mesh.Algorithm3D", 1)
-    gmsh.option.setNumber("Mesh.Optimize", 1)
-    try:
-        gmsh.model.mesh.generate(3)
-        gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
-        gmsh.model.mesh.setOrder(2)
-        nt, co, _ = gmsh.model.mesh.getNodes()
-        co = np.asarray(co, dtype=np.float64).reshape(-1, 3)
-        tag_to_global = {int(t): i for i, t in enumerate(nt)}
-        etypes, _, enodes = gmsh.model.mesh.getElements(3, ptag)
-        if len(etypes) == 1 and int(etypes[0]) == 11 and len(enodes[0]) > 0:
-            conn_tags = np.asarray(enodes[0], dtype=np.int64).reshape(-1, 10)
-            target_stub = {"component": "palm_frame", "volume_mm3": gmsh.model.occ.getMass(3, ptag)}
-            part = make_part(target_stub, conn_tags, co, tag_to_global)
-            part["repair"] = {"method": "direct_occ", "fallback": False}
-            gmsh.finalize()
-            print(f"  palm_frame {pose} {level}: direct OCC 3D Tet10 ({part['tets']} tets)", flush=True)
-            return part
-    except Exception as exc:
-        print(f"  [warn] palm_frame direct OCC failed ({exc}), falling back to pymeshfix+TetGen", flush=True)
-        gmsh.finalize()
-        gmsh.initialize()
-        gmsh.option.setNumber("General.Terminal", 0)
-        gmsh.model.add("palm")
-        gmsh.model.occ.importShapes(str(POSES[pose]))
-        gmsh.model.occ.synchronize()
-        ptag = next(tag for _, tag in gmsh.model.getEntities(3) if gmsh.model.occ.getMass(3, tag) > 50000.0)
-        gmsh.model.occ.remove([(3, t) for _, t in gmsh.model.getEntities(3) if t != ptag], recursive=True)
-        gmsh.model.occ.synchronize()
-        pts = [p for p in gmsh.model.getBoundary([(3, ptag)], recursive=True) if p[0] == 0]
-        gmsh.model.mesh.setSize(pts, surf_sz)
-        gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 1)
-        gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 1)
-        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0)
-
-    gmsh.model.mesh.generate(2)
-    nt, co, _ = gmsh.model.mesh.getNodes()
-    co = np.asarray(co, dtype=np.float64).reshape(-1, 3)
-    tm = {int(t): i for i, t in enumerate(nt)}
-    etypes, _, enodes = gmsh.model.mesh.getElements(2)
-    tri = None
-    for et, en in zip(etypes, enodes):
-        if int(et) == 2:
-            tri = np.asarray(en, dtype=np.int64).reshape(-1, 3)
-            break
-    if tri is None:
-        raise RuntimeError("palm surface triangles not found")
-    faces = np.vectorize(tm.get)(tri)
-    gmsh.finalize()
-
-    mf = pymeshfix.MeshFix(co, faces)
-    mf.repair()
-    mf.clean(max_iters=5, inner_loops=3)
-    vp = np.asarray(mf.points, dtype=np.float64)
-    fp = np.asarray(mf.faces, dtype=np.int64)
-    tg = tetgen.TetGen(vp, fp.astype(np.int32))
-    # Plain 'p' preserves the repaired boundary PLC without Steiner point insertion
-    # near the repaired sliver, keeping minimum edge length above 0.05 mm.
-    tg.tetrahedralize(switches="p")
-    verts = np.asarray(tg.node, dtype=np.float64)
-    tets = np.asarray(tg.elem, dtype=np.int64)
-    vol6 = np.einsum(
-        "ij,ij->i",
-        verts[tets[:, 1]] - verts[tets[:, 0]],
-        np.cross(
-            verts[tets[:, 2]] - verts[tets[:, 0]], verts[tets[:, 3]] - verts[tets[:, 0]]
-        ),
-    )
-    neg = vol6 < 0
-    if np.any(neg):
-        tets[neg] = tets[neg][:, [0, 2, 1, 3]]
-        vol6 = np.abs(vol6)
-    mesh_vol = float(np.sum(vol6) / 6.0)
-
-    # Convert T4 to straight-sided T10 in Gmsh ordering:
-    # 4=(0,1), 5=(1,2), 6=(0,2), 7=(0,3), 8=(2,3), 9=(1,3)
-    edge_pairs = [(0, 1), (1, 2), (0, 2), (0, 3), (2, 3), (1, 3)]
-    edge_map = {}
-    mids = []
-    mid_index = np.empty((len(tets), 6), dtype=np.int64)
-    for ei, (a, b) in enumerate(edge_pairs):
-        keys = np.sort(np.column_stack([tets[:, a], tets[:, b]]), axis=1)
-        for ti in range(len(tets)):
-            key = (int(keys[ti, 0]), int(keys[ti, 1]))
-            idx = edge_map.get(key)
-            if idx is None:
-                idx = len(mids)
-                edge_map[key] = idx
-                mids.append(0.5 * (verts[key[0]] + verts[key[1]]))
-            mid_index[ti, ei] = idx
-    all_coords = np.vstack([verts, np.asarray(mids, dtype=np.float64)])
-    nv = len(verts)
-    conn = np.column_stack([tets, mid_index + nv]).astype(np.int64)
-    part = {
-        "name": target_component,
-        "coords_mm": all_coords,
-        "conn": conn,
-        "tets": int(len(conn)),
-        "nodes": int(len(all_coords)),
-        "mesh_volume_mm3": mesh_vol,
-        "cad_volume_mm3": None,
-        "min_det6": float(np.min(vol6)),
-        "repair": {
-            "surface_size_mm": surf_sz,
-            "tetgen_switches": "p",
-            "surface_nodes_raw": int(len(co)),
-            "surface_faces_raw": int(len(faces)),
-            "surface_nodes_repaired": int(len(vp)),
-            "surface_faces_repaired": int(len(fp)),
-        },
-    }
-    return part
+    return parts, gen_s
 
 
 def write_msh(path, parts):
-    """Write Gmsh MSH v4.1 ASCII with SI coordinates (m) and T10 elements."""
     total_nodes = 0
     total_tets = 0
     offsets = {}
@@ -436,7 +233,6 @@ def write_msh(path, parts):
         offsets[p["name"]] = (total_nodes + 1, total_tets + 1)
         total_nodes += p["nodes"]
         total_tets += p["tets"]
-
     with open(path, "w") as f:
         f.write("$MeshFormat\n4.1 0 8\n$EndMeshFormat\n")
         f.write(f"$PhysicalNames\n{len(parts)}\n")
@@ -455,10 +251,8 @@ def write_msh(path, parts):
         f.write("$EndEntities\n")
         f.write(f"$Nodes\n1 {total_nodes} 1 {total_nodes}\n")
         f.write(f"3 1 0 {total_nodes}\n")
-        # node tags
         for i in range(1, total_nodes + 1):
             f.write(f"{i}\n")
-        # coordinates in meters
         for p in parts:
             c = p["coords_mm"] * 1e-3
             for row in c:
@@ -477,17 +271,20 @@ def write_msh(path, parts):
 
 def build_mesh(pose, level):
     t0 = time.time()
-    geom = json.load(open(ROOT / "analysis" / "results" / f"geometry_{pose}.json"))
+    geom = json.load(open(RES / f"geometry_{pose}.json"))
     comps = {s["component"]: s for s in geom["solids"]}
-    parts, gen_s = mesh_nonpalm(pose, level)
-    palm = mesh_palm(pose, level, "palm_frame")
-    palm["cad_volume_mm3"] = float(comps["palm_frame"]["volume_mm3"])
-    parts.append(palm)
-
-    # attach CAD volumes
+    structural = [n for n in comps if not n.endswith("_pad")]
+    parts, gen_s = mesh_model(
+        POSES[pose],
+        geom,
+        set(structural),
+        level,
+        base_size,
+        palm_surface=LEVELS[level]["palm_surface"],
+        factor=LEVELS[level]["factor"],
+    )
     for p in parts:
-        p["cad_volume_mm3"] = float(comps[p["name"]]["volume_mm3"])
-
+        p["cad_volume_mm3"] = float(comps[p["name"]]["volume_mm3_locked"])
     msh_path = MESH_DIR / f"hand_{pose}_{level}.msh"
     write_msh(msh_path, parts)
     meta = {
@@ -497,13 +294,15 @@ def build_mesh(pose, level):
         "mesh_file": str(msh_path.relative_to(ROOT)),
         "units": "SI meters in .msh; component coords in mm in this metadata",
         "structural_parts": len(parts),
-        "excluded_pads": [n for n in comps if n.endswith("_pad")],
+        "excluded_pads": sorted(n for n in comps if n.endswith("_pad")),
         "node_count": int(sum(p["nodes"] for p in parts)),
         "tet10_count": int(sum(p["tets"] for p in parts)),
         "dof_count": int(3 * sum(p["nodes"] for p in parts)),
         "gmsh_generate_s": round(gen_s, 2),
         "total_build_s": round(time.time() - t0, 2),
         "mesh_size_factor": LEVELS[level]["factor"],
+        "min_det6_mm6": float(min(p["min_det6"] for p in parts)),
+        "gmsh_version": "4.15.2",
         "components": [
             {
                 "name": p["name"],
@@ -512,7 +311,6 @@ def build_mesh(pose, level):
                 "mesh_volume_mm3": round(p["mesh_volume_mm3"], 4),
                 "cad_occ_volume_mm3": round(p["cad_volume_mm3"], 4),
                 "min_det6_mm6": p["min_det6"],
-                **({"palm_repair": p["repair"]} if "repair" in p else {}),
             }
             for p in parts
         ],
@@ -522,20 +320,156 @@ def build_mesh(pose, level):
         json.dump(meta, f, indent=2)
     print(
         f"BUILT {pose} {level}: {meta['node_count']} nodes, {meta['tet10_count']} T10, "
-        f"{meta['dof_count']} DOFs, {meta['total_build_s']} s -> {msh_path.name}"
+        f"{meta['dof_count']} DOFs, min_det6={meta['min_det6_mm6']:.4g}, "
+        f"{meta['total_build_s']} s",
+        flush=True,
+    )
+
+
+def mesh_smooth_screw(level):
+    """Simplified smooth pitch-diameter cylinder for the submodel lead screw."""
+    pose = "pose3_fist"
+    geom = json.load(open(RES / f"geometry_{pose}.json"))
+    solids = {s["component"]: s for s in geom["solids"]}
+    hsg = solids["actuator_1_housing"]
+    clv = solids["actuator_1_clevis"]
+    ax = np.array(clv["center"], float) - np.array(hsg["center"], float)
+    ax = ax / np.linalg.norm(ax)
+    screw = solids["actuator_1_screw"]
+    corners = []
+    for xi in (screw["bbox_min"][0], screw["bbox_max"][0]):
+        for yi in (screw["bbox_min"][1], screw["bbox_max"][1]):
+            for zi in (screw["bbox_min"][2], screw["bbox_max"][2]):
+                corners.append([xi, yi, zi])
+    proj = [float(np.dot(c, ax)) for c in corners]
+    smin, smax = min(proj), max(proj)
+    L = smax - smin
+    c0 = np.array(screw["center"], float)
+    cproj = float(np.dot(c0, ax))
+    center_on_axis = c0 + ax * (0.5 * (smin + smax) - cproj)
+    base = center_on_axis - ax * (0.5 * L)
+    radius = 1.425  # pitch-diameter cylinder for the 1.0 mm pitch thread
+    sz = sub_base_size("actuator_1_screw") * LEVELS[level]["sub_factor"]
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    gmsh.model.add("smooth_screw")
+    res = gmsh.model.occ.addCylinder(
+        float(base[0]), float(base[1]), float(base[2]),
+        float(ax[0] * L), float(ax[1] * L), float(ax[2] * L), radius,
+    )
+    tag = int(res[1]) if isinstance(res, (tuple, list)) else int(res)
+    gmsh.model.occ.synchronize()
+    pts = [p for p in gmsh.model.getBoundary([(3, tag)], recursive=True) if p[0] == 0]
+    gmsh.model.mesh.setSize(pts, sz)
+    gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 1)
+    gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 1)
+    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0)
+    gmsh.option.setNumber("Mesh.MeshSizeMin", 0.06)
+    gmsh.option.setNumber("Mesh.MeshSizeMax", 4.0)
+    gmsh.option.setNumber("Mesh.Algorithm3D", 1)
+    gmsh.option.setNumber("Mesh.Optimize", 1)
+    gmsh.model.mesh.generate(3)
+    gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
+    gmsh.model.mesh.setOrder(2)
+    nt, co, _ = gmsh.model.mesh.getNodes()
+    co = np.asarray(co, dtype=np.float64).reshape(-1, 3)
+    tag_to_global = {int(t): i for i, t in enumerate(nt)}
+    etypes, _, enodes = gmsh.model.mesh.getElements(3, tag)
+    if len(etypes) != 1 or int(etypes[0]) != 11:
+        raise RuntimeError("smooth screw mesh failed")
+    conn_tags = np.asarray(enodes[0], dtype=np.int64).reshape(-1, 10)
+    part = make_part("actuator_1_screw", conn_tags, co, tag_to_global)
+    gmsh.finalize()
+    part["cad_volume_mm3"] = float(screw["volume_mm3_locked"])
+    return part
+
+
+def build_submodel(level):
+    t0 = time.time()
+    pose = "pose3_fist"
+    geom = json.load(open(RES / f"geometry_{pose}.json"))
+    comps = {s["component"]: s for s in geom["solids"]}
+    names = [
+        "actuator_1_housing",
+        "actuator_1_collar",
+        "actuator_1_nut",
+        "actuator_1_slider_rod",
+        "actuator_1_jam_nut",
+        "actuator_1_clevis",
+    ]
+    parts, gen_s = mesh_model(
+        POSES[pose],
+        geom,
+        set(names),
+        level,
+        sub_base_size,
+        palm_surface=None,
+        factor=LEVELS[level]["sub_factor"],
+    )
+    screw_part = mesh_smooth_screw(level)
+    parts.append(screw_part)
+    parts.sort(key=lambda p: p["name"])
+    for p in parts:
+        p["cad_volume_mm3"] = float(comps[p["name"]]["volume_mm3_locked"])
+    msh_path = MESH_DIR / f"actuator_submodel_{level}.msh"
+    write_msh(msh_path, parts)
+    meta = {
+        "pose": pose,
+        "level": level,
+        "step": str(POSES[pose].relative_to(ROOT)),
+        "mesh_file": str(msh_path.relative_to(ROOT)),
+        "units": "SI meters in .msh; component coords in mm in this metadata",
+        "structural_parts": len(parts),
+        "node_count": int(sum(p["nodes"] for p in parts)),
+        "tet10_count": int(sum(p["tets"] for p in parts)),
+        "dof_count": int(3 * sum(p["nodes"] for p in parts)),
+        "gmsh_generate_s": round(gen_s, 2),
+        "total_build_s": round(time.time() - t0, 2),
+        "mesh_size_factor": LEVELS[level]["sub_factor"],
+        "min_det6_mm6": float(min(p["min_det6"] for p in parts)),
+        "gmsh_version": "4.15.2",
+        "thread_model": (
+            "Locked Rev D annular thread grooves simplified to a smooth 2.85 mm "
+            "pitch-diameter cylinder (radius 1.425 mm) for clean convergent Tet10 meshing."
+        ),
+        "components": [
+            {
+                "name": p["name"],
+                "nodes": p["nodes"],
+                "tet10": p["tets"],
+                "mesh_volume_mm3": round(p["mesh_volume_mm3"], 4),
+                "cad_occ_volume_mm3": round(p["cad_volume_mm3"], 4),
+                "min_det6_mm6": p["min_det6"],
+            }
+            for p in parts
+        ],
+    }
+    meta_path = MESH_DIR / f"actuator_submodel_{level}_meta.json"
+    with open(meta_path, "w") as f:
+        json.dump(meta, f, indent=2)
+    print(
+        f"BUILT submodel {level}: {meta['node_count']} nodes, {meta['tet10_count']} T10, "
+        f"{meta['dof_count']} DOFs, min_det6={meta['min_det6_mm6']:.4g}, "
+        f"{meta['total_build_s']} s",
+        flush=True,
     )
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "--poses", nargs="+", default=["pose1_open", "pose2_pinch", "pose3_grasp"]
+        "--poses",
+        nargs="+",
+        default=["pose1_open", "pose2_pinch", "pose3_fist", "pose4_thumbs_up"],
     )
-    ap.add_argument("--levels", nargs="+", default=["coarse", "medium", "fine"])
+    ap.add_argument("--levels", nargs="+", default=["medium"])
+    ap.add_argument("--submodel-levels", nargs="*", default=[])
     args = ap.parse_args()
     for pose in args.poses:
         for level in args.levels:
             build_mesh(pose, level)
+    for level in args.submodel_levels:
+        build_submodel(level)
 
 
 if __name__ == "__main__":

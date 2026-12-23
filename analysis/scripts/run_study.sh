@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the full multi-pose structural and modal verification matrix.
+# Run the complete Rev D CrucibleFEA static, convergence, modal, and submodel matrix.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
@@ -18,69 +18,59 @@ run_case() {
     "$BIN" "$mesh" "$CFG" "$pose" "$case" "$load" "$second" "$out" \
       > "${out}.log" 2>&1
   fi
-  python3 -c "
-import json
-d=json.load(open('${out}.json'))
-if '${case}'=='modal':
-    print('  modes_Hz', [round(x,2) for x in d['frequencies_hz']])
+  python3 - "$out" "$case" <<'PY'
+import json, sys
+out, case = sys.argv[1], sys.argv[2]
+d = json.load(open(out + ".json"))
+if case == "modal":
+    print("  modes_Hz", [round(x, 2) for x in d["frequencies_hz"]])
 else:
-    eq=d['equilibrium']
-    print('  force_res %.3e moment_res %.3e maxdisp_mm %.4f peakVM_MPa %.2f' % (
-      eq['force_residual'], eq['moment_residual'], d['max_displacement_mm'], d['global_peak_elem_vm_MPa']))
-    assert eq['force_residual'] < 1e-3 and eq['moment_residual'] < 1e-3, 'equilibrium gate failed'
-"
+    eq = d["equilibrium"]
+    print("  force_res %.3e moment_res %.3e maxdisp_mm %.4f peakVM_MPa %.2f" % (
+        eq["force_residual"], eq["moment_residual"], d["max_displacement_mm"],
+        d["global_peak_elem_vm_MPa"]))
+    assert eq["force_residual"] < 1e-3 and eq["moment_residual"] < 1e-3, "equilibrium gate failed"
+PY
 }
 
-# Case A: Pose 2 pinch nominal and peak
-run_case "$M/hand_pose2_pinch_medium.msh" pose2_pinch pinch 20 0 "$R/caseA_pinch20_medium"
-run_case "$M/hand_pose2_pinch_medium.msh" pose2_pinch pinch 40 0 "$R/caseA_pinch40_medium"
-# Case A convergence
-run_case "$M/hand_pose2_pinch_coarse.msh" pose2_pinch pinch 40 0 "$R/conv_caseA_coarse_40N"
-run_case "$M/hand_pose2_pinch_fine.msh" pose2_pinch pinch 40 0 "$R/conv_caseA_fine_40N"
-cp "$R/caseA_pinch40_medium.json" "$R/conv_caseA_medium_40N.json"
-cp "$R/caseA_pinch40_medium_results.bin" "$R/conv_caseA_medium_40N_results.bin"
+# Tier 1: suspension, carrying, bracing
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist bar_hang 350 0 "$R/overhead_bar_hang_350N_weighted_medium"
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist bar_hang 350 1 "$R/overhead_bar_hang_350N_uniform_medium"
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist bar_hang 600 0 "$R/dynamic_bar_catch_600N_weighted_medium"
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist bar_hang 600 1 "$R/dynamic_bar_catch_600N_uniform_medium"
+run_case "$M/hand_pose1_open_medium.msh" pose1_open wall_brace 250 150 "$R/flat_palm_wall_brace_250N_medium"
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist crate_push 150 0 "$R/sideways_crate_push_150N_medium"
 
-# Case B: Pose 3 power grasp
-run_case "$M/hand_pose3_grasp_medium.msh" pose3_grasp grasp 100 50 "$R/caseB_grasp_medium"
+# Tier 2: manipulation and assembly
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist wrench_twist 4.0 0 "$R/valve_wrench_twist_4Nm_medium"
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist wrench_twist 5.0 0 "$R/valve_wrench_twist_5Nm_medium"
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist pipe_clamp 120 0 "$R/power_tool_pipe_clamp_120N_medium"
+run_case "$M/hand_pose2_pinch_medium.msh" pose2_pinch pinch_normal 40 0 "$R/bracket_precision_pinch_40N_medium"
+run_case "$M/hand_pose2_pinch_medium.msh" pose2_pinch pinch_normal 20 0 "$R/bracket_precision_pinch_20N_medium"
+run_case "$M/hand_pose4_thumbs_up_medium.msh" pose4_thumbs_up thumb_press 60 0 "$R/thumb_clip_press_overload_60N_medium"
 
-# Case C: Pose 1 lateral impact nominal and overload (+X)
-run_case "$M/hand_pose1_open_medium.msh" pose1_open lateral 30 1 "$R/caseC_lateral30_medium"
-run_case "$M/hand_pose1_open_medium.msh" pose1_open lateral 50 1 "$R/caseC_lateral50_medium"
-# Case C convergence at 50 N
-run_case "$M/hand_pose1_open_coarse.msh" pose1_open lateral 50 1 "$R/conv_caseC_coarse_50N"
-run_case "$M/hand_pose1_open_fine.msh" pose1_open lateral 50 1 "$R/conv_caseC_fine_50N"
-cp "$R/caseC_lateral50_medium.json" "$R/conv_caseC_medium_50N.json"
-cp "$R/caseC_lateral50_medium_results.bin" "$R/conv_caseC_medium_50N_results.bin"
+# Tier 3: factory fault, snag, impact abuse
+run_case "$M/hand_pose1_open_medium.msh" pose1_open back_snag 50 0 "$R/conveyor_backwards_snag_50N_medium"
+run_case "$M/hand_pose1_open_medium.msh" pose1_open back_snag 25 0 "$R/conveyor_backwards_snag_25N_medium"
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist rack_bump 100 0 "$R/closed_fist_rack_bump_100N_medium"
+run_case "$M/hand_pose1_open_medium.msh" pose1_open pinky_catch 40 1 "$R/pinky_ulnar_bin_catch_40N_posX_medium"
+run_case "$M/hand_pose1_open_medium.msh" pose1_open pinky_catch 40 -1 "$R/pinky_ulnar_bin_catch_40N_negX_medium"
 
-# Case D: Pose 1 modal, first 6 modes
-run_case "$M/hand_pose1_open_medium.msh" pose1_open modal 0 0 "$R/caseD_modal_medium" 6
+# 3-mesh convergence on Dynamic Bar Catch (600 N) pose 3
+run_case "$M/hand_pose3_fist_coarse.msh" pose3_fist bar_hang 600 0 "$R/conv_bar_catch_coarse_600N"
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist bar_hang 600 0 "$R/conv_bar_catch_medium_600N"
+run_case "$M/hand_pose3_fist_fine.msh" pose3_fist bar_hang 600 0 "$R/conv_bar_catch_fine_600N"
 
-# Case E1: Pose 1 open-palm tray/box carry (50 N -Y) + palm-load sensitivity (20 N on palm, 30 N on fingers)
-run_case "$M/hand_pose1_open_medium.msh" pose1_open tray_carry 50 0 "$R/caseE1_tray50_medium"
-run_case "$M/hand_pose1_open_medium.msh" pose1_open tray_carry 50 20 "$R/caseE1_tray50_palm20_medium"
+# Tier 4: modal, open vs closed fist
+run_case "$M/hand_pose1_open_medium.msh" pose1_open modal 0 0 "$R/modal_open_hand_pose1_medium" 6
+run_case "$M/hand_pose3_fist_medium.msh" pose3_fist modal 0 0 "$R/modal_closed_fist_pose3_medium" 6
 
-# Case E2: Pose 1 single-finger backwards snag (25 N and 40 N -Y on index tip)
-run_case "$M/hand_pose1_open_medium.msh" pose1_open back_snag 25 0 "$R/caseE2_snag25_medium"
-run_case "$M/hand_pose1_open_medium.msh" pose1_open back_snag 40 0 "$R/caseE2_snag40_medium"
+# Tier 4: slotted actuator drive submodel (600 N tension / 250 N compression, 3 meshes)
+run_case "$M/actuator_submodel_coarse.msh" pose3_fist submodel 600 1 "$R/slotted_actuator_drive_tension_600N_coarse"
+run_case "$M/actuator_submodel_medium.msh" pose3_fist submodel 600 1 "$R/slotted_actuator_drive_tension_600N_medium"
+run_case "$M/actuator_submodel_fine.msh" pose3_fist submodel 600 1 "$R/slotted_actuator_drive_tension_600N_fine"
+run_case "$M/actuator_submodel_coarse.msh" pose3_fist submodel 250 -1 "$R/slotted_actuator_drive_compression_250N_coarse"
+run_case "$M/actuator_submodel_medium.msh" pose3_fist submodel 250 -1 "$R/slotted_actuator_drive_compression_250N_medium"
+run_case "$M/actuator_submodel_fine.msh" pose3_fist submodel 250 -1 "$R/slotted_actuator_drive_compression_250N_fine"
 
-# Case F: Pose 3 hook-grip bag/duffel carry (100 N and 150 N +Z equal, plus 150 N weighted 30/35/25/10%)
-run_case "$M/hand_pose3_grasp_medium.msh" pose3_grasp bag_hook 100 0 "$R/caseF_bag100_medium"
-run_case "$M/hand_pose3_grasp_medium.msh" pose3_grasp bag_hook 150 0 "$R/caseF_bag150_medium"
-run_case "$M/hand_pose3_grasp_medium.msh" pose3_grasp bag_hook 150 1 "$R/caseF_bag150_weighted_medium"
-# Case F convergence at 150 N
-run_case "$M/hand_pose3_grasp_coarse.msh" pose3_grasp bag_hook 150 0 "$R/conv_caseF_coarse_150N"
-run_case "$M/hand_pose3_grasp_fine.msh" pose3_grasp bag_hook 150 0 "$R/conv_caseF_fine_150N"
-cp "$R/caseF_bag150_medium.json" "$R/conv_caseF_medium_150N.json"
-cp "$R/caseF_bag150_medium_results.bin" "$R/conv_caseF_medium_150N_results.bin"
-
-# Case G: Pose 3 jar lid / knob twist (2.0 N*m and 3.5 N*m)
-run_case "$M/hand_pose3_grasp_medium.msh" pose3_grasp jar_twist 2.0 0 "$R/caseG_twist20_medium"
-run_case "$M/hand_pose3_grasp_medium.msh" pose3_grasp jar_twist 3.5 0 "$R/caseG_twist35_medium"
-
-# Case H1: Pose 1 axial poke (40 N -Z on index tip)
-run_case "$M/hand_pose1_open_medium.msh" pose1_open axial_poke 40 0 "$R/caseH1_poke40_medium"
-
-# Case H2: Pose 2 lateral key/card pinch (30 N opposing thumb_pad vs index_middle -X)
-run_case "$M/hand_pose2_pinch_medium.msh" pose2_pinch key_pinch 30 0 "$R/caseH2_key30_medium"
-
-echo "ALL CASES COMPLETE"
+echo "ALL REV D CASES COMPLETE"

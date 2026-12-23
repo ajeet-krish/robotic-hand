@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Build study_config.json consumed by the C++ CrucibleFEA study driver."""
+"""Build analysis/results/study_config.json for the Rev D CrucibleFEA driver."""
 
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "analysis" / "results"
+
+POSES = ("pose1_open", "pose2_pinch", "pose3_fist", "pose4_thumbs_up")
 
 bom = json.load(open(RES / "bom_materials.json"))
 pad_info = json.load(open(RES / "pad_info.json"))
@@ -18,8 +20,8 @@ materials = {
         "Sy_Pa": 503.0e6,
     },
     "17-4PH H900": {
-        "E_Pa": 200.0e9,
-        "nu": 0.29,
+        "E_Pa": 197.0e9,
+        "nu": 0.272,
         "rho_kg_m3": 7800.0,
         "Sy_Pa": 1170.0e6,
     },
@@ -32,33 +34,22 @@ materials = {
 }
 
 component_material = {}
-for pose in ("pose1_open", "pose2_pinch", "pose3_grasp"):
+cad_volumes = {}
+for pose in POSES:
     geom = json.load(open(RES / f"geometry_{pose}.json"))
+    cad_volumes[pose] = {}
     for s in geom["solids"]:
         name = s["component"]
-        if name.endswith("_pad"):
-            component_material[name] = "Silicone Elastomer"
-        elif (
-            "_pins_" in name
-            or name.startswith("actuator_pins")
-            or name.endswith("_rod")
-        ):
-            component_material[name] = "17-4PH H900"
-        else:
-            component_material[name] = "Al 7075-T6"
-
-# exact locked CAD (kernel) volumes per pose per component
-cad_volumes = {}
-for pose in ("pose1_open", "pose2_pinch", "pose3_grasp"):
-    geom = json.load(open(RES / f"geometry_{pose}.json"))
-    cad_volumes[pose] = {s["component"]: s["volume_mm3"] for s in geom["solids"]}
+        component_material[name] = s["material"]
+        cad_volumes[pose][name] = s["volume_mm3_locked"]
 
 config = {
     "units": "SI in driver (mesh meters, Pa, kg); geometry metadata mm",
+    "revision": "Rev D",
     "materials": materials,
     "component_material": component_material,
     "cad_volumes_mm3": cad_volumes,
-    "pads": pad_info,
+    "pads": {p: pad_info[p] for p in POSES},
     "wrist_interface": {
         "bottom_face_z_mm": 0.0,
         "bottom_face_tol_mm": 0.05,
@@ -78,6 +69,23 @@ config = {
         "pin_bore_stiffness_N_per_m": 1.0e9,
         "locked_coupling_radius_mm": 0.35,
         "locked_coupling_stiffness_N_per_m": 1.0e9,
+    },
+    "actuator_submodel": {
+        "pose": "pose3_fist",
+        "components": [
+            "actuator_1_housing",
+            "actuator_1_collar",
+            "actuator_1_screw",
+            "actuator_1_nut",
+            "actuator_1_slider_rod",
+            "actuator_1_jam_nut",
+            "actuator_1_clevis",
+        ],
+        "screw_pitch_mm": 1.0,
+        "screw_efficiency": 0.35,
+        "anchor_bore_diameter_mm": 3.10,
+        "pushrod_od_mm": 4.7,
+        "pushrod_id_mm": 3.4,
     },
 }
 with open(RES / "study_config.json", "w") as f:

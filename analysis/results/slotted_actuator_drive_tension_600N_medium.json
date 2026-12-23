@@ -1,0 +1,126 @@
+{
+  "case": "submodel",
+  "pose": "pose3_fist",
+  "mesh": "analysis/meshes/actuator_submodel_medium.msh",
+  "nodes": 59281,
+  "tet10s": 31382,
+  "dofs": 177843,
+  "structural_components": 7,
+  "anchor_bore_fixed_nodes": 206,
+  "clevis_bore_nodes": 364,
+  "nut_screw_axial_ties": 430,
+  "nut_screw_radial_ties": 430,
+  "key_slot_tangential_ties": 233,
+  "axial_force_N": 600,
+  "load_sign": "tension",
+  "nut_torque_Nm": 0.272837045300392,
+  "actuator_axis": [
+    -0.037855728772637,
+    0.234655639436976,
+    0.97134117316189
+  ],
+  "key_centroid_mm": [
+    -27.7831933412581,
+    4.34471880803416,
+    43.9491792729477
+  ],
+  "equilibrium": {
+    "applied_force_N": [
+      -22.713437263582,
+      140.793383662186,
+      582.80470389714
+    ],
+    "applied_moment_Nm": [
+      -6.2696446872049,
+      15.2532049213328,
+      -3.64831181429515
+    ],
+    "reaction_force_N": [
+      22.7134372681538,
+      -140.793383662684,
+      -582.804703891319
+    ],
+    "reaction_moment_Nm": [
+      6.2696446872709,
+      -15.2532049208197,
+      3.64831181426874
+    ],
+    "force_residual": 1.23639300709016e-11,
+    "moment_residual": 3.06704098322883e-11,
+    "free_dof_force_residual": 8.61264814958417e-12,
+    "constrained_nodes": 206
+  },
+  "max_displacement_mm": 0.0672582948223245,
+  "component_stress": {
+    "actuator_1_screw": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 202.759499802414,
+      "peak_nodal_vm_MPa": 179.070538268371,
+      "min_yield_fos": 5.77038314426771
+    },
+    "actuator_1_jam_nut": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 197.492307434718,
+      "peak_nodal_vm_MPa": 197.492307434718,
+      "min_yield_fos": 5.9242813818799
+    },
+    "actuator_1_nut": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 130.559336366607,
+      "peak_nodal_vm_MPa": 130.559336366607,
+      "min_yield_fos": 3.85265438687273
+    },
+    "actuator_1_collar": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 0.0933435544689141,
+      "peak_nodal_vm_MPa": 0.0927201902378935,
+      "min_yield_fos": 5388.69558655507
+    },
+    "actuator_1_housing": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 65.0450124666105,
+      "peak_nodal_vm_MPa": 59.8483671796144,
+      "min_yield_fos": 7.73310636627527
+    },
+    "actuator_1_slider_rod": {
+      "material": "17-4PH H900",
+      "Sy_MPa": 1170,
+      "peak_elem_vm_MPa": 157.054621073688,
+      "peak_nodal_vm_MPa": 138.548232698306,
+      "min_yield_fos": 7.44963753375364
+    },
+    "actuator_1_clevis": {
+      "material": "Al 7075-T6",
+      "Sy_MPa": 503,
+      "peak_elem_vm_MPa": 163.370652705653,
+      "peak_nodal_vm_MPa": 163.370652705653,
+      "min_yield_fos": 3.07888835399503
+    }
+  },
+  "global_peak_elem_vm_MPa": 202.759499802414,
+  "global_peak_nodal_vm_MPa": 197.492307434718,
+  "min_yield_fos_aluminum": 3.07888835399503,
+  "min_yield_fos_aluminum_component": "actuator_1_clevis",
+  "min_yield_fos_steel": 5.77038314426771,
+  "min_yield_fos_steel_component": "actuator_1_screw",
+  "submodel_regions": {
+    "barrel_palmar_slot_wall_peak_vm_MPa": 33.266049625226,
+    "anti_rotation_key_peak_vm_MPa": 76.5101603851262,
+    "hollow_pushrod_peak_vm_MPa": 157.054621073688,
+    "clevis_ear_tearout_peak_vm_MPa": 163.370652705653,
+    "barrel_housing_peak_vm_MPa": 65.0450124666105,
+    "traveling_nut_peak_vm_MPa": 130.559336366607,
+    "gland_collar_peak_vm_MPa": 0.0933435544689141,
+    "lead_screw_peak_vm_MPa": 202.759499802414
+  },
+  "clevis_bore_mean_axial_disp_mm": 0.026580170318678,
+  "deflections": {
+    "clevis_bore_mean_axial_disp_mm": 0.026580170318678
+  },
+  "results_bin": "analysis/results/slotted_actuator_drive_tension_600N_medium_results.bin"
+}

@@ -188,8 +188,8 @@ struct DirTie {
     int slave_comp = -1;
     int master_comp = -1;
     int kind = 0;  // 0 pin radial, 1 pin axial, 2 pin spin stabilizer
-    std::array<int, 6> master_nodes{};
-    std::array<double, 6> weights{};
+    std::array<int, 10> master_nodes{};
+    std::array<double, 10> weights{};
     Vec3 dir;
     double k = 0.0;
 };
@@ -201,9 +201,10 @@ static void add_dir_tie_matrix(COOMatrix& K, const Mesh& m, const DirTie& dt) {
         double dc = (c == 0) ? dt.dir.x : (c == 1) ? dt.dir.y : dt.dir.z;
         coef.push_back({m.dof_index(dt.slave_node, c), dc});
     }
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < 10; ++i) {
         int mn = dt.master_nodes[i];
         double w = dt.weights[i];
+        if (w == 0.0 || mn < 0) continue;
         for (int c = 0; c < 3; ++c) {
             double dc = (c == 0) ? dt.dir.x : (c == 1) ? dt.dir.y : dt.dir.z;
             coef.push_back({m.dof_index(mn, c), -w * dc});
@@ -584,9 +585,10 @@ static Equilibrium compute_equilibrium(const Mesh& m, const std::vector<double>&
             double dc = (d == 0) ? dt.dir.x : (d == 1) ? dt.dir.y : dt.dir.z;
             q += dc * u[m.dof_index(s, d)];
         }
-        for (int i = 0; i < 6; ++i) {
+        for (int i = 0; i < 10; ++i) {
             int mn = dt.master_nodes[i];
             double w = dt.weights[i];
+            if (w == 0.0 || mn < 0) continue;
             for (int d = 0; d < 3; ++d) {
                 double dc = (d == 0) ? dt.dir.x : (d == 1) ? dt.dir.y : dt.dir.z;
                 q -= w * dc * u[m.dof_index(mn, d)];
@@ -594,7 +596,8 @@ static Equilibrium compute_equilibrium(const Mesh& m, const std::vector<double>&
         }
         Vec3 f = dt.dir * (dt.k * q);
         f_int[s] += f;
-        for (int i = 0; i < 6; ++i) {
+        for (int i = 0; i < 10; ++i) {
+            if (dt.master_nodes[i] < 0 || dt.weights[i] == 0.0) continue;
             f_int[dt.master_nodes[i]] -= f * dt.weights[i];
         }
     }
@@ -846,6 +849,448 @@ int main(int argc, char* argv[]) {
     }
     m.mat = m.materials.empty() ? Material{} : m.materials[0];
 
+    // ------------------------- actuator submodel branch -------------------------
+    if (load_case == "submodel") {
+        std::vector<std::vector<int>> comp_faces(n_comp);
+        auto faces = build_boundary_faces(m, elem_comp, comp_faces);
+        std::cout << "Submodel boundary T6 faces: " << faces.size() << std::endl;
+        auto cid = [&](const std::string& n) { return comp_by_name.at(n); };
+        auto ccenter = [&](const std::string& n) { return comps[cid(n)].center_m; };
+
+        // Actuator axis from slider_rod PCA, oriented housing -> clevis.
+        int rod_id = cid("actuator_1_slider_rod");
+        Vec3 mean{0, 0, 0};
+        for (int nid : comps[rod_id].corner_nodes) mean += node_pos(m, nid);
+        mean = mean / static_cast<double>(comps[rod_id].corner_nodes.size());
+        double C[3][3] = {};
+        for (int nid : comps[rod_id].corner_nodes) {
+            Vec3 d = node_pos(m, nid) - mean;
+            double dv[3] = {d.x, d.y, d.z};
+            for (int i = 0; i < 3; ++i)
+                for (int j = 0; j < 3; ++j) C[i][j] += dv[i] * dv[j];
+        }
+        Vec3 axis{1, 0, 0};
+        for (int it = 0; it < 60; ++it) {
+            Vec3 w{C[0][0] * axis.x + C[0][1] * axis.y + C[0][2] * axis.z,
+                   C[1][0] * axis.x + C[1][1] * axis.y + C[1][2] * axis.z,
+                   C[2][0] * axis.x + C[2][1] * axis.y + C[2][2] * axis.z};
+            double nn = w.norm();
+            if (nn < 1e-30) break;
+            axis = w / nn;
+        }
+        Vec3 housing_c = ccenter("actuator_1_housing");
+        Vec3 clevis_c = ccenter("actuator_1_clevis");
+        if (axis.dot(clevis_c - housing_c) < 0.0) axis = axis * -1.0;
+        Vec3 p0 = mean;
+        std::cout << "Submodel actuator axis: [" << axis.x << ", " << axis.y << ", "
+                  << axis.z << "]" << std::endl;
+
+        // Locked projected ties between submodel bodies.
+        auto tie_locked = [&](const std::string& na, const std::string& nb, double rad) {
+            int ca = cid(na), cb = cid(nb);
+            int ties = 0;
+            auto do_pass = [&](int slave, int master) {
+                int cnt = 0;
+                int seen = 0;
+                for (int nid : comps[slave].nodes) {
+                    if ((seen++ % 3) != 0) continue;
+                    const auto& p = m.nodes[nid];
+                    double best = rad;
+                    int bestf = -1;
+                    ProjResult bestpr;
+                    for (int fid : comp_faces[master]) {
+                        const auto& f = faces[fid];
+                        if (p.x < f.bmin.x - rad || p.x > f.bmax.x + rad ||
+                            p.y < f.bmin.y - rad || p.y > f.bmax.y + rad ||
+                            p.z < f.bmin.z - rad || p.z > f.bmax.z + rad) continue;
+                        ProjResult pr = project_to_face(m, f, p);
+                        if (!pr.ok || pr.dist > best) continue;
+                        if (!compute_extrap_weights(m, f.owner, to_vec(p), pr.w10)) continue;
+                        pr.wmax = 0.0;
+                        for (double w : pr.w10) pr.wmax = std::max(pr.wmax, std::abs(w));
+                        if (pr.wmax > 20.0) continue;
+                        best = pr.dist;
+                        bestf = fid;
+                        bestpr = pr;
+                    }
+                    if (bestf >= 0) {
+                        const auto& f = faces[bestf];
+                        const auto& el = m.tet10_elements[f.owner];
+                        TieConstraint tc;
+                        tc.slave_node = nid;
+                        tc.comp = -1;
+                        tc.k = 1.0e9;
+                        for (int i = 0; i < 10; ++i) {
+                            tc.master_nodes.push_back(el[i]);
+                            tc.weights.push_back(bestpr.w10[i]);
+                        }
+                        m.tie_constraints.push_back(tc);
+                        cnt++;
+                    }
+                }
+                return cnt;
+            };
+            ties = do_pass(ca, cb);
+            if (ties < 6) ties += do_pass(cb, ca);
+            std::cout << "  submodel locked tie " << na << " -> " << nb
+                      << ": " << ties << " constraints" << std::endl;
+            return ties;
+        };
+        tie_locked("actuator_1_screw", "actuator_1_housing", 0.85e-3);
+        tie_locked("actuator_1_collar", "actuator_1_housing", 0.35e-3);
+        tie_locked("actuator_1_clevis", "actuator_1_jam_nut", 0.35e-3);
+        tie_locked("actuator_1_clevis", "actuator_1_slider_rod", 0.35e-3);
+        tie_locked("actuator_1_jam_nut", "actuator_1_slider_rod", 0.35e-3);
+        tie_locked("actuator_1_slider_rod", "actuator_1_nut", 0.35e-3);
+
+        // Directional ties: nut-screw axial + radial, key-slot tangential.
+        std::vector<DirTie> dir_ties;
+        auto add_dir = [&](int slave, int slave_comp, int master_face,
+                           const ProjResult& pr, const Vec3& dir, double k) {
+            DirTie dt;
+            dt.slave_node = slave;
+            dt.slave_comp = slave_comp;
+            dt.master_comp = faces[master_face].comp;
+            dt.kind = 3;
+            const auto& el = m.tet10_elements[faces[master_face].owner];
+            for (int i = 0; i < 10; ++i) {
+                dt.master_nodes[i] = el[i];
+                dt.weights[i] = pr.w10[i];
+            }
+            dt.dir = dir;
+            dt.k = k;
+            dir_ties.push_back(dt);
+        };
+        auto project_node = [&](int nid, const std::vector<int>& cand, double rad,
+                                ProjResult& best) {
+            const auto& p = m.nodes[nid];
+            double bestd = rad;
+            int bestf = -1;
+            for (int fid : cand) {
+                const auto& f = faces[fid];
+                if (p.x < f.bmin.x - rad || p.x > f.bmax.x + rad ||
+                    p.y < f.bmin.y - rad || p.y > f.bmax.y + rad ||
+                    p.z < f.bmin.z - rad || p.z > f.bmax.z + rad) continue;
+                ProjResult pr = project_to_face(m, f, p);
+                if (!pr.ok || pr.dist > bestd) continue;
+                if (!compute_extrap_weights(m, f.owner, to_vec(p), pr.w10)) continue;
+                pr.wmax = 0.0;
+                for (double w : pr.w10) pr.wmax = std::max(pr.wmax, std::abs(w));
+                if (pr.wmax > 20.0) continue;
+                bestd = pr.dist;
+                bestf = fid;
+                best = pr;
+            }
+            return bestf;
+        };
+        int nut_id = cid("actuator_1_nut");
+        int screw_id = cid("actuator_1_screw");
+        int hsg_id = cid("actuator_1_housing");
+        int nut_screw_axial = 0, nut_screw_radial = 0, key_slot_ties = 0;
+        Vec3 key_sum{0, 0, 0};
+        int key_cnt = 0;
+        int nut_seen = 0;
+        for (int nid : comps[nut_id].nodes) {
+            Vec3 rel = node_pos(m, nid) - p0;
+            double s = rel.dot(axis);
+            Vec3 perp = rel - axis * s;
+            double r = perp.norm();
+            if (r > 3.5e-3) { key_sum += node_pos(m, nid); key_cnt++; }
+            if ((nut_seen++ % 2) != 0) continue;
+            if (r > 1.35e-3 && r < 2.05e-3) {
+                ProjResult pr;
+                int mf = project_node(nid, comp_faces[screw_id], 0.45e-3, pr);
+                if (mf >= 0) {
+                    add_dir(nid, nut_id, mf, pr, axis, 1.0e9);
+                    nut_screw_axial++;
+                    Vec3 rdir = perp / std::max(r, 1e-12);
+                    add_dir(nid, nut_id, mf, pr, rdir, 1.0e9);
+                    nut_screw_radial++;
+                }
+            }
+        }
+        if (key_cnt == 0) { std::cerr << "ERROR: no key nodes found\n"; return 6; }
+        Vec3 key_centroid = key_sum / static_cast<double>(key_cnt);
+        Vec3 key_rel = key_centroid - p0;
+        Vec3 key_radial = key_rel - axis * key_rel.dot(axis);
+        key_radial = key_radial / key_radial.norm();
+        Vec3 key_tangent = axis.cross(key_radial);
+        key_tangent = key_tangent / key_tangent.norm();
+        double key_s_min = 1e30, key_s_max = -1e30;
+        int key_seen = 0;
+        for (int nid : comps[nut_id].nodes) {
+            Vec3 rel = node_pos(m, nid) - p0;
+            double s = rel.dot(axis);
+            Vec3 perp = rel - axis * s;
+            if (perp.norm() > 3.5e-3) {
+                key_s_min = std::min(key_s_min, s);
+                key_s_max = std::max(key_s_max, s);
+                if ((key_seen++ % 2) != 0) continue;
+                ProjResult pr;
+                int mf = project_node(nid, comp_faces[hsg_id], 0.50e-3, pr);
+                if (mf >= 0) {
+                    add_dir(nid, nut_id, mf, pr, key_tangent, 1.0e9);
+                    key_slot_ties++;
+                }
+            }
+        }
+        std::cout << "  submodel nut-screw axial ties: " << nut_screw_axial
+                  << ", radial ties: " << nut_screw_radial
+                  << ", key-slot tangential ties: " << key_slot_ties
+                  << " (key nodes " << key_cnt << ")" << std::endl;
+        if (key_slot_ties < 4) { std::cerr << "ERROR: key-slot ties missing\n"; return 6; }
+
+        // Fix lower base anchor lug bore (Ø3.10 H7 along world X at rear pin).
+        Vec3 anchor_c{-27.0e-3, -5.0e-3, 24.0e-3};
+        double anchor_r = 1.55e-3;
+        std::vector<bool> constrained_dof(m.num_dofs(), false);
+        int fixed_nodes = 0;
+        for (int nid : comps[hsg_id].nodes) {
+            const auto& p = m.nodes[nid];
+            if (std::abs(p.x - anchor_c.x) > 4.3e-3) continue;
+            double rr = std::hypot(p.y - anchor_c.y, p.z - anchor_c.z);
+            if (std::abs(rr - anchor_r) > 0.14e-3) continue;
+            fixed_nodes++;
+            for (int d = 0; d < 3; ++d) {
+                int dof = m.dof_index(nid, d);
+                if (!constrained_dof[dof]) {
+                    constrained_dof[dof] = true;
+                    m.dirichlet.push_back({nid, d, 0.0});
+                }
+            }
+        }
+        if (fixed_nodes < 12) {
+            std::cerr << "ERROR: submodel anchor bore nodes found " << fixed_nodes << "\n";
+            return 6;
+        }
+        std::cout << "Submodel anchor bore fixed nodes: " << fixed_nodes << std::endl;
+
+        // Loads: axial force at upper clevis pin bore + reactive nut torque.
+        double sign = (second_param >= 0.0) ? 1.0 : -1.0;
+        double F_signed = sign * load_n;
+        double pitch = 0.001;  // 1.0 mm
+        double eta = 0.35;
+        double torque = F_signed * pitch / (2.0 * M_PI * eta);
+        Vec3 horn_c{-29.25e-3, 8.9283e-3, 81.7391e-3};
+        int clevis_id = cid("actuator_1_clevis");
+        std::vector<int> clevis_bore_nodes;
+        for (int nid : comps[clevis_id].nodes) {
+            const auto& p = m.nodes[nid];
+            if (std::abs(p.x - horn_c.x) > 4.3e-3) continue;
+            double rr = std::hypot(p.y - horn_c.y, p.z - horn_c.z);
+            if (std::abs(rr - 1.55e-3) <= 0.14e-3) clevis_bore_nodes.push_back(nid);
+        }
+        if (clevis_bore_nodes.size() < 12) {
+            std::cerr << "ERROR: clevis bore nodes found " << clevis_bore_nodes.size() << "\n";
+            return 6;
+        }
+        double f_per = F_signed / static_cast<double>(clevis_bore_nodes.size());
+        for (int nid : clevis_bore_nodes) {
+            m.neumann.push_back({nid, 0, axis.x * f_per});
+            m.neumann.push_back({nid, 1, axis.y * f_per});
+            m.neumann.push_back({nid, 2, axis.z * f_per});
+        }
+        // Pure moment about the actuator axis on the nut (zero net force);
+        // the anti-rotation key/slot tangential ties react the torque.
+        Vec3 rmean{0, 0, 0};
+        std::vector<Vec3> rperp(comps[nut_id].nodes.size());
+        for (size_t i = 0; i < comps[nut_id].nodes.size(); ++i) {
+            Vec3 rel = node_pos(m, comps[nut_id].nodes[i]) - p0;
+            Vec3 rp = rel - axis * rel.dot(axis);
+            rperp[i] = rp;
+            rmean += rp;
+        }
+        rmean = rmean / static_cast<double>(rperp.size());
+        double sumr2 = 0.0;
+        for (auto& rp : rperp) { rp = rp - rmean; sumr2 += rp.dot(rp); }
+        double c_torque = (sumr2 > 0.0) ? torque / sumr2 : 0.0;
+        for (size_t i = 0; i < comps[nut_id].nodes.size(); ++i) {
+            int nid = comps[nut_id].nodes[i];
+            Vec3 f = axis.cross(rperp[i]) * c_torque;
+            m.neumann.push_back({nid, 0, f.x});
+            m.neumann.push_back({nid, 1, f.y});
+            m.neumann.push_back({nid, 2, f.z});
+        }
+        std::cout << "Submodel loads: F=" << F_signed << " N along axis, T="
+                  << torque << " N*m, clevis bore nodes=" << clevis_bore_nodes.size()
+                  << std::endl;
+
+        // Solve.
+        auto K_coo = fea::assemble(m, IntegrationType::FULL);
+        add_all_dir_ties_matrix(K_coo, m, dir_ties);
+        auto K_csr = K_coo.to_csr();
+        std::cout << "Submodel assembled CSR " << K_csr.nrows << " DOFs, "
+                  << K_csr.values.size() << " nonzeros" << std::endl;
+        auto rhs = fea::build_rhs(m);
+        auto rhs_orig = rhs;
+        fea::apply_dirichlet_elimination(K_csr, rhs, m);
+        auto ts0 = std::chrono::high_resolution_clock::now();
+        std::vector<double> u = solve_eigen_ldlt(K_csr, rhs);
+        auto ts1 = std::chrono::high_resolution_clock::now();
+        std::cout << "Submodel direct solve time " << std::chrono::duration<double>(ts1 - ts0).count()
+                  << " s" << std::endl;
+        auto stresses = postprocess::compute_all_stresses(m, u);
+        Equilibrium eq = compute_equilibrium(m, u, dir_ties, constrained_dof);
+
+        std::vector<double> nodal_sum(m.num_nodes(), 0.0);
+        std::vector<int> nodal_cnt(m.num_nodes(), 0);
+        for (int e = 0; e < m.num_tet10s(); ++e) {
+            const auto& el = m.tet10_elements[e];
+            for (int k = 0; k < 10; ++k) {
+                nodal_sum[el[k]] += stresses[e].von_mises;
+                nodal_cnt[el[k]] += 1;
+            }
+        }
+        std::vector<double> nodal_vm(m.num_nodes(), 0.0);
+        double global_nodal_vm = 0.0;
+        for (int i = 0; i < m.num_nodes(); ++i) {
+            if (nodal_cnt[i] > 0) nodal_vm[i] = nodal_sum[i] / nodal_cnt[i];
+            global_nodal_vm = std::max(global_nodal_vm, nodal_vm[i]);
+        }
+        write_static_bin(out_prefix + "_results.bin", m, u, nodal_vm);
+
+        json::Value out = json::Value::object();
+        out.set("case", json::Value::string("submodel"));
+        out.set("pose", json::Value::string(pose));
+        out.set("mesh", json::Value::string(mesh_path));
+        out.set("nodes", json::Value::number(m.num_nodes()));
+        out.set("tet10s", json::Value::number(m.num_tet10s()));
+        out.set("dofs", json::Value::number(m.num_dofs()));
+        out.set("structural_components", json::Value::number(n_comp));
+        out.set("anchor_bore_fixed_nodes", json::Value::number(fixed_nodes));
+        out.set("clevis_bore_nodes", json::Value::number(static_cast<double>(clevis_bore_nodes.size())));
+        out.set("nut_screw_axial_ties", json::Value::number(nut_screw_axial));
+        out.set("nut_screw_radial_ties", json::Value::number(nut_screw_radial));
+        out.set("key_slot_tangential_ties", json::Value::number(key_slot_ties));
+        out.set("axial_force_N", json::Value::number(F_signed));
+        out.set("load_sign", json::Value::string(sign > 0 ? "tension" : "compression"));
+        out.set("nut_torque_Nm", json::Value::number(torque));
+        put_vec(out, "actuator_axis", axis);
+        put_vec(out, "key_centroid_mm", key_centroid, 1000.0);
+
+        json::Value eqj = json::Value::object();
+        put_vec(eqj, "applied_force_N", eq.f_applied);
+        put_vec(eqj, "applied_moment_Nm", eq.m_applied);
+        put_vec(eqj, "reaction_force_N", eq.f_react);
+        put_vec(eqj, "reaction_moment_Nm", eq.m_react);
+        eqj.set("force_residual", json::Value::number(eq.force_residual));
+        eqj.set("moment_residual", json::Value::number(eq.moment_residual));
+        eqj.set("free_dof_force_residual", json::Value::number(eq.free_residual));
+        eqj.set("constrained_nodes", json::Value::number(eq.constrained_nodes));
+        out.set("equilibrium", eqj);
+
+        double global_disp = 0.0;
+        for (int i = 0; i < m.num_nodes(); ++i) {
+            double um = std::sqrt(std::pow(u[m.dof_index(i, 0)], 2) +
+                                  std::pow(u[m.dof_index(i, 1)], 2) +
+                                  std::pow(u[m.dof_index(i, 2)], 2));
+            global_disp = std::max(global_disp, um);
+        }
+        out.set("max_displacement_mm", json::Value::number(global_disp * 1000.0));
+
+        json::Value comp_stress = json::Value::object();
+        double min_fos_al = 1e30, min_fos_steel = 1e30;
+        std::string min_fos_al_comp, min_fos_steel_comp;
+        for (const auto& c : comps) {
+            double peak = 0.0, peak_nodal = 0.0;
+            int peak_elem = -1;
+            for (int e : c.elems) {
+                double vm = stresses[e].von_mises;
+                if (vm > peak) { peak = vm; peak_elem = e; }
+            }
+            for (int nid : c.nodes) peak_nodal = std::max(peak_nodal, nodal_vm[nid]);
+            json::Value cj = json::Value::object();
+            cj.set("material", json::Value::string(c.is_steel ? "17-4PH H900" : "Al 7075-T6"));
+            cj.set("Sy_MPa", json::Value::number(c.Sy / 1e6));
+            cj.set("peak_elem_vm_MPa", json::Value::number(peak / 1e6));
+            cj.set("peak_nodal_vm_MPa", json::Value::number(peak_nodal / 1e6));
+            if (peak > 0.0) {
+                cj.set("min_yield_fos", json::Value::number(c.Sy / peak));
+                if (c.is_steel) {
+                    if (c.Sy / peak < min_fos_steel) { min_fos_steel = c.Sy / peak; min_fos_steel_comp = c.name; }
+                } else {
+                    if (c.Sy / peak < min_fos_al) { min_fos_al = c.Sy / peak; min_fos_al_comp = c.name; }
+                }
+            }
+            comp_stress.set(c.name, cj);
+        }
+        out.set("component_stress", comp_stress);
+        out.set("global_peak_elem_vm_MPa", json::Value::number([&]() {
+            double pk = 0.0;
+            for (const auto& st : stresses) pk = std::max(pk, st.von_mises);
+            return pk / 1e6;
+        }()));
+        out.set("global_peak_nodal_vm_MPa", json::Value::number(global_nodal_vm / 1e6));
+        out.set("min_yield_fos_aluminum", json::Value::number(min_fos_al));
+        out.set("min_yield_fos_aluminum_component", json::Value::string(min_fos_al_comp));
+        out.set("min_yield_fos_steel", json::Value::number(min_fos_steel));
+        out.set("min_yield_fos_steel_component", json::Value::string(min_fos_steel_comp));
+
+        // Submodel regional stresses.
+        double slot_peak = 0.0, key_peak = 0.0, clevis_peak = 0.0, rod_peak = 0.0;
+        for (int e : comps[hsg_id].elems) {
+            const auto& el = m.tet10_elements[e];
+            Vec3 ec{0, 0, 0};
+            for (int k = 0; k < 4; ++k) ec += node_pos(m, el[k]);
+            ec = ec / 4.0;
+            Vec3 rel = ec - p0;
+            double s = rel.dot(axis);
+            Vec3 perp = rel - axis * s;
+            double r = perp.norm();
+            if (r >= 2.8e-3 && r <= 5.4e-3 && s >= key_s_min - 2.5e-3 &&
+                s <= key_s_max + 2.5e-3 && r > 1e-12) {
+                Vec3 ru = perp / r;
+                if (ru.dot(key_radial) > 0.0)
+                    slot_peak = std::max(slot_peak, stresses[e].von_mises);
+            }
+        }
+        for (int e : comps[nut_id].elems) {
+            const auto& el = m.tet10_elements[e];
+            Vec3 ec{0, 0, 0};
+            for (int k = 0; k < 4; ++k) ec += node_pos(m, el[k]);
+            ec = ec / 4.0;
+            Vec3 rel = ec - p0;
+            double s = rel.dot(axis);
+            Vec3 perp = rel - axis * s;
+            if (perp.norm() > 3.4e-3) key_peak = std::max(key_peak, stresses[e].von_mises);
+        }
+        for (int e : comps[clevis_id].elems) clevis_peak = std::max(clevis_peak, stresses[e].von_mises);
+        for (int e : comps[rod_id].elems) rod_peak = std::max(rod_peak, stresses[e].von_mises);
+        json::Value rj = json::Value::object();
+        rj.set("barrel_palmar_slot_wall_peak_vm_MPa", json::Value::number(slot_peak / 1e6));
+        rj.set("anti_rotation_key_peak_vm_MPa", json::Value::number(key_peak / 1e6));
+        rj.set("hollow_pushrod_peak_vm_MPa", json::Value::number(rod_peak / 1e6));
+        rj.set("clevis_ear_tearout_peak_vm_MPa", json::Value::number(clevis_peak / 1e6));
+        rj.set("barrel_housing_peak_vm_MPa",
+               json::Value::number(comp_stress.at("actuator_1_housing").at("peak_elem_vm_MPa").as_double()));
+        rj.set("traveling_nut_peak_vm_MPa",
+               json::Value::number(comp_stress.at("actuator_1_nut").at("peak_elem_vm_MPa").as_double()));
+        rj.set("gland_collar_peak_vm_MPa",
+               json::Value::number(comp_stress.at("actuator_1_collar").at("peak_elem_vm_MPa").as_double()));
+        rj.set("lead_screw_peak_vm_MPa",
+               json::Value::number(comp_stress.at("actuator_1_screw").at("peak_elem_vm_MPa").as_double()));
+        out.set("submodel_regions", rj);
+
+        // Clevis bore deflection.
+        double axial_sum = 0.0;
+        for (int nid : clevis_bore_nodes) {
+            Vec3 du{u[m.dof_index(nid, 0)], u[m.dof_index(nid, 1)], u[m.dof_index(nid, 2)]};
+            axial_sum += du.dot(axis);
+        }
+        double axial_mean = axial_sum / static_cast<double>(clevis_bore_nodes.size());
+        out.set("clevis_bore_mean_axial_disp_mm", json::Value::number(axial_mean * 1000.0));
+        json::Value dj = json::Value::object();
+        dj.set("clevis_bore_mean_axial_disp_mm", json::Value::number(axial_mean * 1000.0));
+        out.set("deflections", dj);
+        out.set("results_bin", json::Value::string(out_prefix + "_results.bin"));
+        std::ofstream js(out_prefix + ".json");
+        js << out.dump(true) << std::endl;
+        std::cout << "Submodel solve complete. Peak VM: "
+                  << out.at("global_peak_elem_vm_MPa").as_double() << " MPa; equilibrium "
+                  << eq.force_residual << " / " << eq.moment_residual << std::endl;
+        return 0;
+    }
+
     // Add retained pad point masses to nearest distal nodes (modal mass).
     if (load_case == "modal") {
         for (const auto& kv : pads) {
@@ -1004,8 +1449,12 @@ int main(int argc, char* argv[]) {
         dt.slave_comp = slave_comp_id;
         dt.master_comp = faces[master_face].comp;
         dt.kind = kind;
-        dt.master_nodes = faces[master_face].n;
-        for (int i = 0; i < 6; ++i) dt.weights[i] = pr.weights[i];
+        dt.master_nodes.fill(-1);
+        dt.weights.fill(0.0);
+        for (int i = 0; i < 6; ++i) {
+            dt.master_nodes[i] = faces[master_face].n[i];
+            dt.weights[i] = pr.weights[i];
+        }
         dt.dir = dir;
         dt.k = k;
         dir_ties.push_back(dt);
@@ -1115,12 +1564,13 @@ int main(int argc, char* argv[]) {
               << max_weight_abs << ")" << std::endl;
 
     auto tie_locked_pair = [&](const std::string& name_a, const std::string& name_b,
-                               const std::string& label) {
+                               const std::string& label, double radius = -1.0) {
         int ca = comp_by_name.at(name_a), cb = comp_by_name.at(name_b);
+        double rad = (radius > 0.0) ? radius : lock_rad;
         int ties = 0;
         for (int nid : comps[ca].nodes) {
             ProjResult pr;
-            int mf = find_master_face(nid, comp_faces[cb], lock_rad, pr, Vec3{1, 0, 0}, false);
+            int mf = find_master_face(nid, comp_faces[cb], rad, pr, Vec3{1, 0, 0}, false);
             last_proj = pr;
             if (mf >= 0 && add_projected_tie(nid, ca, mf, 1, lock_k)) ties++;
         }
@@ -1129,10 +1579,9 @@ int main(int argc, char* argv[]) {
         if (ties < 6) {
             for (int nid : comps[cb].nodes) {
                 ProjResult pr;
-                int mf = find_master_face(nid, comp_faces[ca], lock_rad, pr, Vec3{1, 0, 0}, false);
+                int mf = find_master_face(nid, comp_faces[ca], rad, pr, Vec3{1, 0, 0}, false);
                 last_proj = pr;
                 if (mf >= 0 && add_projected_tie(nid, cb, mf, 1, lock_k)) {
-                    // swap roles recorded in metadata: master comp is ca
                     tie_meta.back().slave_comp = cb;
                     tie_meta.back().master_comp = ca;
                     ties++;
@@ -1144,15 +1593,33 @@ int main(int argc, char* argv[]) {
 
     if (true) {
         for (int i = 1; i <= 4; ++i) {
-            std::string rod = "actuator_" + std::to_string(i) + "_rod";
-            std::string barrel = "actuator_" + std::to_string(i) + "_barrel";
-            if (comp_by_name.count(rod) && comp_by_name.count(barrel))
-                tie_locked_pair(rod, barrel, "actuator_" + std::to_string(i) + "_lock");
+            std::string k = std::to_string(i);
+            std::string housing = "actuator_" + k + "_housing";
+            std::string collar = "actuator_" + k + "_collar";
+            std::string screw = "actuator_" + k + "_screw";
+            std::string nut = "actuator_" + k + "_nut";
+            std::string rod = "actuator_" + k + "_slider_rod";
+            std::string jam = "actuator_" + k + "_jam_nut";
+            std::string clevis = "actuator_" + k + "_clevis";
+            auto has = [&](const std::string& n) { return comp_by_name.count(n) > 0; };
+            if (has(clevis) && has(jam)) tie_locked_pair(clevis, jam, "act" + k + "_clevis_jam");
+            if (has(clevis) && has(rod)) tie_locked_pair(clevis, rod, "act" + k + "_clevis_rod");
+            if (has(jam) && has(rod)) tie_locked_pair(jam, rod, "act" + k + "_jam_rod");
+            if (has(rod) && has(nut)) tie_locked_pair(rod, nut, "act" + k + "_rod_nut");
+            if (has(nut) && has(screw)) tie_locked_pair(nut, screw, "act" + k + "_nut_screw");
+            if (has(screw) && has(housing)) tie_locked_pair(screw, housing, "act" + k + "_screw_housing", 0.85e-3);
+            if (has(collar) && has(housing)) tie_locked_pair(collar, housing, "act" + k + "_collar_housing");
         }
         if (comp_by_name.count("thumb_cmc_housing"))
             tie_locked_pair("thumb_cmc_housing", "palm_frame", "cmc_housing_palm");
         if (comp_by_name.count("thumb_cmc_yoke") && comp_by_name.count("thumb_cmc_housing"))
             tie_locked_pair("thumb_cmc_yoke", "thumb_cmc_housing", "cmc_rotary_lock");
+        if (comp_by_name.count("thumb_swivel_lug") && comp_by_name.count("thumb_cmc_yoke"))
+            tie_locked_pair("thumb_swivel_lug", "thumb_cmc_yoke", "thumb_lug_yoke_lock");
+        if (comp_by_name.count("thumb_pron_collar") && comp_by_name.count("thumb_swivel_lug"))
+            tie_locked_pair("thumb_pron_collar", "thumb_swivel_lug", "thumb_pron_journal_lock");
+        if (comp_by_name.count("thumb_proximal") && comp_by_name.count("thumb_pron_collar"))
+            tie_locked_pair("thumb_proximal", "thumb_pron_collar", "thumb_prox_collar_lock");
     }
 
     // Connectivity check over component tie graph.
@@ -1221,7 +1688,7 @@ int main(int argc, char* argv[]) {
         write_modes_bin(out_prefix + "_modes.bin", m, modes);
 
         json::Value out = json::Value::object();
-        out.set("case", json::Value::string("D_modal_pose1_open"));
+        out.set("case", json::Value::string("modal_" + pose));
         out.set("pose", json::Value::string(pose));
         out.set("mesh", json::Value::string(mesh_path));
         out.set("nodes", json::Value::number(m.num_nodes()));
@@ -1251,8 +1718,10 @@ int main(int argc, char* argv[]) {
         json::Value modes_arr = json::Value::array();
         std::vector<std::string> key_names = {
             "palm_frame", "thumb_cmc_yoke", "thumb_cmc_housing",
+            "thumb_swivel_lug", "thumb_pron_collar", "thumb_link1",
             "index_distal", "index_middle", "index_proximal",
-            "middle_distal", "ring_distal", "pinky_distal", "thumb_distal"};
+            "middle_distal", "ring_distal", "pinky_distal", "thumb_distal",
+            "actuator_1_housing", "actuator_1_slider_rod"};
         for (int j = 0; j < num_modes; ++j) {
             const auto& phi = modes[j];
             json::Value mo = json::Value::object();
@@ -1489,7 +1958,7 @@ int main(int argc, char* argv[]) {
         disp_normals.push_back(Vec3{0, 0, 1});
         disp_load_dir.push_back(lateral_dir);
     } else if (load_case == "tray_carry") {
-        // Case E1: Open-palm tray/box carry (Pose 1, -Y dorsal direction).
+        // Open-palm tray/box carry (Pose 1, -Y dorsal direction).
         // load_n = total -Y load (50 N); second_param = palm/thumb load (0 or 20 N).
         double palm_load = (second_param > 0.0) ? second_param : 0.0;
         double finger_total = load_n - palm_load;
@@ -1548,7 +2017,7 @@ int main(int argc, char* argv[]) {
             load_info.set("palm_faces", json::Value::number(pres.faces));
         }
     } else if (load_case == "back_snag") {
-        // Case E2: Single-finger backwards snag / wall brace (Pose 1, -Y on index tip).
+        // Single-finger backwards snag / wall brace (Pose 1, -Y on index tip).
         Vec3 dir{0, -1, 0};
         const Pad& p_idx = pads.at("index_pad");
         auto sel = select_pad_faces("index_distal", p_idx);
@@ -1566,7 +2035,7 @@ int main(int argc, char* argv[]) {
         disp_normals.push_back(p_idx.normal);
         disp_load_dir.push_back(dir);
     } else if (load_case == "bag_hook") {
-        // Case F: Hook-grip bag/duffel carry (Pose 3, +Z across 4 curled middle phalanges).
+        // Hook-grip bag/duffel carry (Pose 3, +Z across 4 curled middle phalanges).
         // second_param > 0.5 selects 30/35/25/10% weighted distribution; else equal 25%.
         Vec3 dir{0, 0, 1};
         std::vector<std::string> fingers = {"index", "middle", "ring", "pinky"};
@@ -1604,7 +2073,7 @@ int main(int argc, char* argv[]) {
         load_info.set("weighted", json::Value::boolean(second_param > 0.5));
         load_info.set("fingers", per_finger);
     } else if (load_case == "jar_twist") {
-        // Case G: Jar lid / knob twist (Pose 3, torque load_n in N*m about grasp cylinder X-axis).
+        // Jar lid / knob twist (Pose 3, torque load_n in N*m about grasp cylinder X-axis).
         double torque_nm = load_n;
         std::vector<std::string> zone_names = {"index", "middle", "ring", "pinky", "thumb"};
         std::vector<std::vector<int>> zone_faces(5);
@@ -1670,7 +2139,7 @@ int main(int argc, char* argv[]) {
         put_vec(load_info, "grasp_centroid_mm", grasp_ctr, 1000.0);
         load_info.set("zones", zones_j);
     } else if (load_case == "axial_poke") {
-        // Case H1: Axial poke (Pose 1, -Z proximal compression on extended index tip).
+        // Axial poke (Pose 1, -Z proximal compression on extended index tip).
         Vec3 dir{0, 0, -1};
         int d_id = comp_by_name.at("index_distal");
         int m_id = comp_by_name.at("index_middle");
@@ -1698,7 +2167,7 @@ int main(int argc, char* argv[]) {
         disp_normals.push_back(Vec3{0, 0, 1});
         disp_load_dir.push_back(dir);
     } else if (load_case == "key_pinch") {
-        // Case H2: Lateral key/card pinch (Pose 2, 30 N opposing between thumb_pad and index_middle -X face).
+        // Lateral key/card pinch (Pose 2, 30 N opposing between thumb_pad and index_middle -X face).
         int m_id = comp_by_name.at("index_middle");
         Vec3 cm = comps[m_id].center_m;
         std::vector<int> sel_idx;
@@ -1740,6 +2209,423 @@ int main(int argc, char* argv[]) {
         disp_pads.push_back(p_th);
         disp_normals.push_back(n_rad * -1.0);
         disp_load_dir.push_back(n_rad);
+    } else if (load_case == "bar_hang") {
+        // Overhead Bar Hang / Dynamic Bar Catch (Pose 3, -Z on inner palmar
+        // surfaces of the four curled middle/distal phalanges).
+        Vec3 dir{0, 0, -1};
+        std::vector<std::string> fingers = {"index", "middle", "ring", "pinky"};
+        std::vector<double> w = (second_param > 0.5)
+            ? std::vector<double>{0.25, 0.25, 0.25, 0.25}
+            : std::vector<double>{0.30, 0.35, 0.25, 0.10};
+        json::Value per = json::Value::object();
+        for (size_t fi = 0; fi < fingers.size(); ++fi) {
+            const auto& f = fingers[fi];
+            const Pad& p = pads.at(f + "_pad");
+            int d_id = comp_by_name.at(f + "_distal");
+            int m_id = comp_by_name.at(f + "_middle");
+            std::vector<int> sel, sel_distal;
+            for (int fid : comp_faces[d_id]) {
+                if (faces[fid].normal.dot(p.normal) > 0.3) { sel.push_back(fid); sel_distal.push_back(fid); }
+            }
+            for (int fid : comp_faces[m_id]) {
+                if (faces[fid].normal.dot(p.normal) > 0.3) sel.push_back(fid);
+            }
+            if (sel.empty()) { std::cerr << "ERROR: empty bar_hang faces for " << f << "\n"; return 5; }
+            double area = 0.0;
+            for (int fid : sel) area += faces[fid].area;
+            double f_n = load_n * w[fi];
+            Vec3 tr = dir * (f_n / area);
+            auto res = apply_traction(m, faces, sel, [&](const Vec3&, const Vec3&) { return tr; });
+            json::Value fj = json::Value::object();
+            fj.set("area_mm2", json::Value::number(area * 1e6));
+            fj.set("faces", json::Value::number(res.faces));
+            fj.set("weight", json::Value::number(w[fi]));
+            fj.set("applied_force_N", json::Value::number(f_n));
+            per.set(f, fj);
+            disp_node_sets.push_back(unique_nodes_of_faces(faces, sel));
+            disp_set_names.push_back(f + "_bar_contact");
+            disp_pads.push_back(p);
+            disp_normals.push_back(p.normal);
+            disp_load_dir.push_back(dir);
+            disp_node_sets.push_back(unique_nodes_of_faces(faces, sel_distal));
+            disp_set_names.push_back(f + "_distal_palmar");
+            disp_pads.push_back(p);
+            disp_normals.push_back(p.normal);
+            disp_load_dir.push_back(dir);
+        }
+        load_info.set("total_load_N", json::Value::number(load_n));
+        load_info.set("weighted", json::Value::boolean(second_param <= 0.5));
+        load_info.set("fingers", per);
+    } else if (load_case == "wall_brace") {
+        // Flat-Palm Wall Brace (Pose 1, -Y on palmar palm bridge and proximal bases).
+        Vec3 dir{0, -1, 0};
+        double palm_load = (second_param > 0.0) ? second_param : 0.6 * load_n;
+        double prox_total = load_n - palm_load;
+        std::vector<int> psel;
+        for (int fid : comp_faces[palm_id]) {
+            const auto& fc = faces[fid];
+            if (fc.normal.y > 0.7 &&
+                fc.centroid.z >= 60e-3 && fc.centroid.z <= 90e-3) {
+                psel.push_back(fid);
+            }
+        }
+        if (psel.empty()) { std::cerr << "ERROR: empty wall_brace palm faces\n"; return 5; }
+        double parea = 0.0;
+        for (int fid : psel) parea += faces[fid].area;
+        Vec3 ptr = dir * (palm_load / parea);
+        auto pres = apply_traction(m, faces, psel, [&](const Vec3&, const Vec3&) { return ptr; });
+        load_info.set("total_load_N", json::Value::number(load_n));
+        load_info.set("palm_load_N", json::Value::number(palm_load));
+        load_info.set("palm_area_mm2", json::Value::number(parea * 1e6));
+        load_info.set("palm_faces", json::Value::number(pres.faces));
+        disp_node_sets.push_back(unique_nodes_of_faces(faces, psel));
+        disp_set_names.push_back("palm_bridge");
+        disp_pads.push_back(pads.at("index_pad"));
+        disp_normals.push_back(Vec3{0, 1, 0});
+        disp_load_dir.push_back(dir);
+        std::vector<std::string> fingers = {"index", "middle", "ring", "pinky"};
+        json::Value per = json::Value::object();
+        for (const auto& f : fingers) {
+            int cid = comp_by_name.at(f + "_proximal");
+            double zmin = 1e9, zmax = -1e9;
+            for (int nid : comps[cid].corner_nodes) {
+                zmin = std::min(zmin, m.nodes[nid].z);
+                zmax = std::max(zmax, m.nodes[nid].z);
+            }
+            double zcut = zmin + 0.30 * (zmax - zmin);
+            std::vector<int> sel;
+            for (int fid : comp_faces[cid]) {
+                const auto& fc = faces[fid];
+                if (fc.normal.y > 0.5 && fc.centroid.z <= zcut) sel.push_back(fid);
+            }
+            if (sel.empty()) {
+                for (int fid : comp_faces[cid]) {
+                    if (faces[fid].normal.y > 0.5 && faces[fid].centroid.z <= zmin + 0.45 * (zmax - zmin)) sel.push_back(fid);
+                }
+            }
+            if (sel.empty()) { std::cerr << "ERROR: empty wall_brace proximal faces for " << f << "\n"; return 5; }
+            double area = 0.0;
+            for (int fid : sel) area += faces[fid].area;
+            double f_n = prox_total / 4.0;
+            Vec3 tr = dir * (f_n / area);
+            auto res = apply_traction(m, faces, sel, [&](const Vec3&, const Vec3&) { return tr; });
+            json::Value fj = json::Value::object();
+            fj.set("area_mm2", json::Value::number(area * 1e6));
+            fj.set("faces", json::Value::number(res.faces));
+            fj.set("applied_force_N", json::Value::number(f_n));
+            per.set(f, fj);
+            disp_node_sets.push_back(unique_nodes_of_faces(faces, sel));
+            disp_set_names.push_back(f + "_proximal_base");
+            disp_pads.push_back(pads.at(f + "_pad"));
+            disp_normals.push_back(Vec3{0, 1, 0});
+            disp_load_dir.push_back(dir);
+        }
+        load_info.set("proximal_load_total_N", json::Value::number(prox_total));
+        load_info.set("fingers", per);
+    } else if (load_case == "crate_push") {
+        // Sideways Crate Push (Pose 3, +X on radial side faces of four fingers).
+        Vec3 dir{1, 0, 0};
+        std::vector<std::string> fingers = {"index", "middle", "ring", "pinky"};
+        json::Value per = json::Value::object();
+        for (const auto& f : fingers) {
+            std::vector<int> sel, sel_distal;
+            for (const auto& part : {"proximal", "middle", "distal"}) {
+                int cid = comp_by_name.at(f + "_" + part);
+                for (int fid : comp_faces[cid]) {
+                    const auto& fc = faces[fid];
+                    if (fc.normal.x < -0.5) {
+                        sel.push_back(fid);
+                        if (std::string(part) == "distal") sel_distal.push_back(fid);
+                    }
+                }
+            }
+            if (sel.empty()) { std::cerr << "ERROR: empty crate_push faces for " << f << "\n"; return 5; }
+            double area = 0.0;
+            for (int fid : sel) area += faces[fid].area;
+            double f_n = load_n / 4.0;
+            Vec3 tr = dir * (f_n / area);
+            auto res = apply_traction(m, faces, sel, [&](const Vec3&, const Vec3&) { return tr; });
+            json::Value fj = json::Value::object();
+            fj.set("area_mm2", json::Value::number(area * 1e6));
+            fj.set("faces", json::Value::number(res.faces));
+            fj.set("applied_force_N", json::Value::number(f_n));
+            per.set(f, fj);
+            disp_node_sets.push_back(unique_nodes_of_faces(faces, sel_distal.empty() ? sel : sel_distal));
+            disp_set_names.push_back(f + "_lateral_side");
+            disp_pads.push_back(pads.at(f + "_pad"));
+            disp_normals.push_back(Vec3{-1, 0, 0});
+            disp_load_dir.push_back(dir);
+        }
+        load_info.set("total_load_N", json::Value::number(load_n));
+        load_info.set("per_finger_N", json::Value::number(load_n / 4.0));
+        load_info.set("fingers", per);
+    } else if (load_case == "wrench_twist") {
+        // Valve Wrench Twist (Pose 3, pure forearm Z-axis torsional couple).
+        double torque_nm = load_n;
+        std::vector<std::string> zone_names = {"index", "middle", "ring", "pinky", "thumb"};
+        std::vector<std::vector<int>> zone_faces(5);
+        std::vector<Vec3> zone_ctr(5, {0, 0, 0});
+        std::vector<double> zone_area(5, 0.0);
+        for (int zi = 0; zi < 4; ++zi) {
+            const auto& f = zone_names[zi];
+            const Pad& p = pads.at(f + "_pad");
+            int d_id = comp_by_name.at(f + "_distal");
+            int m_id = comp_by_name.at(f + "_middle");
+            for (int fid : comp_faces[d_id]) if (faces[fid].normal.dot(p.normal) > 0.3) zone_faces[zi].push_back(fid);
+            for (int fid : comp_faces[m_id]) if (faces[fid].normal.dot(p.normal) > 0.3) zone_faces[zi].push_back(fid);
+        }
+        zone_faces[4] = select_pad_faces("thumb_distal", pads.at("thumb_pad"));
+        for (int zi = 0; zi < 5; ++zi) {
+            if (zone_faces[zi].empty()) { std::cerr << "ERROR: empty wrench_twist zone " << zone_names[zi] << "\n"; return 5; }
+            for (int fid : zone_faces[zi]) {
+                zone_ctr[zi] += faces[fid].centroid * faces[fid].area;
+                zone_area[zi] += faces[fid].area;
+            }
+            zone_ctr[zi] = zone_ctr[zi] / zone_area[zi];
+        }
+        // Minimum-norm in-plane contact force distribution: 2 DOF per zone,
+        // 5 equilibrium rows (Fx, Fy, Mx, My, Mz) for a pure Z-axis couple.
+        std::vector<Vec3> e1(5), e2(5), tvec(5);
+        std::vector<double> arm(5);
+        Eigen::MatrixXd A = Eigen::MatrixXd::Zero(5, 10);
+        for (int zi = 0; zi < 5; ++zi) {
+            double cx = zone_ctr[zi].x, cy = zone_ctr[zi].y, cz = zone_ctr[zi].z;
+            double rn = std::hypot(cx, cy);
+            arm[zi] = rn;
+            e1[zi] = {cx / rn, cy / rn, 0.0};
+            e2[zi] = {-cy / rn, cx / rn, 0.0};
+            tvec[zi] = e2[zi];
+            for (int d = 0; d < 2; ++d) {
+                Vec3 u = (d == 0) ? e1[zi] : e2[zi];
+                int col = 2 * zi + d;
+                A(0, col) = u.x;
+                A(1, col) = u.y;
+                A(2, col) = -cz * u.y;
+                A(3, col) = cz * u.x;
+                A(4, col) = cx * u.y - cy * u.x;
+            }
+        }
+        Eigen::Matrix<double, 5, 1> rhs;
+        rhs << 0.0, 0.0, 0.0, 0.0, torque_nm;
+        Eigen::MatrixXd AAT = A * A.transpose();
+        Eigen::VectorXd f10 = A.transpose() * AAT.ldlt().solve(rhs);
+        json::Value zones_j = json::Value::object();
+        double net_torque_z = 0.0;
+        double net_force_norm = 0.0;
+        Vec3 net_f{0, 0, 0};
+        for (int zi = 0; zi < 5; ++zi) {
+            Vec3 Fz = e1[zi] * f10(2 * zi) + e2[zi] * f10(2 * zi + 1);
+            Vec3 tr = Fz / zone_area[zi];
+            auto res = apply_traction(m, faces, zone_faces[zi], [&](const Vec3&, const Vec3&) { return tr; });
+            net_torque_z += zone_ctr[zi].x * res.force.y - zone_ctr[zi].y * res.force.x;
+            net_f += res.force;
+            json::Value zj = json::Value::object();
+            zj.set("area_mm2", json::Value::number(zone_area[zi] * 1e6));
+            zj.set("in_plane_force_N", json::Value::number(Fz.norm()));
+            zj.set("radial_force_N", json::Value::number(f10(2 * zi)));
+            zj.set("tangential_force_N", json::Value::number(f10(2 * zi + 1)));
+            zj.set("lever_arm_mm", json::Value::number(arm[zi] * 1e3));
+            zones_j.set(zone_names[zi], zj);
+            disp_node_sets.push_back(unique_nodes_of_faces(faces, zone_faces[zi]));
+            disp_set_names.push_back(zone_names[zi] + "_zone");
+            disp_pads.push_back(pads.at(zone_names[zi] + "_pad"));
+            disp_normals.push_back(pads.at(zone_names[zi] + "_pad").normal);
+            disp_load_dir.push_back(Fz / std::max(Fz.norm(), 1e-12));
+        }
+        net_force_norm = net_f.norm();
+        load_info.set("target_torque_Nm", json::Value::number(torque_nm));
+        load_info.set("applied_torque_z_Nm", json::Value::number(net_torque_z));
+        load_info.set("applied_net_force_N", json::Value::number(net_force_norm));
+        load_info.set("zones", zones_j);
+    } else if (load_case == "pipe_clamp") {
+        // Power-Tool Pipe Clamp (Pose 3, opposing radial clamp: fingers vs thumb).
+        std::vector<std::string> zone_names = {"index", "middle", "ring", "pinky", "thumb"};
+        std::vector<std::vector<int>> zone_faces(5);
+        std::vector<Vec3> zone_ctr(5, {0, 0, 0});
+        std::vector<double> zone_area(5, 0.0);
+        for (int zi = 0; zi < 4; ++zi) {
+            const auto& f = zone_names[zi];
+            const Pad& p = pads.at(f + "_pad");
+            int d_id = comp_by_name.at(f + "_distal");
+            int m_id = comp_by_name.at(f + "_middle");
+            for (int fid : comp_faces[d_id]) if (faces[fid].normal.dot(p.normal) > 0.3) zone_faces[zi].push_back(fid);
+            for (int fid : comp_faces[m_id]) if (faces[fid].normal.dot(p.normal) > 0.3) zone_faces[zi].push_back(fid);
+        }
+        zone_faces[4] = select_pad_faces("thumb_distal", pads.at("thumb_pad"));
+        Vec3 grasp_ctr{0, 0, 0};
+        double area_sum = 0.0;
+        for (int zi = 0; zi < 5; ++zi) {
+            if (zone_faces[zi].empty()) { std::cerr << "ERROR: empty pipe_clamp zone " << zone_names[zi] << "\n"; return 5; }
+            for (int fid : zone_faces[zi]) {
+                zone_ctr[zi] += faces[fid].centroid * faces[fid].area;
+                zone_area[zi] += faces[fid].area;
+            }
+            zone_ctr[zi] = zone_ctr[zi] / zone_area[zi];
+            grasp_ctr += zone_ctr[zi] * zone_area[zi];
+            area_sum += zone_area[zi];
+        }
+        grasp_ctr = grasp_ctr / area_sum;
+        // Balanced clamp axis from finger centroid to thumb centroid.
+        Vec3 finger_ctr{0, 0, 0};
+        double finger_area = 0.0;
+        for (int zi = 0; zi < 4; ++zi) {
+            finger_ctr += zone_ctr[zi] * zone_area[zi];
+            finger_area += zone_area[zi];
+        }
+        finger_ctr = finger_ctr / finger_area;
+        Vec3 axis_clamp = zone_ctr[4] - finger_ctr;
+        axis_clamp = axis_clamp / axis_clamp.norm();
+        json::Value zones_j = json::Value::object();
+        for (int zi = 0; zi < 5; ++zi) {
+            Vec3 out = (zi < 4) ? (axis_clamp * -1.0) : axis_clamp;
+            double f_n = (zi < 4) ? (load_n / 4.0) : load_n;
+            Vec3 tr = out * (f_n / zone_area[zi]);
+            auto res = apply_traction(m, faces, zone_faces[zi], [&](const Vec3&, const Vec3&) { return tr; });
+            json::Value zj = json::Value::object();
+            zj.set("area_mm2", json::Value::number(zone_area[zi] * 1e6));
+            zj.set("applied_force_N", json::Value::number(f_n));
+            put_vec(zj, "direction", out);
+            zones_j.set(zone_names[zi], zj);
+            disp_node_sets.push_back(unique_nodes_of_faces(faces, zone_faces[zi]));
+            disp_set_names.push_back(zone_names[zi] + "_clamp_zone");
+            disp_pads.push_back(pads.at(zone_names[zi] + "_pad"));
+            disp_normals.push_back(pads.at(zone_names[zi] + "_pad").normal);
+            disp_load_dir.push_back(out);
+        }
+        put_vec(load_info, "clamp_axis", axis_clamp);
+        load_info.set("total_load_N", json::Value::number(load_n));
+        put_vec(load_info, "grasp_centroid_mm", grasp_ctr, 1000.0);
+        load_info.set("zones", zones_j);
+    } else if (load_case == "pinch_normal") {
+        // Bracket Precision Pinch (Pose 2, pure opposing normal pinch force).
+        const Pad& p_idx = pads.at("index_pad");
+        const Pad& p_th = pads.at("thumb_pad");
+        auto f_idx = select_pad_faces("index_distal", p_idx);
+        auto f_th = select_pad_faces("thumb_distal", p_th);
+        if (f_idx.empty() || f_th.empty()) { std::cerr << "ERROR: empty pinch_normal faces\n"; return 5; }
+        double a_idx = 0.0, a_th = 0.0;
+        for (int f : f_idx) a_idx += faces[f].area;
+        for (int f : f_th) a_th += faces[f].area;
+        auto res_idx = apply_traction(m, faces, f_idx, [&](const Vec3&, const Vec3& nf) {
+            return nf * (-load_n / a_idx);
+        });
+        auto res_th = apply_traction(m, faces, f_th, [&](const Vec3&, const Vec3& nf) {
+            return nf * (-load_n / a_th);
+        });
+        load_info.set("normal_force_per_pad_N", json::Value::number(load_n));
+        load_info.set("index_pad_area_mm2", json::Value::number(a_idx * 1e6));
+        load_info.set("thumb_pad_area_mm2", json::Value::number(a_th * 1e6));
+        load_info.set("index_pad_faces", json::Value::number(res_idx.faces));
+        load_info.set("thumb_pad_faces", json::Value::number(res_th.faces));
+        disp_node_sets.push_back(unique_nodes_of_faces(faces, f_idx));
+        disp_set_names.push_back("index_pad");
+        disp_pads.push_back(p_idx);
+        disp_normals.push_back(p_idx.normal);
+        disp_load_dir.push_back(p_idx.normal * -1.0);
+        disp_node_sets.push_back(unique_nodes_of_faces(faces, f_th));
+        disp_set_names.push_back("thumb_pad");
+        disp_pads.push_back(p_th);
+        disp_normals.push_back(p_th.normal);
+        disp_load_dir.push_back(p_th.normal * -1.0);
+    } else if (load_case == "thumb_press") {
+        // Thumb Clip-Press Overload (Pose 4, -Y/-Z on upright thumb dome).
+        Vec3 dir{0.0, -0.7071067811865476, -0.7071067811865476};
+        int d_id = comp_by_name.at("thumb_distal");
+        int p_id = comp_by_name.at("thumb_proximal");
+        Vec3 cd{0, 0, 0}, cp{0, 0, 0};
+        for (int nid : comps[d_id].corner_nodes) cd += node_pos(m, nid);
+        cd = cd / static_cast<double>(comps[d_id].corner_nodes.size());
+        for (int nid : comps[p_id].corner_nodes) cp += node_pos(m, nid);
+        cp = cp / static_cast<double>(comps[p_id].corner_nodes.size());
+        Vec3 axis = (cd - cp) / (cd - cp).norm();
+        double maxproj = -1e30;
+        for (int fid : comp_faces[d_id]) maxproj = std::max(maxproj, faces[fid].centroid.dot(axis));
+        std::vector<int> sel;
+        for (int fid : comp_faces[d_id]) if (faces[fid].centroid.dot(axis) >= maxproj - 3.0e-3) sel.push_back(fid);
+        if (sel.empty()) { std::cerr << "ERROR: empty thumb_press tip faces\n"; return 5; }
+        double area = 0.0;
+        for (int fid : sel) area += faces[fid].area;
+        Vec3 tr = dir * (load_n / area);
+        auto res = apply_traction(m, faces, sel, [&](const Vec3&, const Vec3&) { return tr; });
+        load_info.set("load_N", json::Value::number(load_n));
+        load_info.set("tip_area_mm2", json::Value::number(area * 1e6));
+        load_info.set("tip_faces", json::Value::number(res.faces));
+        put_vec(load_info, "direction", dir);
+        disp_node_sets.push_back(unique_nodes_of_faces(faces, sel));
+        disp_set_names.push_back("thumb_tip");
+        disp_pads.push_back(pads.at("thumb_pad"));
+        disp_normals.push_back(pads.at("thumb_pad").normal);
+        disp_load_dir.push_back(dir);
+    } else if (load_case == "rack_bump") {
+        // Closed-Fist Rack Bump (Pose 3, +Y/-Z on dorsal faces of curled knuckles).
+        Vec3 dir{0.0, 0.6, -0.8};
+        dir = dir / dir.norm();
+        std::vector<std::string> fingers = {"index", "middle", "ring", "pinky"};
+        json::Value per = json::Value::object();
+        for (const auto& f : fingers) {
+            int p_id = comp_by_name.at(f + "_proximal");
+            int m_id = comp_by_name.at(f + "_middle");
+            std::vector<int> sel;
+            for (int fid : comp_faces[p_id]) {
+                const auto& fc = faces[fid];
+                if (fc.normal.z > 0.5 && fc.centroid.z > 0.085) sel.push_back(fid);
+            }
+            for (int fid : comp_faces[m_id]) {
+                const auto& fc = faces[fid];
+                if (fc.normal.y > 0.5 && fc.centroid.z > 0.075) sel.push_back(fid);
+            }
+            if (sel.empty()) { std::cerr << "ERROR: empty rack_bump faces for " << f << "\n"; return 5; }
+            double area = 0.0;
+            for (int fid : sel) area += faces[fid].area;
+            double f_n = load_n / 4.0;
+            Vec3 tr = dir * (f_n / area);
+            auto res = apply_traction(m, faces, sel, [&](const Vec3&, const Vec3&) { return tr; });
+            json::Value fj = json::Value::object();
+            fj.set("area_mm2", json::Value::number(area * 1e6));
+            fj.set("faces", json::Value::number(res.faces));
+            fj.set("applied_force_N", json::Value::number(f_n));
+            per.set(f, fj);
+            disp_node_sets.push_back(unique_nodes_of_faces(faces, sel));
+            disp_set_names.push_back(f + "_knuckle");
+            disp_pads.push_back(pads.at(f + "_pad"));
+            disp_normals.push_back(Vec3{0, -1, 0});
+            disp_load_dir.push_back(dir);
+        }
+        load_info.set("total_load_N", json::Value::number(load_n));
+        load_info.set("per_finger_N", json::Value::number(load_n / 4.0));
+        put_vec(load_info, "direction", dir);
+        load_info.set("fingers", per);
+    } else if (load_case == "pinky_catch") {
+        // Pinky Ulnar Bin Catch (Pose 1, +/-X sideways snag on pinky distal tip).
+        double sign = (second_param >= 0.0) ? 1.0 : -1.0;
+        Vec3 dir{sign, 0, 0};
+        int d_id = comp_by_name.at("pinky_distal");
+        int m_id = comp_by_name.at("pinky_middle");
+        Vec3 cd{0, 0, 0}, cm{0, 0, 0};
+        for (int nid : comps[d_id].corner_nodes) cd += node_pos(m, nid);
+        cd = cd / static_cast<double>(comps[d_id].corner_nodes.size());
+        for (int nid : comps[m_id].corner_nodes) cm += node_pos(m, nid);
+        cm = cm / static_cast<double>(comps[m_id].corner_nodes.size());
+        Vec3 axis = (cd - cm) / (cd - cm).norm();
+        double maxproj = -1e30;
+        for (int fid : comp_faces[d_id]) maxproj = std::max(maxproj, faces[fid].centroid.dot(axis));
+        std::vector<int> sel;
+        for (int fid : comp_faces[d_id]) if (faces[fid].centroid.dot(axis) >= maxproj - 2.5e-3) sel.push_back(fid);
+        if (sel.empty()) { std::cerr << "ERROR: empty pinky_catch tip faces\n"; return 5; }
+        double area = 0.0;
+        for (int fid : sel) area += faces[fid].area;
+        Vec3 tr = dir * (load_n / area);
+        auto res = apply_traction(m, faces, sel, [&](const Vec3&, const Vec3&) { return tr; });
+        load_info.set("load_N", json::Value::number(load_n));
+        load_info.set("direction_sign", json::Value::number(sign));
+        load_info.set("tip_area_mm2", json::Value::number(area * 1e6));
+        load_info.set("tip_faces", json::Value::number(res.faces));
+        put_vec(load_info, "direction", dir);
+        disp_node_sets.push_back(unique_nodes_of_faces(faces, sel));
+        disp_set_names.push_back("pinky_fingertip");
+        disp_pads.push_back(pads.at("pinky_pad"));
+        disp_normals.push_back(Vec3{0, 1, 0});
+        disp_load_dir.push_back(dir);
     } else {
         std::cerr << "Unknown case: " << load_case << "\n";
         return 2;
@@ -1939,6 +2825,8 @@ int main(int argc, char* argv[]) {
         if (c.name.rfind("actuator_pins", 0) == 0) act_pin_centers.push_back(c.center_m);
     }
     double palm_anchor = 0.0, palm_dorsal_bridge = 0.0, palm_mcp_pedestal = 0.0;
+    double palm_bolt_lug = 0.0, palm_lower_rail = 0.0, palm_boss10 = 0.0;
+    double palm_pinky_deck = 0.0, palm_ulnar_corner = 0.0;
     for (int e : comps[palm_id].elems) {
         const auto& el = m.tet10_elements[e];
         Vec3 ctr{0, 0, 0};
@@ -1949,12 +2837,25 @@ int main(int argc, char* argv[]) {
         if (ctr.z >= 0.010 && ctr.z <= 0.025) palm_wrist_10_25 = std::max(palm_wrist_10_25, vm);
         double r_boss = std::hypot(ctr.x - boss_center.x, ctr.z - boss_center.z);
         if (r_boss <= 13e-3 && ctr.y <= 16e-3) palm_boss = std::max(palm_boss, vm);
+        if (r_boss <= 10.5e-3 && ctr.y <= 16e-3) palm_boss10 = std::max(palm_boss10, vm);
         bool in_boss = (r_boss <= 15e-3 && ctr.y <= 16e-3);
         if (ctr.z > 0.020 && !in_boss && ctr.z > 0.025) palm_rail = std::max(palm_rail, vm);
+        if (ctr.z >= 0.020 && ctr.z <= 0.075 && std::abs(ctr.x) >= 28e-3 && !in_boss)
+            palm_lower_rail = std::max(palm_lower_rail, vm);
         if (ctr.z >= 0.055 && ctr.z <= 0.088 && ctr.y <= -0.002)
             palm_dorsal_bridge = std::max(palm_dorsal_bridge, vm);
         if (ctr.z >= 0.072 && ctr.z <= 0.095 && ctr.y > -0.002)
             palm_mcp_pedestal = std::max(palm_mcp_pedestal, vm);
+        if (ctr.x >= 30e-3 && ctr.z >= 0.072 && ctr.z <= 0.082 && ctr.y <= 12e-3)
+            palm_pinky_deck = std::max(palm_pinky_deck, vm);
+        if (ctr.x >= 38e-3 && ctr.z >= 0.060 && ctr.z <= 0.095)
+            palm_ulnar_corner = std::max(palm_ulnar_corner, vm);
+        if (ctr.z <= 0.012) {
+            for (const auto& hc : hole_c) {
+                double r = std::hypot(ctr.x - hc[0], ctr.y - hc[1]);
+                if (r <= 8e-3) palm_bolt_lug = std::max(palm_bolt_lug, vm);
+            }
+        }
         for (const auto& ac : act_pin_centers) {
             if ((ctr - ac).norm() <= 12e-3) palm_anchor = std::max(palm_anchor, vm);
         }
@@ -1976,7 +2877,12 @@ int main(int argc, char* argv[]) {
     pj.set("wrist_junction_z_le_20mm_peak_vm_MPa", json::Value::number(palm_wrist_z20 / 1e6));
     pj.set("wrist_junction_10_to_25mm_peak_vm_MPa", json::Value::number(palm_wrist_10_25 / 1e6));
     pj.set("cmc_boss_root_peak_vm_MPa", json::Value::number(palm_boss / 1e6));
+    pj.set("cmc_boss_10mm_root_peak_vm_MPa", json::Value::number(palm_boss10 / 1e6));
     pj.set("perimeter_rail_peak_vm_MPa", json::Value::number(palm_rail / 1e6));
+    pj.set("lower_palm_rail_peak_vm_MPa", json::Value::number(palm_lower_rail / 1e6));
+    pj.set("wrist_bolt_lug_peak_vm_MPa", json::Value::number(palm_bolt_lug / 1e6));
+    pj.set("pinky_ulnar_deck_peak_vm_MPa", json::Value::number(palm_pinky_deck / 1e6));
+    pj.set("ulnar_corner_peak_vm_MPa", json::Value::number(palm_ulnar_corner / 1e6));
     pj.set("dorsal_bridge_peak_vm_MPa", json::Value::number(palm_dorsal_bridge / 1e6));
     pj.set("mcp_pedestal_peak_vm_MPa", json::Value::number(palm_mcp_pedestal / 1e6));
     pj.set("actuator_anchor_clevis_peak_vm_MPa", json::Value::number(palm_anchor / 1e6));
@@ -1984,6 +2890,104 @@ int main(int argc, char* argv[]) {
     pj.set("twist_about_z_deg", json::Value::number(palm_twist_rad * 180.0 / M_PI));
     pj.set("twist_band_nodes", json::Value::number(twist_cnt));
     out.set("palm_regions", pj);
+
+    // Palm upper-band deflection summary.
+    {
+        double pmax = 0.0, psum = 0.0;
+        int pn = 0;
+        for (int nid : comps[palm_id].nodes) {
+            const auto& p = m.nodes[nid];
+            if (p.z < 0.075) continue;
+            double um = std::sqrt(std::pow(u[m.dof_index(nid, 0)], 2) +
+                                  std::pow(u[m.dof_index(nid, 1)], 2) +
+                                  std::pow(u[m.dof_index(nid, 2)], 2));
+            pmax = std::max(pmax, um);
+            psum += um;
+            pn++;
+        }
+        out.set("palm_upper_band_max_disp_mm", json::Value::number(pmax * 1000.0));
+        out.set("palm_upper_band_mean_disp_mm",
+                json::Value::number(pn > 0 ? psum / pn * 1000.0 : 0.0));
+    }
+
+    // Component sub-region stresses (horn, PIP boss, thumb stack).
+    {
+        json::Value rj = json::Value::object();
+        auto peak_in_radius = [&](const std::string& comp, const Vec3& ctr, double rad_m) {
+            if (!comp_by_name.count(comp)) return 0.0;
+            int cid = comp_by_name.at(comp);
+            double pk = 0.0;
+            for (int e : comps[cid].elems) {
+                const auto& el = m.tet10_elements[e];
+                Vec3 ec{0, 0, 0};
+                for (int k = 0; k < 4; ++k) ec += node_pos(m, el[k]);
+                ec = ec / 4.0;
+                if ((ec - ctr).norm() <= rad_m) pk = std::max(pk, stresses[e].von_mises);
+            }
+            return pk / 1e6;
+        };
+        auto comp_peak = [&](const std::string& comp) {
+            if (!comp_by_name.count(comp)) return 0.0;
+            int cid = comp_by_name.at(comp);
+            double pk = 0.0;
+            for (int e : comps[cid].elems) pk = std::max(pk, stresses[e].von_mises);
+            return pk / 1e6;
+        };
+        // Index horn pin: index_pins_* closest to actuator_1_clevis.
+        if (comp_by_name.count("actuator_1_clevis")) {
+            Vec3 clevis_c = comps[comp_by_name.at("actuator_1_clevis")].center_m;
+            double best_d = 1e30;
+            Vec3 horn_c{0, 0, 0};
+            std::string horn_pin;
+            for (const auto& c : comps) {
+                if (c.name.rfind("index_pins_", 0) == 0) {
+                    double d = (c.center_m - clevis_c).norm();
+                    if (d < best_d) { best_d = d; horn_c = c.center_m; horn_pin = c.name; }
+                }
+            }
+            rj.set("index_horn_pin", json::Value::string(horn_pin));
+            put_vec(rj, "index_horn_pin_center_mm", horn_c, 1000.0);
+            rj.set("index_proximal_horn_peak_vm_MPa",
+                   json::Value::number(peak_in_radius("index_proximal", horn_c, 9e-3)));
+        }
+        // Pinky PIP pin: pinky_pins_* closest to midpoint of pinky proximal/middle.
+        if (comp_by_name.count("pinky_proximal") && comp_by_name.count("pinky_middle")) {
+            Vec3 pm = (comps[comp_by_name.at("pinky_proximal")].center_m +
+                       comps[comp_by_name.at("pinky_middle")].center_m) * 0.5;
+            double best_d = 1e30;
+            Vec3 pip_c{0, 0, 0};
+            for (const auto& c : comps) {
+                if (c.name.rfind("pinky_pins_", 0) == 0) {
+                    double d = (c.center_m - pm).norm();
+                    if (d < best_d) { best_d = d; pip_c = c.center_m; }
+                }
+            }
+            rj.set("pinky_pip_boss_peak_vm_MPa",
+                   json::Value::number(peak_in_radius("pinky_middle", pip_c, 8e-3)));
+            rj.set("pinky_proximal_clevis_peak_vm_MPa",
+                   json::Value::number(peak_in_radius("pinky_proximal", pip_c, 9e-3)));
+        }
+        rj.set("thumb_pron_collar_peak_vm_MPa",
+               json::Value::number(comp_peak("thumb_pron_collar")));
+        rj.set("thumb_swivel_lug_peak_vm_MPa",
+               json::Value::number(comp_peak("thumb_swivel_lug")));
+        rj.set("thumb_cmc_housing_peak_vm_MPa",
+               json::Value::number(comp_peak("thumb_cmc_housing")));
+        rj.set("thumb_cmc_yoke_peak_vm_MPa",
+               json::Value::number(comp_peak("thumb_cmc_yoke")));
+        rj.set("thumb_link1_peak_vm_MPa", json::Value::number(comp_peak("thumb_link1")));
+        rj.set("thumb_proximal_peak_vm_MPa",
+               json::Value::number(comp_peak("thumb_proximal")));
+        rj.set("index_link1_peak_vm_MPa", json::Value::number(comp_peak("index_link1")));
+        rj.set("index_link2_peak_vm_MPa", json::Value::number(comp_peak("index_link2")));
+        for (int k = 1; k <= 4; ++k) {
+            rj.set("actuator_" + std::to_string(k) + "_slider_rod_peak_vm_MPa",
+                   json::Value::number(comp_peak("actuator_" + std::to_string(k) + "_slider_rod")));
+            rj.set("actuator_" + std::to_string(k) + "_housing_peak_vm_MPa",
+                   json::Value::number(comp_peak("actuator_" + std::to_string(k) + "_housing")));
+        }
+        out.set("component_regions", rj);
+    }
 
     // Displacement metrics for selected load regions.
     json::Value dispj = json::Value::object();
@@ -2003,22 +3007,54 @@ int main(int argc, char* argv[]) {
         }
         dj.set("max_node_disp_mm", json::Value::number(umax * 1000.0));
         dj.set("node_count", json::Value::number(static_cast<double>(disp_node_sets[k].size())));
-        if (load_case == "pinch") {
+        if (load_case == "pinch" || load_case == "pinch_normal") {
             double comp = std::abs(mu.dot(disp_load_dir[k])) * 1000.0 / load_n;
             dj.set("normal_deflection_mm", json::Value::number(mu.dot(disp_load_dir[k]) * 1000.0));
             dj.set("compliance_mm_per_N", json::Value::number(comp));
-        } else if (load_case == "lateral") {
-            double defl = std::abs(mu.dot(lateral_dir)) * 1000.0;
+        } else if (load_case == "lateral" || load_case == "crate_push" ||
+                   load_case == "pinky_catch") {
+            double defl = std::abs(mu.dot(disp_load_dir[k])) * 1000.0;
             dj.set("lateral_deflection_mm", json::Value::number(defl));
             dj.set("lateral_compliance_mm_per_N", json::Value::number(defl / load_n));
-        } else if (load_case == "back_snag" || load_case == "axial_poke") {
+        } else if (load_case == "back_snag" || load_case == "axial_poke" ||
+                   load_case == "wall_brace" || load_case == "rack_bump" ||
+                   load_case == "thumb_press" || load_case == "pipe_clamp" ||
+                   load_case == "bar_hang") {
             double defl = std::abs(mu.dot(disp_load_dir[k])) * 1000.0;
             dj.set("deflection_along_load_mm", json::Value::number(defl));
             dj.set("compliance_mm_per_N", json::Value::number(defl / load_n));
+            if (load_case == "bar_hang") {
+                dj.set("vertical_deflection_mm", json::Value::number(defl));
+            }
         }
         dispj.set(disp_set_names[k], dj);
     }
     out.set("deflections", dispj);
+    if (load_case == "pinch_normal") {
+        double di = std::abs(dispj.at("index_pad").at("normal_deflection_mm").as_double());
+        double dt = std::abs(dispj.at("thumb_pad").at("normal_deflection_mm").as_double());
+        out.set("pad_closure_deflection_mm", json::Value::number(di + dt));
+        out.set("pad_closure_compliance_mm_per_N",
+                json::Value::number((di + dt) / load_n));
+    }
+    if (load_case == "wrench_twist") {
+        double num_z = 0.0, den_z = 0.0;
+        for (size_t k = 0; k < disp_node_sets.size(); ++k) {
+            for (int nid : disp_node_sets[k]) {
+                double px = m.nodes[nid].x;
+                double py = m.nodes[nid].y;
+                double ux = u[m.dof_index(nid, 0)];
+                double uy = u[m.dof_index(nid, 1)];
+                num_z += px * uy - py * ux;
+                den_z += px * px + py * py;
+            }
+        }
+        double twist_rad = (den_z > 0.0) ? num_z / den_z : 0.0;
+        double twist_deg = std::abs(twist_rad) * 180.0 / M_PI;
+        out.set("wrench_twist_angle_deg", json::Value::number(twist_deg));
+        out.set("wrench_torsional_stiffness_Nm_per_deg",
+                json::Value::number(twist_deg > 1e-12 ? load_n / twist_deg : 0.0));
+    }
     if (load_case == "jar_twist") {
         // Compute effective twist angle (deg) of the 5 contact zones about grasp_ctr X-axis.
         const auto* gc = load_info.find("grasp_centroid_mm");
@@ -2074,9 +3110,10 @@ int main(int argc, char* argv[]) {
             double dc = (d == 0) ? dt.dir.x : (d == 1) ? dt.dir.y : dt.dir.z;
             q += dc * u[m.dof_index(s, d)];
         }
-        for (int i = 0; i < 6; ++i) {
+        for (int i = 0; i < 10; ++i) {
             int mn = dt.master_nodes[i];
             double w = dt.weights[i];
+            if (w == 0.0 || mn < 0) continue;
             for (int d = 0; d < 3; ++d) {
                 double dc = (d == 0) ? dt.dir.x : (d == 1) ? dt.dir.y : dt.dir.z;
                 q -= w * dc * u[m.dof_index(mn, d)];

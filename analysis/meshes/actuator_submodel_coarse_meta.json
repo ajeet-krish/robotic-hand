@@ -1,0 +1,75 @@
+{
+  "pose": "pose3_fist",
+  "level": "coarse",
+  "step": "exports/revD/hand_revD_pose3_fist.step",
+  "mesh_file": "analysis/meshes/actuator_submodel_coarse.msh",
+  "units": "SI meters in .msh; component coords in mm in this metadata",
+  "structural_parts": 7,
+  "node_count": 32824,
+  "tet10_count": 16775,
+  "dof_count": 98472,
+  "gmsh_generate_s": 0.51,
+  "total_build_s": 7.55,
+  "mesh_size_factor": 1.35,
+  "min_det6_mm6": 0.021401150965197274,
+  "gmsh_version": "4.15.2",
+  "thread_model": "Locked Rev D annular thread grooves simplified to a smooth 2.85 mm pitch-diameter cylinder (radius 1.425 mm) for clean convergent Tet10 meshing.",
+  "components": [
+    {
+      "name": "actuator_1_clevis",
+      "nodes": 5124,
+      "tet10": 2504,
+      "mesh_volume_mm3": 158.7139,
+      "cad_occ_volume_mm3": 158.2852,
+      "min_det6_mm6": 0.021401150965197274
+    },
+    {
+      "name": "actuator_1_collar",
+      "nodes": 2376,
+      "tet10": 1162,
+      "mesh_volume_mm3": 103.1076,
+      "cad_occ_volume_mm3": 102.866,
+      "min_det6_mm6": 0.031406334434751215
+    },
+    {
+      "name": "actuator_1_housing",
+      "nodes": 8602,
+      "tet10": 4423,
+      "mesh_volume_mm3": 2117.348,
+      "cad_occ_volume_mm3": 2126.4597,
+      "min_det6_mm6": 0.1177039029756225
+    },
+    {
+      "name": "actuator_1_jam_nut",
+      "nodes": 2007,
+      "tet10": 939,
+      "mesh_volume_mm3": 37.376,
+      "cad_occ_volume_mm3": 36.988,
+      "min_det6_mm6": 0.10788339546829533
+    },
+    {
+      "name": "actuator_1_nut",
+      "nodes": 4457,
+      "tet10": 2408,
+      "mesh_volume_mm3": 139.5,
+      "cad_occ_volume_mm3": 139.3885,
+      "min_det6_mm6": 0.05949882563087828
+    },
+    {
+      "name": "actuator_1_screw",
+      "nodes": 4529,
+      "tet10": 2478,
+      "mesh_volume_mm3": 158.3847,
+      "cad_occ_volume_mm3": 162.7398,
+      "min_det6_mm6": 0.08459284958696732
+    },
+    {
+      "name": "actuator_1_slider_rod",
+      "nodes": 5729,
+      "tet10": 2861,
+      "mesh_volume_mm3": 258.0748,
+      "cad_occ_volume_mm3": 257.9232,
+      "min_det6_mm6": 0.15122934001508265
+    }
+  ]
+}

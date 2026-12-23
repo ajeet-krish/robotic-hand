@@ -1,183 +1,776 @@
 {
   "pose": "pose1_open",
-  "step": "exports/revC/hand_revC_pose1_open.step",
+  "step": "exports/revD/hand_revD_pose1_open.step",
   "solids": [
     {
-      "tag": 79,
-      "occ_name": "Shapes/hand_revC_pose1_open/actuator_1_barrel",
-      "volume_mm3": 4808.8426064988935,
+      "component": "actuator_1_clevis",
+      "body": "actuator_1_clevis",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 158.28985788159687,
+      "volume_mm3_locked": 158.28985788159687,
+      "mass_g_locked": 0.444795,
       "center": [
-        -27.88627817698308,
-        0.39137787233040966,
-        51.47766474010302
+        -29.157571656855957,
+        10.65012626040653,
+        95.92945431302593
       ],
       "bbox_min": [
-        -34.18992265897447,
-        -9.338765725800416,
-        19.9999999
+        -32.6875771596952,
+        6.477296639060945,
+        92.20011237539936
       ],
       "bbox_max": [
-        -21.676766801908933,
-        10.692837411936852,
-        77.54534320857145
+        -25.700226302099352,
+        15.180084497541324,
+        102.08115108865317
       ],
-      "component": "actuator_1_barrel"
+      "tag": 84,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:42]/SOLID"
     },
     {
-      "tag": 78,
-      "occ_name": "Shapes/hand_revC_pose1_open/actuator_1_rod",
-      "volume_mm3": 433.13472954594187,
+      "component": "actuator_1_collar",
+      "body": "actuator_1_collar",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 102.86595365465405,
+      "volume_mm3_locked": 102.86595365465405,
+      "mass_g_locked": 0.289053,
       "center": [
-        -29.0718883475114,
-        8.225326336420071,
-        88.95630235997058
+        -28.333070894373332,
+        4.867916654243638,
+        68.44212153393282
       ],
       "bbox_min": [
-        -32.7500001,
-        3.087697341308788,
-        76.03389636767763
+        -33.378156202465355,
+        -0.27748829413750337,
+        66.3680680819588
       ],
       "bbox_max": [
-        -25.7499999,
-        14.619044361142672,
-        101.35185688168384
+        -23.256140453125347,
+        9.77759136415617,
+        70.73158075108383
       ],
-      "component": "actuator_1_rod"
+      "tag": 86,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
+      "component": "actuator_1_housing",
+      "body": "actuator_1_housing",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 2126.4517875309107,
+      "volume_mm3_locked": 2126.4517875309107,
+      "mass_g_locked": 5.97533,
+      "center": [
+        -27.56920676323813,
+        -1.0513518895563465,
+        42.98463199259506
+      ],
+      "bbox_min": [
+        -33.30183465876695,
+        -9.250000100000001,
+        19.7499999
+      ],
+      "bbox_max": [
+        -22.263084135654864,
+        9.533778064012457,
+        68.56535941400249
+      ],
+      "tag": 90,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:45]/SOLID"
+    },
+    {
+      "component": "actuator_1_jam_nut",
+      "body": "actuator_1_jam_nut",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 36.98799925043045,
+      "volume_mm3_locked": 36.98799925043045,
+      "mass_g_locked": 0.288506,
+      "center": [
+        -29.04511026012073,
+        10.138712937766792,
+        92.18019890330358
+      ],
+      "bbox_min": [
+        -32.3351085749195,
+        6.258414028490323,
+        90.39165192005481
+      ],
+      "bbox_max": [
+        -25.75511194532195,
+        14.019011847043265,
+        93.96874588655231
+      ],
+      "tag": 85,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:43]/SOLID"
+    },
+    {
+      "component": "actuator_1_nut",
+      "body": "actuator_1_nut",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 139.38850624381237,
+      "volume_mm3_locked": 139.38850624381237,
+      "mass_g_locked": 0.391682,
+      "center": [
+        -28.13839801958817,
+        4.1512713636183305,
+        61.952087435162
+      ],
+      "bbox_min": [
+        -31.414796007127347,
+        -0.20477671613264076,
+        58.96609301325946
+      ],
+      "bbox_max": [
+        -24.87118811868843,
+        8.970689903881686,
+        65.24439569589863
+      ],
+      "tag": 88,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_1_screw",
+      "body": "actuator_1_screw",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 162.73981194003548,
+      "volume_mm3_locked": 162.73981194003548,
+      "mass_g_locked": 1.269371,
+      "center": [
+        -27.835065236698796,
+        1.1816056021717067,
+        51.84002725049636
+      ],
+      "bbox_min": [
+        -29.78621156171767,
+        -2.9869738260229393,
+        39.750989682755765
+      ],
+      "bbox_max": [
+        -25.883639818298438,
+        5.347872494295883,
+        63.91877123357426
+      ],
+      "tag": 87,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_1_slider_rod",
+      "body": "actuator_1_slider_rod",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 257.92322917389777,
+      "volume_mm3_locked": 257.92322917389777,
+      "mass_g_locked": 2.011801,
+      "center": [
+        -28.669463362507265,
+        7.358026409600329,
+        79.65682512922541
+      ],
+      "bbox_min": [
+        -31.423373448657912,
+        1.7083709238528841,
+        64.03096606477003
+      ],
+      "bbox_max": [
+        -25.867173744310335,
+        12.649557513501898,
+        93.66979994871565
+      ],
+      "tag": 89,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_2_clevis",
+      "body": "actuator_2_clevis",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 158.29020587554476,
+      "volume_mm3_locked": 158.29020587554476,
+      "mass_g_locked": 0.444795,
+      "center": [
+        -9.843114581819478,
+        11.065349331476467,
+        99.823808470981
+      ],
+      "bbox_min": [
+        -13.283074321444037,
+        7.073252610378871,
+        96.59801457175332
+      ],
+      "bbox_max": [
+        -6.326088342877287,
+        15.194837049921343,
+        105.68735916485596
+      ],
       "tag": 77,
-      "occ_name": "Shapes/hand_revC_pose1_open/actuator_2_barrel",
-      "volume_mm3": 4808.842001272181,
-      "center": [
-        -11.12314576628003,
-        6.436471474340974,
-        53.96502093004199
-      ],
-      "bbox_min": [
-        -17.32514170128881,
-        -0.21075887003724486,
-        21.9999999
-      ],
-      "bbox_max": [
-        -4.828016931164032,
-        13.235921384658436,
-        79.73378161752609
-      ],
-      "component": "actuator_2_barrel"
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:38]/SOLID"
     },
     {
-      "tag": 76,
-      "occ_name": "Shapes/hand_revC_pose1_open/actuator_2_rod",
-      "volume_mm3": 445.28886129167387,
+      "component": "actuator_2_collar",
+      "body": "actuator_2_collar",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 102.86595365465344,
+      "volume_mm3_locked": 102.86595365465344,
+      "mass_g_locked": 0.289053,
       "center": [
-        -9.93678960378369,
-        8.99209067146761,
-        92.50069030453169
+        -10.661766067520755,
+        8.95842913253856,
+        71.80378896194519
       ],
       "bbox_min": [
-        -13.250001045286792,
-        5.496114384871592,
-        79.26820880794529
+        -15.738549107390787,
+        3.841619717018735,
+        70.35512057836088
       ],
       "bbox_max": [
-        -6.249998954713208,
-        14.619045306429465,
-        105.35185782697064
+        -5.616638722406046,
+        13.98160258405464,
+        73.64425595505875
       ],
-      "component": "actuator_2_rod"
+      "tag": 79,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 75,
-      "occ_name": "Shapes/hand_revC_pose1_open/actuator_3_barrel",
-      "volume_mm3": 4808.846054127759,
+      "component": "actuator_2_housing",
+      "body": "actuator_2_housing",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 2162.893136338173,
+      "volume_mm3_locked": 2162.893136338173,
+      "mass_g_locked": 6.07773,
       "center": [
-        11.101330993617049,
-        0.46674929090687994,
-        53.46234774242956
+        -11.430223593730325,
+        6.42929101217294,
+        45.510130698862014
       ],
       "bbox_min": [
-        4.7864902104468,
-        -9.321045218702087,
-        21.9999999
+        -16.737898429977097,
+        0.5915331150964412,
+        21.7499999
       ],
       "bbox_max": [
-        17.320722831716143,
-        10.833853993920737,
-        79.53112280808486
+        -5.69280381283313,
+        13.854330457209931,
+        71.26815590009305
       ],
-      "component": "actuator_3_barrel"
+      "tag": 83,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:41]/SOLID"
     },
     {
+      "component": "actuator_2_jam_nut",
+      "body": "actuator_2_jam_nut",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 36.987999250430875,
+      "volume_mm3_locked": 36.987999250430875,
+      "mass_g_locked": 0.288506,
+      "center": [
+        -9.953670904196066,
+        11.05293925897162,
+        96.03979183015173
+      ],
+      "bbox_min": [
+        -13.236096787747636,
+        7.2280226378982535,
+        94.72108566446995
+      ],
+      "bbox_max": [
+        -6.6712450206444895,
+        14.877855880044972,
+        97.35849799583346
+      ],
+      "tag": 78,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:39]/SOLID"
+    },
+    {
+      "component": "actuator_2_nut",
+      "body": "actuator_2_nut",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 139.38850624381146,
+      "volume_mm3_locked": 139.38850624381146,
+      "mass_g_locked": 0.391682,
+      "center": [
+        -10.852491655345727,
+        9.104098387306147,
+        65.2758162642318
+      ],
+      "bbox_min": [
+        -14.12209908851005,
+        4.996243097534626,
+        62.55627474903106
+      ],
+      "bbox_max": [
+        -7.579329262752647,
+        13.752364220570065,
+        68.11703352497408
+      ],
+      "tag": 81,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_2_screw",
+      "body": "actuator_2_screw",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 162.33768925504592,
+      "volume_mm3_locked": 162.33768925504592,
+      "mass_g_locked": 1.266234,
+      "center": [
+        -11.156189274820951,
+        7.495919361033139,
+        54.88063605030997
+      ],
+      "bbox_min": [
+        -13.104693363356755,
+        4.869025409605966,
+        42.78434020809053
+      ],
+      "bbox_max": [
+        -9.207747716161576,
+        10.122689589978805,
+        66.97580977659027
+      ],
+      "tag": 80,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_2_slider_rod",
+      "body": "actuator_2_slider_rod",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 258.0060970053596,
+      "volume_mm3_locked": 258.0060970053596,
+      "mass_g_locked": 2.012448,
+      "center": [
+        -10.3272279492641,
+        9.947976177425128,
+        83.2540391734057
+      ],
+      "bbox_min": [
+        -13.126979738851627,
+        6.273409521210312,
+        67.61281989953989
+      ],
+      "bbox_max": [
+        -7.575569888877752,
+        13.480283984763142,
+        97.24915235979338
+      ],
+      "tag": 82,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_3_clevis",
+      "body": "actuator_3_clevis",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 158.2896732138657,
+      "volume_mm3_locked": 158.2896732138657,
+      "mass_g_locked": 0.444794,
+      "center": [
+        9.843588626808131,
+        10.641332233075643,
+        96.9323675437817
+      ],
+      "bbox_min": [
+        6.311021256786414,
+        6.4653975258831435,
+        93.19157460094797
+      ],
+      "bbox_max": [
+        13.302670687059848,
+        15.184560606290187,
+        103.09036455376524
+      ],
+      "tag": 70,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:34]/SOLID"
+    },
+    {
+      "component": "actuator_3_collar",
+      "body": "actuator_3_collar",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 102.8659536546537,
+      "volume_mm3_locked": 102.8659536546537,
+      "mass_g_locked": 0.289053,
+      "center": [
+        10.677958807455004,
+        4.786270450112664,
+        69.486837782676
+      ],
+      "bbox_min": [
+        5.632964850170267,
+        -0.3587602987161202,
+        67.3992230954549
+      ],
+      "bbox_max": [
+        15.755207208251006,
+        9.692541083750497,
+        71.78588046263575
+      ],
       "tag": 72,
-      "occ_name": "",
-      "volume_mm3": 417.5399084254386,
-      "center": [
-        9.916827791055757,
-        8.317102625115094,
-        90.40745483511563
-      ],
-      "bbox_min": [
-        6.2499999,
-        3.2328326704377113,
-        77.99854498909693
-      ],
-      "bbox_max": [
-        13.2500001,
-        14.619044361142672,
-        102.35185688168384
-      ],
-      "component": "actuator_3_rod"
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 73,
-      "occ_name": "",
-      "volume_mm3": 4428.735418268133,
+      "component": "actuator_3_housing",
+      "body": "actuator_3_housing",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 2051.608377067156,
+      "volume_mm3_locked": 2051.608377067156,
+      "mass_g_locked": 5.76502,
       "center": [
-        27.915427012921324,
-        6.4996800566580655,
-        49.94029039958388
+        11.43401639070936,
+        -1.0849861182816933,
+        44.62588355671124
       ],
       "bbox_min": [
-        21.697085845743075,
-        -0.1735998017489428,
-        19.9999999
+        5.709624429673616,
+        -9.2500001,
+        21.7499999
       ],
       "bbox_max": [
-        34.23966306731091,
-        13.346032645716324,
-        73.7585259992983
+        16.734792374580884,
+        9.446252517753935,
+        69.62475654567757
       ],
-      "component": "actuator_4_barrel"
+      "tag": 76,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:37]/SOLID"
     },
     {
+      "component": "actuator_3_jam_nut",
+      "body": "actuator_3_jam_nut",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 36.987999250430576,
+      "volume_mm3_locked": 36.987999250430576,
+      "mass_g_locked": 0.288506,
+      "center": [
+        9.95752321896766,
+        10.119218886651755,
+        93.18463611610355
+      ],
+      "bbox_min": [
+        6.666865083171615,
+        6.23847025181782,
+        91.38628681000039
+      ],
+      "bbox_max": [
+        13.248181354763709,
+        13.999967521485686,
+        94.98298542220668
+      ],
+      "tag": 71,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:35]/SOLID"
+    },
+    {
+      "component": "actuator_3_nut",
+      "body": "actuator_3_nut",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 139.38850624381163,
+      "volume_mm3_locked": 139.38850624381163,
+      "mass_g_locked": 0.391682,
+      "center": [
+        10.875196672379902,
+        4.051100105943882,
+        62.998952923295015
+      ],
+      "bbox_min": [
+        7.597771775186868,
+        -0.30947891205441963,
+        60.00751735742415
+      ],
+      "bbox_max": [
+        14.143189761588996,
+        8.873292757155351,
+        66.3006356328312
+      ],
       "tag": 74,
-      "occ_name": "",
-      "volume_mm3": 381.9273874188701,
-      "center": [
-        29.100743276379088,
-        9.15484614891522,
-        84.34561661615024
-      ],
-      "bbox_min": [
-        25.74999621953289,
-        5.6089318302257105,
-        73.23477748103278
-      ],
-      "bbox_max": [
-        32.75000378046711,
-        14.619048041609783,
-        95.35186056215096
-      ],
-      "component": "actuator_4_rod"
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 20,
-      "occ_name": "",
-      "volume_mm3": 67.15154297048184,
+      "component": "actuator_3_screw",
+      "body": "actuator_3_screw",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 163.14193462495325,
+      "volume_mm3_locked": 163.14193462495325,
+      "mass_g_locked": 1.272507,
       "center": [
-        -27.000000000000007,
-        -5.0,
-        24.000000000000004
+        11.182967332835544,
+        1.0481210986755696,
+        52.87572121692023
+      ],
+      "bbox_min": [
+        9.226714675198059,
+        -3.1594806502892907,
+        40.76086166662019
+      ],
+      "bbox_max": [
+        13.139781129785053,
+        5.2513231162983045,
+        64.97114936797709
+      ],
+      "tag": 73,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_3_slider_rod",
+      "body": "actuator_3_slider_rod",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 257.7124124182371,
+      "volume_mm3_locked": 257.7124124182371,
+      "mass_g_locked": 2.010157,
+      "center": [
+        10.337623095960314,
+        7.305569648428029,
+        80.68174151251361
+      ],
+      "bbox_min": [
+        7.578909874216813,
+        1.617064143645891,
+        65.07160960808137
+      ],
+      "bbox_max": [
+        13.145332503654949,
+        12.631386055891788,
+        94.68020715235292
+      ],
+      "tag": 75,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_4_clevis",
+      "body": "actuator_4_clevis",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 158.28862630432218,
+      "volume_mm3_locked": 158.28862630432218,
+      "mass_g_locked": 0.444791,
+      "center": [
+        29.146296892571005,
+        11.03374050177707,
+        89.83011671916454
+      ],
+      "bbox_min": [
+        25.694813932376487,
+        7.025624436276411,
+        86.55375425560138
+      ],
+      "bbox_max": [
+        32.68329723786371,
+        15.145823602369047,
+        95.7294229883424
+      ],
+      "tag": 63,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:30]/SOLID"
+    },
+    {
+      "component": "actuator_4_collar",
+      "body": "actuator_4_collar",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 102.86595365465453,
+      "volume_mm3_locked": 102.86595365465453,
+      "mass_g_locked": 0.289053,
+      "center": [
+        28.245344694039034,
+        8.68366740469935,
+        62.19657285456129
+      ],
+      "bbox_min": [
+        23.165760831435165,
+        3.5615970001386343,
+        60.69623786446415
+      ],
+      "bbox_max": [
+        33.289638916840836,
+        13.701352817309902,
+        64.07463322607073
+      ],
+      "tag": 65,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_4_housing",
+      "body": "actuator_4_housing",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 1663.0753305908916,
+      "volume_mm3_locked": 1663.0753305908916,
+      "mass_g_locked": 4.673242,
+      "center": [
+        27.539020139013733,
+        6.252039995147335,
+        40.543133224669994
+      ],
+      "bbox_min": [
+        22.201093971485705,
+        0.6502960402839072,
+        19.7499999
+      ],
+      "bbox_max": [
+        33.2104728908139,
+        13.565234010516788,
+        61.714085905795876
+      ],
+      "tag": 69,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:33]/SOLID"
+    },
+    {
+      "component": "actuator_4_jam_nut",
+      "body": "actuator_4_jam_nut",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 36.98799925043073,
+      "volume_mm3_locked": 36.98799925043073,
+      "mass_g_locked": 0.288506,
+      "center": [
+        29.022948504122425,
+        10.98378063655004,
+        86.04683754513698
+      ],
+      "bbox_min": [
+        25.7363720271921,
+        7.152372439365709,
+        84.69211466889581
+      ],
+      "bbox_max": [
+        32.30952498105276,
+        14.815188833734382,
+        87.40156042137818
+      ],
+      "tag": 64,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:31]/SOLID"
+    },
+    {
+      "component": "actuator_4_nut",
+      "body": "actuator_4_nut",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 139.3885062438124,
+      "volume_mm3_locked": 139.3885062438124,
+      "mass_g_locked": 0.391682,
+      "center": [
+        28.0324950877769,
+        8.764538760737322,
+        55.66815904947395
+      ],
+      "bbox_min": [
+        24.755299955965224,
+        4.635511605456264,
+        52.92473750415553
+      ],
+      "bbox_max": [
+        31.31411222374085,
+        13.428507829927524,
+        58.547210035038844
+      ],
+      "tag": 67,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_4_screw",
+      "body": "actuator_4_screw",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 145.42919754629347,
+      "volume_mm3_locked": 145.42919754629347,
+      "mass_g_locked": 1.134348,
+      "center": [
+        27.7375124189551,
+        7.181495620712414,
+        46.62016449941149
+      ],
+      "bbox_min": [
+        25.79007292882435,
+        4.558707363358625,
+        35.77625196287756
+      ],
+      "bbox_max": [
+        29.6825182015816,
+        9.797143650012094,
+        57.3903068756256
+      ],
+      "tag": 66,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_4_slider_rod",
+      "body": "actuator_4_slider_rod",
+      "pin_index": null,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 255.00309746312095,
+      "volume_mm3_locked": 255.00309746312095,
+      "mass_g_locked": 1.989024,
+      "center": [
+        28.612356771455776,
+        9.769270798829744,
+        73.45337879805145
+      ],
+      "bbox_min": [
+        25.767032340203336,
+        5.961309615262676,
+        57.985114758482524
+      ],
+      "bbox_max": [
+        31.404148001710915,
+        13.41888344762818,
+        87.27969999093803
+      ],
+      "tag": 68,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "actuator_pins_1",
+      "body": "actuator_pins",
+      "pin_index": 1,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 67.15154297048186,
+      "volume_mm3_locked": 67.15154297048186,
+      "mass_g_locked": 0.523782,
+      "center": [
+        -27.0,
+        -5.000000000000001,
+        24.0
       ],
       "bbox_min": [
         -31.7500001,
@@ -189,16 +782,22 @@
         -3.4999999,
         25.5000001
       ],
-      "component": "actuator_pins_1"
+      "tag": 98,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 21,
-      "occ_name": "",
-      "volume_mm3": 67.15154297048186,
+      "component": "actuator_pins_2",
+      "body": "actuator_pins",
+      "pin_index": 2,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 67.15154297048187,
+      "volume_mm3_locked": 67.15154297048187,
+      "mass_g_locked": 0.523782,
       "center": [
-        -12.0,
+        -11.999999999999998,
         5.0,
-        25.999999999999996
+        26.0
       ],
       "bbox_min": [
         -16.7500001,
@@ -210,16 +809,22 @@
         6.500000100000001,
         27.5000001
       ],
-      "component": "actuator_pins_2"
+      "tag": 99,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 22,
-      "occ_name": "",
-      "volume_mm3": 67.15154297048184,
+      "component": "actuator_pins_3",
+      "body": "actuator_pins",
+      "pin_index": 3,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 67.15154297048186,
+      "volume_mm3_locked": 67.15154297048186,
+      "mass_g_locked": 0.523782,
       "center": [
-        12.000000000000002,
-        -5.000000000000001,
-        26.0
+        12.0,
+        -5.0,
+        25.999999999999996
       ],
       "bbox_min": [
         7.2499999,
@@ -231,15 +836,21 @@
         -3.4999998999999993,
         27.5000001
       ],
-      "component": "actuator_pins_3"
+      "tag": 100,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 23,
-      "occ_name": "",
-      "volume_mm3": 67.15154297048184,
+      "component": "actuator_pins_4",
+      "body": "actuator_pins",
+      "pin_index": 4,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 67.15154297048187,
+      "volume_mm3_locked": 67.15154297048187,
+      "mass_g_locked": 0.523782,
       "center": [
-        27.000000000000007,
-        5.000000000000001,
+        27.000000000000004,
+        5.0,
         24.0
       ],
       "bbox_min": [
@@ -252,141 +863,183 @@
         6.5000001,
         25.5000001
       ],
-      "component": "actuator_pins_4"
+      "tag": 101,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 69,
-      "occ_name": "Shapes/hand_revC_pose1_open/index_distal",
-      "volume_mm3": 2466.1726969431215,
+      "component": "index_distal",
+      "body": "index_distal",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 2125.8356410690994,
+      "volume_mm3_locked": 2125.8356410690994,
+      "mass_g_locked": 5.973598,
       "center": [
-        -29.204717396450853,
-        9.394337986975266,
-        168.91629731343872
+        -28.803809778742245,
+        9.563794581560591,
+        169.17400150190488
       ],
       "bbox_min": [
-        -35.5000001,
-        1.2446614151593611,
-        151.3685596590233
+        -34.35000080330955,
+        0.7312846572951933,
+        151.94780962072258
       ],
       "bbox_max": [
-        -22.9999999,
-        18.204014416671882,
-        182.39016071519453
+        -22.2999999,
+        18.245976740386276,
+        182.3353531017994
       ],
-      "component": "index_distal"
+      "tag": 60,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:27]/SOLID"
     },
     {
-      "tag": 66,
-      "occ_name": "",
-      "volume_mm3": 481.9455327330032,
+      "component": "index_link1",
+      "body": "index_link1",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 650.210284149479,
+      "volume_mm3_locked": 650.210284149479,
+      "mass_g_locked": 1.827091,
       "center": [
-        -34.09999999999999,
-        2.778439656135541,
-        106.6558878632128
+        -38.150000000000006,
+        3.5062108003850407,
+        107.490249112628
       ],
       "bbox_min": [
-        -35.200000100000004,
-        -4.193120787728918,
-        85.2499999
+        -39.2500001,
+        -3.437578499229923,
+        84.5499999
       ],
       "bbox_max": [
-        -32.9999999,
-        9.7500001,
-        128.06177582642562
+        -37.049999899999996,
+        10.450000099999999,
+        130.430498325256
       ],
-      "component": "index_link1"
+      "tag": 57,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 67,
-      "occ_name": "",
-      "volume_mm3": 315.2065828152429,
+      "component": "index_link2",
+      "body": "index_link2",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 420.7372381445501,
+      "volume_mm3_locked": 420.7372381445501,
+      "mass_g_locked": 1.182272,
       "center": [
-        -22.95,
-        5.624612643346655,
-        143.2355841642502
+        -21.050000000000004,
+        5.650432250381183,
+        143.24376317012428
       ],
       "bbox_min": [
-        -24.050000100000002,
-        1.3796454474848325,
-        128.3397165547576
+        -22.150000100000003,
+        0.731284657295196,
+        127.63971655475758
       ],
       "bbox_max": [
-        -21.849999899999997,
-        9.869579839208479,
-        158.13145177374278
+        -19.949999899999998,
+        10.56957983920848,
+        158.84780982072255
       ],
-      "component": "index_link2"
+      "tag": 58,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 70,
-      "occ_name": "Shapes/hand_revC_pose1_open/index_middle",
-      "volume_mm3": 2307.8329593377634,
+      "component": "index_middle",
+      "body": "index_middle",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 2648.095451347144,
+      "volume_mm3_locked": 2648.095451347144,
+      "mass_g_locked": 7.441148,
       "center": [
-        -30.120804552056377,
-        5.055166227698978,
-        143.1597069356344
-      ],
-      "bbox_min": [
-        -35.750000100000015,
-        -5.2517002843975495,
-        121.19956527376387
-      ],
-      "bbox_max": [
-        -24.349999899999908,
-        13.554170631341288,
-        160.10709165822914
-      ],
-      "component": "index_middle"
-    },
-    {
-      "tag": 68,
-      "occ_name": "Shapes/hand_revC_pose1_open/index_pad",
-      "volume_mm3": 670.6799999999996,
-      "center": [
-        -29.250000000000007,
-        15.274689373748595,
-        170.3820325704286
-      ],
-      "bbox_min": [
-        -34.6500001,
-        11.563310176214591,
-        163.15624589070393
-      ],
-      "bbox_max": [
-        -23.8499999,
-        18.986068571282594,
-        177.60781925015323
-      ],
-      "component": "index_pad"
-    },
-    {
-      "tag": 61,
-      "occ_name": "",
-      "volume_mm3": 28.27433388230805,
-      "center": [
-        -34.99999999999999,
-        6.9999999999999964,
-        87.99999999999997
+        -29.362319444818237,
+        5.692542085085623,
+        145.3336831474791
       ],
       "bbox_min": [
         -37.0000001,
+        -3.437578499229906,
+        123.53049812525597
+      ],
+      "bbox_max": [
+        -22.2499999,
+        13.520632825891424,
+        162.72275262735687
+      ],
+      "tag": 61,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:28]/SOLID"
+    },
+    {
+      "component": "index_pad",
+      "body": "index_pad",
+      "pin_index": null,
+      "material": "Silicone Elastomer",
+      "material_raw": "Silicone Elastomer Gray",
+      "volume_mm3": 482.93196463841707,
+      "volume_mm3_locked": 482.93196463841707,
+      "mass_g_locked": 0.555372,
+      "center": [
+        -29.25004619096753,
+        16.205987349204765,
+        171.1435356970073
+      ],
+      "bbox_min": [
+        -34.390975233295315,
+        12.70112236305887,
+        165.19399741778233
+      ],
+      "bbox_max": [
+        -24.109024766704678,
+        19.369352616971124,
+        178.14284522272274
+      ],
+      "tag": 59,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:26]/SOLID"
+    },
+    {
+      "component": "index_pins_1",
+      "body": "index_pins",
+      "pin_index": 1,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 30.394908923481154,
+      "volume_mm3_locked": 30.394908923481154,
+      "mass_g_locked": 0.23708,
+      "center": [
+        -37.1,
+        6.999999999999999,
+        87.99999999999999
+      ],
+      "bbox_min": [
+        -39.2500001,
         5.4999999,
         86.4999999
       ],
       "bbox_max": [
-        -32.9999999,
+        -34.9499999,
         8.5000001,
         89.5000001
       ],
-      "component": "index_pins_1"
+      "tag": 52,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 58,
-      "occ_name": "",
+      "component": "index_pins_2",
+      "body": "index_pins",
+      "pin_index": 2,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
       "volume_mm3": 109.56304379394373,
+      "volume_mm3_locked": 109.56304379394373,
+      "mass_g_locked": 0.854592,
       "center": [
-        -29.25,
-        -7.458027066689462e-16,
+        -29.249999999999996,
+        -1.0295319972495235e-15,
         91.99999999999999
       ],
       "bbox_min": [
@@ -396,291 +1049,375 @@
       ],
       "bbox_max": [
         -21.4999999,
-        1.5000001,
+        1.5000001000000003,
         93.5000001
       ],
-      "component": "index_pins_2"
+      "tag": 49,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 65,
-      "occ_name": "",
-      "volume_mm3": 49.48008429403913,
+      "component": "index_pins_3",
+      "body": "index_pins",
+      "pin_index": 3,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 49.69214179815648,
+      "volume_mm3_locked": 49.69214179815648,
+      "mass_g_locked": 0.387599,
       "center": [
-        -29.249999999999996,
-        11.655387620990464,
-        99.01084441450972
+        -29.185000000000006,
+        11.655387620990465,
+        99.01084441450975
       ],
       "bbox_min": [
-        -32.7500001,
+        -32.700000100000004,
         10.155387520990466,
         97.51084431450973
       ],
       "bbox_max": [
-        -25.7499999,
+        -25.6699999,
         13.155387720990465,
         100.51084451450971
       ],
-      "component": "index_pins_3"
+      "tag": 56,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 62,
-      "occ_name": "",
-      "volume_mm3": 42.058071649933254,
+      "component": "index_pins_4",
+      "body": "index_pins",
+      "pin_index": 4,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 20.852321238202215,
+      "volume_mm3_locked": 20.852321238202215,
+      "mass_g_locked": 0.162648,
       "center": [
-        -32.22500000000001,
-        -1.4431206877289189,
-        125.31177572642562
+        -37.775,
+        0.012421600770094337,
+        126.98049822525599
       ],
       "bbox_min": [
-        -35.200000100000004,
-        -2.9431207877289176,
-        123.81177562642563
+        -39.2500001,
+        -1.487578499229905,
+        125.48049812525596
       ],
       "bbox_max": [
-        -29.249999900000002,
-        0.05687941227108201,
-        126.81177582642562
+        -36.299999899999996,
+        1.5124217007700953,
+        128.48049832525595
       ],
-      "component": "index_pins_4"
+      "tag": 53,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 63,
-      "occ_name": "",
-      "volume_mm3": 21.912608758788753,
+      "component": "index_pins_5",
+      "body": "index_pins",
+      "pin_index": 5,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 42.411500823462084,
+      "volume_mm3_locked": 42.411500823462084,
+      "mass_g_locked": 0.33081,
       "center": [
-        -23.4,
+        -22.95,
         7.119579739208478,
         131.08971665475755
       ],
       "bbox_min": [
-        -24.9500001,
+        -25.9500001,
         5.61957963920848,
         129.5897165547576
       ],
       "bbox_max": [
-        -21.849999899999997,
-        8.619579839208479,
+        -19.949999899999998,
+        8.61957983920848,
         132.58971675475757
       ],
-      "component": "index_pins_5"
+      "tag": 54,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 59,
-      "occ_name": "",
-      "volume_mm3": 70.68583470577003,
+      "component": "index_pins_6",
+      "body": "index_pins",
+      "pin_index": 6,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 98.96016858807803,
+      "volume_mm3_locked": 98.96016858807803,
+      "mass_g_locked": 0.771889,
       "center": [
-        -29.249999999999996,
-        3.6047615200431404,
+        -29.250000000000007,
+        3.604761520043141,
         133.2026127130746
       ],
       "bbox_min": [
-        -34.2500001,
+        -36.2500001,
         2.104761420043142,
         131.7026126130746
       ],
       "bbox_max": [
-        -24.2499999,
+        -22.2499999,
         5.104761620043142,
         134.70261281307458
       ],
-      "component": "index_pins_6"
+      "tag": 50,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 64,
-      "occ_name": "",
-      "volume_mm3": 48.7732259469814,
+      "component": "index_pins_7",
+      "body": "index_pins",
+      "pin_index": 7,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 26.153758841134994,
+      "volume_mm3_locked": 26.153758841134994,
+      "mass_g_locked": 0.203999,
       "center": [
-        -25.300000000000004,
-        4.129645547484832,
-        155.3814516737428
+        -21.799999999999994,
+        4.181284757295194,
+        155.39780972072256
       ],
       "bbox_min": [
-        -28.7500001,
-        2.629645447484832,
-        153.8814515737428
+        -23.6500001,
+        2.6812846572951927,
+        153.89780962072257
       ],
       "bbox_max": [
-        -21.8499999,
-        5.629645647484832,
-        156.88145177374278
+        -19.949999899999998,
+        5.681284857295198,
+        156.89780982072256
       ],
-      "component": "index_pins_7"
-    },
-    {
-      "tag": 60,
-      "occ_name": "",
-      "volume_mm3": 80.58185156457796,
-      "center": [
-        -30.05,
-        7.880552928334667,
-        159.17298059327183
-      ],
-      "bbox_min": [
-        -35.7500001,
-        6.380552828334667,
-        157.67298049327184
-      ],
-      "bbox_max": [
-        -24.3499999,
-        9.380553028334667,
-        160.67298069327182
-      ],
-      "component": "index_pins_8"
-    },
-    {
-      "tag": 71,
-      "occ_name": "Shapes/hand_revC_pose1_open/index_proximal",
-      "volume_mm3": 3382.0963771941315,
-      "center": [
-        -27.807209356335704,
-        2.2392431514537616,
-        111.33442742641071
-      ],
-      "bbox_min": [
-        -34.25001270192081,
-        -5.7780322975358915,
-        87.66658553472158
-      ],
-      "bbox_max": [
-        -22.74998729807919,
-        12.869484377872169,
-        133.7691377428552
-      ],
-      "component": "index_proximal"
-    },
-    {
       "tag": 55,
-      "occ_name": "Shapes/hand_revC_pose1_open/middle_distal",
-      "volume_mm3": 2661.3089823844584,
-      "center": [
-        -9.708952138307755,
-        10.076486869155103,
-        177.79581835148753
-      ],
-      "bbox_min": [
-        -16.0000001,
-        1.7431697462209865,
-        159.65660688594522
-      ],
-      "bbox_max": [
-        -3.4999998999999984,
-        19.00432618642517,
-        192.08384468123927
-      ],
-      "component": "middle_distal"
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 52,
-      "occ_name": "",
-      "volume_mm3": 515.254824133002,
+      "component": "index_pins_8",
+      "body": "index_pins",
+      "pin_index": 8,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 72.09955139988554,
+      "volume_mm3_locked": 72.09955139988554,
+      "mass_g_locked": 0.562377,
       "center": [
-        -14.6,
-        2.751574153686359,
-        112.05901630640739
+        -29.250000000000004,
+        8.175182945694988,
+        159.12275252735688
       ],
       "bbox_min": [
-        -15.700000099999999,
-        -4.2468517926272815,
-        89.2499999
+        -34.3500001,
+        6.675182845694988,
+        157.6227524273569
       ],
       "bbox_max": [
-        -13.4999999,
-        9.7500001,
-        134.8680327128147
+        -24.1499999,
+        9.675183045694988,
+        160.62275262735687
       ],
-      "component": "middle_link1"
+      "tag": 51,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 53,
-      "occ_name": "",
-      "volume_mm3": 334.109653729003,
+      "component": "index_proximal",
+      "body": "index_proximal",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 4881.563684145559,
+      "volume_mm3_locked": 4881.563684145559,
+      "mass_g_locked": 13.717194,
       "center": [
-        -3.4500000000000006,
-        5.980700093857972,
-        150.50557957907367
+        -29.25650124853165,
+        2.0141678865398234,
+        111.25124827512902
       ],
       "bbox_min": [
-        -4.550000100000001,
-        1.6373790885579853,
-        134.8348048518698
+        -36.2500001,
+        -5.44343895474926,
+        88.39999990000001
       ],
       "bbox_max": [
-        -2.3499999000000003,
-        10.324021099157958,
-        166.17635430627755
+        -22.2499999,
+        15.055387720990465,
+        136.80261281307457
       ],
-      "component": "middle_link2"
+      "tag": 62,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:29]/SOLID"
     },
     {
-      "tag": 56,
-      "occ_name": "Shapes/hand_revC_pose1_open/middle_middle",
-      "volume_mm3": 2429.927136005896,
+      "component": "middle_distal",
+      "body": "middle_distal",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 2298.625046209035,
+      "volume_mm3_locked": 2298.625046209035,
+      "mass_g_locked": 6.459136,
       "center": [
-        -10.620479678397672,
-        5.449292988378406,
-        150.60812599504595
+        -9.330259814460948,
+        10.222832231589894,
+        178.17932267440705
       ],
       "bbox_min": [
-        -16.25000010000001,
-        -5.018545853915733,
-        127.82924427093879
+        -14.85000227224828,
+        0.9981754479799142,
+        159.99447835945261
       ],
       "bbox_max": [
-        -4.849999899999995,
-        14.049545447097268,
-        168.3944056437015
+        -2.7999999,
+        19.111411716644305,
+        192.05563713637002
       ],
-      "component": "middle_middle"
+      "tag": 46,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:21]/SOLID"
     },
     {
-      "tag": 54,
-      "occ_name": "Shapes/hand_revC_pose1_open/middle_pad",
-      "volume_mm3": 670.680000000001,
+      "component": "middle_link1",
+      "body": "middle_link1",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 688.8897135094787,
+      "volume_mm3_locked": 688.8897135094787,
+      "mass_g_locked": 1.93578,
       "center": [
-        -9.749999999999998,
-        16.07986400916185,
-        180.0796735717942
+        -18.65,
+        3.6194179891874882,
+        112.80204198982037
       ],
       "bbox_min": [
-        -15.1500001,
-        12.37164736846672,
-        172.85423187507382
+        -19.7500001,
+        -3.2111641216250253,
+        88.5499999
       ],
       "bbox_max": [
-        -4.349999899999999,
-        19.78808064985699,
-        187.30511526851456
+        -17.549999899999996,
+        10.4500001,
+        137.0540840796408
       ],
-      "component": "middle_pad"
+      "tag": 43,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 47,
-      "occ_name": "",
-      "volume_mm3": 28.274333882308053,
+      "component": "middle_link2",
+      "body": "middle_link2",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 444.4616747182778,
+      "volume_mm3_locked": 444.4616747182778,
+      "mass_g_locked": 1.248937,
       "center": [
-        -15.5,
-        6.999999999999998,
-        92.0
+        -1.550000000000001,
+        6.011098272851608,
+        150.51464171159552
+      ],
+      "bbox_min": [
+        -2.6500001000000006,
+        0.9981754479799049,
+        134.1348048518698
+      ],
+      "bbox_max": [
+        -0.4499999000000006,
+        11.024021099157958,
+        166.8944785594526
+      ],
+      "tag": 44,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "middle_middle",
+      "body": "middle_middle",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 2906.822438743236,
+      "volume_mm3_locked": 2906.822438743236,
+      "mass_g_locked": 8.168171,
+      "center": [
+        -9.852340037591278,
+        6.077261439374132,
+        152.81486513809404
       ],
       "bbox_min": [
         -17.5000001,
+        -3.2111641216250164,
+        130.15408387964084
+      ],
+      "bbox_max": [
+        -2.7499999,
+        14.042453361177948,
+        171.00718357533844
+      ],
+      "tag": 47,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:22]/SOLID"
+    },
+    {
+      "component": "middle_pad",
+      "body": "middle_pad",
+      "pin_index": null,
+      "material": "Silicone Elastomer",
+      "material_raw": "Silicone Elastomer Gray",
+      "volume_mm3": 517.1798058299528,
+      "volume_mm3_locked": 517.1798058299528,
+      "mass_g_locked": 0.594757,
+      "center": [
+        -9.750028031468506,
+        16.998321398140167,
+        180.43117089242332
+      ],
+      "bbox_min": [
+        -14.882182216574696,
+        13.394020051393312,
+        174.1171921300141
+      ],
+      "bbox_max": [
+        -4.617817783425304,
+        20.238399016957,
+        187.81825235700674
+      ],
+      "tag": 45,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:20]/SOLID"
+    },
+    {
+      "component": "middle_pins_1",
+      "body": "middle_pins",
+      "pin_index": 1,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 30.39490892348116,
+      "volume_mm3_locked": 30.39490892348116,
+      "mass_g_locked": 0.23708,
+      "center": [
+        -17.6,
+        6.999999999999999,
+        92.0
+      ],
+      "bbox_min": [
+        -19.7500001,
         5.4999999,
         90.4999999
       ],
       "bbox_max": [
-        -13.4999999,
+        -15.4499999,
         8.5000001,
         93.5000001
       ],
-      "component": "middle_pins_1"
+      "tag": 38,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 44,
-      "occ_name": "",
+      "component": "middle_pins_2",
+      "body": "middle_pins",
+      "pin_index": 2,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
       "volume_mm3": 109.56304379394383,
+      "volume_mm3_locked": 109.56304379394383,
+      "mass_g_locked": 0.854592,
       "center": [
         -9.75,
-        -3.8911445565336287e-16,
+        -5.674585811611542e-16,
         96.0
       ],
       "bbox_min": [
@@ -690,166 +1427,214 @@
       ],
       "bbox_max": [
         -1.9999999,
-        1.5000001,
+        1.5000001000000003,
         97.5000001
       ],
-      "component": "middle_pins_2"
+      "tag": 35,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 51,
-      "occ_name": "",
-      "volume_mm3": 49.48008429403915,
+      "component": "middle_pins_3",
+      "body": "middle_pins",
+      "pin_index": 3,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 49.37405554198051,
+      "volume_mm3_locked": 49.37405554198051,
+      "mass_g_locked": 0.385118,
       "center": [
-        -9.75,
-        11.655387620990464,
-        103.01084441450972
+        -9.8125,
+        11.655387620990462,
+        103.0108444145097
       ],
       "bbox_min": [
-        -13.2500001,
+        -13.305000099999999,
         10.155387520990466,
         101.51084431450973
       ],
       "bbox_max": [
-        -6.2499999,
+        -6.319999899999999,
         13.155387720990465,
         104.51084451450971
       ],
-      "component": "middle_pins_3"
+      "tag": 42,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 48,
-      "occ_name": "",
-      "volume_mm3": 42.05807164993315,
+      "component": "middle_pins_4",
+      "body": "middle_pins",
+      "pin_index": 4,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 20.852321238202155,
+      "volume_mm3_locked": 20.852321238202155,
+      "mass_g_locked": 0.162648,
       "center": [
-        -12.724999999999998,
-        -1.4968516926272821,
-        132.1180326128147
+        -18.275000000000002,
+        0.23883597837498285,
+        133.60408397964082
       ],
       "bbox_min": [
-        -15.700000099999999,
-        -2.9968517926272806,
-        130.61803251281472
+        -19.7500001,
+        -1.2611641216250158,
+        132.10408387964083
       ],
       "bbox_max": [
-        -9.7499999,
-        0.0031484073727192055,
-        133.6180327128147
+        -16.7999999,
+        1.7388360783749846,
+        135.1040840796408
       ],
-      "component": "middle_pins_4"
+      "tag": 39,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 49,
-      "occ_name": "",
-      "volume_mm3": 21.912608758788785,
+      "component": "middle_pins_5",
+      "body": "middle_pins",
+      "pin_index": 5,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 42.41150082346216,
+      "volume_mm3_locked": 42.41150082346216,
+      "mass_g_locked": 0.33081,
       "center": [
-        -3.9000000000000004,
+        -3.4500000000000006,
         7.574020999157956,
-        137.58480495186978
+        137.58480495186976
       ],
       "bbox_min": [
-        -5.4500001000000005,
+        -6.4500001000000005,
         6.074020899157955,
         136.0848048518698
       ],
       "bbox_max": [
-        -2.3499999000000003,
+        -0.4499999000000002,
         9.07402109915796,
         139.08480505186978
       ],
-      "component": "middle_pins_5"
+      "tag": 40,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 45,
-      "occ_name": "",
-      "volume_mm3": 70.68583470577018,
+      "component": "middle_pins_6",
+      "body": "middle_pins",
+      "pin_index": 6,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 98.9601685880782,
+      "volume_mm3_locked": 98.9601685880782,
+      "mass_g_locked": 0.771889,
       "center": [
         -9.75,
-        3.8348526808969585,
+        3.834852680896959,
         139.8325667160368
       ],
       "bbox_min": [
-        -14.7500001,
+        -16.7500001,
         2.3348525808969596,
         138.33256661603681
       ],
       "bbox_max": [
-        -4.7499999,
+        -2.7499999,
         5.33485278089696,
         141.3325668160368
       ],
-      "component": "middle_pins_6"
+      "tag": 36,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 50,
-      "occ_name": "",
-      "volume_mm3": 48.77322594698135,
+      "component": "middle_pins_7",
+      "body": "middle_pins",
+      "pin_index": 7,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 26.153758841134913,
+      "volume_mm3_locked": 26.153758841134913,
+      "mass_g_locked": 0.203999,
       "center": [
-        -5.799999999999999,
-        4.387379188557994,
-        163.4263542062775
+        -2.3000000000000003,
+        4.448175547979915,
+        163.44447845945257
       ],
       "bbox_min": [
-        -9.2500001,
-        2.8873790885579953,
-        161.92635410627753
+        -4.150000100000001,
+        2.948175447979915,
+        161.94447835945257
       ],
       "bbox_max": [
-        -2.349999899999999,
-        5.887379288557995,
-        164.92635430627752
+        -0.44999989999999973,
+        5.948175647979915,
+        164.94447855945256
       ],
-      "component": "middle_pins_7"
+      "tag": 41,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 46,
-      "occ_name": "",
-      "volume_mm3": 80.58185156457782,
+      "component": "middle_pins_8",
+      "body": "middle_pins",
+      "pin_index": 8,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 72.09955139988556,
+      "volume_mm3_locked": 72.09955139988556,
+      "mass_g_locked": 0.562377,
       "center": [
-        -10.550000000000002,
-        8.375660669640396,
-        167.46191818887021
+        -9.749999999999998,
+        8.6970034989651,
+        167.40718347533846
       ],
       "bbox_min": [
-        -16.2500001,
-        6.875660569640396,
-        165.96191808887025
+        -14.850000099999999,
+        7.1970033989651006,
+        165.90718337533846
       ],
       "bbox_max": [
-        -4.849999899999999,
-        9.875660769640396,
-        168.96191828887024
+        -4.6499999,
+        10.1970035989651,
+        168.90718357533845
       ],
-      "component": "middle_pins_8"
+      "tag": 37,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 57,
-      "occ_name": "Shapes/hand_revC_pose1_open/middle_proximal",
-      "volume_mm3": 3569.779344567361,
+      "component": "middle_proximal",
+      "body": "middle_proximal",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 5180.67937768685,
+      "volume_mm3_locked": 5180.67937768685,
+      "mass_g_locked": 14.557709,
       "center": [
-        -8.286210070615065,
-        2.3409717366196823,
-        116.61377926775688
+        -9.752853758032495,
+        2.1116997986624924,
+        116.55339903251479
       ],
       "bbox_min": [
-        -14.750013156456792,
-        -5.778032752071868,
-        91.6665850801856
+        -16.7500001,
+        -5.44343895474926,
+        92.39999990000001
       ],
       "bbox_max": [
-        -3.249986843543212,
-        12.869484832408146,
-        140.39909220035338
+        -2.749999899999999,
+        15.055387720990465,
+        143.4325668160368
       ],
-      "component": "middle_proximal"
+      "tag": 48,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:23]/SOLID"
     },
     {
-      "tag": 11,
-      "occ_name": "Shapes/hand_revC_pose1_open/palm_frame",
-      "volume_mm3": 95704.63459266258,
+      "component": "palm_frame",
+      "body": "palm_frame",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 95704.63459266257,
+      "volume_mm3_locked": 95536.64634178826,
+      "mass_g_locked": 268.457976,
       "center": [
-        -0.7264349866228631,
-        -0.847299221646826,
-        30.054660064380812
+        -0.7264349866228594,
+        -0.8472992216468229,
+        30.05466006438078
       ],
       "bbox_min": [
         -54.00013243668631,
@@ -861,146 +1646,188 @@
         31.500132436686297,
         100.30013243668631
       ],
-      "component": "palm_frame"
+      "tag": 97,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:49]/SOLID"
     },
     {
-      "tag": 27,
-      "occ_name": "Shapes/hand_revC_pose1_open/pinky_distal",
-      "volume_mm3": 1946.0894083026506,
+      "component": "pinky_distal",
+      "body": "pinky_distal",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 1669.2492290118519,
+      "volume_mm3_locked": 1669.2492290118519,
+      "mass_g_locked": 4.69059,
       "center": [
-        29.187705450840284,
-        7.543855021556254,
-        149.99666857957791
+        28.70829868722587,
+        7.89414493553854,
+        149.7496963905126
       ],
       "bbox_min": [
-        22.999999899999995,
-        -0.08480609205867523,
-        133.93433036369777
+        22.2999999,
+        0.019577760524494284,
+        135.15669321116357
       ],
       "bbox_max": [
-        35.5000001,
-        16.082363797589714,
-        161.2086411123278
+        34.35000010000001,
+        15.970304907254075,
+        161.01817231186837
       ],
-      "component": "pinky_distal"
+      "tag": 18,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:10]/SOLID"
     },
     {
-      "tag": 24,
-      "occ_name": "",
-      "volume_mm3": 393.19120993300305,
+      "component": "pinky_link1",
+      "body": "pinky_link1",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 548.123539389479,
+      "volume_mm3_locked": 548.123539389479,
+      "mass_g_locked": 1.540227,
       "center": [
-        34.10000000000001,
-        2.9458264731616985,
-        96.91898857413643
+        38.15,
+        3.205678519539542,
+        97.99447965191185
       ],
       "bbox_min": [
-        32.9999999,
-        -3.858347153676609,
-        79.2499999
+        37.049999899999996,
+        -4.038643060920922,
+        78.5499999
       ],
       "bbox_max": [
-        35.200000100000004,
-        9.7500001,
-        114.58797724827289
+        39.2500001,
+        10.4500001,
+        117.43895940382373
       ],
-      "component": "pinky_link1"
+      "tag": 15,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 25,
-      "occ_name": "",
-      "volume_mm3": 264.7983937118828,
+      "component": "pinky_link2",
+      "body": "pinky_link2",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 357.4720739479421,
+      "volume_mm3_locked": 357.4720739479421,
+      "mass_g_locked": 1.004497,
       "center": [
-        22.949999999999996,
-        4.677056093983198,
-        128.51583802947084
+        21.05,
+        4.688657120353037,
+        128.52142058334312
       ],
       "bbox_min": [
-        21.849999899999997,
-        0.69637570862319,
-        115.68614776245843
+        19.949999899999998,
+        0.019577760524492952,
+        114.98614776245843
       ],
       "bbox_max": [
-        24.050000100000002,
-        8.657736479343207,
-        141.34552829648325
+        22.150000100000003,
+        9.357736479343208,
+        142.05669341116354
       ],
-      "component": "pinky_link2"
+      "tag": 16,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 28,
-      "occ_name": "Shapes/hand_revC_pose1_open/pinky_middle",
-      "volume_mm3": 1964.0937896551284,
+      "component": "pinky_middle",
+      "body": "pinky_middle",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 1958.1517084614823,
+      "volume_mm3_locked": 1958.1517084614823,
+      "mass_g_locked": 5.502406,
       "center": [
-        30.15509125627196,
-        3.99167010646044,
-        127.8700529012554
+        29.401804843456553,
+        4.65534382304021,
+        130.01959315905367
       ],
       "bbox_min": [
-        24.349999899999997,
-        -5.878430824155836,
-        108.18754743902377
+        22.2499999,
+        -4.038643060920912,
+        110.53895920382374
       ],
       "bbox_max": [
-        35.75000010000001,
-        12.238141880936382,
-        142.6759894776927
+        37.0000001,
+        12.1291137556174,
+        145.2976029916506
       ],
-      "component": "pinky_middle"
+      "tag": 20,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 26,
-      "occ_name": "Shapes/hand_revC_pose1_open/pinky_pad",
-      "volume_mm3": 670.6799999999996,
+      "component": "pinky_pad",
+      "body": "pinky_pad",
+      "pin_index": null,
+      "material": "Silicone Elastomer",
+      "material_raw": "Silicone Elastomer Gray",
+      "volume_mm3": 392.18235014531314,
+      "volume_mm3_locked": 392.18235014531314,
+      "mass_g_locked": 0.45101,
       "center": [
-        29.250000000000007,
-        13.1321534566165,
-        149.18354622922556
+        29.24998474480324,
+        14.096777633994167,
+        151.05161010587173
       ],
       "bbox_min": [
-        23.8499999,
-        9.4071968224315,
-        141.9562984247799
+        24.0617264087207,
+        10.853398858876066,
+        146.0654761541839
       ],
       "bbox_max": [
-        34.6500001,
-        16.8571100908015,
-        156.41079403367115
+        34.43827359127932,
+        17.0872119144572,
+        157.0084244402557
       ],
-      "component": "pinky_pad"
-    },
-    {
       "tag": 17,
-      "occ_name": "",
-      "volume_mm3": 28.274333882307964,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:9]/SOLID"
+    },
+    {
+      "component": "pinky_pins_1",
+      "body": "pinky_pins",
+      "pin_index": 1,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 30.394908923481054,
+      "volume_mm3_locked": 30.394908923481054,
+      "mass_g_locked": 0.23708,
       "center": [
-        35.00000000000001,
-        7.0,
-        82.00000000000001
+        37.1,
+        6.999999999999999,
+        82.0
       ],
       "bbox_min": [
-        32.9999999,
+        34.9499999,
         5.499999900000003,
         80.4999999
       ],
       "bbox_max": [
-        37.0000001,
+        39.2500001,
         8.500000099999996,
         83.5000001
       ],
-      "component": "pinky_pins_1"
+      "tag": 11,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 12,
-      "occ_name": "",
+      "component": "pinky_pins_2",
+      "body": "pinky_pins",
+      "pin_index": 2,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
       "volume_mm3": 109.56304379394355,
+      "volume_mm3_locked": 109.56304379394355,
+      "mass_g_locked": 0.854592,
       "center": [
         29.25,
-        -8.349747694228433e-16,
+        -8.10655115944508e-16,
         86.0
       ],
       "bbox_min": [
         21.4999999,
-        -1.5000000999999998,
+        -1.5000001,
         84.4999999
       ],
       "bbox_max": [
@@ -1008,456 +1835,588 @@
         1.5000000999999998,
         87.5000001
       ],
-      "component": "pinky_pins_2"
+      "tag": 7,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 19,
-      "occ_name": "",
-      "volume_mm3": 49.48008429403892,
+      "component": "pinky_pins_3",
+      "body": "pinky_pins",
+      "pin_index": 3,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 49.72748471550911,
+      "volume_mm3_locked": 49.72748471550911,
+      "mass_g_locked": 0.387874,
       "center": [
-        29.250000000000004,
+        29.177500000000002,
         11.655387620990464,
         93.01084441450972
       ],
       "bbox_min": [
-        25.7499999,
+        25.6599999,
         10.15538752099047,
         91.51084431450973
       ],
       "bbox_max": [
-        32.7500001,
+        32.6950001,
         13.155387720990461,
         94.51084451450971
       ],
-      "component": "pinky_pins_3"
+      "tag": 14,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 18,
-      "occ_name": "",
-      "volume_mm3": 42.058071649933076,
+      "component": "pinky_pins_4",
+      "body": "pinky_pins",
+      "pin_index": 4,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 20.852321238202148,
+      "volume_mm3_locked": 20.852321238202148,
+      "mass_g_locked": 0.162648,
       "center": [
-        32.22500000000001,
-        -1.1083470536765951,
-        111.8379771482729
+        37.775,
+        -0.588642960920912,
+        113.98895930382373
       ],
       "bbox_min": [
-        29.2499999,
-        -2.608347153676591,
-        110.33797704827289
+        36.299999899999996,
+        -2.088643060920908,
+        112.48895920382374
       ],
       "bbox_max": [
-        35.200000100000004,
-        0.39165304632340286,
-        113.33797724827288
+        39.2500001,
+        0.9113571390790859,
+        115.48895940382373
       ],
-      "component": "pinky_pins_4"
+      "tag": 12,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 14,
-      "occ_name": "",
-      "volume_mm3": 21.91260875878864,
+      "component": "pinky_pins_5",
+      "body": "pinky_pins",
+      "pin_index": 5,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 42.411500823461886,
+      "volume_mm3_locked": 42.411500823461886,
+      "mass_g_locked": 0.33081,
       "center": [
-        23.400000000000006,
+        22.949999999999996,
         5.907736379343208,
-        118.43614786245844
+        118.43614786245841
       ],
       "bbox_min": [
-        21.8499999,
+        19.949999899999998,
         4.407736279343209,
         116.93614776245843
       ],
       "bbox_max": [
-        24.950000100000004,
+        25.9500001,
         7.407736479343206,
         119.93614796245842
       ],
-      "component": "pinky_pins_5"
+      "tag": 9,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 13,
-      "occ_name": "",
-      "volume_mm3": 70.68583470576986,
+      "component": "pinky_pins_6",
+      "body": "pinky_pins",
+      "pin_index": 6,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 98.96016858807779,
+      "volume_mm3_locked": 98.96016858807779,
+      "mass_g_locked": 0.771889,
       "center": [
-        29.249999999999996,
-        2.9911850910996285,
+        29.25,
+        2.991185091099629,
         120.1894020385087
       ],
       "bbox_min": [
-        24.2499999,
-        1.4911849910996322,
+        22.2499999,
+        1.491184991099632,
         118.68940193850872
       ],
       "bbox_max": [
-        34.2500001,
+        36.2500001,
         4.491185191099625,
         121.68940213850871
       ],
-      "component": "pinky_pins_6"
+      "tag": 8,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 16,
-      "occ_name": "",
-      "volume_mm3": 48.77322594697998,
+      "component": "pinky_pins_7",
+      "body": "pinky_pins",
+      "pin_index": 7,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 26.153758841134174,
+      "volume_mm3_locked": 26.153758841134174,
+      "mass_g_locked": 0.203999,
       "center": [
-        25.300000000000004,
-        3.446375808623214,
-        138.5955281964833
+        21.8,
+        3.469577860524518,
+        138.60669331116355
       ],
       "bbox_min": [
-        21.8499999,
-        1.946375708623193,
-        137.09552809648326
+        19.949999899999998,
+        1.9695777605244966,
+        137.10669321116356
       ],
       "bbox_max": [
-        28.7500001,
-        4.94637590862319,
-        140.09552829648325
+        23.6500001,
+        4.969577960524492,
+        140.10669341116355
       ],
-      "component": "pinky_pins_7"
+      "tag": 13,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 15,
-      "occ_name": "",
-      "volume_mm3": 80.58185156457544,
+      "component": "pinky_pins_8",
+      "body": "pinky_pins",
+      "pin_index": 8,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 72.09955139988327,
+      "volume_mm3_locked": 72.09955139988327,
+      "mass_g_locked": 0.562377,
       "center": [
-        30.049999999999997,
-        6.565677039865288,
-        141.73490289850753
+        29.249999999999996,
+        6.783663971845921,
+        141.69760289165063
       ],
       "bbox_min": [
-        24.3499999,
-        5.065676939865271,
-        140.23490279850753
+        24.149999899999997,
+        5.283663871845904,
+        140.1976027916506
       ],
       "bbox_max": [
-        35.7500001,
-        8.065677139865256,
-        143.23490299850752
+        34.350000099999995,
+        8.28366407184589,
+        143.1976029916506
       ],
-      "component": "pinky_pins_8"
+      "tag": 10,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
+      "component": "pinky_proximal",
+      "body": "pinky_proximal",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 4084.481275918236,
+      "volume_mm3_locked": 4084.481275918236,
+      "mass_g_locked": 11.477392,
+      "center": [
+        29.268038926786932,
+        1.7691007825999532,
+        101.79831478902791
+      ],
+      "bbox_min": [
+        22.2499999,
+        -5.4434389547492605,
+        82.39999990000001
+      ],
+      "bbox_max": [
+        36.2500001,
+        15.055387720990465,
+        123.78940213850872
+      ],
+      "tag": 19,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "ring_distal",
+      "body": "ring_distal",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 2150.927091230952,
+      "volume_mm3_locked": 2150.927091230952,
+      "mass_g_locked": 6.044105,
+      "center": [
+        9.307741530723565,
+        9.680776140170396,
+        170.99817915234792
+      ],
+      "bbox_min": [
+        2.7999999,
+        0.7757649025429413,
+        153.62225422276438
+      ],
+      "bbox_max": [
+        14.85000065284777,
+        18.39503198324839,
+        184.2812547653296
+      ],
+      "tag": 32,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:15]/SOLID"
+    },
+    {
+      "component": "ring_link1",
+      "body": "ring_link1",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 656.644478949479,
+      "volume_mm3_locked": 656.644478949479,
+      "mass_g_locked": 1.845171,
+      "center": [
+        18.649999999999995,
+        3.525063008145749,
+        108.70885379687505
+      ],
+      "bbox_min": [
+        17.549999899999996,
+        -3.3998740837085033,
+        85.5499999
+      ],
+      "bbox_max": [
+        19.7500001,
+        10.450000099999999,
+        131.86770769375008
+      ],
       "tag": 29,
-      "occ_name": "Shapes/hand_revC_pose1_open/pinky_proximal",
-      "volume_mm3": 2882.914411008722,
-      "center": [
-        27.878690369422824,
-        1.9726202927812932,
-        101.94641297656814
-      ],
-      "bbox_min": [
-        22.74998469265043,
-        -5.778034902964652,
-        81.66658292929282
-      ],
-      "bbox_max": [
-        34.250015307349585,
-        12.869486983300929,
-        120.75592967371807
-      ],
-      "component": "pinky_proximal"
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 41,
-      "occ_name": "Shapes/hand_revC_pose1_open/ring_distal",
-      "volume_mm3": 2498.652660588627,
+      "component": "ring_link2",
+      "body": "ring_link2",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 424.69131090683805,
+      "volume_mm3_locked": 424.69131090683805,
+      "mass_g_locked": 1.193383,
       "center": [
-        9.705533424120269,
-        9.50849646820743,
-        170.72877549924917
+        1.5500000000000005,
+        5.710542477504313,
+        144.78890950001227
       ],
       "bbox_min": [
-        3.4999998999999993,
-        1.3277521503747554,
-        153.08322838946734
+        0.4499999000000006,
+        0.77576490254294,
+        129.0555646042763
       ],
       "bbox_max": [
-        16.0000001,
-        18.337300466710253,
-        184.3390908577904
+        2.6500001000000006,
+        10.645320049200059,
+        160.52225442276438
       ],
-      "component": "ring_distal"
+      "tag": 30,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 38,
-      "occ_name": "",
-      "volume_mm3": 487.50568843300255,
+      "component": "ring_middle",
+      "body": "ring_middle",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 2691.216675363967,
+      "volume_mm3_locked": 2691.216675363967,
+      "mass_g_locked": 7.562319,
       "center": [
-        14.6,
-        2.772613614023628,
-        107.89008094397667
+        9.860523121890703,
+        5.756777676120403,
+        146.91420016804872
       ],
       "bbox_min": [
-        13.4999999,
-        -4.204772871952742,
-        86.2499999
-      ],
-      "bbox_max": [
-        15.700000099999999,
-        9.7500001,
-        129.53016198795333
-      ],
-      "component": "ring_link1"
-    },
-    {
-      "tag": 39,
-      "occ_name": "",
-      "volume_mm3": 318.35709463420255,
-      "center": [
-        3.450000000000001,
-        5.683944468285216,
-        144.7805814661268
-      ],
-      "bbox_min": [
-        2.3499999000000003,
-        1.422568887370361,
-        129.7555646042763
-      ],
-      "bbox_max": [
-        4.550000100000001,
-        9.94532004920006,
-        159.80559832797724
-      ],
-      "component": "ring_link2"
-    },
-    {
-      "tag": 42,
-      "occ_name": "Shapes/hand_revC_pose1_open/ring_middle",
-      "volume_mm3": 2328.454505693987,
-      "center": [
-        10.620696413337262,
-        5.120942464672748,
-        144.73571323264204
-      ],
-      "bbox_min": [
-        4.849999899999994,
-        -5.2127967247565765,
-        122.63784103496667
-      ],
-      "bbox_max": [
-        16.250000100000207,
-        13.636693716708306,
-        161.8216276732554
-      ],
-      "component": "ring_middle"
-    },
-    {
-      "tag": 40,
-      "occ_name": "Shapes/hand_revC_pose1_open/ring_pad",
-      "volume_mm3": 670.680000000001,
-      "center": [
-        9.749999999999998,
-        15.408856547522925,
-        172.33167952189834
-      ],
-      "bbox_min": [
-        4.349999899999999,
-        11.698050352944756,
-        165.10595521731415
-      ],
-      "bbox_max": [
-        15.1500001,
-        19.1196627421011,
-        179.5574038264825
-      ],
-      "component": "ring_pad"
-    },
-    {
-      "tag": 33,
-      "occ_name": "",
-      "volume_mm3": 28.274333882307857,
-      "center": [
-        15.499999999999998,
-        6.999999999999997,
-        89.00000000000001
-      ],
-      "bbox_min": [
-        13.4999999,
-        5.499999900000005,
-        87.4999999
+        2.7499999,
+        -3.3998740837084878,
+        124.96770749375004
       ],
       "bbox_max": [
         17.5000001,
-        8.500000099999994,
-        90.5000001
+        13.607600953684319,
+        164.43682481674736
       ],
-      "component": "ring_pins_1"
+      "tag": 33,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:16]/SOLID"
     },
     {
-      "tag": 30,
-      "occ_name": "",
-      "volume_mm3": 109.56304379394349,
+      "component": "ring_pad",
+      "body": "ring_pad",
+      "pin_index": null,
+      "material": "Silicone Elastomer",
+      "material_raw": "Silicone Elastomer Gray",
+      "volume_mm3": 488.7638901184165,
+      "volume_mm3_locked": 488.7638901184165,
+      "mass_g_locked": 0.562078,
       "center": [
-        9.75,
-        -8.59294422901179e-16,
+        9.749954030387268,
+        16.33877579930669,
+        173.02587086206285
+      ],
+      "bbox_min": [
+        4.609024766704684,
+        12.81660223717868,
+        167.01453145164422
+      ],
+      "bbox_max": [
+        14.890975233295313,
+        19.51840824819997,
+        180.08874783610673
+      ],
+      "tag": 31,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:14]/SOLID"
+    },
+    {
+      "component": "ring_pins_1",
+      "body": "ring_pins",
+      "pin_index": 1,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 30.394908923481164,
+      "volume_mm3_locked": 30.394908923481164,
+      "mass_g_locked": 0.23708,
+      "center": [
+        17.6,
+        6.999999999999998,
+        89.0
+      ],
+      "bbox_min": [
+        15.4499999,
+        5.4999999,
+        87.4999999
+      ],
+      "bbox_max": [
+        19.7500001,
+        8.5000001,
+        90.5000001
+      ],
+      "tag": 24,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "ring_pins_2",
+      "body": "ring_pins",
+      "pin_index": 2,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 109.56304379394382,
+      "volume_mm3_locked": 109.56304379394382,
+      "mass_g_locked": 0.854592,
+      "center": [
+        9.750000000000002,
+        -5.917782346394894e-16,
         93.0
       ],
       "bbox_min": [
         1.9999999,
-        -1.5000000999999978,
+        -1.5000001,
         91.4999999
       ],
       "bbox_max": [
         17.5000001,
-        1.5000000999999972,
+        1.5000001000000003,
         94.5000001
       ],
-      "component": "ring_pins_2"
+      "tag": 21,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 37,
-      "occ_name": "",
-      "volume_mm3": 49.480084294038924,
+      "component": "ring_pins_3",
+      "body": "ring_pins",
+      "pin_index": 3,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 49.76282763286219,
+      "volume_mm3_locked": 49.76282763286219,
+      "mass_g_locked": 0.38815,
       "center": [
-        9.750000000000002,
+        9.814999999999998,
         11.655387620990464,
-        100.01084441450972
+        100.0108444145097
       ],
       "bbox_min": [
-        6.2499999,
-        10.15538752099047,
+        6.2949999,
+        10.155387520990466,
         98.51084431450973
       ],
       "bbox_max": [
-        13.2500001,
-        13.155387720990461,
+        13.3350001,
+        13.155387720990465,
         101.51084451450971
       ],
-      "component": "ring_pins_3"
+      "tag": 28,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 34,
-      "occ_name": "",
-      "volume_mm3": 42.05807164993198,
+      "component": "ring_pins_4",
+      "body": "ring_pins",
+      "pin_index": 4,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 20.852321238202215,
+      "volume_mm3_locked": 20.852321238202215,
+      "mass_g_locked": 0.162648,
       "center": [
-        12.725000000000001,
-        -1.4547727719527146,
-        126.78016188795335
+        18.275,
+        0.05012601629151295,
+        128.41770759375
       ],
       "bbox_min": [
-        9.7499999,
-        -2.9547728719527355,
-        125.28016178795335
+        16.7999999,
+        -1.449874083708487,
+        126.91770749375004
       ],
       "bbox_max": [
-        15.700000100000002,
-        0.04522732804725943,
-        128.28016198795333
+        19.7500001,
+        1.5501261162915134,
+        129.91770769375003
       ],
-      "component": "ring_pins_4"
+      "tag": 25,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 35,
-      "occ_name": "",
-      "volume_mm3": 21.91260875878811,
+      "component": "ring_pins_5",
+      "body": "ring_pins",
+      "pin_index": 5,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 42.411500823462084,
+      "volume_mm3_locked": 42.411500823462084,
+      "mass_g_locked": 0.33081,
       "center": [
-        3.9,
-        7.195319949200082,
-        132.50556470427628
+        3.4499999999999993,
+        7.195319949200059,
+        132.50556470427625
       ],
       "bbox_min": [
-        2.3499999,
-        5.695319849200062,
+        0.4499998999999993,
+        5.695319849200059,
         131.0055646042763
       ],
       "bbox_max": [
-        5.4500001,
-        8.695320049200056,
+        6.4500001,
+        8.69532004920006,
         134.00556480427628
       ],
-      "component": "ring_pins_5"
+      "tag": 26,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 31,
-      "occ_name": "",
-      "volume_mm3": 57.608955285200786,
+      "component": "ring_pins_6",
+      "body": "ring_pins",
+      "pin_index": 6,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 98.9601685880782,
+      "volume_mm3_locked": 98.9601685880782,
+      "mass_g_locked": 0.771889,
       "center": [
-        10.675000000000011,
-        3.6431100468521356,
-        134.64093838023496
+        9.749999999999996,
+        3.6431100468521107,
+        134.64093838023493
       ],
       "bbox_min": [
-        6.5999998999999985,
-        2.1431099468521135,
+        2.7499999,
+        2.1431099468521113,
         133.14093828023496
       ],
       "bbox_max": [
-        14.7500001,
-        5.143110146852109,
+        16.7500001,
+        5.143110146852112,
         136.14093848023495
       ],
-      "component": "ring_pins_6"
+      "tag": 22,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 36,
-      "occ_name": "",
-      "volume_mm3": 48.77322594698262,
+      "component": "ring_pins_7",
+      "body": "ring_pins",
+      "pin_index": 7,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 26.15375884113497,
+      "volume_mm3_locked": 26.15375884113497,
+      "mass_g_locked": 0.203999,
       "center": [
-        5.8,
-        4.172568987370346,
-        157.0555982279772
+        2.2999999999999994,
+        4.225765002542941,
+        157.07225432276437
       ],
       "bbox_min": [
-        2.3499999,
-        2.6725688873703164,
-        155.5555981279772
+        0.4499998999999993,
+        2.725764902542942,
+        155.57225422276437
       ],
       "bbox_max": [
-        9.2500001,
-        5.672569087370372,
-        158.55559832797724
+        4.150000100000001,
+        5.725765102542942,
+        158.57225442276436
       ],
-      "component": "ring_pins_7"
+      "tag": 27,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 32,
-      "occ_name": "",
-      "volume_mm3": 80.58185156457998,
+      "component": "ring_pins_8",
+      "body": "ring_pins",
+      "pin_index": 8,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 72.09955139988556,
+      "volume_mm3_locked": 72.09955139988556,
+      "mass_g_locked": 0.562377,
       "center": [
-        10.55,
-        7.963027583410746,
-        160.88781081253305
+        9.749999999999998,
+        8.262150969437918,
+        160.83682471674737
       ],
       "bbox_min": [
-        4.849999899999999,
-        6.463027483410716,
-        159.38781071253305
+        4.6499999,
+        6.76215086943792,
+        159.33682461674738
       ],
       "bbox_max": [
-        16.2500001,
-        9.46302768341077,
-        162.3878109125331
+        14.850000099999999,
+        9.76215106943792,
+        162.33682481674737
       ],
-      "component": "ring_pins_8"
+      "tag": 23,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 43,
-      "occ_name": "Shapes/hand_revC_pose1_open/ring_proximal",
-      "volume_mm3": 3413.352511574341,
+      "component": "ring_proximal",
+      "body": "ring_proximal",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 4931.409393845655,
+      "volume_mm3_locked": 4931.409393845655,
+      "mass_g_locked": 13.85726,
       "center": [
-        8.303547658235134,
-        2.256105851498955,
-        112.54730969144528
+        9.755870778284638,
+        2.030247063573316,
+        112.46804264584154
       ],
       "bbox_min": [
-        3.249986083740975,
-        -5.778033511874106,
-        88.66658432038336
+        2.7499998999999993,
+        -5.44343895474926,
+        89.39999990000001
       ],
       "bbox_max": [
-        14.750013916259025,
-        12.869485592210383,
-        135.2074646243538
+        16.7500001,
+        15.055387720990465,
+        138.24093848023495
       ],
-      "component": "ring_proximal"
+      "tag": 34,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:17]/SOLID"
     },
     {
-      "tag": 10,
-      "occ_name": "Shapes/hand_revC_pose1_open/thumb_cmc_housing",
+      "component": "thumb_cmc_housing",
+      "body": "thumb_cmc_housing",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
       "volume_mm3": 4367.8609860410115,
+      "volume_mm3_locked": 4367.8609860410115,
+      "mass_g_locked": 12.273689,
       "center": [
         -44.0,
-        20.953668185087515,
+        20.953668185087512,
         27.02971127213779
       ],
       "bbox_min": [
@@ -1467,199 +2426,308 @@
       ],
       "bbox_max": [
         -33.9999999,
-        28.000000100000097,
+        28.0000001000001,
         37.0297113721378
       ],
-      "component": "thumb_cmc_housing"
+      "tag": 96,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:48]/SOLID"
     },
     {
-      "tag": 9,
-      "occ_name": "Shapes/hand_revC_pose1_open/thumb_cmc_yoke",
-      "volume_mm3": 1241.3709626640818,
+      "component": "thumb_cmc_yoke",
+      "body": "thumb_cmc_yoke",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 1196.7636799196548,
+      "volume_mm3_locked": 1196.7636799196548,
+      "mass_g_locked": 3.362906,
       "center": [
-        -44.287851688277826,
-        32.632036868227004,
-        27.193092065720844
+        -43.99999999999999,
+        32.48017595787097,
+        27.029711272137792
       ],
       "bbox_min": [
-        -53.19929025096948,
+        -53.0000001,
         28.2499999,
-        18.02971117213778
+        18.029711172137784
       ],
       "bbox_max": [
         -34.9999999,
         43.752425423211,
-        36.02971137213779
+        36.02971137213778
       ],
-      "component": "thumb_cmc_yoke"
+      "tag": 95,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:47]/SOLID"
     },
     {
+      "component": "thumb_distal",
+      "body": "thumb_distal",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 3324.321938538977,
+      "volume_mm3_locked": 3324.321938538977,
+      "mass_g_locked": 9.341345,
+      "center": [
+        -70.43334136370376,
+        44.47161978481054,
+        72.7635280461164
+      ],
+      "bbox_min": [
+        -81.78574039625728,
+        35.724947311500564,
+        57.607880873791295
+      ],
+      "bbox_max": [
+        -58.69503301566167,
+        56.36695863244308,
+        85.7059968163944
+      ],
       "tag": 3,
-      "occ_name": "Shapes/hand_revC_pose1_open/thumb_distal",
-      "volume_mm3": 3848.7062614811884,
-      "center": [
-        -42.120399990633686,
-        43.97886548054714,
-        73.80925551237357
-      ],
-      "bbox_min": [
-        -51.63484519258794,
-        36.65982262992189,
-        57.4756170750577
-      ],
-      "bbox_max": [
-        -34.21632306900633,
-        52.80613114025418,
-        87.61860256430535
-      ],
-      "component": "thumb_distal"
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:4]/SOLID"
     },
     {
-      "tag": 2,
-      "occ_name": "",
-      "volume_mm3": 492.69313656217776,
+      "component": "thumb_link1",
+      "body": "thumb_link1",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Dark Gray",
+      "volume_mm3": 522.7105052846085,
+      "volume_mm3_locked": 522.7105052846085,
+      "mass_g_locked": 1.468817,
       "center": [
-        -53.38889707438048,
-        43.279278181732586,
-        49.89961421593566
+        -61.3773372450262,
+        52.52128844260204,
+        53.62403695211615
       ],
       "bbox_min": [
-        -55.386713928954464,
-        34.002425223211,
-        28.670730721791013
+        -69.88672095353247,
+        46.77761243830278,
+        35.51065055744762
       ],
       "bbox_max": [
-        -51.391080219806504,
-        52.55613114025417,
-        71.12849771008025
+        -52.867953536519906,
+        58.264964446901296,
+        71.73742334678468
       ],
-      "component": "thumb_link1"
-    },
-    {
       "tag": 1,
-      "occ_name": "",
-      "volume_mm3": 506.35199999999986,
-      "center": [
-        -41.72442916025241,
-        50.545598020433516,
-        75.3509632750358
-      ],
-      "bbox_min": [
-        -48.81330231370119,
-        48.10226467977113,
-        69.28588448827401
-      ],
-      "bbox_max": [
-        -34.63555600680363,
-        52.9889313610959,
-        81.4160420617976
-      ],
-      "component": "thumb_pad"
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:2]/SOLID"
     },
     {
-      "tag": 5,
-      "occ_name": "",
-      "volume_mm3": 102.49446032336645,
+      "component": "thumb_pad",
+      "body": "thumb_pad",
+      "pin_index": null,
+      "material": "Silicone Elastomer",
+      "material_raw": "Silicone Elastomer Gray",
+      "volume_mm3": 374.1777565684978,
+      "volume_mm3_locked": 374.1777565684978,
+      "mass_g_locked": 0.430304,
+      "center": [
+        -66.75523192933242,
+        47.778109691669194,
+        77.51250231204753
+      ],
+      "bbox_min": [
+        -71.6702891113703,
+        41.031364243566834,
+        70.67299794240755
+      ],
+      "bbox_max": [
+        -61.23434989017161,
+        53.89421954494493,
+        84.10024358058085
+      ],
+      "tag": 2,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:3]/SOLID"
+    },
+    {
+      "component": "thumb_pins_1",
+      "body": "thumb_pins",
+      "pin_index": 1,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 102.49446032336705,
+      "volume_mm3_locked": 102.49446032336705,
+      "mass_g_locked": 0.799457,
       "center": [
         -44.00000000000001,
-        39.75242532321101,
-        27.02971127213779
+        39.752425323211,
+        27.02971127213778
       ],
       "bbox_min": [
-        -51.30707298354498,
+        -51.028684277437186,
         38.252425223211,
-        25.223704125633645
+        22.105673066461126
       ],
       "bbox_max": [
-        -36.69292701645504,
+        -36.971315722562814,
         41.252425423211,
-        28.835718418641925
+        31.953749477814448
       ],
-      "component": "thumb_pins_1"
+      "tag": 91,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 7,
-      "occ_name": "",
-      "volume_mm3": 32.86891313818322,
+      "component": "thumb_pins_2",
+      "body": "thumb_pins",
+      "pin_index": 2,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 30.394908923481264,
+      "volume_mm3_locked": 30.394908923481264,
+      "mass_g_locked": 0.23708,
       "center": [
-        -52.947220908435206,
-        36.75242532321101,
-        31.41295927055859
+        -56.05676179542766,
+        48.56529328543485,
+        39.46263527657387
       ],
       "bbox_min": [
-        -55.33372158704545,
-        35.252425223211,
-        29.81574195117594
+        -58.284444620858444,
+        45.95192636617328,
+        37.36114176576472
       ],
       "bbox_max": [
-        -50.56072022982495,
-        38.252425423211,
-        33.010176589941246
+        -53.82907896999689,
+        51.178660204696406,
+        41.56412878738301
       ],
-      "component": "thumb_pins_2"
+      "tag": 93,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 6,
-      "occ_name": "",
-      "volume_mm3": 106.02875205865558,
+      "component": "thumb_pins_3",
+      "body": "thumb_pins",
+      "pin_index": 3,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 91.89158511750101,
+      "volume_mm3_locked": 91.89158511750101,
+      "mass_g_locked": 0.716754,
       "center": [
-        -42.563198884708235,
-        42.46380815486915,
-        60.89095764162757
+        -64.17294263635785,
+        43.27980758128015,
+        61.97027285648205
       ],
       "bbox_min": [
-        -50.12004711215853,
-        40.963808054869155,
-        59.07435202674164
+        -68.12006370013101,
+        36.91356552888532,
+        58.49693373495867
       ],
       "bbox_max": [
-        -35.006350657257954,
-        43.96380825486916,
-        62.70756325651353
+        -60.22582157258467,
+        49.64604963367498,
+        65.44361197800542
       ],
-      "component": "thumb_pins_3"
+      "tag": 92,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
-      "tag": 8,
-      "occ_name": "",
-      "volume_mm3": 32.868913138183245,
+      "component": "thumb_pins_4",
+      "body": "thumb_pins",
+      "pin_index": 4,
+      "material": "17-4PH H900",
+      "material_raw": "17-4PH Steel Bright",
+      "volume_mm3": 26.860617188192826,
+      "volume_mm3_locked": 26.860617188192826,
+      "mass_g_locked": 0.209513,
       "center": [
-        -51.38277585005367,
-        49.80613104025418,
-        68.28240417117102
+        -65.98642100979337,
+        54.924369751576144,
+        68.35309888036778
       ],
       "bbox_min": [
-        -53.76927652866392,
-        48.30613094025418,
-        66.68518685178837
+        -68.11528554566424,
+        52.52668531123029,
+        66.33044707132383
       ],
       "bbox_max": [
-        -48.996275171443415,
-        51.30613114025418,
-        69.87962149055367
+        -63.857556473922514,
+        57.32205419192199,
+        70.37575068941173
       ],
-      "component": "thumb_pins_4"
+      "tag": 94,
+      "occ_name": "Shapes/COMPOUND"
     },
     {
+      "component": "thumb_pron_collar",
+      "body": "thumb_pron_collar",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Anodized 7075 Signal Red",
+      "volume_mm3": 358.09443861942924,
+      "volume_mm3_locked": 358.09443861942924,
+      "mass_g_locked": 1.006245,
+      "center": [
+        -48.76336807140852,
+        40.58348141289918,
+        35.28010678696874
+      ],
+      "bbox_min": [
+        -56.01193342576155,
+        33.369296064041855,
+        29.356619595908022
+      ],
+      "bbox_max": [
+        -41.31721405723184,
+        47.490333522821615,
+        41.359476795163346
+      ],
       "tag": 4,
-      "occ_name": "Shapes/hand_revC_pose1_open/thumb_proximal",
-      "volume_mm3": 4954.489279301951,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "thumb_proximal",
+      "body": "thumb_proximal",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 3443.9829958830487,
+      "volume_mm3_locked": 3443.9829958830487,
+      "mass_g_locked": 9.677592,
       "center": [
-        -43.2320814152186,
-        41.201562051132264,
-        45.12733112658295
+        -56.80616993768439,
+        42.08627252173423,
+        49.090326669296545
       ],
       "bbox_min": [
-        -51.09264382841248,
-        34.07059214388148,
-        24.011801281867477
+        -70.70131221049881,
+        32.859485374368,
+        34.87210458164672
       ],
       "bbox_max": [
-        -34.87916903667634,
-        48.783613765177066,
-        65.7048661833773
+        -44.78916844471738,
+        51.46817308619599,
+        67.43644866388537
       ],
-      "component": "thumb_proximal"
+      "tag": 5,
+      "occ_name": "Shapes/COMPOUND"
+    },
+    {
+      "component": "thumb_swivel_lug",
+      "body": "thumb_swivel_lug",
+      "pin_index": null,
+      "material": "Al 7075-T6",
+      "material_raw": "Al 7075-T6 Ceramic White",
+      "volume_mm3": 1005.5766553585902,
+      "volume_mm3_locked": 1005.5766553585902,
+      "mass_g_locked": 2.82567,
+      "center": [
+        -46.71977338468731,
+        40.22589867703935,
+        31.74049695948976
+      ],
+      "bbox_min": [
+        -54.56182254613062,
+        35.135080529081435,
+        21.56560955700003
+      ],
+      "bbox_max": [
+        -38.53589828486224,
+        45.820420374804456,
+        40.342160319878005
+      ],
+      "tag": 6,
+      "occ_name": "Shapes/hand_revD_pose1_open/=>[0:1:1:6]/SOLID"
     }
   ]
 }

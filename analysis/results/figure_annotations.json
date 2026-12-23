@@ -1,0 +1,142 @@
+{
+  "scenario_names": [
+    "Dynamic Bar Catch (600 N)",
+    "Flat-Palm Wall Brace (250 N)",
+    "Sideways Crate Push (150 N)",
+    "Valve Wrench Twist (5.0 N*m)",
+    "Power-Tool Pipe Clamp (120 N)",
+    "Bracket Precision Pinch (40 N)",
+    "Thumb Clip-Press Overload (60 N)",
+    "Conveyor Backwards Snag (50 N)",
+    "Closed-Fist Rack Bump (100 N)",
+    "Pinky Ulnar Bin Catch (40 N)"
+  ],
+  "regions": [
+    "ISO Wrist Flange",
+    "Lower Palm Rails",
+    "Dorsal Bridge",
+    "Stepped MCP Pedestals",
+    "Lower Actuator Anchor Ears",
+    "Thumb Pronation Collar & CMC",
+    "IMR Phalanges",
+    "Pinky PIP Boss & Phalanx",
+    "Coupler Bars",
+    "Dowel Pins & Pushrods"
+  ],
+  "peaks": {
+    "Dynamic Bar Catch (600 N)": {
+      "global_peak_elem_vm_MPa": 251.67,
+      "global_peak_nodal_vm_MPa": 248.35
+    },
+    "Flat-Palm Wall Brace (250 N)": {
+      "global_peak_elem_vm_MPa": 21.42,
+      "global_peak_nodal_vm_MPa": 19.85
+    },
+    "Sideways Crate Push (150 N)": {
+      "global_peak_elem_vm_MPa": 70.48,
+      "global_peak_nodal_vm_MPa": 65.59
+    },
+    "Valve Wrench Twist (5.0 N*m)": {
+      "global_peak_elem_vm_MPa": 97.39,
+      "global_peak_nodal_vm_MPa": 93.81
+    },
+    "Power-Tool Pipe Clamp (120 N)": {
+      "global_peak_elem_vm_MPa": 293.12,
+      "global_peak_nodal_vm_MPa": 293.12
+    },
+    "Bracket Precision Pinch (40 N)": {
+      "global_peak_elem_vm_MPa": 135.23,
+      "global_peak_nodal_vm_MPa": 135.23
+    },
+    "Thumb Clip-Press Overload (60 N)": {
+      "global_peak_elem_vm_MPa": 145.91,
+      "global_peak_nodal_vm_MPa": 145.91
+    },
+    "Conveyor Backwards Snag (50 N)": {
+      "global_peak_elem_vm_MPa": 220.09,
+      "global_peak_nodal_vm_MPa": 220.09
+    },
+    "Closed-Fist Rack Bump (100 N)": {
+      "global_peak_elem_vm_MPa": 29.16,
+      "global_peak_nodal_vm_MPa": 29.16
+    },
+    "Pinky Ulnar Bin Catch (40 N)": {
+      "global_peak_elem_vm_MPa": 134.36,
+      "global_peak_nodal_vm_MPa": 133.06
+    }
+  },
+  "safety_factors": {
+    "Dynamic Bar Catch (600 N)": {
+      "min_yield_fos_aluminum": 3.54,
+      "min_yield_fos_steel": 4.65
+    },
+    "Flat-Palm Wall Brace (250 N)": {
+      "min_yield_fos_aluminum": 30.28,
+      "min_yield_fos_steel": 54.62
+    },
+    "Sideways Crate Push (150 N)": {
+      "min_yield_fos_aluminum": 11.48,
+      "min_yield_fos_steel": 16.6
+    },
+    "Valve Wrench Twist (5.0 N*m)": {
+      "min_yield_fos_aluminum": 7.93,
+      "min_yield_fos_steel": 12.01
+    },
+    "Power-Tool Pipe Clamp (120 N)": {
+      "min_yield_fos_aluminum": 1.72,
+      "min_yield_fos_steel": 6.33
+    },
+    "Bracket Precision Pinch (40 N)": {
+      "min_yield_fos_aluminum": 4.64,
+      "min_yield_fos_steel": 8.65
+    },
+    "Thumb Clip-Press Overload (60 N)": {
+      "min_yield_fos_aluminum": 3.45,
+      "min_yield_fos_steel": 20.13
+    },
+    "Conveyor Backwards Snag (50 N)": {
+      "min_yield_fos_aluminum": 4.96,
+      "min_yield_fos_steel": 5.32
+    },
+    "Closed-Fist Rack Bump (100 N)": {
+      "min_yield_fos_aluminum": 53.88,
+      "min_yield_fos_steel": 40.12
+    },
+    "Pinky Ulnar Bin Catch (40 N)": {
+      "min_yield_fos_aluminum": 5.63,
+      "min_yield_fos_steel": 8.71
+    }
+  },
+  "modal": {
+    "open_hz": [
+      364.6,
+      478.37,
+      504.17,
+      519.45,
+      546.17,
+      550.64
+    ],
+    "closed_hz": [
+      508.79,
+      530.7,
+      564.9,
+      572.67,
+      708.97,
+      817.05
+    ]
+  },
+  "submodel": {
+    "tension_600N_peak_vm_MPa": 202.76,
+    "compression_250N_peak_vm_MPa": 84.48,
+    "tension_slot_wall_MPa": 33.27,
+    "tension_key_MPa": 76.51,
+    "compression_pushrod_MPa": 65.44,
+    "compression_clevis_MPa": 68.07
+  },
+  "twist": {
+    "angle_4Nm_deg": 0.0308,
+    "stiffness_4Nm_Nm_per_deg": 129.93,
+    "angle_5Nm_deg": 0.0385,
+    "stiffness_5Nm_Nm_per_deg": 129.93
+  }
+}

@@ -1,25 +1,35 @@
 #!/usr/bin/env python3
-"""Extract exact locked CAD volumes, solids, BOM material assignments, and masses.
+"""Extract locked Rev D body volumes, masses, materials, and STEP geometry.
 
-Reads the three locked STEP exports and the master document.json read-only.
-Writes analysis/results/bom_materials.json and geometry_pose*.json.
+Reads the four locked Rev D STEP exports (read-only), the locked Rev D master
+eval (build/revD_drawings/eval_pose1.json), and audit/revD_kinematics_verification.json.
+Writes analysis/results/geometry_pose*.json and bom_materials.json.
+
+Every STEP solid is classified to one of the 67 locked Rev D bodies. Pin
+groups (8 pins per finger, 4 thumb pins, 4 actuator anchor pins) are split into
+individual FEA components named <group>_<n> so each pin has its own axis and
+cylindrical tie set. Structural body masses are matched to the locked BOM to
+0.01 g using the audit/eval body volumes (the exported palm_frame BRep carries
+a 167.99 mm3 / 0.47 g export-only volume delta versus the locked master, which
+is recorded and corrected by the density model).
 """
 
 import json
-import re
-import zipfile
+import sys
 from pathlib import Path
 
-import gmsh
+sys.path.insert(0, "/opt/homebrew/lib")
+import gmsh  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "analysis" / "results"
 OUT.mkdir(parents=True, exist_ok=True)
 
 POSES = {
-    "pose1_open": ROOT / "exports" / "revC" / "hand_revC_pose1_open.step",
-    "pose2_pinch": ROOT / "exports" / "revC" / "hand_revC_pose2_pinch.step",
-    "pose3_grasp": ROOT / "exports" / "revC" / "hand_revC_pose3_grasp.step",
+    "pose1_open": ROOT / "exports" / "revD" / "hand_revD_pose1_open.step",
+    "pose2_pinch": ROOT / "exports" / "revD" / "hand_revD_pose2_pinch.step",
+    "pose3_fist": ROOT / "exports" / "revD" / "hand_revD_pose3_fist.step",
+    "pose4_thumbs_up": ROOT / "exports" / "revD" / "hand_revD_pose4_thumbs_up.step",
 }
 
 MATERIALS = {
@@ -28,243 +38,298 @@ MATERIALS = {
         "nu": 0.33,
         "rho_kg_m3": 2810.0,
         "Sy_Pa": 503.0e6,
-        "source": "locked BOM Al 7075-T6 Satin and Anodized 7075 Dark Gray; properties per prompt",
     },
     "17-4PH H900": {
-        "E_Pa": 200.0e9,
-        "nu": 0.29,
+        "E_Pa": 197.0e9,
+        "nu": 0.272,
         "rho_kg_m3": 7800.0,
         "Sy_Pa": 1170.0e6,
-        "source": "locked BOM 17-4PH Steel; H900 condition per user answer",
     },
     "Silicone Elastomer": {
         "E_Pa": None,
         "nu": 0.45,
         "rho_kg_m3": 1150.0,
         "Sy_Pa": None,
-        "source": "locked master density 1.15 g/cm3; rigid pressure-distribution layer, loads mapped to pocket floor",
     },
 }
 
 MATERIAL_MAP = {
-    "Al 7075-T6 Satin": "Al 7075-T6",
+    "Al 7075-T6 Ceramic White": "Al 7075-T6",
     "Anodized 7075 Dark Gray": "Al 7075-T6",
+    "Anodized 7075 Signal Red": "Al 7075-T6",
+    "17-4PH Steel Bright": "17-4PH H900",
     "17-4PH Steel": "17-4PH H900",
-    "Silicone Elastomer": "Silicone Elastomer",
+    "Silicone Elastomer Gray": "Silicone Elastomer",
 }
 
 FINGER_X = {"index": -29.25, "middle": -9.75, "ring": 9.75, "pinky": 29.25}
-
-# Exact rigid-body volumes of the nine aluminum link bars, measured once from pose 1.
-LINK_VOLUMES = [
-    264.7984,
-    315.2066,
-    318.3571,
-    334.1097,
-    393.1912,
-    481.9455,
-    487.5057,
-    515.2548,
-]
-
-# Actuator barrel axis x positions measured from pose 1 (constant across poses).
-ACTUATOR_X = {1: -27.93, 2: -11.08, 3: 11.05, 4: 28.04}
-THUMB_PAD_VOLUME = 506.352
+ACTUATOR_X = {1: -27.9, 2: -11.1, 3: 11.1, 4: 28.0}
+PIN_GROUP_SHELLS = {
+    "index_pins": 8,
+    "middle_pins": 8,
+    "ring_pins": 8,
+    "pinky_pins": 8,
+    "thumb_pins": 4,
+    "actuator_pins": 4,
+}
 
 
-def read_master_bom():
-    sc = ROOT / "dexterous_hand_revC.sc"
-    with zipfile.ZipFile(sc) as zf:
-        doc = json.loads(zf.read("document.json").decode("utf-8"))
-    return doc
-
-
-def bbox_distance(point, item):
-    d2 = 0.0
-    for i in range(3):
-        lo = item["bbox_min"][i]
-        hi = item["bbox_max"][i]
-        if point[i] < lo:
-            d2 += (lo - point[i]) ** 2
-        elif point[i] > hi:
-            d2 += (point[i] - hi) ** 2
-    return d2**0.5
-
-
-def classify_volumes(pose, raw):
-    """Map every imported OCC volume to a unique physical component name."""
-    for v in raw:
-        nm = v["occ_name"]
-        comp = None
-        if nm:
-            tail = nm.split("/")[-1]
-            if tail not in (
-                "hand_pose1_open",
-                "hand_pose2_pinch",
-                "hand_pose3_grasp",
-                "hand_revC_pose1_open",
-                "hand_revC_pose2_pinch",
-                "hand_revC_pose3_grasp",
-            ):
-                comp = tail
-        v["component"] = comp
-
-    # First pass: assign all large and geometrically distinctive unnamed volumes.
-    for v in raw:
-        if v["component"]:
-            continue
-        vol = v["volume_mm3"]
-        c = v["center"]
-        if vol > 50000.0:
-            v["component"] = "palm_frame"
-        elif abs(vol - 4367.861) < 0.5 and c[0] < -40.0:
-            v["component"] = "thumb_cmc_housing"
-        elif abs(vol - 1241.371) < 0.5:
-            v["component"] = "thumb_cmc_yoke"
-        elif abs(vol - THUMB_PAD_VOLUME) < 0.2:
-            v["component"] = "thumb_pad"
-        elif abs(vol - 670.68) < 0.2:
-            finger = min(FINGER_X, key=lambda k: abs(c[0] - FINGER_X[k]))
-            v["component"] = f"{finger}_pad"
-        elif (
-            4200.0 < vol < 5200.0
-            and min(abs(c[0] - ax) for ax in ACTUATOR_X.values()) < 10.0
-            and 35.0 < c[2] < 75.0
-        ):
-            idx = min(ACTUATOR_X, key=lambda k: abs(c[0] - ACTUATOR_X[k]))
-            v["component"] = f"actuator_{idx}_barrel"
-        elif 470.0 < vol < 520.0 and not any(
-            abs(vol - lv) < 0.05 for lv in LINK_VOLUMES
-        ):
-            v["component"] = "thumb_link1"
-        elif any(abs(vol - lv) < 0.05 for lv in LINK_VOLUMES):
-            finger = min(FINGER_X, key=lambda k: abs(c[0] - FINGER_X[k]))
-            # assign link1 (larger) or link2 using invariant link volumes per finger
-            v["component"] = f"{finger}_link_tmp"
-        elif abs(vol - 67.1515) < 0.15 and c[2] < 31.0:
-            v["component"] = "actuator_pin_tmp"
-
-    # Resolve temporary link names: within each finger, larger volume is link1.
-    by_finger = {}
-    for v in raw:
-        if v["component"] == "link_tmp" or (v["component"] or "").endswith("_link_tmp"):
-            finger = v["component"].split("_")[0]
-            by_finger.setdefault(finger, []).append(v)
-    for finger, items in by_finger.items():
-        if len(items) != 2:
+def load_eval_bodies():
+    ev = json.load(open(ROOT / "build" / "revD_drawings" / "eval_pose1.json"))
+    audit = json.load(open(ROOT / "audit" / "revD_kinematics_verification.json"))
+    bodies = {}
+    for b in ev["bodies"]:
+        name = b["name"]
+        mass_audit = audit["body_masses_g"].get(name)
+        if mass_audit is None:
+            raise RuntimeError(f"audit missing body {name}")
+        if abs(float(b["mass_g"]) - float(mass_audit)) > 0.01:
             raise RuntimeError(
-                f"{pose} {finger}: expected 2 link bars, got {len(items)}"
+                f"mass mismatch {name}: eval {b['mass_g']} vs audit {mass_audit}"
             )
-        items.sort(key=lambda x: -x["volume_mm3"])
-        items[0]["component"] = f"{finger}_link1"
-        items[1]["component"] = f"{finger}_link2"
-
-    # Resolve actuator pins by x order.
-    ap = [v for v in raw if v["component"] == "actuator_pin_tmp"]
-    if len(ap) != 4:
-        raise RuntimeError(f"{pose}: expected 4 actuator pins, got {len(ap)}")
-    for i, v in enumerate(sorted(ap, key=lambda x: x["center"][0])):
-        v["component"] = f"actuator_pins_{i + 1}"
-
-    # Remaining unnamed 150 to 700 mm3 are actuator rods (distinct from links/pads).
-    for v in raw:
-        if v["component"]:
-            continue
-        vol = v["volume_mm3"]
-        c = v["center"]
-        if 150.0 < vol < 700.0:
-            idx = min(ACTUATOR_X, key=lambda k: abs(c[0] - ACTUATOR_X[k]))
-            v["component"] = f"actuator_{idx}_rod"
-        elif vol <= 150.0:
-            v["component"] = "pin_tmp"
-
-    # Link classified large bodies for nearest-group pin assignment.
-    large_groups = []
-    for v in raw:
-        comp = v["component"]
-        if comp in (None, "pin_tmp"):
-            continue
-        if comp.startswith("thumb_"):
-            large_groups.append(("thumb", v))
-        else:
-            for finger in FINGER_X:
-                if comp.startswith(finger + "_"):
-                    large_groups.append((finger, v))
-                    break
-
-    pins = [v for v in raw if v["component"] == "pin_tmp"]
-    groups = {}
-    for v in pins:
-        best_group = None
-        best_d = 1e30
-        for group, item in large_groups:
-            d = bbox_distance(v["center"], item)
-            if d < best_d:
-                best_d = d
-                best_group = group
-        v["component"] = f"{best_group}_pins_tmp"
-        groups.setdefault(best_group, []).append(v)
-
-    expected = {"index": 8, "middle": 8, "ring": 8, "pinky": 8, "thumb": 4}
-    for g, exp in expected.items():
-        items = groups.get(g, [])
-        if len(items) != exp:
-            raise RuntimeError(f"{pose} {g}: expected {exp} pins, got {len(items)}")
-        items.sort(
-            key=lambda v: (
-                round(v["center"][2], 2),
-                round(v["center"][1], 2),
-                v["center"][0],
-            )
-        )
-        for i, v in enumerate(items):
-            v["component"] = f"{g}_pins_{i + 1}"
-
-    for v in raw:
-        if not v.get("component") or v["component"].endswith("_tmp"):
-            raise RuntimeError(f"{pose}: unassigned volume {v}")
-
-    # check duplicate component names
-    names = [v["component"] for v in raw]
-    dup = sorted({n for n in names if names.count(n) > 1})
-    if dup:
-        raise RuntimeError(f"{pose}: duplicate component names: {dup}")
-    return sorted(raw, key=lambda v: v["component"])
+        mat_raw = b["material"]
+        if mat_raw not in MATERIAL_MAP:
+            raise RuntimeError(f"unmapped material {mat_raw} on {name}")
+        bodies[name] = {
+            "name": name,
+            "volume_mm3_locked": float(b["volume_mm3"]),
+            "mass_g_locked": float(b["mass_g"]),
+            "material_raw": mat_raw,
+            "material": MATERIAL_MAP[mat_raw],
+            "shells": int(b["kernel"]["shells"]),
+            "center_pose1": [float(x) for x in b["center_of_mass"]],
+            "bbox_pose1": b["bbox"],
+        }
+    if len(bodies) != 67:
+        raise RuntimeError(f"expected 67 bodies, got {len(bodies)}")
+    return bodies, ev, audit
 
 
-def extract_pose(pose, path, bom_map):
+def import_step(path):
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
-    gmsh.model.add(pose)
+    gmsh.model.add("revd")
     gmsh.model.occ.importShapes(str(path))
     gmsh.model.occ.synchronize()
     raw = []
     for dim, tag in gmsh.model.getEntities(3):
-        nm = gmsh.model.getEntityName(dim, tag) or ""
-        vol = gmsh.model.occ.getMass(dim, tag)
-        com = gmsh.model.occ.getCenterOfMass(dim, tag)
+        vol = float(gmsh.model.occ.getMass(dim, tag))
+        com = [float(x) for x in gmsh.model.occ.getCenterOfMass(dim, tag)]
         bb = gmsh.model.getBoundingBox(dim, tag)
         raw.append(
             {
-                "tag": tag,
-                "occ_name": nm,
-                "volume_mm3": float(vol),
-                "center": [float(c) for c in com],
-                "bbox_min": [float(bb[0]), float(bb[1]), float(bb[2])],
-                "bbox_max": [float(bb[3]), float(bb[4]), float(bb[5])],
+                "tag": int(tag),
+                "occ_name": gmsh.model.getEntityName(dim, tag) or "",
+                "volume_mm3": vol,
+                "center": com,
+                "bbox_min": [float(bb[i]) for i in range(3)],
+                "bbox_max": [float(bb[i + 3]) for i in range(3)],
             }
         )
     gmsh.finalize()
-    return classify_volumes(pose, raw)
+    return raw
+
+
+def nearest_finger(x):
+    return min(FINGER_X, key=lambda f: abs(x - FINGER_X[f]))
+
+
+def nearest_actuator(x):
+    return min(ACTUATOR_X, key=lambda k: abs(x - ACTUATOR_X[k]))
+
+
+def classify_pose(pose, raw, bodies):
+    """Assign each STEP volume to a locked body or an individual pin component."""
+    single = {n: b for n, b in bodies.items() if b["shells"] == 1 and n != "palm_frame"}
+    by_vol = {}
+    for n, b in single.items():
+        by_vol.setdefault(round(b["volume_mm3_locked"], 2), []).append(n)
+    # Duplicated volumes are only the four identical actuator parts.
+    dup_names = {
+        "actuator_1_collar",
+        "actuator_2_collar",
+        "actuator_3_collar",
+        "actuator_4_collar",
+        "actuator_1_nut",
+        "actuator_2_nut",
+        "actuator_3_nut",
+        "actuator_4_nut",
+        "actuator_1_jam_nut",
+        "actuator_2_jam_nut",
+        "actuator_3_jam_nut",
+        "actuator_4_jam_nut",
+        "actuator_1_clevis",
+        "actuator_2_clevis",
+        "actuator_3_clevis",
+        "actuator_4_clevis",
+    }
+    assigned = []
+    remaining = []
+    assigned_bodies = set()
+    palm = None
+    for v in raw:
+        if v["volume_mm3"] > 50000.0:
+            if palm is not None:
+                raise RuntimeError(f"{pose}: multiple palm candidates")
+            palm = v
+            assigned.append((v, "palm_frame", "palm_frame", None))
+            assigned_bodies.add("palm_frame")
+            continue
+        # Unique single-volume body: nearest volume match not yet assigned.
+        cand = []
+        for rv, names in by_vol.items():
+            if abs(v["volume_mm3"] - rv) < 0.25:
+                for n in names:
+                    if n not in dup_names and n not in assigned_bodies:
+                        cand.append((abs(v["volume_mm3"] - rv), n))
+        if cand:
+            cand.sort()
+            if cand[0][0] < 0.2:
+                matched = cand[0][1]
+                assigned.append((v, matched, matched, None))
+                assigned_bodies.add(matched)
+                continue
+        # Identical actuator parts resolved by x position.
+        dup_match = None
+        for rv, names in by_vol.items():
+            if abs(v["volume_mm3"] - rv) < 0.05 and all(n in dup_names for n in names):
+                suffix = names[0].split("_", 2)[2]
+                k = nearest_actuator(v["center"][0])
+                dup_match = f"actuator_{k}_{suffix}"
+                break
+        if dup_match is not None and dup_match not in assigned_bodies:
+            assigned.append((v, dup_match, dup_match, None))
+            assigned_bodies.add(dup_match)
+            continue
+        remaining.append(v)
+    if palm is None:
+        raise RuntimeError(f"{pose}: palm_frame not found")
+    missing_single = [
+        n for n in single if n not in assigned_bodies and n != "thumb_link1"
+    ]
+    if missing_single:
+        raise RuntimeError(f"{pose}: unmatched single-volume bodies {missing_single}")
+
+    # Remaining volumes: thumb_link1 varies per pose (locked master pose volume)
+    # and is the only non-pin volume above 400 mm3; all others are individual pins.
+    thumb_link = None
+    pin_vols = []
+    for v in remaining:
+        if 400.0 < v["volume_mm3"] < 600.0 and thumb_link is None:
+            thumb_link = v
+        else:
+            pin_vols.append(v)
+    if thumb_link is not None:
+        assigned.append((thumb_link, "thumb_link1", "thumb_link1", None))
+    elif not any(a[1] == "thumb_link1" for a in assigned):
+        raise RuntimeError(f"{pose}: thumb_link1 not found")
+
+    # Pin groups by bbox distance to the already matched body groups.
+    group_boxes = {f: [] for f in ("index", "middle", "ring", "pinky", "thumb")}
+    for v, body, comp, pin_idx in assigned:
+        if pin_idx is not None or body in ("palm_frame",):
+            continue
+        if body.startswith("thumb_"):
+            group_boxes["thumb"].append(v)
+        else:
+            for f in FINGER_X:
+                if body.startswith(f + "_"):
+                    group_boxes[f].append(v)
+                    break
+
+    def bbox_dist(c, v):
+        d2 = 0.0
+        for i in range(3):
+            lo = v["bbox_min"][i]
+            hi = v["bbox_max"][i]
+            if c[i] < lo:
+                d2 += (lo - c[i]) ** 2
+            elif c[i] > hi:
+                d2 += (c[i] - hi) ** 2
+        return d2**0.5
+
+    groups = {"actuator_pins": [], "thumb_pins": []}
+    for f in FINGER_X:
+        groups[f"{f}_pins"] = []
+    for v in pin_vols:
+        if abs(v["volume_mm3"] - 67.152) < 0.1 and v["center"][2] < 35.0:
+            groups["actuator_pins"].append(v)
+            continue
+        c = v["center"]
+        ds = {g: min(bbox_dist(c, bv) for bv in group_boxes[g]) for g in group_boxes}
+        best = min(ds, key=ds.get)
+        groups[f"{best}_pins"].append(v)
+    for g, exp in PIN_GROUP_SHELLS.items():
+        items = groups[g]
+        if len(items) != exp:
+            raise RuntimeError(
+                f"{pose}: {g} expected {exp} pin volumes, got {len(items)}"
+            )
+        if g == "actuator_pins":
+            items.sort(key=lambda v: v["center"][0])
+        else:
+            items.sort(
+                key=lambda v: (
+                    round(v["center"][2], 2),
+                    round(v["center"][1], 2),
+                    v["center"][0],
+                )
+            )
+        for i, v in enumerate(items):
+            comp = f"{g}_{i + 1}"
+            assigned.append((v, g, comp, i + 1))
+
+    if len(assigned) != len(raw):
+        raise RuntimeError(f"{pose}: {len(assigned)} assigned vs {len(raw)} volumes")
+    # Build per-body records. The locked master palm_frame volume is used for
+    # mass parity; every other body uses its pose STEP volume (which equals the
+    # locked master pose volume, including the pose-dependent thumb_link1).
+    out = []
+    for v, body, comp, pin_idx in assigned:
+        b = bodies[body]
+        if body == "palm_frame":
+            v_locked = b["volume_mm3_locked"]
+        else:
+            v_locked = v["volume_mm3"]
+        rho = MATERIALS[b["material"]]["rho_kg_m3"]
+        out.append(
+            {
+                "component": comp,
+                "body": body,
+                "pin_index": pin_idx,
+                "material": b["material"],
+                "material_raw": b["material_raw"],
+                "volume_mm3": v["volume_mm3"],
+                "volume_mm3_locked": v_locked,
+                "mass_g_locked": round(v_locked * rho / 1e6, 6),
+                "center": v["center"],
+                "bbox_min": v["bbox_min"],
+                "bbox_max": v["bbox_max"],
+                "tag": v["tag"],
+                "occ_name": v["occ_name"],
+            }
+        )
+    out.sort(key=lambda c: c["component"])
+    # Validate body group sums against locked masses.
+    group_vol = {}
+    for c in out:
+        if c["pin_index"] is not None:
+            group_vol[c["body"]] = group_vol.get(c["body"], 0.0) + c["volume_mm3"]
+    for g, v in group_vol.items():
+        locked = bodies[g]["volume_mm3_locked"]
+        if abs(v - locked) > 0.5:
+            raise RuntimeError(
+                f"{pose}: {g} pin volume sum {v:.3f} vs locked {locked:.3f}"
+            )
+    return out
 
 
 def main():
-    doc = read_master_bom()
-    bom_map = doc["materials"]
-
+    bodies, ev, audit = load_eval_bodies()
     all_pose = {}
     for pose, path in POSES.items():
-        comps = extract_pose(pose, path, bom_map)
+        raw = import_step(path)
+        comps = classify_pose(pose, raw, bodies)
         all_pose[pose] = comps
         with open(OUT / f"geometry_{pose}.json", "w") as f:
             json.dump(
@@ -274,134 +339,97 @@ def main():
             )
         print(
             pose,
-            "solids",
+            "STEP volumes",
+            len(raw),
+            "FEA components",
             len(comps),
-            "total volume mm3",
+            "STEP total volume mm3",
             round(sum(c["volume_mm3"] for c in comps), 2),
+            "locked total volume mm3",
+            round(sum(c["volume_mm3_locked"] for c in comps), 2),
         )
 
-    groups = {}
-    for comp in all_pose["pose2_pinch"]:
-        name = comp["component"]
-        base = re.sub(r"_(?:pin|pins)_\d+$", "_pins", name)
-        if base.startswith("actuator_pins_"):
-            base = "actuator_pins"
-        mat_bom = None
-        if base in bom_map:
-            mat_bom = bom_map[base]
-        elif name in bom_map:
-            mat_bom = bom_map[name]
-        elif name == "thumb_pad":
-            mat_bom = "Silicone Elastomer"
-        else:
-            for candidate in (
-                base,
-                base.replace("_link1", ""),
-                base.replace("_link2", ""),
-            ):
-                if candidate in bom_map:
-                    mat_bom = bom_map[candidate]
-                    break
-        if mat_bom is None:
-            if base.endswith("_pins"):
-                mat_bom = "17-4PH Steel"
-            elif (
-                any(base.startswith(f + "_link") for f in FINGER_X)
-                or base == "thumb_link1"
-            ):
-                mat_bom = "Anodized 7075 Dark Gray"
-            else:
-                raise RuntimeError(f"No BOM material for {name} base={base}")
-        mat = MATERIAL_MAP[mat_bom]
-        g = groups.setdefault(
-            base,
-            {
-                "component_group": base,
-                "bom_material": mat_bom,
-                "material": mat,
-                "solid_count": 0,
-                "volumes_mm3": {},
-            },
-        )
-        g["solid_count"] += 1
-        for pose in POSES:
-            v = sum(c["volume_mm3"] for c in all_pose[pose] if c["component"] == name)
-            g["volumes_mm3"][pose] = g["volumes_mm3"].get(pose, 0.0) + v
-
-    for g in groups.values():
-        pos2 = g["volumes_mm3"]["pose2_pinch"]
-        g["mass_pose2_g"] = pos2 * MATERIALS[g["material"]]["rho_kg_m3"] / 1e6
-        g["volume_pose2_mm3"] = pos2
-
+    # BOM summary from locked eval/audit, grouped by material class.
     mat_totals = {}
-    for g in groups.values():
-        m = g["material"]
+    for n, b in bodies.items():
+        m = b["material"]
         t = mat_totals.setdefault(
             m,
             {
                 "material": m,
                 "density_kg_m3": MATERIALS[m]["rho_kg_m3"],
-                "volume_pose2_mm3": 0.0,
-                "mass_pose2_g": 0.0,
-                "solid_count": 0,
+                "body_count": 0,
+                "volume_mm3": 0.0,
+                "mass_g": 0.0,
             },
         )
-        t["volume_pose2_mm3"] += g["volume_pose2_mm3"]
-        t["mass_pose2_g"] += g["mass_pose2_g"]
-        t["solid_count"] += g["solid_count"]
-
-    total_mass_g = sum(t["mass_pose2_g"] for t in mat_totals.values())
-    structural_mass_g = sum(
-        t["mass_pose2_g"] for k, t in mat_totals.items() if k != "Silicone Elastomer"
+        t["body_count"] += 1
+        t["volume_mm3"] += b["volume_mm3_locked"]
+        t["mass_g"] += b["mass_g_locked"]
+    for t in mat_totals.values():
+        t["volume_mm3"] = round(t["volume_mm3"], 4)
+        t["mass_g"] = round(t["mass_g"], 4)
+    total_mass_g = round(sum(t["mass_g"] for t in mat_totals.values()), 4)
+    structural_mass_g = round(
+        sum(t["mass_g"] for k, t in mat_totals.items() if k != "Silicone Elastomer"), 4
     )
+    pad_mass_g = round(mat_totals.get("Silicone Elastomer", {}).get("mass_g", 0.0), 4)
 
-    palm_vols = [
-        next(c["volume_mm3"] for c in all_pose[p] if c["component"] == "palm_frame")
-        for p in POSES
-    ]
-    palm_delta_v = max(palm_vols) - min(palm_vols)
-
-    out = {
+    # Pose mass reconciliation from audit pose_masses (locked master).
+    pose_masses = audit["pose_masses"]
+    palm_locked = bodies["palm_frame"]["volume_mm3_locked"]
+    palm_step = next(
+        c["volume_mm3"]
+        for c in all_pose["pose1_open"]
+        if c["component"] == "palm_frame"
+    )
+    bom_out = {
         "source": {
-            "master": "dexterous_hand_revC.sc (document.json BOM read-only)",
+            "master": "dexterous_hand_revD.sc",
+            "master_sha256": audit["master"]["sha256"],
             "step_exports": {k: str(v.relative_to(ROOT)) for k, v in POSES.items()},
+            "locked_eval": "build/revD_drawings/eval_pose1.json",
+            "audit": "audit/revD_kinematics_verification.json",
             "units": "mm, g, kg/m3, Pa",
-        },
-        "palm_frame_invariant": {
-            "volumes_mm3": {
-                p: next(c["volume_mm3"] for c in all_pose[p] if c["component"] == "palm_frame")
-                for p in POSES
-            },
-            "delta_V_mm3": palm_delta_v,
         },
         "materials": MATERIALS,
         "bom_material_assignment": MATERIAL_MAP,
-        "material_totals_pose2": mat_totals,
-        "total_mass_pose2_g": total_mass_g,
-        "structural_mass_pose2_g": structural_mass_g,
-        "pad_mass_pose2_g": mat_totals.get("Silicone Elastomer", {}).get(
-            "mass_pose2_g", 0.0
-        ),
-        "solid_count_per_pose": {p: len(c) for p, c in all_pose.items()},
-        "bom_component_groups": sorted(
-            groups.values(), key=lambda x: x["component_group"]
-        ),
-        "bom_names_in_master": sorted(bom_map.keys()),
+        "material_totals": mat_totals,
+        "total_mass_g": total_mass_g,
+        "structural_mass_g": structural_mass_g,
+        "pad_mass_g": pad_mass_g,
+        "audit_total_mass_g": float(audit["total_mass_g"]),
+        "audit_pose_masses": pose_masses,
+        "mass_parity": {
+            "bom_vs_audit_g": round(total_mass_g - float(audit["total_mass_g"]), 4),
+            "pass": abs(total_mass_g - float(audit["total_mass_g"])) <= 0.01,
+        },
+        "palm_frame_volume": {
+            "locked_master_mm3": round(palm_locked, 4),
+            "step_export_mm3": round(palm_step, 4),
+            "delta_mm3": round(palm_step - palm_locked, 4),
+            "delta_mass_g": round((palm_step - palm_locked) * 2.81 / 1000.0, 4),
+            "note": (
+                "The locked master palm_frame volume (audit) is used for FEA mass "
+                "parity; the exported STEP BRep carries an export-only 167.99 mm3 "
+                "delta that the density model corrects."
+            ),
+        },
+        "body_count": len(bodies),
+        "bodies": {n: {k: v for k, v in b.items()} for n, b in sorted(bodies.items())},
+        "component_count": {p: len(c) for p, c in all_pose.items()},
+        "pin_groups": {g: n for g, n in PIN_GROUP_SHELLS.items()},
     }
     with open(OUT / "bom_materials.json", "w") as f:
-        json.dump(out, f, indent=2)
-    print("Wrote bom_materials.json")
+        json.dump(bom_out, f, indent=2)
     print(
-        "Pose 2 total mass g:",
-        round(total_mass_g, 3),
-        "structural g:",
-        round(structural_mass_g, 3),
+        "Wrote bom_materials.json; total mass g:",
+        total_mass_g,
+        "audit:",
+        audit["total_mass_g"],
+        "materials:",
+        {k: round(v["mass_g"], 2) for k, v in mat_totals.items()},
     )
-    print(
-        "Material totals:",
-        {k: round(v["mass_pose2_g"], 2) for k, v in mat_totals.items()},
-    )
-    print("Groups:", len(groups))
 
 
 if __name__ == "__main__":
