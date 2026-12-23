@@ -161,9 +161,9 @@ def main():
             ("02a", "1x1"): dict(lens=50.0, fstop=None, h=(0.74, 0.80)),
             ("02b", "4x3"): dict(lens=50.0, fstop=None, h=(0.74, 0.80)),
             ("03", "4x3"): dict(lens=50.0, fstop=None, h=(0.74, 0.80)),
-            ("04", "4x3"): dict(lens=85.0, fstop=14.0, h=(0.74, 0.80)),
-            ("05", "4x3"): dict(lens=85.0, fstop=12.0, h=(0.74, 0.80)),
-            ("06", "4x3"): dict(lens=85.0, fstop=12.0, h=(0.74, 0.80)),
+            ("04", "4x3"): dict(lens=85.0, fstop=None, h=(0.74, 0.80)),
+            ("05", "4x3"): dict(lens=85.0, fstop=None, h=(0.74, 0.80)),
+            ("06", "4x3"): dict(lens=85.0, fstop=None, h=(0.74, 0.80)),
             ("07", "16x9"): dict(lens=40.0, fstop=None, h=(0.45, 0.60)),
             ("08", "light_16x9"): dict(lens=40.0, fstop=None, h=(0.74, 0.80)),
             ("08", "dark_16x9"): dict(lens=40.0, fstop=None, h=(0.74, 0.80)),
@@ -209,31 +209,66 @@ def main():
             errors.append("driver missing use_motion_blur = False")
         # props
         props = m.get("props", {})
-        nut = props.get("iso4035_m8_jam_nut", {})
-        if abs(nut.get("nominal_thickness_mm", 0) - 4.0) > 1e-6:
-            errors.append("nut nominal thickness != 4.00 mm")
-        if abs(nut.get("across_flats_mm", 0) - 13.0) > 1e-6:
-            errors.append("nut across flats != 13.0 mm")
-        clr = nut.get("axial_clearance_total_mm")
-        if not (isinstance(clr, (int, float)) and 0.0 <= clr <= 0.08):
-            errors.append(f"nut axial clearance {clr} outside 0.00..0.08 mm")
+        nut = props.get("iso4032_m4_hex_nut", {})
+        if abs(nut.get("across_flats_nominal_mm", 0) - 7.0) > 1e-6:
+            errors.append("M4 nut nominal across flats != 7.00 mm")
+        if abs(nut.get("across_corners_nominal_mm", 0) - 8.08) > 1e-6:
+            errors.append("M4 nut nominal across corners != 8.08 mm")
+        if abs(nut.get("axial_thickness_mm", 0) - 3.20) > 1e-6:
+            errors.append("M4 nut axial thickness != 3.20 mm")
+        if abs(nut.get("central_bore_mm", 0) - 3.30) > 1e-6:
+            errors.append("M4 nut central bore != 3.30 mm")
+        if abs(nut.get("thread_pitch_mm", 0) - 0.70) > 1e-6:
+            errors.append("M4 nut thread pitch != 0.70 mm")
+        if nut.get("stand_pin") != "none":
+            errors.append("M4 nut stand pin must be removed")
+        ang = nut.get("pad_parallel_angle_deg")
+        if not (isinstance(ang, (int, float)) and ang <= 1.0):
+            errors.append(f"M4 pad parallelism {ang} > 1.0 deg")
+        sep = nut.get("pad_plane_separation_mm")
+        if not (isinstance(sep, (int, float)) and abs(sep - 7.0) <= 0.02):
+            errors.append(f"M4 plane separation {sep} not 7.00 mm")
+        clr = nut.get("per_side_clearance_mm")
+        if not (isinstance(clr, (int, float)) and 0.0 <= clr <= 0.0501):
+            errors.append(f"M4 per-side visual kiss clearance {clr} outside 0.00..0.05 mm")
+        bore_axis = nut.get("bore_axis_world_toward_camera") or []
+        clamp_n = nut.get("clamp_normal_world") or []
+        if len(bore_axis) == 3 and len(clamp_n) == 3:
+            dot = abs(sum(float(a) * float(b) for a, b in zip(bore_axis, clamp_n)))
+            if dot > 0.02:
+                errors.append(f"M4 bore axis not perpendicular to clamp axis (dot {dot:.4f})")
+
+        def check_bar(rec, length_key, length_mm, label):
+            if abs(rec.get(length_key, 0) - length_mm) > 1e-6:
+                errors.append(f"bar {label} length != {length_mm} mm")
+            cc = rec.get("clearance_check_" + label) or {}
+            if cc.get("penetrating_bodies"):
+                errors.append(f"bar {label} penetrations: {cc['penetrating_bodies']}")
+            mc = cc.get("min_clearance_mm")
+            if not (isinstance(mc, (int, float)) and mc >= -0.001):
+                errors.append(f"bar {label} min clearance {mc}")
+            if label == "solo":
+                if not (isinstance(mc, (int, float)) and mc <= 0.20):
+                    errors.append("bar solo has no tangent contact body")
+                tc = cc.get("target_clearances_mm", {})
+                for f in ("index", "middle", "ring", "pinky"):
+                    key = f"{f}_pad"
+                    val = tc.get(key)
+                    if not (isinstance(val, (int, float)) and 0.0 <= val <= 0.20):
+                        errors.append(f"bar {key} clearance {val} not in 0.00..0.20 mm")
+                tv = tc.get("thumb_pad")
+                if not (isinstance(tv, (int, float)) and 0.0 <= tv <= 0.20):
+                    errors.append(f"bar thumb_pad clearance {tv} not in 0.00..0.20 mm")
+
         bar = props.get("diamond_knurled_steel_bar", {})
-        if abs(bar.get("diameter_mm", 0) - 30.0) > 1e-6:
-            errors.append("bar diameter != 30.0 mm")
-        if abs(bar.get("length_mm", 0) - 220.0) > 1e-6:
-            errors.append("bar length != 220.0 mm")
-        cc = bar.get("clearance_check") or {}
-        if cc.get("penetrating_bodies"):
-            errors.append(f"bar penetrations: {cc['penetrating_bodies']}")
-        if not (
-            isinstance(cc.get("min_clearance_mm"), (int, float))
-            and cc["min_clearance_mm"] >= -0.001
-        ):
-            errors.append(f"bar min clearance {cc.get('min_clearance_mm')}")
-        if cc.get("min_clearance_mm", 9) > 0.5:
-            errors.append("bar has no close tangent contact body")
+        if abs(bar.get("diameter_mm", 0) - 28.0) > 1e-6:
+            errors.append("bar diameter != 28.0 mm")
+        check_bar(bar, "length_solo_and_video_mm", 210.0, "solo")
+        check_bar(bar, "length_lineup_mm", 175.0, "lineup")
+        if "roughness 0.42" not in str(bar.get("end_cap_finish", "")):
+            errors.append("bar end cap finish missing roughness 0.42")
         notes.append(
-            "lineup 07 is width-limited by the 220 mm bar (fill height "
+            "lineup 07 is width-limited by the 175 mm bar (fill height "
             f"{shots.get('07', {}).get('outputs', {}).get('16x9', {}).get('camera', {}).get('fill_measured', {}).get('height')})"
         )
 

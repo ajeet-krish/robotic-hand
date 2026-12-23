@@ -30,13 +30,14 @@ import bmesh
 import bpy
 import numpy as np
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import studio_base as sb  # noqa: E402
+import revD_grip_solvers as grips  # noqa: E402
 
 OUT = ROOT / "renders" / "robotic_hand_revD_stealth_red"
 GEO = OUT / "geometry"
@@ -60,25 +61,31 @@ RES = {
     "16x9": (2560, 1440),
 }
 
-# Prop constants (CAD millimetres, converted to metres by the helpers).
-NUT_ACROSS_FLATS_MM = 13.0
-NUT_NOMINAL_THICKNESS_MM = 4.0
-NUT_BORE_MAJOR_MM = 8.0
-NUT_PITCH_MM = 1.25
-NUT_FIT_CLEARANCE_MM = 0.0002
+# Shared solver constants (CAD millimetres, converted to metres by the helpers).
+NUT_ACROSS_FLATS_MM = grips.NUT_ACROSS_FLATS_MM
+NUT_ACROSS_CORNERS_MM = grips.NUT_ACROSS_CORNERS_MM
+NUT_NOMINAL_THICKNESS_MM = grips.NUT_NOMINAL_THICKNESS_MM
+NUT_BORE_MAJOR_MM = grips.NUT_BORE_MAJOR_MM
+NUT_PITCH_MM = grips.NUT_PITCH_MM
+NUT_FIT_CLEARANCE_MM = grips.NUT_FIT_CLEARANCE_MM
+NUT_CROWN_CHAMFER_ANGLE_DEG = grips.NUT_CROWN_CHAMFER_ANGLE_DEG
+NUT_PROUD_Z_MM = grips.NUT_PROUD_Z_MM
 
-BAR_DIAMETER_MM = 30.0
-BAR_LENGTH_MM = 220.0
-BAR_GRIP_ZONE_MM = 120.0
-BAR_CHAMFER_MM = 1.5
-BAR_KNURL_PITCH_MM = 3.0
-BAR_KNURL_DEPTH_MM = 0.55
-# Solved against the exported pose3-like bar_grip mesh for tangent contact:
-# index 77, middle 82, ring 78, pinky 69 deg; zero solid clipping.
-BAR_AXIS_CENTER_MM = (-5.0, 64.5, 91.5)
+BAR_DIAMETER_MM = grips.BAR_DIAMETER_MM
+BAR_RADIUS_MM = grips.BAR_RADIUS_MM
+BAR_LENGTH_SOLO_MM = grips.BAR_LENGTH_SOLO_MM
+BAR_LENGTH_LINEUP_MM = grips.BAR_LENGTH_LINEUP_MM
+BAR_GRIP_ZONE_MM = grips.BAR_GRIP_ZONE_MM
+BAR_CHAMFER_MM = grips.BAR_CHAMFER_MM
+BAR_KNURL_PITCH_MM = grips.BAR_KNURL_PITCH_MM
+BAR_KNURL_DEPTH_MM = grips.BAR_KNURL_DEPTH_MM
+BAR_AXIS_CENTER_MM = grips.BAR_AXIS_CENTER_MM
 BAR_AXIS_X_MM = BAR_AXIS_CENTER_MM[0]
 BAR_AXIS_Y_MM = BAR_AXIS_CENTER_MM[1]
 BAR_AXIS_Z_MM = BAR_AXIS_CENTER_MM[2]
+BAR_LENGTH_MM = BAR_LENGTH_SOLO_MM
+PINCH_PARAMS = grips.PINCH_PARAMS
+BAR_GRIP_PARAMS = grips.BAR_GRIP_PARAMS
 
 FINGERS = ("index", "middle", "ring", "pinky")
 ACTUATOR_PARTS = (
@@ -110,15 +117,10 @@ PINCH_FRAME_BODIES = [f"index_{p}" for p in (*FINGER_PARTS, "pins")] + [
     "thumb_pins",
 ]
 PINCH_MACRO_FRAME_BODIES = [
-    "index_middle",
     "index_distal",
     "index_pad",
-    "index_link2",
-    "index_pins",
-    "thumb_proximal",
     "thumb_distal",
     "thumb_pad",
-    "thumb_link1",
 ]
 THUMB_STACK_FRAME_BODIES = [
     "thumb_cmc_housing",
@@ -402,6 +404,65 @@ def setup_world(scene, preset_name, transparent=False):
     return world
 
 
+def build_dark_studio_sweep(scene, camera_az_deg):
+    """Large seamless curved cyclorama with a 1.8 m cove radius.
+
+    No floor edge, corner or straight horizon can fall inside the camera view;
+    the camera side stays open so glossy rays still pick up the World dome.
+    """
+    preset = sb.get_preset("dark_studio")
+    back_start = 0.70
+    cove_r = 1.80
+    wall_h = 3.20
+    front = 6.00
+    half_w = 8.00
+    xs = []
+    x_steps = 32
+    for i in range(x_steps + 1):
+        xs.append(-half_w + 2.0 * half_w * i / x_steps)
+    prof = []
+    floor_steps = 20
+    for i in range(floor_steps + 1):
+        prof.append((front + (-back_start - front) * i / floor_steps, 0.0))
+    cove_steps = 48
+    for i in range(1, cove_steps + 1):
+        t = 0.5 * math.pi * i / cove_steps
+        prof.append((-back_start - cove_r * math.sin(t), cove_r - cove_r * math.cos(t)))
+    wall_steps = 8
+    for i in range(1, wall_steps + 1):
+        prof.append((-back_start - cove_r, cove_r + wall_h * i / wall_steps))
+    nx = len(xs)
+    verts = []
+    for u, z in prof:
+        for x in xs:
+            verts.append((x, u, z))
+    faces = []
+    for j in range(len(prof) - 1):
+        for i in range(nx - 1):
+            a = j * nx + i
+            b = a + 1
+            c = a + nx + 1
+            d = a + nx
+            faces.append((a, d, c, b))
+    mesh = bpy.data.meshes.new("revd_dark_studio_sweep")
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    for poly in mesh.polygons:
+        poly.use_smooth = True
+    mat = sb._make_backdrop_material(
+        "revd_dark_studio_sweep_mat",
+        preset["floor_hex"],
+        preset["floor_roughness"],
+        preset["floor_specular"],
+        camera_emission=float(preset["backdrop_camera_emission"]),
+    )
+    mesh.materials.append(mat)
+    ob = bpy.data.objects.new("revd_dark_studio_sweep", mesh)
+    scene.collection.objects.link(ob)
+    ob.rotation_euler = (0.0, 0.0, -math.radians(float(camera_az_deg)))
+    return ob
+
+
 def make_stage(
     preset, args, res, transparent=False, shadow_catcher=False, camera_az=0.0
 ):
@@ -418,11 +479,12 @@ def make_stage(
             pass
     setup_world(sc, preset, transparent=transparent)
     if not transparent:
-        # Directional sweep behind the subject: camera sees the backdrop while
-        # camera-side reflections pick up the World reflection dome.
-        sb._build_directional_cyclorama(
-            sc, preset, float(camera_az), f"revd_{preset}_sweep"
-        )
+        if preset == "dark_studio":
+            build_dark_studio_sweep(sc, float(camera_az))
+        else:
+            sb._build_directional_cyclorama(
+                sc, preset, float(camera_az), f"revd_{preset}_sweep"
+            )
     elif shadow_catcher:
         sb.build_cyclorama(sc, preset, transparent=True, shadow_catcher=True)
     # Remove any inherited animation (no moving geometry, no spinning screws).
@@ -625,9 +687,22 @@ def build_material_library():
         sheen=0.03,
         specular=0.24,
     )
-    # Brushed brass ISO 4035 M8 jam nut prop.
-    lib["brass_m8"] = _make_pbr(
-        "brass_m8",
+    # Brushed steel dowel pins: rougher than mirror so flat ends catch fill.
+    lib["brushed_steel_pins"] = _make_pbr(
+        "brushed_steel_pins",
+        "#d4dae2",
+        0.95,
+        0.24,
+        0.15,
+        grain_scale=2800.0,
+        rough_delta=0.035,
+        bump_strength=0.045,
+        bump_distance_m=0.000014,
+        coat=0.02,
+    )
+    # Brushed brass ISO 4032 M4 hex nut prop.
+    lib["brass_m4"] = _make_pbr(
+        "brass_m4",
         "#d4a64a",
         0.95,
         0.24,
@@ -654,6 +729,19 @@ def build_material_library():
         coat=0.02,
         anisotropic=0.18,
     )
+    # Brushed machined steel bar end caps and 45 deg chamfers (no mirror glare).
+    lib["bar_endcap_steel"] = _make_pbr(
+        "bar_endcap_steel",
+        "#c9ced6",
+        0.90,
+        0.42,
+        0.15,
+        grain_scale=2400.0,
+        rough_delta=0.045,
+        bump_strength=0.050,
+        bump_distance_m=0.000016,
+        coat=0.0,
+    )
     return lib
 
 
@@ -664,7 +752,7 @@ def material_key_for_body(body):
     if body.endswith("_pad"):
         return "silicone_charcoal"
     if body.endswith("pins"):
-        return "steel_17_4ph_polished"
+        return "brushed_steel_pins"
     if body in ("thumb_cmc_yoke", "thumb_swivel_lug"):
         return "titanium_satin"
     if body == "thumb_cmc_housing":
@@ -676,9 +764,11 @@ def material_key_for_body(body):
     if body.startswith("actuator_"):
         if body.endswith("_housing"):
             return "anodized_obsidian"
+        if body.endswith("_jam_nut"):
+            return "steel_17_4ph_polished"
         if body.endswith(("_collar", "_nut", "_clevis")):
             return "anodized_crimson"
-        if body.endswith(("_screw", "_slider_rod", "_jam_nut")):
+        if body.endswith(("_screw", "_slider_rod")):
             return "steel_17_4ph_polished"
     if body.endswith(("_link1", "_link2")):
         return "titanium_satin"
@@ -770,70 +860,43 @@ def normalize_objects(objs):
 # ---------------------------------------------------------------------------
 
 
-def analyze_pinch_geometry():
-    """Read the exported pose2 GLB and locate opposing pad planes (mm)."""
-    path = GEO_FILES["pose2"]
-    data = sb.read_glb_meshes(path)
-    V_idx = data["index_pad"]["verts_mm"]
-    V_th = data["thumb_pad"]["verts_mm"]
-    y_index_face = float(V_idx[:, 1].min())
-    y_thumb_face = float(V_th[:, 1].max())
-    sel_i = np.abs(V_idx[:, 1] - y_index_face) < 0.06
-    sel_t = np.abs(V_th[:, 1] - y_thumb_face) < 0.06
-    Pi = V_idx[sel_i]
-    Pt = V_th[sel_t]
-    ci_xz = (float(Pi[:, 0].mean()), float(Pi[:, 2].mean()))
-    ct_xz = (float(Pt[:, 0].mean()), float(Pt[:, 2].mean()))
-    gap_mm = y_index_face - y_thumb_face
-    center_mm = (
-        0.5 * (ci_xz[0] + ct_xz[0]),
-        0.5 * (y_index_face + y_thumb_face),
-        0.5 * (ci_xz[1] + ct_xz[1]),
+_GLB_MM_CACHE = {}
+
+
+def _load_glb_mm(state):
+    if state not in _GLB_MM_CACHE:
+        data = sb.read_glb_meshes(GEO_FILES[state])
+        _GLB_MM_CACHE[state] = {b: md["verts_mm"] for b, md in data.items()}
+    return _GLB_MM_CACHE[state]
+
+
+def analyze_nut_placement():
+    """Solve the sideways M4 nut placement from the exported pose2 pad planes."""
+    meshes = _load_glb_mm("pose2")
+    return grips.solve_m4_nut_placement(
+        meshes,
+        camera_az_deg=grips.NUT_MACRO_AZ_DEG,
+        camera_el_deg=grips.NUT_MACRO_EL_DEG,
+        proud_z_mm=grips.NUT_PROUD_Z_MM,
     )
-    return {
-        "index_face_y_mm": y_index_face,
-        "thumb_face_y_mm": y_thumb_face,
-        "gap_mm": gap_mm,
-        "index_face_center_xz_mm": ci_xz,
-        "thumb_face_center_xz_mm": ct_xz,
-        "center_mm": center_mm,
-        "index_normal": [0.0, -1.0, 0.0],
-        "thumb_normal": [0.0, 1.0, 0.0],
-    }
 
 
-def analyze_bar_clearance():
-    """Vertex-based minimum clearance of every bar_grip body to the bar cylinder."""
-    path = GEO_FILES["bar_grip"]
-    if not path.exists():
-        return None
-    data = sb.read_glb_meshes(path)
-    rows = []
-    for body, md in data.items():
-        V = md["verts_mm"]
-        # Bar spans X = BAR_AXIS_X_MM +/- 110 mm.
-        mask = np.abs(V[:, 0] - BAR_AXIS_X_MM) <= 0.5 * BAR_LENGTH_MM + 0.5
-        if not np.any(mask):
-            continue
-        Vb = V[mask]
-        r = np.sqrt((Vb[:, 1] - BAR_AXIS_Y_MM) ** 2 + (Vb[:, 2] - BAR_AXIS_Z_MM) ** 2)
-        rows.append((float(r.min() - 0.5 * BAR_DIAMETER_MM), body))
-    rows.sort()
-    return {
-        "axis_center_mm": list(BAR_AXIS_CENTER_MM),
-        "axis": "X",
-        "radius_mm": 0.5 * BAR_DIAMETER_MM,
-        "min_clearance_mm": rows[0][0],
-        "closest_bodies": [
-            {"body": b, "clearance_mm": round(c, 4)} for c, b in rows[:8]
-        ],
-        "penetrating_bodies": [b for c, b in rows if c < -0.001],
-    }
+def analyze_pinch_geometry():
+    """Compatibility helper: plane metrics from the exported pose2 GLB."""
+    return grips.solve_pad_planes(_load_glb_mm("pose2"))
 
 
-def _make_prop_object(
-    scene, name, verts, faces, material, smooth=True, sharp_angle_deg=None
-):
+def analyze_bar_clearance(length_mm=BAR_LENGTH_SOLO_MM):
+    """Vertex clearance of every body to the Ø28 mm bar cylinder."""
+    return grips.solve_bar_clearances(
+        _load_glb_mm("bar_grip"),
+        center_mm=grips.BAR_AXIS_CENTER_MM,
+        radius_mm=BAR_RADIUS_MM,
+        length_mm=length_mm,
+    )
+
+
+def _make_prop_object(scene, name, verts, faces, material, smooth=True, sharp_angle_deg=None):
     """Create a mesh object that may contain n-gons (from_pydata, not tris)."""
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(v) for v in verts], [], [tuple(f) for f in faces])
@@ -852,18 +915,6 @@ def _make_prop_object(
     ob = bpy.data.objects.new(name, me)
     scene.collection.objects.link(ob)
     return ob
-
-
-def _apply_bevel(obj, width_mm=0.7, segments=3, angle_deg=35.0):
-    mod = obj.modifiers.new("Chamfer", "BEVEL")
-    mod.width = float(width_mm) * 0.001
-    mod.segments = int(segments)
-    mod.limit_method = "ANGLE"
-    mod.angle_limit = math.radians(angle_deg)
-    bpy.context.view_layer.objects.active = obj
-    obj.select_set(True)
-    bpy.ops.object.modifier_apply(modifier=mod.name)
-    obj.select_set(False)
 
 
 def _apply_boolean_difference(obj, cutter):
@@ -886,74 +937,100 @@ def _recalc_normals(obj):
     obj.data.update()
 
 
-def _build_hex_nut_body(scene, thickness_m, mat):
-    af = NUT_ACROSS_FLATS_MM * 0.001
-    corner_r = af / math.sqrt(3.0)
-    verts = []
-    for sy in (-0.5 * thickness_m, 0.5 * thickness_m):
-        for k in range(6):
-            a = math.radians(30.0 + 60.0 * k)
-            verts.append((corner_r * math.cos(a), sy, corner_r * math.sin(a)))
-    faces = []
-    faces.append(tuple(range(5, -1, -1)))  # -Y cap
-    faces.append(tuple(range(6, 12)))  # +Y cap
-    for k in range(6):
-        k2 = (k + 1) % 6
-        faces.append((k, k2, 6 + k2, 6 + k))
-    ob = _make_prop_object(scene, "prop_m8_jam_nut", verts, faces, mat, smooth=False)
-    _recalc_normals(ob)
-    _apply_bevel(ob, width_mm=0.75, segments=3, angle_deg=35.0)
+def _hex_ring(r, z, n=6, phase_deg=0.0):
+    return [
+        (r * math.cos(math.radians(phase_deg + 360.0 * k / n)), r * math.sin(math.radians(phase_deg + 360.0 * k / n)), z)
+        for k in range(n)
+    ]
 
-    # Internal M8 major-diameter bore: radius 4.0 mm along Y.
+
+def _build_m4_nut_body(scene, af_mesh_mm, mat):
+    """Canonical ISO 4032 M4 nut: axis local Z, wrench flats normal to local Y."""
+    t = NUT_NOMINAL_THICKNESS_MM * 0.001
+    af = af_mesh_mm * 0.001
+    r_corner = (0.5 * af) / math.cos(math.radians(30.0))
+    c_axial = 0.42e-3
+    radial_drop = c_axial * math.tan(math.radians(NUT_CROWN_CHAMFER_ANGLE_DEG))
+    r_end = r_corner - radial_drop
+    z_levels = [
+        (-0.5 * t, r_end),
+        (-0.5 * t + c_axial, r_corner),
+        (0.5 * t - c_axial, r_corner),
+        (0.5 * t, r_end),
+    ]
+    rings = [_hex_ring(r, z, n=6, phase_deg=0.0) for z, r in z_levels]
+    verts = [v for ring in rings for v in ring]
+    faces = []
+    faces.append(tuple(range(5, -1, -1)))  # -Z end
+    for j in range(3):
+        a0 = j * 6
+        a1 = (j + 1) * 6
+        for k in range(6):
+            k2 = (k + 1) % 6
+            faces.append((a0 + k, a0 + k2, a1 + k2, a1 + k))
+    faces.append(tuple(18 + k for k in range(6)))  # +Z end
+    ob = _make_prop_object(scene, "prop_iso4032_m4_hex_nut", verts, faces, mat, smooth=False)
+    _recalc_normals(ob)
+    # Small edge break on the hex flats so crisp wrench faces do not dig into
+    # the curved silicone pad crown.
+    bev = ob.modifiers.new("EdgeBreak", "BEVEL")
+    bev.width = 0.00020
+    bev.segments = 3
+    bev.limit_method = "ANGLE"
+    bev.angle_limit = math.radians(30.0)
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    bpy.ops.object.modifier_apply(modifier=bev.name)
+    ob.select_set(False)
+
+    # Open Ø3.30 mm central bore along local Z.
     bpy.ops.mesh.primitive_cylinder_add(
         vertices=64,
         radius=0.5 * NUT_BORE_MAJOR_MM * 0.001,
-        depth=0.016,
+        depth=0.010,
         location=(0.0, 0.0, 0.0),
-        rotation=(math.radians(90.0), 0.0, 0.0),
     )
     cutter = bpy.context.active_object
-    cutter.name = "prop_m8_bore_cutter"
+    cutter.name = "prop_m4_bore_cutter"
     _apply_boolean_difference(ob, cutter)
     bpy.data.objects.remove(cutter, do_unlink=True)
 
-    # Helical M8 x 1.25 internal thread ridges inside the bore.
+    # Helical M4 x 0.7 internal thread ridges inside the Ø3.30 mm bore.
     pitch = NUT_PITCH_MM * 0.001
-    margin = 0.30e-3
-    usable = max(0.0, thickness_m - 2.0 * margin)
+    margin = 0.22e-3
+    usable = max(0.0, t - 2.0 * margin)
     turns = max(1.0, usable / pitch)
-    steps_per_turn = 40
+    steps_per_turn = 32
     nsteps = int(round(turns * steps_per_turn))
-    r_wall = 0.5 * NUT_BORE_MAJOR_MM * 0.001 - 0.015e-3
-    r_tip = r_wall - 0.46e-3
+    r_wall = 0.5 * NUT_BORE_MAJOR_MM * 0.001 - 0.008e-3
+    r_tip = r_wall - 0.245e-3
     prof = [
-        (r_wall, -0.56e-3),
-        (r_tip, -0.10e-3),
-        (r_tip, 0.10e-3),
-        (r_wall, 0.50e-3),
+        (r_wall, -0.30e-3),
+        (r_tip, -0.055e-3),
+        (r_tip, 0.055e-3),
+        (r_wall, 0.28e-3),
     ]
     hverts = []
-    y0 = -0.5 * thickness_m + margin
+    z0 = -0.5 * t + margin
     for i in range(nsteps + 1):
         th = 2.0 * math.pi * turns * i / nsteps
-        yc = y0 + pitch * turns * i / nsteps
-        c = math.cos(th)
-        s = math.sin(th)
-        for r, dy in prof:
-            hverts.append((r * c, yc + dy, r * s))
+        zc = z0 + pitch * turns * i / nsteps
+        c, sn = math.cos(th), math.sin(th)
+        for rr, dz in prof:
+            hverts.append((rr * c, rr * sn, zc + dz))
     hfaces = []
-    np_ = len(prof)
+    npf = len(prof)
     for i in range(nsteps):
-        a0 = i * np_
-        a1 = (i + 1) * np_
-        for j in range(np_):
-            j2 = (j + 1) % np_
+        a0 = i * npf
+        a1 = (i + 1) * npf
+        for j in range(npf):
+            j2 = (j + 1) % npf
             hfaces.append((a0 + j, a0 + j2, a1 + j2, a1 + j))
-    hfaces.append(tuple(range(np_ - 1, -1, -1)))
-    last = nsteps * np_
-    hfaces.append(tuple(last + j for j in range(np_)))
+    hfaces.append(tuple(range(npf - 1, -1, -1)))
+    last = nsteps * npf
+    hfaces.append(tuple(last + j for j in range(npf)))
     rib = _make_prop_object(
-        scene, "prop_m8_jam_nut_threads", hverts, hfaces, mat, smooth=True
+        scene, "prop_iso4032_m4_threads", hverts, hfaces, mat, smooth=True
     )
     _recalc_normals(rib)
     bpy.context.view_layer.objects.active = ob
@@ -961,39 +1038,94 @@ def _build_hex_nut_body(scene, thickness_m, mat):
     rib.select_set(True)
     bpy.ops.object.join()
     ob.select_set(False)
-    ob.name = "prop_m8_jam_nut"
+    ob.name = "prop_iso4032_m4_hex_nut"
+    for poly in ob.data.polygons:
+        poly.use_smooth = True
+    if hasattr(ob.data, "set_sharp_from_angle"):
+        try:
+            ob.data.set_sharp_from_angle(angle=math.radians(24.0))
+        except Exception:
+            pass
+    ob.data.update()
     return ob
 
 
-def build_m8_nut(scene, lib, placement=None, location_m=None):
-    """Build and place the ISO 4035 M8 brass jam nut (axis along CAD Y)."""
+def build_m4_nut(scene, lib, placement=None):
+    """Build the sideways ISO 4032 M4 brass nut and place it between the pads."""
     if placement is None:
-        placement = analyze_pinch_geometry()
-    gap_mm = placement["gap_mm"]
-    # Exact 4.00 mm nominal; allow 0.0002 mm total axial clearance so the
-    # tessellated pad planes never cross the prop mesh.
-    thickness_mm = min(NUT_NOMINAL_THICKNESS_MM, gap_mm - NUT_FIT_CLEARANCE_MM)
-    thickness_m = thickness_mm * 0.001
-    mat = lib["brass_m8"]
-    nut = _build_hex_nut_body(scene, thickness_m, mat)
-    if location_m is None:
-        location_m = tuple(v * 0.001 for v in placement["center_mm"])
-    nut.location = Vector(location_m)
-    nut["revd_prop"] = "iso4035_m8_jam_nut"
-    nut["nominal_thickness_mm"] = NUT_NOMINAL_THICKNESS_MM
-    nut["mesh_thickness_mm"] = thickness_mm
-    nut["across_flats_mm"] = NUT_ACROSS_FLATS_MM
-    nut["fit_clearance_total_mm"] = gap_mm - thickness_mm
+        placement = analyze_nut_placement()
+    af_mesh_mm = float(placement["across_flats_mesh_mm"])
+    mat = lib["brass_m4"]
+    nut = _build_m4_nut_body(scene, af_mesh_mm, mat)
+    B = np.asarray(placement["basis_columns_local_x_y_z"], dtype=np.float64)
+    center_m = np.asarray(placement["nut_center_mm"], dtype=np.float64) * 0.001
+    M = Matrix.Identity(4)
+    for r in range(3):
+        for c in range(3):
+            M[r][c] = float(B[r, c])
+        M[r][3] = float(center_m[r])
+    nut.matrix_world = M
+    nut["revd_prop"] = "iso4032_m4_hex_nut"
+    nut["nominal_af_mm"] = NUT_ACROSS_FLATS_MM
+    nut["mesh_af_mm"] = af_mesh_mm
+    nut["thickness_mm"] = NUT_NOMINAL_THICKNESS_MM
+    nut["bore_mm"] = NUT_BORE_MAJOR_MM
+    nut["thread_pitch_mm"] = NUT_PITCH_MM
+    nut["axial_clearance_total_mm"] = float(placement["axial_clearance_total_mm"])
     return [nut]
 
 
-def _bar_radius_m(x_mm, theta, nseg):
-    radius_mm = 0.5 * BAR_DIAMETER_MM
+def build_bore_backlight_card(scene, placement):
+    """Tiny studio bounce card hidden behind the M4 nut, visible through its bore."""
+    az = math.radians(float(placement["camera_az_deg"]))
+    el = math.radians(float(placement["camera_el_deg"]))
+    cam_dir = np.array(
+        [
+            math.sin(az) * math.cos(el),
+            math.cos(az) * math.cos(el),
+            math.sin(el),
+        ],
+        dtype=np.float64,
+    )
+    center = np.asarray(placement["nut_center_mm"], dtype=np.float64) * 0.001
+    pos = center - cam_dir * 0.025
+    radius = 0.0021
+    nseg = 48
+    # Build a unit disk in local XY, then orient local +Z toward the camera.
+    ez = cam_dir / np.linalg.norm(cam_dir)
+    ex = np.cross(np.array([0.0, 0.0, 1.0]), ez)
+    ex = ex / np.linalg.norm(ex)
+    ey = np.cross(ez, ex)
+    verts = []
+    for i in range(nseg):
+        a = 2.0 * math.pi * i / nseg
+        v = ex * (radius * math.cos(a)) + ey * (radius * math.sin(a))
+        verts.append((float(pos[0] + v[0]), float(pos[1] + v[1]), float(pos[2] + v[2])))
+    faces = [tuple(range(nseg))]
+    mat = bpy.data.materials.get("revd_bore_backlight_card_mat")
+    if mat is None:
+        mat = bpy.data.materials.new("revd_bore_backlight_card_mat")
+        mat.use_nodes = True
+        nt = mat.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Color"].default_value = (0.72, 0.68, 0.60, 1.0)
+        em.inputs["Strength"].default_value = 1.6
+        nt.links.new(em.outputs[0], out.inputs["Surface"])
+    ob = _make_prop_object(scene, "studio_bore_backlight_card", verts, faces, mat, smooth=False)
+    ob.visible_shadow = False
+    ob.visible_diffuse = False
+    ob.visible_glossy = False
+    return ob
+
+
+def _bar_radius_m(x_mm, theta):
+    radius_mm = BAR_RADIUS_MM
     half_grip = 0.5 * BAR_GRIP_ZONE_MM
     ax = abs(x_mm)
     if ax >= half_grip:
         return radius_mm * 0.001
-    # Taper the knurl into the smooth shoulder over 1.5 mm.
     taper = min(1.0, (half_grip - ax) / 1.5)
     taper = taper * taper * (3.0 - 2.0 * taper)
     arc = theta * radius_mm
@@ -1006,9 +1138,9 @@ def _bar_radius_m(x_mm, theta, nseg):
     return r * 0.001
 
 
-def _build_knurled_bar_body(scene, mat, nseg=256):
-    half_body = 0.5 * BAR_LENGTH_MM - BAR_CHAMFER_MM  # 108.5 mm
-    half_grip = 0.5 * BAR_GRIP_ZONE_MM  # 60 mm
+def _build_knurled_bar_body(scene, mat, length_mm, nseg=256):
+    half_body = 0.5 * length_mm - BAR_CHAMFER_MM
+    half_grip = 0.5 * BAR_GRIP_ZONE_MM
     xs = []
     for i in range(9):
         xs.append(-half_body + (half_body - half_grip) * i / 8.0)
@@ -1020,24 +1152,21 @@ def _build_knurled_bar_body(scene, mat, nseg=256):
         xs.append(half_grip + (half_body - half_grip) * i / 8.0)
     verts = []
     for x_mm in xs:
-        for s in range(nseg):
-            theta = 2.0 * math.pi * s / nseg
-            r = _bar_radius_m(x_mm, theta, nseg)
+        for s_ in range(nseg):
+            theta = 2.0 * math.pi * s_ / nseg
+            r = _bar_radius_m(x_mm, theta)
             verts.append((x_mm * 0.001, r * math.cos(theta), r * math.sin(theta)))
     faces = []
     for i in range(len(xs) - 1):
         a0 = i * nseg
         a1 = (i + 1) * nseg
-        for s in range(nseg):
-            s2 = (s + 1) % nseg
-            faces.append((a0 + s, a1 + s, a1 + s2, a0 + s2))
-    # End caps (their outer faces sit behind the separate silver chamfers).
+        for s_ in range(nseg):
+            s2 = (s_ + 1) % nseg
+            faces.append((a0 + s_, a1 + s_, a1 + s2, a0 + s2))
     faces.append(tuple(range(nseg - 1, -1, -1)))
     last = (len(xs) - 1) * nseg
-    faces.append(tuple(last + s for s in range(nseg)))
-    ob = _make_prop_object(
-        scene, "prop_knurled_bar_body", verts, faces, mat, smooth=True
-    )
+    faces.append(tuple(last + s_ for s_ in range(nseg)))
+    ob = _make_prop_object(scene, "prop_knurled_bar_body", verts, faces, mat, smooth=True)
     _recalc_normals(ob)
     for p in ob.data.polygons:
         p.use_smooth = True
@@ -1045,42 +1174,40 @@ def _build_knurled_bar_body(scene, mat, nseg=256):
     return ob
 
 
-def _build_bar_chamfer(scene, mat, sign, nseg=128):
-    r_end = 0.5 * BAR_DIAMETER_MM * 0.001
-    half_body = (0.5 * BAR_LENGTH_MM - BAR_CHAMFER_MM) * 0.001
-    half_total = 0.5 * BAR_LENGTH_MM * 0.001
-    r_inner = (0.5 * BAR_DIAMETER_MM - BAR_CHAMFER_MM) * 0.001
+def _build_bar_chamfer(scene, mat, sign, length_mm, nseg=128):
+    r_end = BAR_RADIUS_MM * 0.001
+    half_body = (0.5 * length_mm - BAR_CHAMFER_MM) * 0.001
+    half_total = 0.5 * length_mm * 0.001
+    r_inner = (BAR_RADIUS_MM - BAR_CHAMFER_MM) * 0.001
     x0 = sign * half_body
     x1 = sign * half_total
     verts = []
-    for s in range(nseg):
-        a = 2.0 * math.pi * s / nseg
+    for s_ in range(nseg):
+        a = 2.0 * math.pi * s_ / nseg
         c, sn = math.cos(a), math.sin(a)
         verts.append((x0, r_end * c, r_end * sn))
         verts.append((x1, r_inner * c, r_inner * sn))
     faces = []
-    for s in range(nseg):
-        s2 = (s + 1) % nseg
-        faces.append((2 * s, 2 * s2, 2 * s2 + 1, 2 * s + 1))
+    for s_ in range(nseg):
+        s2 = (s_ + 1) % nseg
+        faces.append((2 * s_, 2 * s2, 2 * s2 + 1, 2 * s_ + 1))
     if sign > 0:
-        faces.append(tuple(2 * s + 1 for s in range(nseg - 1, -1, -1)))
-        faces.append(tuple(2 * s for s in range(nseg)))
+        faces.append(tuple(2 * s_ + 1 for s_ in range(nseg - 1, -1, -1)))
+        faces.append(tuple(2 * s_ for s_ in range(nseg)))
     else:
-        faces.append(tuple(2 * s + 1 for s in range(nseg)))
-        faces.append(tuple(2 * s for s in range(nseg - 1, -1, -1)))
-    name = (
-        "prop_knurled_bar_chamfer_pos" if sign > 0 else "prop_knurled_bar_chamfer_neg"
-    )
+        faces.append(tuple(2 * s_ + 1 for s_ in range(nseg)))
+        faces.append(tuple(2 * s_ for s_ in range(nseg - 1, -1, -1)))
+    name = "prop_knurled_bar_chamfer_pos" if sign > 0 else "prop_knurled_bar_chamfer_neg"
     ob = _make_prop_object(scene, name, verts, faces, mat, smooth=True)
     _recalc_normals(ob)
     for p in ob.data.polygons:
         p.use_smooth = True
-    ob["revd_prop"] = "diamond_knurled_load_bar_chamfer"
+    ob["revd_prop"] = "diamond_knurled_load_bar_endcap"
     return ob
 
 
-def build_knurled_bar(scene, lib, center_m=None, x_shift_mm=0.0):
-    """Build the 220 mm x 30 mm diamond-knurled steel load bar."""
+def build_knurled_bar(scene, lib, length_mm=BAR_LENGTH_SOLO_MM, center_m=None, x_shift_mm=0.0):
+    """Build the Ø28.0 mm diamond-knurled steel bar (210 solo, 175 lineup)."""
     if center_m is None:
         center_m = Vector(
             (
@@ -1089,12 +1216,12 @@ def build_knurled_bar(scene, lib, center_m=None, x_shift_mm=0.0):
                 BAR_AXIS_Z_MM * 0.001,
             )
         )
-    body = _build_knurled_bar_body(scene, lib["bar_black_oxide"])
-    ch_pos = _build_bar_chamfer(scene, lib["steel_17_4ph_polished"], +1)
-    ch_neg = _build_bar_chamfer(scene, lib["steel_17_4ph_polished"], -1)
-    for ob in (body, ch_pos, ch_neg):
+    body = _build_knurled_bar_body(scene, lib["bar_black_oxide"], length_mm)
+    cap_pos = _build_bar_chamfer(scene, lib["bar_endcap_steel"], +1, length_mm)
+    cap_neg = _build_bar_chamfer(scene, lib["bar_endcap_steel"], -1, length_mm)
+    for ob in (body, cap_pos, cap_neg):
         ob.location = Vector(center_m) + ob.location
-    return [body, ch_pos, ch_neg]
+    return [body, cap_pos, cap_neg]
 
 
 # ---------------------------------------------------------------------------
@@ -1219,9 +1346,12 @@ def register_output(rec, key, out_png, res, info, files, transparent, args):
 
 
 def _mode_outputs(args, all_outputs):
-    """In verify64 mode only render the primary opaque inspection still."""
+    """In verify64 mode render the gate stills (02a is its 1x1 variant)."""
     if args.mode != "verify64":
         return all_outputs
+    for o in all_outputs:
+        if o.get("key") == "1x1":
+            return [o]
     return all_outputs[:1]
 
 
@@ -1314,7 +1444,14 @@ def shot_01(args, rec):
 
 
 def shot_02a(args, rec):
-    framing = dict(az=-50.0, el=6.0, lens=50.0, fill_height=0.78, fill_width=0.94, light_factor=0.80)
+    framing = dict(
+        az=-49.0,
+        el=8.0,
+        lens=50.0,
+        fill_height=0.78,
+        fill_width=0.90,
+        light_factor=0.86,
+    )
     outs = [
         dict(
             key="4x3",
@@ -1327,7 +1464,6 @@ def shot_02a(args, rec):
             res=RES["1x1"],
             rel="02a_hero_bar_power_grip_1x1.png",
             transparent=False,
-            framing=dict(az=-62.0, el=6.0, fill_height=0.79, fill_width=0.96),
         ),
     ]
     render_simple_shot(
@@ -1337,13 +1473,13 @@ def shot_02a(args, rec):
         "bar_grip",
         framing,
         outs,
-        prop_builder=lambda sc, lib: build_knurled_bar(sc, lib, x_shift_mm=75.0),
+        prop_builder=lambda sc, lib: build_knurled_bar(sc, lib, length_mm=BAR_LENGTH_SOLO_MM),
         macro=True,
     )
 
 
 def shot_02b(args, rec):
-    framing = dict(az=-32.0, el=8.0, lens=50.0, fill_height=0.78, fill_width=0.88, light_factor=0.70)
+    framing = dict(az=-32.0, el=8.0, lens=50.0, fill_height=0.78, fill_width=0.88, light_factor=0.70, light_weights={"fill": 1.25})
     outs = [
         dict(
             key="4x3",
@@ -1385,8 +1521,6 @@ def shot_04(args, rec):
         lens=85.0,
         fill_height=0.78,
         fill_width=0.88,
-        dof_fstop=14.0,
-        dof_focus_point=Vector((0.0, 0.004, 0.060)),
         light_factor=0.60,
     )
     outs = [
@@ -1410,18 +1544,15 @@ def shot_04(args, rec):
 
 
 def shot_05(args, rec):
-    pinch = analyze_pinch_geometry()
-    focus_m = Vector([v * 0.001 for v in pinch["center_mm"]])
+    placement = analyze_nut_placement()
     framing = dict(
-        az=-72.0,
-        el=4.0,
+        az=grips.NUT_MACRO_AZ_DEG,
+        el=grips.NUT_MACRO_EL_DEG,
         lens=85.0,
         fill_height=0.78,
         fill_width=0.88,
-        dof_fstop=12.0,
-        dof_focus_point=focus_m,
         light_factor=0.040,
-        light_weights={"rim": 1.05, "fill": 2.8, "catchlight": 1.8, "top": 0.8},
+        light_weights={"rim": 1.05, "fill": 3.5, "catchlight": 1.8, "top": 0.8},
     )
     outs = [
         dict(
@@ -1439,7 +1570,8 @@ def shot_05(args, rec):
         framing,
         outs,
         frame_body_filter=PINCH_MACRO_FRAME_BODIES,
-        prop_builder=lambda sc, lib: build_m8_nut(sc, lib),
+        prop_builder=lambda sc, lib: build_m4_nut(sc, lib, placement=placement)
+        + [build_bore_backlight_card(sc, placement)],
         macro=True,
     )
 
@@ -1451,8 +1583,6 @@ def shot_06(args, rec):
         lens=85.0,
         fill_height=0.78,
         fill_width=0.88,
-        dof_fstop=12.0,
-        dof_focus_point=Vector((-0.046, 0.040, 0.035)),
         light_factor=0.66,
     )
     outs = [
@@ -1514,15 +1644,27 @@ def shot_07(args, rec):
             ("bar_grip", "bar"),
             ("pose4", None),
         ]
+        nut_placement = analyze_nut_placement()
         groups = []
         all_objs = []
         for i, (state, prop) in enumerate(specifications):
             objs_i = load_state(sc, lib, state, prefix=f"lineup_{i + 1}_")
             extras = []
             if prop == "nut":
-                extras = build_m8_nut(sc, lib)
+                extras = build_m4_nut(sc, lib, placement=nut_placement)
+                # Turn Pose 2 about the vertical axis toward the camera so the
+                # sideways M4 bore faces the lineup lens.
+                pivot = Vector((-0.005, 0.0, 0.0))
+                Mrot = (
+                    Matrix.Translation(pivot)
+                    @ Matrix.Rotation(math.radians(-60.0), 4, "Z")
+                    @ Matrix.Translation(-pivot)
+                )
+                for ob in objs_i + extras:
+                    ob.matrix_world = Mrot @ ob.matrix_world
+                bpy.context.view_layer.update()
             elif prop == "bar":
-                extras = build_knurled_bar(sc, lib)
+                extras = build_knurled_bar(sc, lib, length_mm=BAR_LENGTH_LINEUP_MM)
             group = objs_i + extras
             groups.append(group)
             all_objs += group
@@ -1531,7 +1673,7 @@ def shot_07(args, rec):
         right = quat @ Vector((1.0, 0.0, 0.0))
         extents = [_projected_extent(g, right) for g in groups]
         widths = [e[1] - e[0] for e in extents]
-        gap = 0.010
+        gap = 0.020
         total = sum(widths) + gap * (len(widths) - 1)
         cur = -0.5 * total
         for i, (group, ext, w) in enumerate(zip(groups, extents, widths)):
@@ -1585,59 +1727,62 @@ def build_exploded_scene(sc, lib):
 
     # ---- 4 finger assemblies stepped upward (+Z) with fanned phalanges,
     # detached coupler bars, lifted pads and extracted pins.
-    finger_fan = {"index": -0.185, "middle": -0.062, "ring": 0.062, "pinky": 0.185}
+    finger_fan = {"index": -0.155, "middle": -0.052, "ring": 0.052, "pinky": 0.155}
     for f in FINGERS:
         c_prox = ctr[f"{f}_proximal"]
         c_dist = ctr[f"{f}_distal"]
         U = c_dist - c_prox
         U = U.normalized() if U.length > 1e-6 else Vector((0, 0, 1))
         fx = Vector((finger_fan[f], 0.0, 0.0))
-        move_body(f"{f}_proximal", fx + U * 0.018)
-        move_body(f"{f}_middle", fx + U * 0.038)
-        move_body(f"{f}_distal", fx + U * 0.058)
-        move_body(f"{f}_pad", fx + U * 0.078 + Vector((0.0, 0.014, 0.0)))
+        move_body(f"{f}_proximal", fx + U * 0.010)
+        move_body(f"{f}_middle", fx + U * 0.026)
+        move_body(f"{f}_distal", fx + U * 0.044)
+        move_body(f"{f}_pad", fx + U * 0.064 + Vector((0.0, 0.010, 0.0)))
         for tag in ("link1", "link2"):
             side = 1.0 if ctr[f"{f}_{tag}"].x >= c_prox.x else -1.0
             move_body(
                 f"{f}_{tag}",
-                fx + U * 0.030 + Vector((side * 0.038, 0.022, 0.0)),
+                fx + U * 0.020 + Vector((side * 0.032, 0.016, 0.0)),
             )
 
-    # ---- 3-DOF thumb stack pulled radially (-X, +Y).
+    # ---- 3-DOF thumb stack pulled radially (-X, +Y), compact.
     D = Vector((-0.70, 0.70, 0.14)).normalized()
     side_t = Vector((-0.60, -0.74, 0.30)).normalized()
     thumb_offsets = {
-        "thumb_cmc_housing": D * 0.020,
-        "thumb_swivel_lug": D * 0.052,
-        "thumb_cmc_yoke": D * 0.082,
-        "thumb_pron_collar": D * 0.110,
-        "thumb_link1": D * 0.148 + side_t * 0.042,
-        "thumb_proximal": D * 0.160,
-        "thumb_distal": D * 0.208,
-        "thumb_pad": D * 0.240 + Vector((0.0, 0.018, 0.0)),
+        "thumb_cmc_housing": D * 0.010,
+        "thumb_swivel_lug": D * 0.028,
+        "thumb_cmc_yoke": D * 0.044,
+        "thumb_pron_collar": D * 0.060,
+        "thumb_link1": D * 0.076 + side_t * 0.026,
+        "thumb_proximal": D * 0.084,
+        "thumb_distal": D * 0.108,
+        "thumb_pad": D * 0.126 + Vector((0.0, 0.010, 0.0)),
     }
     for body, vec in thumb_offsets.items():
         move_body(body, vec)
 
-    # ---- 4 slotted actuators pulled forward (+Y), staggered along each axis.
-    F = Vector((0.0, 0.160, -0.005))
+    # ---- 4 slotted actuators pulled forward (+Y), aligned with their palm
+    # bays (no far-left/right fan), staggered slightly in Z. Physical order
+    # bottom to top: housing, screw, nut/key, gland collar, pushrod, jam nut,
+    # clevis.
+    F = Vector((0.0, 0.110, -0.005))
     act_axis = {}
-    act_fan_step = 0.190
+    z_stagger = {1: -0.018, 2: -0.006, 3: 0.006, 4: 0.018}
+    stage = {
+        "housing": 0.000,
+        "screw": 0.036,
+        "nut": 0.046,
+        "collar": 0.054,
+        "slider_rod": 0.064,
+        "jam_nut": 0.075,
+        "clevis": 0.083,
+    }
     for k in (1, 2, 3, 4):
         h = f"actuator_{k}_housing"
         cl = f"actuator_{k}_clevis"
         u = (ctr[cl] - ctr[h]).normalized()
         act_axis[k] = u
-        fx = Vector(((k - 2.5) * act_fan_step, 0.0, 0.0))
-        stage = {
-            "housing": 0.000,
-            "collar": 0.012,
-            "screw": 0.050,
-            "nut": 0.061,
-            "slider_rod": 0.072,
-            "jam_nut": 0.085,
-            "clevis": 0.096,
-        }
+        fx = Vector((0.0, 0.0, z_stagger[k]))
         for part in ACTUATOR_PARTS:
             body = f"actuator_{k}_{part}"
             move_body(body, F + fx + u * stage[part])
@@ -1651,21 +1796,21 @@ def build_exploded_scene(sc, lib):
                 (1, 2, 3, 4),
                 key=lambda kk: abs(ctr[f"actuator_{kk}_housing"].x - c.x),
             )
-            fx = Vector(((k - 2.5) * 0.040, 0.0, 0.0))
+            fx = Vector((0.0, 0.0, z_stagger[k]))
             side = -1.0 if c.x < 0.0 else 1.0
             shift = (
-                F + fx + act_axis[k] * (-0.010) + Vector((side * 0.030, -0.022, 0.0))
+                F + fx + act_axis[k] * (-0.010) + Vector((side * 0.024, -0.016, 0.0))
             )
         elif group == "thumb_pins":
             candidates = list(thumb_offsets.keys())
             nearest = min(candidates, key=lambda b: (ctr[b] - c).length)
-            shift = body_shift[nearest] + D * 0.016 + Vector((0.0, 0.010, 0.012))
+            shift = body_shift[nearest] + D * 0.010 + Vector((0.0, 0.008, 0.008))
         else:
             f = group.replace("_pins", "")
             candidates = [f"{f}_{p}" for p in (*FINGER_PARTS,)]
             nearest = min(candidates, key=lambda b: (ctr[b] - c).length)
             side = -1.0 if c.x < 0.0 else 1.0
-            shift = body_shift[nearest] + Vector((side * 0.036, 0.022, 0.0))
+            shift = body_shift[nearest] + Vector((side * 0.032, 0.018, 0.0))
         ob.location = ob.location + shift
 
     all_objs = list(body_objs.values()) + pin_objs
@@ -1928,6 +2073,9 @@ def save_manifest(args, manifest, rec, shot_meta):
         "lead_screw_spin_rotation_deg": 0.0,
         "lead_screw_animation_data": "none",
         "overhead_key_exposure_trim_note": "key and top softboxes scaled by 2^-0.78 (-0.78 EV)",
+        "macro_dof_enabled": False,
+        "macro_dof_note": "04, 05, 06 use camera.data.dof.use_dof = False for edge-to-edge macro sharpness",
+        "seamless_backdrop_note": "dark_studio uses a 1.8 m cove radius seamless sweep; no horizon line or floor corners",
         "backdrops": {
             "dark_studio": "#12141a cyclorama, floor roughness 0.42",
             "light_editorial": "#eceef2 warm industrial cyclorama",
@@ -1939,44 +2087,69 @@ def save_manifest(args, manifest, rec, shot_meta):
         "phalanges_links_yoke_swivel": "titanium_satin #8d95a0, metallic 0.92, roughness 0.25",
         "actuator_barrels_motor_cans_thumb_cmc_housing": "anodized_obsidian #1c2026, metallic 0.72, roughness 0.38",
         "traveling_keys_collars_clevis_pron_collar": "anodized_crimson #c82333, metallic 0.86, roughness 0.24",
-        "lead_screws_pushrods_jam_nuts_pins": "steel_17_4ph_polished #dde2e8, metallic 1.0, roughness 0.11",
+        "lead_screws_pushrods_hex_jam_nuts": "steel_17_4ph_polished #dde2e8, metallic 1.0, roughness 0.11",
+        "dowel_pins": "brushed_steel_pins #d4dae2, metallic 0.95, roughness 0.24, bevel 0.15 mm",
         "tactile_pads": "silicone_charcoal #1b1e24, metallic 0.0, roughness 0.78",
-        "prop_m8_jam_nut": "brass_m8 #d4a64a, metallic 0.95, roughness 0.24",
-        "prop_knurled_bar": "bar_black_oxide #22262d, metallic 0.82, roughness 0.34; 17-4PH end chamfers",
+        "prop_m4_hex_nut": "brass_m4 #d4a64a, metallic 0.95, roughness 0.24",
+        "prop_d28_knurled_bar": "bar_black_oxide #22262d, metallic 0.82, roughness 0.34; brushed steel end caps #c9ced6, metallic 0.90, roughness 0.42",
         "micro_bevel_mm": "0.15 to 0.25 ShaderNodeBevel on all machined metal bodies",
     }
-    if "props" not in manifest:
-        pinch = analyze_pinch_geometry()
-        bar = analyze_bar_clearance()
-        nut_fit_mm = min(
-            NUT_NOMINAL_THICKNESS_MM, pinch["gap_mm"] - NUT_FIT_CLEARANCE_MM
-        )
-        manifest["props"] = {
-            "iso4035_m8_jam_nut": {
-                "nominal_thickness_mm": NUT_NOMINAL_THICKNESS_MM,
-                "mesh_thickness_mm": round(nut_fit_mm, 5),
-                "across_flats_mm": NUT_ACROSS_FLATS_MM,
-                "bore_major_mm": NUT_BORE_MAJOR_MM,
-                "thread_pitch_mm": NUT_PITCH_MM,
-                "thread_ridges": f"helical internal M8 x 1.25 ridges, {nut_fit_mm - 0.6:.3f} mm active length",
-                "placement_center_mm": [round(v, 4) for v in pinch["center_mm"]],
-                "pad_gap_mm": round(pinch["gap_mm"], 5),
-                "axial_clearance_total_mm": round(pinch["gap_mm"] - nut_fit_mm, 5),
-                "axis": [0.0, 1.0, 0.0],
-                "origin": "pose2 index_pad and thumb_pad opposing plane centers",
+    pinch = analyze_nut_placement()
+    bar = analyze_bar_clearance(BAR_LENGTH_SOLO_MM)
+    bar_lineup = analyze_bar_clearance(BAR_LENGTH_LINEUP_MM)
+    manifest["props"] = {
+        "iso4032_m4_hex_nut": {
+            "standard": "ISO 4032 M4, 30 deg chamfered hex crowns",
+            "across_flats_nominal_mm": NUT_ACROSS_FLATS_MM,
+            "across_flats_mesh_mm": round(float(pinch["across_flats_mesh_mm"]), 5),
+            "across_corners_nominal_mm": NUT_ACROSS_CORNERS_MM,
+            "across_corners_mesh_mm": round(float(pinch["across_corners_mesh_mm"]), 5),
+            "axial_thickness_mm": NUT_NOMINAL_THICKNESS_MM,
+            "central_bore_mm": NUT_BORE_MAJOR_MM,
+            "thread_pitch_mm": NUT_PITCH_MM,
+            "thread_ridges": f"helical internal M4 x {NUT_PITCH_MM} ridges inside the open Ø{NUT_BORE_MAJOR_MM} bore",
+            "pad_parallel_angle_deg": round(float(pinch["parallel_angle_deg"]), 5),
+            "pad_plane_separation_mm": round(float(pinch["plane_separation_mm"]), 5),
+            "pad_min_y_gap_mm": round(float(pinch["min_y_gap_mm"]), 5),
+            "axial_clearance_total_mm": round(float(pinch["axial_clearance_total_mm"]), 5),
+            "per_side_clearance_mm": round(float(pinch["per_side_clearance_mm"]), 5),
+            "placement_center_mm": [round(float(v), 4) for v in pinch["nut_center_mm"]],
+            "clamp_normal_world": [round(float(v), 6) for v in pinch["clamp_normal"]],
+            "bore_axis_world_toward_camera": [round(float(v), 6) for v in pinch["bore_axis_toward_camera"]],
+            "camera_az_deg": pinch["camera_az_deg"],
+            "camera_el_deg": pinch["camera_el_deg"],
+            "proud_z_shift_mm": pinch["proud_z_shift_mm"],
+            "stand_pin": "none",
+            "origin": "pose2 index_pad and thumb_pad fitted plane centers; bore perpendicular to clamp axis",
+        },
+        "diamond_knurled_steel_bar": {
+            "diameter_mm": BAR_DIAMETER_MM,
+            "length_solo_and_video_mm": BAR_LENGTH_SOLO_MM,
+            "length_lineup_mm": BAR_LENGTH_LINEUP_MM,
+            "grip_zone_mm": BAR_GRIP_ZONE_MM,
+            "knurl": f"geometric diamond knurl pitch {BAR_KNURL_PITCH_MM} mm depth {BAR_KNURL_DEPTH_MM} mm + material bump",
+            "end_chamfer_mm": "1.5 x 1.5 at 45 deg",
+            "end_cap_finish": "brushed machined steel #c9ced6, metallic 0.90, roughness 0.42",
+            "axis_center_mm": list(BAR_AXIS_CENTER_MM),
+            "axis": "X",
+            "grip_pose": {
+                "mcp_deg": {
+                    "index": 63.94,
+                    "middle": 66.782,
+                    "ring": 64.421,
+                    "pinky": 51.281,
+                },
+                "thumb_deg": {
+                    "opp": 32.73565,
+                    "swing": 10.85468,
+                    "pron": -144.99994,
+                    "ip": -8.66095,
+                },
             },
-            "diamond_knurled_steel_bar": {
-                "diameter_mm": BAR_DIAMETER_MM,
-                "length_mm": BAR_LENGTH_MM,
-                "grip_zone_mm": BAR_GRIP_ZONE_MM,
-                "knurl": f"geometric diamond knurl pitch {BAR_KNURL_PITCH_MM} mm depth {BAR_KNURL_DEPTH_MM} mm + material bump",
-                "end_chamfer_mm": "1.5 x 1.5 at 45 deg, bright 17-4PH steel",
-                "axis_center_mm": list(BAR_AXIS_CENTER_MM),
-                "axis": "X",
-                "grip_pose": "bar_grip: MCP index 77, middle 82, ring 78, pinky 69 deg; thumb 38/26/-165/20 deg",
-                "clearance_check": bar,
-            },
-        }
+            "clearance_check_solo": bar,
+            "clearance_check_lineup": bar_lineup,
+        },
+    }
     manifest.setdefault("shots", {})
     sid = rec["shot"]
     entry = dict(rec)
@@ -2006,7 +2179,9 @@ def main():
         "final": "FINAL 256s",
     }[args.mode]
     print(f"[suite] mode={mode_name} device={args.device} shots={selected} -> {root}")
-    if args.mode == "final":
+    if args.mode == "verify64":
+        manifest = {}
+    elif args.mode == "final":
         # Final manifest is rebuilt on a full run; partial runs update existing entries.
         if not args.shots:
             manifest = {}

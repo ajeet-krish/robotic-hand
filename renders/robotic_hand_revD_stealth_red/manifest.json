@@ -4,7 +4,7 @@
  "cad_master": "dexterous_hand_revD.sc",
  "cad_master_sha256": "0a52f38b6c0920c0f0ffd258fb8331322aef9fc9d969e1ac555be8131122ddf8",
  "geometry_manifest": "geometry/manifest.json",
- "geometry_manifest_sha256": "b1a47bd8dc379bed74bb588dee20de1a85a76a06d6b50c09618c4247b3173e86",
+ "geometry_manifest_sha256": "1c8e1c48331d75217d17d10a521d09ebfc26f479bc54ef20ec5999a21103e263",
  "driver": "render_hand_revD_stills.py",
  "framework": "scripts/studio_base.py (geometry/camera helpers, patched presets)",
  "render_settings": {
@@ -33,6 +33,9 @@
   "lead_screw_spin_rotation_deg": 0.0,
   "lead_screw_animation_data": "none",
   "overhead_key_exposure_trim_note": "key and top softboxes scaled by 2^-0.78 (-0.78 EV)",
+  "macro_dof_enabled": false,
+  "macro_dof_note": "04, 05, 06 use camera.data.dof.use_dof = False for edge-to-edge macro sharpness",
+  "seamless_backdrop_note": "dark_studio uses a 1.8 m cove radius seamless sweep; no horizon line or floor corners",
   "backdrops": {
    "dark_studio": "#12141a cyclorama, floor roughness 0.42",
    "light_editorial": "#eceef2 warm industrial cyclorama"
@@ -44,91 +47,291 @@
   "phalanges_links_yoke_swivel": "titanium_satin #8d95a0, metallic 0.92, roughness 0.25",
   "actuator_barrels_motor_cans_thumb_cmc_housing": "anodized_obsidian #1c2026, metallic 0.72, roughness 0.38",
   "traveling_keys_collars_clevis_pron_collar": "anodized_crimson #c82333, metallic 0.86, roughness 0.24",
-  "lead_screws_pushrods_jam_nuts_pins": "steel_17_4ph_polished #dde2e8, metallic 1.0, roughness 0.11",
+  "lead_screws_pushrods_hex_jam_nuts": "steel_17_4ph_polished #dde2e8, metallic 1.0, roughness 0.11",
+  "dowel_pins": "brushed_steel_pins #d4dae2, metallic 0.95, roughness 0.24, bevel 0.15 mm",
   "tactile_pads": "silicone_charcoal #1b1e24, metallic 0.0, roughness 0.78",
-  "prop_m8_jam_nut": "brass_m8 #d4a64a, metallic 0.95, roughness 0.24",
-  "prop_knurled_bar": "bar_black_oxide #22262d, metallic 0.82, roughness 0.34; 17-4PH end chamfers",
+  "prop_m4_hex_nut": "brass_m4 #d4a64a, metallic 0.95, roughness 0.24",
+  "prop_d28_knurled_bar": "bar_black_oxide #22262d, metallic 0.82, roughness 0.34; brushed steel end caps #c9ced6, metallic 0.90, roughness 0.42",
   "micro_bevel_mm": "0.15 to 0.25 ShaderNodeBevel on all machined metal bodies"
  },
  "props": {
-  "iso4035_m8_jam_nut": {
-   "nominal_thickness_mm": 4.0,
-   "mesh_thickness_mm": 3.99978,
-   "across_flats_mm": 13.0,
-   "bore_major_mm": 8.0,
-   "thread_pitch_mm": 1.25,
-   "thread_ridges": "helical internal M8 x 1.25 ridges, 3.400 mm active length",
+  "iso4032_m4_hex_nut": {
+   "standard": "ISO 4032 M4, 30 deg chamfered hex crowns",
+   "across_flats_nominal_mm": 7.0,
+   "across_flats_mesh_mm": 6.89979,
+   "across_corners_nominal_mm": 8.08,
+   "across_corners_mesh_mm": 7.96719,
+   "axial_thickness_mm": 3.2,
+   "central_bore_mm": 3.3,
+   "thread_ridges": "helical internal M4 x 0.7 ridges inside the open \u00d83.3 bore",
+   "pad_parallel_angle_deg": 0.53696,
+   "pad_plane_separation_mm": 6.99979,
+   "pad_min_y_gap_mm": 6.92345,
+   "axial_clearance_total_mm": 0.1,
+   "per_side_clearance_mm": 0.05,
    "placement_center_mm": [
-    -29.4186,
-    47.5899,
-    81.8586
+    -29.237,
+    44.8045,
+    79.9906
    ],
-   "pad_gap_mm": 3.99998,
-   "axial_clearance_total_mm": 0.0002,
-   "axis": [
-    0.0,
-    1.0,
-    0.0
+   "clamp_normal_world": [
+    -0.003733,
+    0.999987,
+    -0.003594
    ],
-   "origin": "pose2 index_pad and thumb_pad opposing plane centers"
+   "bore_axis_world_toward_camera": [
+    -0.997208,
+    -0.003454,
+    0.074589
+   ],
+   "camera_az_deg": -72.0,
+   "camera_el_deg": 4.0,
+   "proud_z_shift_mm": 1.5,
+   "stand_pin": "none",
+   "origin": "pose2 index_pad and thumb_pad fitted plane centers; bore perpendicular to clamp axis",
+   "thread_pitch_mm": 0.7
   },
   "diamond_knurled_steel_bar": {
-   "diameter_mm": 30.0,
-   "length_mm": 220.0,
+   "diameter_mm": 28.0,
+   "length_solo_and_video_mm": 210.0,
+   "length_lineup_mm": 175.0,
    "grip_zone_mm": 120.0,
    "knurl": "geometric diamond knurl pitch 3.0 mm depth 0.55 mm + material bump",
-   "end_chamfer_mm": "1.5 x 1.5 at 45 deg, bright 17-4PH steel",
+   "end_chamfer_mm": "1.5 x 1.5 at 45 deg",
+   "end_cap_finish": "brushed machined steel #c9ced6, metallic 0.90, roughness 0.42",
    "axis_center_mm": [
     -5.0,
-    64.5,
-    91.5
+    32.858,
+    85.309
    ],
    "axis": "X",
-   "grip_pose": "bar_grip: MCP index 77, middle 82, ring 78, pinky 69 deg; thumb 38/26/-165/20 deg",
-   "clearance_check": {
-    "axis_center_mm": [
+   "grip_pose": {
+    "mcp_deg": {
+     "index": 63.94,
+     "middle": 66.782,
+     "ring": 64.421,
+     "pinky": 51.281
+    },
+    "thumb_deg": {
+     "opp": 32.73565,
+     "swing": 10.85468,
+     "pron": -144.99994,
+     "ip": -8.66095
+    }
+   },
+   "clearance_check_solo": {
+    "center_mm": [
      -5.0,
-     64.5,
-     91.5
+     32.858,
+     85.309
     ],
-    "axis": "X",
-    "radius_mm": 15.0,
-    "min_clearance_mm": 0.015604371309034804,
-    "closest_bodies": [
-     {
-      "body": "middle_middle",
-      "clearance_mm": 0.0156
-     },
+    "radius_mm": 14.0,
+    "length_mm": 210.0,
+    "min_clearance_mm": 0.0015638257166887826,
+    "min_body": "thumb_distal",
+    "penetrating_bodies": [],
+    "tangent_bodies": [
      {
       "body": "thumb_distal",
-      "clearance_mm": 0.0353
+      "clearance_mm": 0.0016
      },
      {
-      "body": "pinky_link2",
-      "clearance_mm": 0.097
+      "body": "pinky_middle",
+      "clearance_mm": 0.0054
      },
      {
-      "body": "pinky_distal",
-      "clearance_mm": 0.0998
+      "body": "middle_pad",
+      "clearance_mm": 0.0474
+     },
+     {
+      "body": "ring_pad",
+      "clearance_mm": 0.0493
+     },
+     {
+      "body": "index_pad",
+      "clearance_mm": 0.0571
+     },
+     {
+      "body": "pinky_pad",
+      "clearance_mm": 0.0684
+     },
+     {
+      "body": "thumb_pad",
+      "clearance_mm": 0.0783
+     }
+    ],
+    "target_clearances_mm": {
+     "index_middle": 0.8948,
+     "index_pad": 0.0571,
+     "index_proximal": 1.0066,
+     "middle_middle": 3.485,
+     "middle_pad": 0.0474,
+     "middle_proximal": 3.4069,
+     "pinky_middle": 0.0054,
+     "pinky_pad": 0.0684,
+     "pinky_proximal": 1.6753,
+     "ring_middle": 1.5582,
+     "ring_pad": 0.0493,
+     "ring_proximal": 1.8013,
+     "thumb_pad": 0.0783
+    },
+    "closest_bodies": [
+     {
+      "body": "thumb_distal",
+      "clearance_mm": 0.0016
+     },
+     {
+      "body": "pinky_middle",
+      "clearance_mm": 0.0054
+     },
+     {
+      "body": "middle_pad",
+      "clearance_mm": 0.0474
+     },
+     {
+      "body": "ring_pad",
+      "clearance_mm": 0.0493
+     },
+     {
+      "body": "index_pad",
+      "clearance_mm": 0.0571
+     },
+     {
+      "body": "pinky_pad",
+      "clearance_mm": 0.0684
+     },
+     {
+      "body": "thumb_pad",
+      "clearance_mm": 0.0783
      },
      {
       "body": "index_middle",
-      "clearance_mm": 0.3011
+      "clearance_mm": 0.8948
+     },
+     {
+      "body": "index_proximal",
+      "clearance_mm": 1.0066
+     },
+     {
+      "body": "pinky_distal",
+      "clearance_mm": 1.4498
      },
      {
       "body": "ring_middle",
-      "clearance_mm": 0.3015
+      "clearance_mm": 1.5582
      },
      {
-      "body": "index_distal",
-      "clearance_mm": 0.5518
+      "body": "pinky_proximal",
+      "clearance_mm": 1.6753
+     }
+    ]
+   },
+   "clearance_check_lineup": {
+    "center_mm": [
+     -5.0,
+     32.858,
+     85.309
+    ],
+    "radius_mm": 14.0,
+    "length_mm": 175.0,
+    "min_clearance_mm": 0.0015638257166887826,
+    "min_body": "thumb_distal",
+    "penetrating_bodies": [],
+    "tangent_bodies": [
+     {
+      "body": "thumb_distal",
+      "clearance_mm": 0.0016
      },
      {
-      "body": "index_link2",
-      "clearance_mm": 0.7687
+      "body": "pinky_middle",
+      "clearance_mm": 0.0054
+     },
+     {
+      "body": "middle_pad",
+      "clearance_mm": 0.0474
+     },
+     {
+      "body": "ring_pad",
+      "clearance_mm": 0.0493
+     },
+     {
+      "body": "index_pad",
+      "clearance_mm": 0.0571
+     },
+     {
+      "body": "pinky_pad",
+      "clearance_mm": 0.0684
+     },
+     {
+      "body": "thumb_pad",
+      "clearance_mm": 0.0783
      }
     ],
-    "penetrating_bodies": []
+    "target_clearances_mm": {
+     "index_middle": 0.8948,
+     "index_pad": 0.0571,
+     "index_proximal": 1.0066,
+     "middle_middle": 3.485,
+     "middle_pad": 0.0474,
+     "middle_proximal": 3.4069,
+     "pinky_middle": 0.0054,
+     "pinky_pad": 0.0684,
+     "pinky_proximal": 1.6753,
+     "ring_middle": 1.5582,
+     "ring_pad": 0.0493,
+     "ring_proximal": 1.8013,
+     "thumb_pad": 0.0783
+    },
+    "closest_bodies": [
+     {
+      "body": "thumb_distal",
+      "clearance_mm": 0.0016
+     },
+     {
+      "body": "pinky_middle",
+      "clearance_mm": 0.0054
+     },
+     {
+      "body": "middle_pad",
+      "clearance_mm": 0.0474
+     },
+     {
+      "body": "ring_pad",
+      "clearance_mm": 0.0493
+     },
+     {
+      "body": "index_pad",
+      "clearance_mm": 0.0571
+     },
+     {
+      "body": "pinky_pad",
+      "clearance_mm": 0.0684
+     },
+     {
+      "body": "thumb_pad",
+      "clearance_mm": 0.0783
+     },
+     {
+      "body": "index_middle",
+      "clearance_mm": 0.8948
+     },
+     {
+      "body": "index_proximal",
+      "clearance_mm": 1.0066
+     },
+     {
+      "body": "pinky_distal",
+      "clearance_mm": 1.4498
+     },
+     {
+      "body": "ring_middle",
+      "clearance_mm": 1.5582
+     },
+     {
+      "body": "pinky_proximal",
+      "clearance_mm": 1.6753
+     }
+    ]
    }
   }
  },
@@ -290,35 +493,35 @@
      "camera": {
       "type": "PERSP",
       "lens_mm": 50.0,
-      "az_deg": -50.0,
-      "el_deg": 6.0,
-      "distance_m": 0.36258185877061755,
+      "az_deg": -49.0,
+      "el_deg": 8.0,
+      "distance_m": 0.33957187248106274,
       "fstop": null,
       "target_m": [
-       0.05087,
-       0.01099,
-       0.04738
+       -0.00894,
+       0.01346,
+       0.05694
       ],
       "location_m": [
-       -0.22536,
-       0.24278,
-       0.08528
+       -0.26272,
+       0.23408,
+       0.1042
       ],
       "fill_height": 0.78,
-      "fill_width": 0.94,
+      "fill_width": 0.9,
       "fill_measured": {
-       "width": 0.9141,
-       "height": 0.7674,
-       "x_min": 0.0422,
-       "x_max": 0.9562,
-       "y_min": 0.1162,
-       "y_max": 0.8836,
+       "width": 0.6807,
+       "height": 0.7694,
+       "x_min": 0.1587,
+       "x_max": 0.8394,
+       "y_min": 0.1153,
+       "y_max": 0.8846,
        "resolution": [
         2400,
         1800
        ]
       },
-      "light_factor": 0.8,
+      "light_factor": 0.86,
       "motion_blur": false,
       "lead_screws_stationary": true
      }
@@ -335,35 +538,35 @@
      "camera": {
       "type": "PERSP",
       "lens_mm": 50.0,
-      "az_deg": -62.0,
-      "el_deg": 6.0,
-      "distance_m": 0.3093239746772926,
+      "az_deg": -49.0,
+      "el_deg": 8.0,
+      "distance_m": 0.2653657861391369,
       "fstop": null,
       "target_m": [
-       0.04964,
-       0.00116,
-       0.04603
+       -0.01227,
+       0.00956,
+       0.05726
       ],
       "location_m": [
-       -0.22198,
-       0.14558,
-       0.07836
+       -0.2106,
+       0.18196,
+       0.0942
       ],
-      "fill_height": 0.79,
-      "fill_width": 0.96,
+      "fill_height": 0.78,
+      "fill_width": 0.9,
       "fill_measured": {
-       "width": 0.9477,
-       "height": 0.7551,
-       "x_min": 0.0246,
-       "x_max": 0.9723,
-       "y_min": 0.1223,
-       "y_max": 0.8774,
+       "width": 0.8825,
+       "height": 0.7689,
+       "x_min": 0.057,
+       "x_max": 0.9395,
+       "y_min": 0.1155,
+       "y_max": 0.8844,
        "resolution": [
         1920,
         1920
        ]
       },
-      "light_factor": 0.8,
+      "light_factor": 0.86,
       "motion_blur": false,
       "lead_screws_stationary": true
      }
@@ -539,7 +742,7 @@
       "az_deg": -10.0,
       "el_deg": -2.0,
       "distance_m": 0.35115143918124087,
-      "fstop": 14.0,
+      "fstop": null,
       "target_m": [
        0.0003,
        0.0039,
@@ -590,27 +793,27 @@
       "lens_mm": 85.0,
       "az_deg": -72.0,
       "el_deg": 4.0,
-      "distance_m": 0.359018112051287,
-      "fstop": 12.0,
+      "distance_m": 0.18260472614400564,
+      "fstop": null,
       "target_m": [
-       -0.03486,
-       0.03267,
-       0.0789
+       -0.02556,
+       0.04043,
+       0.08097
       ],
       "location_m": [
-       -0.37548,
-       0.14334,
-       0.10394
+       -0.19881,
+       0.09672,
+       0.09371
       ],
       "fill_height": 0.78,
       "fill_width": 0.88,
       "fill_measured": {
-       "width": 0.441,
-       "height": 0.7703,
-       "x_min": 0.2795,
-       "x_max": 0.7205,
-       "y_min": 0.1148,
-       "y_max": 0.8852,
+       "width": 0.5952,
+       "height": 0.7698,
+       "x_min": 0.2023,
+       "x_max": 0.7975,
+       "y_min": 0.1151,
+       "y_max": 0.8849,
        "resolution": [
         2400,
         1800
@@ -643,7 +846,7 @@
       "az_deg": -55.0,
       "el_deg": 8.0,
       "distance_m": 0.27672371101376214,
-      "fstop": 12.0,
+      "fstop": null,
       "target_m": [
        -0.05378,
        0.04153,
@@ -694,27 +897,27 @@
       "lens_mm": 40.0,
       "az_deg": 8.0,
       "el_deg": 10.0,
-      "distance_m": 0.753893867075464,
+      "distance_m": 0.7638772971386503,
       "fstop": null,
       "target_m": [
-       -0.00231,
-       0.0094,
-       0.09361
+       -0.00253,
+       0.00778,
+       0.09021
       ],
       "location_m": [
-       0.10101,
-       0.74462,
-       0.22453
+       0.10216,
+       0.75273,
+       0.22286
       ],
       "fill_height": 0.78,
       "fill_width": 0.96,
       "fill_measured": {
-       "width": 0.9482,
-       "height": 0.5169,
-       "x_min": 0.0259,
+       "width": 0.9481,
+       "height": 0.5276,
+       "x_min": 0.026,
        "x_max": 0.9741,
-       "y_min": 0.2416,
-       "y_max": 0.7585,
+       "y_min": 0.2362,
+       "y_max": 0.7638,
        "resolution": [
         2560,
         1440
@@ -746,27 +949,27 @@
       "lens_mm": 40.0,
       "az_deg": -24.0,
       "el_deg": 20.0,
-      "distance_m": 0.8808342954819647,
+      "distance_m": 0.7091401625566862,
       "fstop": null,
       "target_m": [
-       -0.01685,
-       0.10805,
-       0.10365
+       -0.03679,
+       0.0458,
+       0.12579
       ],
       "location_m": [
-       -0.35351,
-       0.8642,
-       0.40491
+       -0.30783,
+       0.65456,
+       0.36833
       ],
       "fill_height": 0.78,
       "fill_width": 0.92,
       "fill_measured": {
-       "width": 0.8183,
-       "height": 0.7701,
-       "x_min": 0.09,
-       "x_max": 0.9083,
-       "y_min": 0.1155,
-       "y_max": 0.8856,
+       "width": 0.7195,
+       "height": 0.7707,
+       "x_min": 0.1397,
+       "x_max": 0.8592,
+       "y_min": 0.1148,
+       "y_max": 0.8854,
        "resolution": [
         2560,
         1440
@@ -791,27 +994,27 @@
       "lens_mm": 40.0,
       "az_deg": -24.0,
       "el_deg": 20.0,
-      "distance_m": 0.8808342954819647,
+      "distance_m": 0.7091401625566862,
       "fstop": null,
       "target_m": [
-       -0.01685,
-       0.10805,
-       0.10365
+       -0.03679,
+       0.0458,
+       0.12579
       ],
       "location_m": [
-       -0.35351,
-       0.8642,
-       0.40491
+       -0.30783,
+       0.65456,
+       0.36833
       ],
       "fill_height": 0.78,
       "fill_width": 0.92,
       "fill_measured": {
-       "width": 0.8183,
-       "height": 0.7701,
-       "x_min": 0.09,
-       "x_max": 0.9083,
-       "y_min": 0.1155,
-       "y_max": 0.8856,
+       "width": 0.7195,
+       "height": 0.7707,
+       "x_min": 0.1397,
+       "x_max": 0.8592,
+       "y_min": 0.1148,
+       "y_max": 0.8854,
        "resolution": [
         2560,
         1440
@@ -836,27 +1039,27 @@
       "lens_mm": 40.0,
       "az_deg": -24.0,
       "el_deg": 20.0,
-      "distance_m": 0.8808342954819647,
+      "distance_m": 0.7091401625566862,
       "fstop": null,
       "target_m": [
-       -0.01685,
-       0.10805,
-       0.10365
+       -0.03679,
+       0.0458,
+       0.12579
       ],
       "location_m": [
-       -0.35351,
-       0.8642,
-       0.40491
+       -0.30783,
+       0.65456,
+       0.36833
       ],
       "fill_height": 0.78,
       "fill_width": 0.92,
       "fill_measured": {
-       "width": 0.8183,
-       "height": 0.7701,
-       "x_min": 0.09,
-       "x_max": 0.9083,
-       "y_min": 0.1155,
-       "y_max": 0.8856,
+       "width": 0.7195,
+       "height": 0.7707,
+       "x_min": 0.1397,
+       "x_max": 0.8592,
+       "y_min": 0.1148,
+       "y_max": 0.8854,
        "resolution": [
         2560,
         1440
@@ -881,27 +1084,27 @@
       "lens_mm": 40.0,
       "az_deg": -24.0,
       "el_deg": 20.0,
-      "distance_m": 0.8808342954819647,
+      "distance_m": 0.7091401625566862,
       "fstop": null,
       "target_m": [
-       -0.01685,
-       0.10805,
-       0.10365
+       -0.03679,
+       0.0458,
+       0.12579
       ],
       "location_m": [
-       -0.35351,
-       0.8642,
-       0.40491
+       -0.30783,
+       0.65456,
+       0.36833
       ],
       "fill_height": 0.78,
       "fill_width": 0.92,
       "fill_measured": {
-       "width": 0.8183,
-       "height": 0.7701,
-       "x_min": 0.09,
-       "x_max": 0.9083,
-       "y_min": 0.1155,
-       "y_max": 0.8856,
+       "width": 0.7195,
+       "height": 0.7707,
+       "x_min": 0.1397,
+       "x_max": 0.8592,
+       "y_min": 0.1148,
+       "y_max": 0.8854,
        "resolution": [
         2560,
         1440
