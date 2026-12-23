@@ -1,0 +1,554 @@
+{
+ "page_count": 5,
+ "page_sizes_mm": [
+  [
+   420.0,
+   297.0
+  ],
+  [
+   420.0,
+   297.0
+  ],
+  [
+   420.0,
+   297.0
+  ],
+  [
+   420.0,
+   297.0
+  ],
+  [
+   420.0,
+   297.0
+  ]
+ ],
+ "overlaps": [
+  {
+   "page": 1,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 2,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 3,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 4,
+   "count": 0,
+   "examples": []
+  },
+  {
+   "page": 5,
+   "count": 0,
+   "examples": []
+  }
+ ],
+ "overlap_total": 0,
+ "title_block_crossings": [],
+ "outside_border": [],
+ "sheet_numbers_ok": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "sheet_titles": [
+  "DEXTEROUS HAND ASSY & BOM",
+  "PALM FRAME CHASSIS DETAIL",
+  "INDEX & PINKY DETAIL",
+  "THUMB CMC & PRONATION STACK",
+  "SLOTTED LEAD-SCREW ACTUATOR"
+ ],
+ "blank_after_colon_notes": [
+  [
+   "GDT_SUMMARY_S2",
+   "DATUM A FLATNESS:"
+  ],
+  [
+   "FCF_DATUM_E_S4",
+   "PRONATION JOURNAL COAXIALITY:"
+  ],
+  [
+   "FCF_DATUM_D_S5",
+   "AXIAL COAXIALITY:"
+  ]
+ ],
+ "bom_box_mm": [
+  156.0,
+  75.76,
+  401.0,
+  161.0
+ ],
+ "bom_total_row_bbox_mm": [
+  157.0,
+  77.98,
+  392.59,
+  83.23
+ ],
+ "bom_total_row_enclosed": true,
+ "bom_item_count": 25,
+ "bom_item_sum": "487.45",
+ "bom_total_row": "487.45",
+ "title_block_masses_pdf": [
+  "487.45",
+  "268.46",
+  "62.39",
+  "42.35",
+  "43.21"
+ ],
+ "title_block_masses_json": [
+  "487.45",
+  "268.46",
+  "62.39",
+  "42.35",
+  "43.21"
+ ],
+ "expected_masses": {
+  "total": "487.45",
+  "palm": "268.46",
+  "index_pinky": "62.39",
+  "thumb_stack": "42.35",
+  "all_actuators": "43.21"
+ },
+ "mass_reconciliation": {
+  "bom_sum_g": "487.45",
+  "audit_total_mass_g": "487.45",
+  "cad_eval_total_mass_g": "487.45",
+  "cad_eval_raw_mass_g": "487.4500",
+  "cruciblefea_density_model_total_g": "487.45",
+  "title_block_masses_g": [
+   "487.45",
+   "268.46",
+   "62.39",
+   "42.35",
+   "43.21"
+  ],
+  "expected_sheet_masses_g": [
+   "487.45",
+   "268.46",
+   "62.39",
+   "42.35",
+   "43.21"
+  ],
+  "mass_differences_g": {
+   "bom_vs_audit": "0.00",
+   "bom_vs_cruciblefea": "0.00",
+   "title_vs_expected": [
+    "0.00",
+    "0.00",
+    "0.00",
+    "0.00",
+    "0.00"
+   ]
+  },
+  "materials": {
+   "17-4PH Steel Bright": {
+    "density_g_cm3": "7.8",
+    "volume_mm3": "4130.7783",
+    "mass_g": "32.2201",
+    "bodies": 18
+   },
+   "Al 7075-T6 Ceramic White": {
+    "density_g_cm3": "2.81",
+    "volume_mm3": "142034.4718",
+    "mass_g": "399.1169",
+    "bodies": 17
+   },
+   "Anodized 7075 Dark Gray": {
+    "density_g_cm3": "2.81",
+    "volume_mm3": "17085.8337",
+    "mass_g": "48.0112",
+    "bodies": 14
+   },
+   "Anodized 7075 Signal Red": {
+    "density_g_cm3": "2.81",
+    "volume_mm3": "1960.2706",
+    "mass_g": "5.5084",
+    "bodies": 13
+   },
+   "Silicone Elastomer Gray": {
+    "density_g_cm3": "1.15",
+    "volume_mm3": "2255.2213",
+    "mass_g": "2.5935",
+    "bodies": 5
+   }
+  },
+  "cruciblefea_material_classes": {
+   "17-4PH": {
+    "rho_kg_m3": 7800,
+    "volume_mm3": "4130.7783",
+    "mass_g": "32.2201",
+    "bodies": 18
+   },
+   "Al 7075-T6": {
+    "rho_kg_m3": 2810,
+    "volume_mm3": "161080.5761",
+    "mass_g": "452.6364",
+    "bodies": 44
+   },
+   "Silicone Elastomer": {
+    "rho_kg_m3": 1150,
+    "volume_mm3": "2255.2213",
+    "mass_g": "2.5935",
+    "bodies": 5
+   }
+  },
+  "bom_rows": [
+   {
+    "item": 1,
+    "bodies": [
+     "palm_frame"
+    ],
+    "qty": 1,
+    "raw_mass_g": "268.4580",
+    "total_g": "268.46"
+   },
+   {
+    "item": 2,
+    "bodies": [
+     "actuator_1_housing",
+     "actuator_2_housing",
+     "actuator_3_housing",
+     "actuator_4_housing"
+    ],
+    "qty": 4,
+    "raw_mass_g": "22.4913",
+    "total_g": "22.49"
+   },
+   {
+    "item": 3,
+    "bodies": [
+     "actuator_1_collar",
+     "actuator_2_collar",
+     "actuator_3_collar",
+     "actuator_4_collar"
+    ],
+    "qty": 4,
+    "raw_mass_g": "1.1562",
+    "total_g": "1.16"
+   },
+   {
+    "item": 4,
+    "bodies": [
+     "actuator_1_screw",
+     "actuator_2_screw",
+     "actuator_3_screw",
+     "actuator_4_screw"
+    ],
+    "qty": 4,
+    "raw_mass_g": "4.9424",
+    "total_g": "4.94"
+   },
+   {
+    "item": 5,
+    "bodies": [
+     "actuator_1_nut",
+     "actuator_2_nut",
+     "actuator_3_nut",
+     "actuator_4_nut"
+    ],
+    "qty": 4,
+    "raw_mass_g": "1.5667",
+    "total_g": "1.57"
+   },
+   {
+    "item": 6,
+    "bodies": [
+     "actuator_1_slider_rod",
+     "actuator_2_slider_rod",
+     "actuator_3_slider_rod",
+     "actuator_4_slider_rod"
+    ],
+    "qty": 4,
+    "raw_mass_g": "8.0234",
+    "total_g": "8.02"
+   },
+   {
+    "item": 7,
+    "bodies": [
+     "actuator_1_jam_nut",
+     "actuator_2_jam_nut",
+     "actuator_3_jam_nut",
+     "actuator_4_jam_nut"
+    ],
+    "qty": 4,
+    "raw_mass_g": "1.1540",
+    "total_g": "1.15"
+   },
+   {
+    "item": 8,
+    "bodies": [
+     "actuator_1_clevis",
+     "actuator_2_clevis",
+     "actuator_3_clevis",
+     "actuator_4_clevis"
+    ],
+    "qty": 4,
+    "raw_mass_g": "1.7792",
+    "total_g": "1.78"
+   },
+   {
+    "item": 9,
+    "bodies": [
+     "actuator_pins"
+    ],
+    "qty": 1,
+    "raw_mass_g": "2.0951",
+    "total_g": "2.10"
+   },
+   {
+    "item": 10,
+    "bodies": [
+     "index_proximal",
+     "middle_proximal",
+     "ring_proximal",
+     "pinky_proximal"
+    ],
+    "qty": 4,
+    "raw_mass_g": "53.6096",
+    "total_g": "53.61"
+   },
+   {
+    "item": 11,
+    "bodies": [
+     "index_middle",
+     "middle_middle",
+     "ring_middle",
+     "pinky_middle"
+    ],
+    "qty": 4,
+    "raw_mass_g": "28.6740",
+    "total_g": "28.67"
+   },
+   {
+    "item": 12,
+    "bodies": [
+     "index_distal",
+     "middle_distal",
+     "ring_distal",
+     "pinky_distal"
+    ],
+    "qty": 4,
+    "raw_mass_g": "23.1677",
+    "total_g": "23.17"
+   },
+   {
+    "item": 13,
+    "bodies": [
+     "index_link1",
+     "middle_link1",
+     "ring_link1",
+     "pinky_link1"
+    ],
+    "qty": 4,
+    "raw_mass_g": "7.1483",
+    "total_g": "7.15"
+   },
+   {
+    "item": 14,
+    "bodies": [
+     "index_link2",
+     "middle_link2",
+     "ring_link2",
+     "pinky_link2"
+    ],
+    "qty": 4,
+    "raw_mass_g": "4.6291",
+    "total_g": "4.63"
+   },
+   {
+    "item": 15,
+    "bodies": [
+     "index_pins",
+     "middle_pins",
+     "ring_pins",
+     "pinky_pins"
+    ],
+    "qty": 4,
+    "raw_mass_g": "14.0423",
+    "total_g": "14.04"
+   },
+   {
+    "item": 16,
+    "bodies": [
+     "index_pad",
+     "middle_pad",
+     "ring_pad",
+     "pinky_pad"
+    ],
+    "qty": 4,
+    "raw_mass_g": "2.1632",
+    "total_g": "2.16"
+   },
+   {
+    "item": 17,
+    "bodies": [
+     "thumb_cmc_housing"
+    ],
+    "qty": 1,
+    "raw_mass_g": "12.2737",
+    "total_g": "12.27"
+   },
+   {
+    "item": 18,
+    "bodies": [
+     "thumb_cmc_yoke"
+    ],
+    "qty": 1,
+    "raw_mass_g": "3.3629",
+    "total_g": "3.36"
+   },
+   {
+    "item": 19,
+    "bodies": [
+     "thumb_swivel_lug"
+    ],
+    "qty": 1,
+    "raw_mass_g": "2.8257",
+    "total_g": "2.83"
+   },
+   {
+    "item": 20,
+    "bodies": [
+     "thumb_pron_collar"
+    ],
+    "qty": 1,
+    "raw_mass_g": "1.0062",
+    "total_g": "1.01"
+   },
+   {
+    "item": 21,
+    "bodies": [
+     "thumb_proximal"
+    ],
+    "qty": 1,
+    "raw_mass_g": "9.6776",
+    "total_g": "9.68"
+   },
+   {
+    "item": 22,
+    "bodies": [
+     "thumb_distal"
+    ],
+    "qty": 1,
+    "raw_mass_g": "9.3414",
+    "total_g": "9.34"
+   },
+   {
+    "item": 23,
+    "bodies": [
+     "thumb_link1"
+    ],
+    "qty": 1,
+    "raw_mass_g": "1.4688",
+    "total_g": "1.47"
+   },
+   {
+    "item": 24,
+    "bodies": [
+     "thumb_pad"
+    ],
+    "qty": 1,
+    "raw_mass_g": "0.4303",
+    "total_g": "0.43"
+   },
+   {
+    "item": 25,
+    "bodies": [
+     "thumb_pins"
+    ],
+    "qty": 1,
+    "raw_mass_g": "1.9628",
+    "total_g": "1.96"
+   }
+  ],
+  "pass": true
+ },
+ "mass_problems": [],
+ "missing_required_text": {},
+ "pngs": {
+  "sheet1_assembly_revD.png": {
+   "size": [
+    4961,
+    3508
+   ],
+   "mode": "RGB",
+   "dpi": [
+    299.9994,
+    299.9994
+   ]
+  },
+  "sheet2_palm_frame_revD.png": {
+   "size": [
+    4961,
+    3508
+   ],
+   "mode": "RGB",
+   "dpi": [
+    299.9994,
+    299.9994
+   ]
+  },
+  "sheet3_index_finger_revD.png": {
+   "size": [
+    4961,
+    3508
+   ],
+   "mode": "RGB",
+   "dpi": [
+    299.9994,
+    299.9994
+   ]
+  },
+  "sheet4_thumb_cmc_revD.png": {
+   "size": [
+    4961,
+    3508
+   ],
+   "mode": "RGB",
+   "dpi": [
+    299.9994,
+    299.9994
+   ]
+  },
+  "sheet5_actuator_detail_revD.png": {
+   "size": [
+    4961,
+    3508
+   ],
+   "mode": "RGB",
+   "dpi": [
+    299.9994,
+    299.9994
+   ]
+  }
+ },
+ "locked_hashes_ok": {
+  "dexterous_hand_revD.sc": true,
+  "exports/revD/hand_revD_pose1_open.step": true,
+  "exports/revD/hand_revD_pose2_pinch.step": true,
+  "exports/revD/hand_revD_pose3_fist.step": true,
+  "exports/revD/hand_revD_pose4_thumbs_up.step": true,
+  "exports/revD/palm_frame_revD.step": true,
+  "drawings/dexterous_hand_revB.scdwg": true,
+  "drawings/dexterous_hand_revC.scdwg": true
+ },
+ "outputs": {
+  "dexterous_hand_revD_drawings.pdf": 1043482,
+  "dexterous_hand_revD.scdwg": 27077,
+  "sheet1_assembly_revD.png": 1164770,
+  "sheet2_palm_frame_revD.png": 720064,
+  "sheet3_index_finger_revD.png": 719732,
+  "sheet4_thumb_cmc_revD.png": 844539,
+  "sheet5_actuator_detail_revD.png": 641537
+ },
+ "pass": true,
+ "problems": []
+}
