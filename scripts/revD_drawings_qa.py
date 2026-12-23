@@ -779,6 +779,17 @@ def main():
         str(x) if x is not None else None for x in tb_masses
     ]
     checks["title_block_masses_json"] = [str(x) for x in tb_json]
+    created_names = [s["title_block_overrides"].get("created_by") for s in drawing["sheets"]]
+    created_ok = []
+    for i, page in enumerate(pdf.pages, 1):
+        txt = re.sub(r"\s+", " ", page.extract_text() or "")
+        created_ok.append("Ajeet Krishnasamy" in txt and "A. Jeet" not in txt)
+    checks["created_by_field"] = created_names
+    checks["created_by_pdf_ok"] = created_ok
+    if created_names != ["Ajeet Krishnasamy"] * 5:
+        problems.append(f"created_by fields not updated: {created_names}")
+    if not all(created_ok):
+        problems.append(f"created_by PDF text mismatch: {created_ok}")
     masses = (
         {
             b["name"]: Decimal(str(b["mass_g"]))

@@ -298,6 +298,20 @@
   "42.35",
   "43.21"
  ],
+ "created_by_field": [
+  "Ajeet Krishnasamy",
+  "Ajeet Krishnasamy",
+  "Ajeet Krishnasamy",
+  "Ajeet Krishnasamy",
+  "Ajeet Krishnasamy"
+ ],
+ "created_by_pdf_ok": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
  "expected_masses": {
   "total": "487.45",
   "palm": "268.46",
@@ -731,13 +745,13 @@
   "drawings/dexterous_hand_revC_source.sc": true
  },
  "outputs": {
-  "dexterous_hand_revD_drawings.pdf": 1050435,
-  "dexterous_hand_revD.scdwg": 27297,
-  "sheet1_assembly_revD.png": 1211576,
-  "sheet2_palm_frame_revD.png": 726605,
-  "sheet3_index_finger_revD.png": 688261,
-  "sheet4_thumb_cmc_revD.png": 843667,
-  "sheet5_actuator_detail_revD.png": 662199
+  "dexterous_hand_revD_drawings.pdf": 1050885,
+  "dexterous_hand_revD.scdwg": 27308,
+  "sheet1_assembly_revD.png": 1215437,
+  "sheet2_palm_frame_revD.png": 730220,
+  "sheet3_index_finger_revD.png": 691908,
+  "sheet4_thumb_cmc_revD.png": 847222,
+  "sheet5_actuator_detail_revD.png": 665811
  },
  "pass": true,
  "problems": []

@@ -158,7 +158,7 @@ def make_sheet(meta):
         if nm=='finish':
             cell['kind']['text']['cap_mm']=2.9
     s['title_block_overrides']={
-      'approved_by':'','created_by':'A. Jeet','date_of_issue':DATE,'department':'Mechanical Design','document_status':'Released',
+      'approved_by':'','created_by':'Ajeet Krishnasamy','date_of_issue':DATE,'department':'Mechanical Design','document_status':'Released',
       'document_type':meta['doc_type'],'finish':meta['finish'],'general_tolerances':'ISO 2768-mK',
       'identification_number':meta['ident'],'language':'EN','legal_owner':'Humanoid Hand Project','mass':meta['mass'],
       'material':meta['material'],'revision':'D','scale':'VAR','sheet':f"Sheet {meta['num']} of 5",'title':meta['title']}
