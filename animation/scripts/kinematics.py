@@ -267,7 +267,7 @@ def _get_leadscrew_spec():
     return _LEADSCREW_SPEC
 
 
-def solve_pose(params, pin_base_centroids=None, leadscrew: bool = False):
+def solve_pose(params, pin_base_centroids=None, leadscrew: bool = False, spin_screw: bool = True):
     """Return (body_transforms, pin_transforms) mapping base Pose 1 Open -> params.
 
     body_transforms: dict[body_name -> 4x4 np.ndarray]
@@ -316,9 +316,12 @@ def solve_pose(params, pin_base_centroids=None, leadscrew: bool = False):
             R1 = act_canonical_rot(u1)
             R_rel = R1 @ R0.T
             M_stator = make_rt(R_rel, p_rear - R_rel @ p_rear)
-            theta_screw = 360.0 * dL / float(fspec["lead_screw_rig"]["lead_mm_per_rev"])
-            R_screw = R1 @ rot_z(theta_screw) @ R0.T
-            M_screw = make_rt(R_screw, p_rear - R_screw @ p_rear)
+            if spin_screw:
+                theta_screw = 360.0 * dL / float(fspec["lead_screw_rig"]["lead_mm_per_rev"])
+                R_screw = R1 @ rot_z(theta_screw) @ R0.T
+                M_screw = make_rt(R_screw, p_rear - R_screw @ p_rear)
+            else:
+                M_screw = M_stator.copy()
             M_trans = make_rt(R_rel, (p_rear + u1 * dL) - R_rel @ p_rear)
             body_M[f"actuator_{idx}_housing"] = M_stator
             body_M[f"actuator_{idx}_collar"] = M_stator.copy()

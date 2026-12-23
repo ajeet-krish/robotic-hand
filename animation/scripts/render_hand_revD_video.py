@@ -11,7 +11,7 @@ Features:
   - 2x seamless dark matte cyclorama (#12141a, roughness 0.75, spec IOR 0.10)
   - Palmar key softened 20% (9.8 -> 7.84 W) and a further 0.3 stop exposure trim (-1.00 -> -1.30)
     so satin titanium highlights stay crisp without clipping white
-  - Loop seam: frame 1 == frame 346 in exact Pose 1 Open, camera, and lighting
+  - Loop seam: frame 1 == frame 691 in exact Pose 1 Open, camera, and lighting
   - Cut 1 snaps from Pose 1 Open to the 85 deg fist within 0.45 s
   - Cut 4 OK pinch: index_pad to thumb_pad 0.887 mm clean kiss (zero overlap), 55 mm full-hand framing
   - Cut 6 thumbs-up: palmar front-3/4 camera (-8 to -18 deg azimuth, 50 mm) for the clear radial thumb silhouette
@@ -48,9 +48,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import kinematics_revD as kin
 import revD_grip_solvers as grips
 
-FPS = 30
+FPS = 60
 DURATION = 11.5
-N_FRAMES = 346  # frame 1 (t=0.00) .. frame 346 (t=11.50); loop uses 1..345
+N_FRAMES = 691  # frame 1 (t=0.00) .. frame 691 (t=11.50); loop uses 1..690
 SENSOR = 36.0
 
 # Exact verified Rev D 8-DOF poses
@@ -856,7 +856,7 @@ def main():
     ap.add_argument(
         "--animatic",
         action="store_true",
-        help="Build blend for 720x720 48spp 345-frame animatic",
+        help="Build blend for 720x720 48spp 690-frame animatic",
     )
     ap.add_argument(
         "--master", action="store_true", help="Build blend for 1080x1080 128spp master"
@@ -908,14 +908,17 @@ def main():
                 check_dir / "check_00.00s_pose1_loop_start.png",
             ),  # exact Pose 1 Open + loop seam
             (
-                169,
+                337,
                 check_dir / "check_05.60s_ok_pinch.png",
-            ),  # Cut 4 full OK, 0.887 mm pad kiss
+            ),  # t=5.6 Cut 4 full OK, 0.887 mm pad kiss
             (
-                265,
+                529,
                 check_dir / "check_08.80s_thumbsup.png",
-            ),  # Cut 6 palmar-front thumbs-up
-            (346, check_dir / "check_11.50s_loop_end.png"),  # exact match with 00:00.0
+            ),  # t=8.8 Cut 6 palmar-front thumbs-up
+            (
+                691,
+                check_dir / "check_11.50s_loop_end.png",
+            ),  # t=11.5 exact match with 00:00.0
         ]
         for frame_no, out_path in stills:
             t0 = time.time()
