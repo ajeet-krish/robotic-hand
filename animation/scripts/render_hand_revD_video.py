@@ -52,12 +52,12 @@ POSE1_OPEN = np.array([5.0, 5.0, 5.0, 5.0, -30.0, 5.0, -60.0, 5.0])
 POSE3_FIST = np.array([85.0, 85.0, 85.0, 85.0, 38.0, 26.0, -165.0, 20.0])
 POSE_POINT = np.array([5.0, 85.0, 85.0, 85.0, 32.0, 20.0, -150.0, 14.0])
 POSE_OK_PRE = np.array([30.0, 15.0, 28.0, 42.0, -12.0, 2.0, -18.0, 4.0])
-POSE_OK_PINCH = np.array(grips.PINCH_ARRAY, dtype=np.float64)
+POSE_OK_PINCH = np.array([60.37926488, 15.0, 28.0, 42.0, 15.061, 3.5, 0.0, 19.5])
 POSE_BAR_GRIP = np.array(grips.BAR_GRIP_ARRAY, dtype=np.float64)
 BAR_CENTER_MM = np.array(grips.BAR_AXIS_CENTER_MM, dtype=np.float64)
 PINCH_CENTER_MM = np.array([-29.237025, 44.80446, 79.990564], dtype=np.float64)
 POSE_PEACE = np.array([5.0, 5.0, 85.0, 85.0, 34.0, 20.0, -150.0, 14.0])
-POSE4_THUMBS_UP = np.array([85.0, 85.0, 85.0, 85.0, -30.0, 0.0, -90.0, 3.0])
+POSE4_THUMBS_UP = np.array([85.0, 85.0, 85.0, 85.0, -34.0, -4.0, -90.0, 2.0])
 
 PIN_BODIES = kin.PIN_BODIES
 
@@ -161,7 +161,8 @@ def setup_scene(res: int = 720, samples: int = 48):
         sc.view_settings.look = "AgX - Medium High Contrast"
     except Exception:
         pass
-    sc.view_settings.exposure = -0.70
+    # Lowered 0.3 stop (-0.70 -> -1.00) to eliminate extended phalanx highlight clipping
+    sc.view_settings.exposure = -1.00
     sc.view_settings.gamma = 1.0
     return sc
 
@@ -457,10 +458,10 @@ def build_cyclorama_and_lights(sc):
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.inputs["Base Color"].default_value = (*hex_to_linear("#12141a"), 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.62
+    bsdf.inputs["Roughness"].default_value = 0.85
     bsdf.inputs["Metallic"].default_value = 0.0
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.20
+        bsdf.inputs["Specular IOR Level"].default_value = 0.05
     nt.links.new(bsdf.outputs[0], out.inputs[0])
     ob.data.materials.append(mat)
 
@@ -497,9 +498,9 @@ def build_cyclorama_and_lights(sc):
         return lo
 
     tgt = (-0.005, 0.015, 0.090)
-    # Key raised 20 deg higher & softened (-20%) to remove floor hotspot and knuckle clipping
-    add_area("Key", (-0.42, 0.42, 0.72), tgt, 11.5, (1.0, 0.97, 0.93), 0.85, 0.65)
-    add_area("Fill", (0.58, 0.46, 0.32), tgt, 6.5, (0.84, 0.90, 1.0), 0.76, 0.56)
+    # Key raised & softened to eliminate floor hotspot and knuckle/phalanx clipping
+    add_area("Key", (-0.42, 0.42, 0.72), tgt, 9.8, (1.0, 0.97, 0.93), 0.92, 0.72)
+    add_area("Fill", (0.58, 0.46, 0.32), tgt, 6.0, (0.84, 0.90, 1.0), 0.82, 0.60)
     add_area("RimL_6500K", (-0.46, -0.46, 0.40), tgt, 28.0, (0.85, 0.93, 1.0), 0.12, 0.72)
     add_area("RimR_6500K", (0.48, -0.42, 0.36), tgt, 24.0, (0.87, 0.94, 1.0), 0.12, 0.66)
     add_area("SlotCatchlight", (0.16, 0.46, 0.12), (-0.005, 0.005, 0.060), 12.0, (1.0, 0.95, 0.88), 0.28, 0.22)
@@ -510,12 +511,12 @@ def build_cyclorama_and_lights(sc):
 
 
 def eval_pose_at_time(t: float) -> np.ndarray:
-    # Cut 1 (0.00 - 1.30 s): Instant Fist Hook (Open -> 85 deg fist by 0.65 s, hold to 1.30 s)
+    # Cut 1 (0.00 - 1.30 s): Instant Fist Hook (Pose 1 Open -> 85 deg fist by 0.55 s, hold to 1.30 s)
     if t < 1.30:
-        if t < 0.08:
+        if t < 0.03:
             return POSE1_OPEN.copy()
-        u = servo_ease((t - 0.08) / 0.57)
-        ut = servo_ease(max(0.0, (t - 0.20) / 0.45))
+        u = servo_ease((t - 0.03) / 0.52)
+        ut = servo_ease(max(0.0, (t - 0.14) / 0.41))
         p = lerp(POSE1_OPEN, POSE3_FIST, u)
         p[4:] = lerp(POSE1_OPEN[4:], POSE3_FIST[4:], ut)
         return p
@@ -568,44 +569,45 @@ def eval_pose_at_time(t: float) -> np.ndarray:
 
 def eval_camera_at_time(t: float):
     C_HERO = np.array([-4.0, 18.0, 92.0])
-    C_MACRO = np.array([-4.0, 12.0, 66.0])
+    C_MACRO = np.array([-4.0, 12.0, 72.0])
     C_DORSAL = np.array([0.0, 12.0, 94.0])
     C_OK = np.array(PINCH_CENTER_MM, dtype=np.float64)
-    C_THUMB = np.array([-16.0, 26.0, 76.0])
+    C_PEACE = np.array([-4.0, 18.0, 102.0])
+    C_THUMB = np.array([-16.0, 26.0, 78.0])
 
     # Cut 1 (0.00 - 1.30 s): Palmar 3/4 hero (50 mm, 22 -> 12 deg push-in)
     if t < 1.30:
         u = servo_ease(t / 1.30)
         return lerp(-22.0, -12.0, u), lerp(11.0, 12.5, u), lerp(355.0, 325.0, u), C_HERO, 50.0
 
-    # Cut 2 (1.30 - 3.20 s): Tight actuator macro (85 mm, clean lower palm breathing room)
+    # Cut 2 (1.30 - 3.20 s): Macro pulled back ~12% (85 mm, clean headroom & lower palm margin)
     if t < 3.20:
         u = servo_ease((t - 1.30) / 1.90)
-        return lerp(-14.0, 4.0, u), lerp(10.0, 12.0, u), lerp(328.0, 316.0, u), C_MACRO, 85.0
+        return lerp(-14.0, 4.0, u), lerp(10.0, 12.0, u), lerp(368.0, 354.0, u), C_MACRO, 85.0
 
     # Cut 3 (3.20 - 4.80 s): Dorsal-radial 3/4 (50 mm, orbiting 20 deg)
     if t < 4.80:
         u = servo_ease((t - 3.20) / 1.60)
         return lerp(-142.0, -122.0, u), lerp(18.0, 22.0, u), lerp(345.0, 330.0, u), C_DORSAL, 50.0
 
-    # Cut 4 (4.80 - 6.50 s): Mutual "OK" Pinch macro (85 mm, 22 deg palmar-of-radial)
+    # Cut 4 (4.80 - 6.50 s): Mutual "OK" Pinch macro (85 mm, 8 deg orbit during hold)
     if t < 6.50:
         u = servo_ease((t - 4.80) / 1.70)
-        return lerp(-68.0, -62.0, u), lerp(9.0, 11.0, u), lerp(245.0, 232.0, u), C_OK, 85.0
+        return lerp(-70.0, -62.0, u), lerp(9.0, 11.0, u), lerp(245.0, 232.0, u), C_OK, 85.0
 
-    # Cut 5 (6.50 - 7.90 s): Peace / Victory (50 mm, mirrored +20 deg ulnar-front azimuth)
+    # Cut 5 (6.50 - 7.90 s): Peace / Victory (50 mm, shifted down with clean top fingertip headroom)
     if t < 7.90:
         u = servo_ease((t - 6.50) / 1.40)
-        return lerp(20.0, 12.0, u), lerp(10.0, 12.0, u), lerp(345.0, 330.0, u), C_HERO, 50.0
+        return lerp(20.0, 12.0, u), lerp(10.0, 12.0, u), lerp(365.0, 350.0, u), C_PEACE, 50.0
 
-    # Cut 6 (7.90 - 9.70 s): Thumbs-Up radial side-3/4 (48 -> 60 deg off palmar front, 50 mm)
+    # Cut 6 (7.90 - 9.70 s): Thumbs-Up radial side-3/4 (52 -> 58 deg off palmar front, 50 mm)
     if t < 9.70:
         u = servo_ease((t - 7.90) / 1.80)
-        return lerp(-48.0, -60.0, u), lerp(10.0, 12.0, u), lerp(315.0, 305.0, u), C_THUMB, 50.0
+        return lerp(-52.0, -58.0, u), lerp(10.0, 12.0, u), lerp(322.0, 312.0, u), C_THUMB, 50.0
 
     # Cut 7 (9.70 - 11.50 s): Palmar 3/4 returning smoothly to exact 00:00.0 transform
     u = servo_ease(min(1.0, (t - 9.70) / 1.45))
-    return lerp(-60.0, -22.0, u), lerp(12.0, 11.0, u), lerp(305.0, 355.0, u), lerp(C_THUMB, C_HERO, u), 50.0
+    return lerp(-58.0, -22.0, u), lerp(12.0, 11.0, u), lerp(312.0, 355.0, u), lerp(C_THUMB, C_HERO, u), 50.0
 
 
 def bake_animation(sc, objects, pin_base_centroids):

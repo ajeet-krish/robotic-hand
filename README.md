@@ -1,5 +1,11 @@
 # Humanoid Dexterous Hand (Rev D)
 
+<p align="center">
+  <video src="animation/out/dexterous_hand_revD_stealth_red_1x1_readme.mp4" width="540" controls loop muted playsinline></video>
+  <br/>
+  <em>Rev D 1:1 humanoid dexterity reel (1080x1080, 30 fps, 11.5 s seamless loop, silent): instant fist, 1-2-3-4 actuator count, dorsal index point, opposed OK pinch, peace sign, radial thumbs-up, and finger ripple reset. Direct file: <a href="animation/out/dexterous_hand_revD_stealth_red_1x1_readme.mp4">readme.mp4</a> (2.1 MB) | <a href="animation/out/dexterous_hand_revD_stealth_red_1x1_master.mp4">master CRF 16</a> (4.1 MB).</em>
+</p>
+
 A right-handed five-finger dexterous robotic hand modeled as a parametric SolidCraft assembly (`dexterous_hand_revD.sc`, 67 closed bodies, locked at Pose 1 open) with four verified pose STEP exports (`exports/revD/`), a five-sheet ASME Y14.5-2018 Rev D drawing package, and a standalone CrucibleFEA structural, modal, and actuator-submodel verification study.
 
 > **Rev D locked release:** 67 bodies, 487.45 g locked BOM mass, Pose 1 open / Pose 2 4.0 mm parallel pinch / Pose 3 85 deg closed fist / Pose 4 thumbs-up. Locked Rev D CAD, STEP exports, drawings, and archive files were read-only throughout the FEA study.
