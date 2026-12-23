@@ -38,8 +38,14 @@ T_LINK_W = 2.2
 T_LINK_W_W = 6.9
 R_EAR = 3.45
 X_OFF_LINK1 = 8.9
-X_OFF_LINK2 = 8.1
+X_OFF_LINK2 = 8.2
+LINK2_OUTER = 9.3
+MID_HALF = PIP_FORK_HALF
+Z_BODY_START = 8.5
 ARM1_X0, ARM1_X1 = 7.05, 7.75
+ARM_STRUT_X0, ARM_STRUT_X1 = 6.70, 7.10
+ARM_STRUT_Y0, ARM_STRUT_Y1 = -5.2, -3.3
+ARM_STRUT_Z0, ARM_STRUT_Z1 = -4.8, 10.5
 ARM2_X0, ARM2_X1 = 5.6, 6.95
 BEAR_X0, BEAR_X1 = 3.3, 6.95
 PIN_BORE_R = "pin_bore_d / 2"
@@ -233,28 +239,39 @@ def build_distal_shaft(B, tag, body, Ld, half_width, R, r_lat, fillet_r):
 
 
 def build_pad_pocket(B, tag, body, pad_name, Ld, R, yc, zc, pad_half, pad_thick,
-                     proud, Hpad, margin, fillet_r):
+                     proud, Hpad, margin, fillet_r, prox_clear=0.10, relief=0.0):
     Y = Y_HALF
     z_end = Ld - margin
     z_start = z_end - Hpad
     zcp = z_end - pad_half
     floor = Y + proud - pad_thick
     clr = 0.10
-    # machined pocket: plan footprint expanded by 0.10 mm around the pad
+    # machined pocket: plan footprint expanded around the pad; proximal wall
+    # can be closed up to remove the exposed rim sliver at the pad upper edge
     rp = pad_half + clr
     skp = B.uname(tag + "_pocket_sk")
     B.add("sketch.create", plane="XZ", offset=f"{floor:.6f} mm", name=skp)
     B.add("sketch.line", sketch=skp,
-          points=[[-rp, -(z_start - clr)], [rp, -(z_start - clr)], [rp, -zcp]])
+          points=[[-rp, -(z_start - prox_clear)], [rp, -(z_start - prox_clear)], [rp, -zcp]])
     B.add("sketch.arc.center_point", sketch=skp, center=[0.0, -zcp], start=[rp, -zcp],
           end=[-rp, -zcp], clockwise=True)
-    B.add("sketch.line", sketch=skp, points=[[-rp, -zcp], [-rp, -(z_start - clr)]])
+    B.add("sketch.line", sketch=skp, points=[[-rp, -zcp], [-rp, -(z_start - prox_clear)]])
     B.add("sketch.finish")
     pocket = B.uname(tag + "_pocket_tool")
     B.add("solid.extrude", name=B.uname(tag + "_pocket_ex"), sketch=skp,
           distance="12 mm", operation="new", body_name=pocket)
     B.add("solid.combine", name=B.uname(tag + "_pocket_cut"), target=body, tools=[pocket],
           operation="cut", keep_tools=False)
+    if relief > 0.0:
+        # shallow machined relief at the proximal pocket edge removes the body rim sliver
+        rd = 1.2
+        y_top = Y + 4.0
+        y_bot = Y - rd
+        B.add("solid.box", name=B.uname(tag + "_pocket_relief"), length="24 mm",
+              width=f"{y_top - y_bot:.6f} mm",
+              height=f"{relief + 0.05:.6f} mm",
+              center=[0.0, 0.5 * (y_top + y_bot), z_start - 0.5 * relief + 0.025],
+              operation="cut", targets=[body])
     # conformal silicone pad side profile
     y_end = yc + proud + math.sqrt(max(0.0, R * R - (z_end - zc) ** 2))
     sk = B.uname(tag + "_pad_side_sk")
@@ -348,19 +365,27 @@ def build_finger(B, fn, body_lists):
     body = f"{fn}_middle"
     state = {"created": False}
     pieces = []
-    z_wide_start = 8.0
+    z_wide_start = Z_BODY_START
     z_fork_m = Lm - 6.0
-    pieces += B.bone_pieces(body, state, fn + "_mid_pip", -TONGUE_HALF, TONGUE_HALF, 0.0, 1, 8.2)
-    pieces += B.rect_piece(body, state, -Y_HALF, Y_HALF, z_wide_start, z_fork_m, -WH, WH, fn + "_mid_shaft")
+    # recessed 6.00 mm central PIP tongue
+    pieces += B.bone_pieces(body, state, fn + "_mid_pip", -TONGUE_HALF, TONGUE_HALF, 0.0, 1, z_wide_start + 0.2)
+    # full 14.00 mm middle body width, stepped back out distal to the PIP fork sweep envelope
+    z_full_end = Lm - 10.0
+    pieces += B.rect_piece(body, state, -Y_HALF, Y_HALF, z_wide_start, z_full_end,
+                           -MID_HALF, MID_HALF, fn + "_mid_shaft")
+    # narrowed DIP shank preserves the existing 10.2 mm DIP fork and link2 ear clearances
+    pieces += B.rect_piece(body, state, -Y_HALF, Y_HALF, z_full_end - 0.5, z_fork_m,
+                           -WH, WH, fn + "_mid_shank")
     for bi, (x0, x1) in enumerate((band(1, SLOT_HALF, WH), band(-1, SLOT_HALF, WH))):
         pieces += B.bone_pieces(body, state, f"{fn}_mid_dip_{bi}", x0, x1, Lm, -1, z_fork_m - 0.5)
-    # link1 ear external arm on side1
+    # link1 ear boss and clean dorsal strut on side1, clear of the PIP pin projection
     ax0, ax1 = band(s1, ARM1_X0, ARM1_X1)
-    c_ear = (em_y, em_z)
-    c_top = (0.0, 9.5)
-    pieces += B.hull_two_circles(body, state, c_ear, R_EAR, c_top, 2.2, ax0, ax1, fn + "_mid_earm")
-    tx0, tx1 = band(s1, 4.7, ARM1_X1)
-    pieces += B.rect_piece(body, state, -4.0, 4.0, 8.5, 10.5, tx0, tx1, fn + "_mid_etab")
+    pieces += B.circle_piece(body, state, em_y, em_z, R_EAR, ax0, ax1, fn + "_mid_earboss")
+    pieces += B.rect_piece(body, state, ARM_STRUT_Y0, ARM_STRUT_Y1, ARM_STRUT_Z0,
+                           min(ARM_STRUT_Z1, z_fork_m), ax0, ax1, fn + "_mid_earstrut")
+    sx0, sx1 = band(s1, ARM_STRUT_X0, ARM_STRUT_X1)
+    pieces += B.rect_piece(body, state, ARM_STRUT_Y0, ARM_STRUT_Y1, z_wide_start,
+                           min(ARM_STRUT_Z1, z_fork_m), sx0, sx1, fn + "_mid_earbridge")
     B.join_body(body, pieces, fn + "_mid_join")
     B.cut_cyl_x(body, 0.0, 0.0, -WH - 1.0, WH + 1.0, fn + "_mid_pip_bore")
     B.cut_cyl_x(body, 0.0, Lm, -WH - 1.0, WH + 1.0, fn + "_mid_dip_bore")
@@ -388,7 +413,9 @@ def build_finger(B, fn, body_lists):
     Hpad = 12.2 * (s / 0.94)
     pad = f"{fn}_pad"
     build_pad_pocket(B, fn + "_dist_pad", body, pad, Ld, R_tip, dome["yc"], dome["zc"],
-                     WH - 0.9, PAD_THICK, PAD_PROUD, Hpad, PAD_TIP_MARGIN, PAD_FILLET_R)
+                     WH, PAD_THICK, PAD_PROUD, Hpad, PAD_TIP_MARGIN, PAD_FILLET_R,
+                     prox_clear=0.01 if fn in ("index", "middle", "ring") else 0.10,
+                     relief=1.2 if fn in ("index", "middle", "ring") else 0.0)
     B.cut_cyl_x(body, 0.0, 0.0, -WH - 1.0, WH + 1.0, fn + "_dist_dip_bore")
     B.cut_cyl_x(body, ed_y, ed_z, ax0 - 0.3, ax1 + 0.3, fn + "_dist_ebore")
     B.move([body], [1, 0, 0], f"-{fn}_delta", [0, 0, 0],
@@ -437,11 +464,11 @@ def build_finger(B, fn, body_lists):
         pin_defs.append((fn + "_pin_l1a", -10.0, 4.3, f"{fn}_L1_A_y", f"{fn}_L1_A_z"))
         pin_defs.append((fn + "_pin_l1e", -10.0, 10.0 - ARM1_X0, f"{fn}_L1_E_y", f"{fn}_L1_E_z"))
     if s2 > 0:
-        pin_defs.append((fn + "_pin_l2b", BEAR_X0, 9.2 - BEAR_X0, f"{fn}_L2_B_yw", f"{fn}_L2_B_zw"))
-        pin_defs.append((fn + "_pin_l2e", ARM2_X0, 9.2 - ARM2_X0, f"{fn}_L2_E_yw", f"{fn}_L2_E_zw"))
+        pin_defs.append((fn + "_pin_l2b", BEAR_X0, LINK2_OUTER - BEAR_X0, f"{fn}_L2_B_yw", f"{fn}_L2_B_zw"))
+        pin_defs.append((fn + "_pin_l2e", ARM2_X0, LINK2_OUTER - ARM2_X0, f"{fn}_L2_E_yw", f"{fn}_L2_E_zw"))
     else:
-        pin_defs.append((fn + "_pin_l2b", -9.2, 9.2 - BEAR_X0, f"{fn}_L2_B_yw", f"{fn}_L2_B_zw"))
-        pin_defs.append((fn + "_pin_l2e", -9.2, 9.2 - ARM2_X0, f"{fn}_L2_E_yw", f"{fn}_L2_E_zw"))
+        pin_defs.append((fn + "_pin_l2b", -LINK2_OUTER, LINK2_OUTER - BEAR_X0, f"{fn}_L2_B_yw", f"{fn}_L2_B_zw"))
+        pin_defs.append((fn + "_pin_l2e", -LINK2_OUTER, LINK2_OUTER - ARM2_X0, f"{fn}_L2_E_yw", f"{fn}_L2_E_zw"))
     hx0, hlen = {"index": (-3.45, 7.03), "middle": (-3.555, 6.985), "ring": (-3.455, 7.04), "pinky": (-3.59, 7.035)}[fn]
     pin_defs.append((fn + "_pin_horn", hx0, hlen, f"{fn}_horn_y", f"{fn}_horn_z"))
 

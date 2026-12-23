@@ -42,7 +42,7 @@ DESIGN = {
     "index": dict(s_motor=16.5, s_barrel=44.55, g_top=1.0, m_top=2.0, m_bot=2.0),
     "middle": dict(s_motor=17.0, s_barrel=45.00, g_top=1.0, m_top=2.0, m_bot=2.0),
     "ring": dict(s_motor=15.5, s_barrel=43.60, g_top=1.0, m_top=2.0, m_bot=2.0),
-    "pinky": dict(s_motor=12.0, s_barrel=39.60, g_top=1.0, m_top=2.0, m_bot=2.0),
+    "pinky": dict(s_motor=12.0, s_barrel=37.40, g_top=1.0, m_top=2.0, m_bot=2.0),
 }
 
 # shared actuator dimensions (mm)
@@ -253,8 +253,8 @@ def add_finger(add, fn, s):
         "solid.cylinder",
         name=B("barrel_bore"),
         radius=BARREL_ID / 2.0,
-        height=fnum(sb - sm + 1.0),
-        base=[0.0, 0.0, sm],
+        height=fnum(sb - sm + 1.6),
+        base=[0.0, 0.0, sm - 0.6],
         axis=[0, 0, 1],
         operation="cut",
         targets=[B("housing")],

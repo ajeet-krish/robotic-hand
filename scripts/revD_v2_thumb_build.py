@@ -26,7 +26,7 @@ X_LINK_OFF = -9.5
 ARM_X0, ARM_X1 = -8.4, -6.3
 DIST_HALF = 7.2
 YH_D = 5.5
-L_DIST_T = 30.0
+L_DIST_T = 24.2757
 R_TIP_T = 6.8
 PAD_HALF_T = 6.2
 PAD_THICK_T = 3.3
@@ -223,7 +223,7 @@ def build_commands():
     pin_specs = [
         ("ip", -6.5, 13.0, "0 mm", "thumb_Lp"),
         ("a", -10.6, 4.3, "thumb_link_A_y", "thumb_link_A_z"),
-        ("e", -10.6, 3.8, "thumb_link_Ey", "thumb_link_Ez"),
+        ("e", -10.65, 3.8, "thumb_link_Ey", "thumb_link_Ez"),
     ]
     pin_bodies = []
     for tag, x0, h, yexpr, zexpr in pin_specs:
@@ -245,14 +245,14 @@ def build_commands():
     B.add("material.create", name="Silicone Elastomer Gray", density_g_cm3=1.15,
           color=[150, 156, 164])
     B.add("material.create", name="17-4PH Steel Bright", density_g_cm3=7.8,
-          color=[178, 182, 188])
-    white = ["palm_frame", "thumb_cmc_housing", "thumb_cmc_yoke", lug, prox, dist]
+          color=[128, 133, 140])
+    white = ["palm_frame", "thumb_cmc_yoke", lug, prox, dist]
     for fn in fingers:
         white += [f"{fn}_proximal", f"{fn}_middle", f"{fn}_distal"]
     red = [collar]
     for i in range(1, 5):
         red += [f"actuator_{i}_clevis", f"actuator_{i}_collar", f"actuator_{i}_nut"]
-    dark = [link, "thumb_link1"]
+    dark = [link, "thumb_link1", "thumb_cmc_housing"]
     for fn in fingers:
         dark += [f"{fn}_link1", f"{fn}_link2"]
     for i in range(1, 5):

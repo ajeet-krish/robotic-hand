@@ -1,6 +1,6 @@
 {
  "project": "Humanoid Dexterous Hand",
- "revision": "Rev D final anatomical polish, PIP fit, thumb stack cleanup, and reference palette",
+ "revision": "Rev D final surgical lock cleanup: PIP cleats, strict pose 2, pinky actuator, thumb link pin, pad pocket, pose 4 and housing finish",
  "date": "2026-12-22",
  "units": {
   "length": "mm",
@@ -10,7 +10,7 @@
  },
  "master": {
   "file": "dexterous_hand_revD.sc",
-  "sha256": "093740651189b82e14c8b018623bcac57dd0dc8ae7b183c02846c65c6865299a",
+  "sha256": "0a52f38b6c0920c0f0ffd258fb8331322aef9fc9d969e1ac555be8131122ddf8",
   "base": "dexterous_hand_revC.sc",
   "locked_revC_sha256": "07565a3bfa72fa0d7fe1dcdc75b0f42fc8ffce76d367c0a0ee9073b2e45a2588",
   "palm_frame_unchanged": true,
@@ -103,14 +103,14 @@
    "thumb_q_ip_deg": 5.0
   },
   "pose2_pinch": {
-   "index_curl_deg": 55.75,
+   "index_curl_deg": 60.37926488,
    "middle_curl_deg": 20.0,
    "ring_curl_deg": 30.0,
    "pinky_curl_deg": 40.0,
-   "thumb_q_opp_deg": 13.66,
-   "thumb_q_swing_deg": 12.7,
+   "thumb_q_opp_deg": 15.061,
+   "thumb_q_swing_deg": -1.3584,
    "thumb_q_pron_deg": 0.0,
-   "thumb_q_ip_deg": -27.77
+   "thumb_q_ip_deg": 1.3584
   },
   "pose3_closed_fist": {
    "index_curl_deg": 85.0,
@@ -127,20 +127,20 @@
    "middle_curl_deg": 85.0,
    "ring_curl_deg": 85.0,
    "pinky_curl_deg": 85.0,
-   "thumb_q_opp_deg": -12.0,
+   "thumb_q_opp_deg": -30.0,
    "thumb_q_swing_deg": 0.0,
    "thumb_q_pron_deg": -90.0,
-   "thumb_q_ip_deg": 15.0
+   "thumb_q_ip_deg": 3.0
   },
   "midwave_5_35_65_85": {
    "index_curl_deg": 5.0,
    "middle_curl_deg": 35.0,
    "ring_curl_deg": 65.0,
    "pinky_curl_deg": 85.0,
-   "thumb_q_opp_deg": -12.0,
+   "thumb_q_opp_deg": -30.0,
    "thumb_q_swing_deg": 0.0,
    "thumb_q_pron_deg": -90.0,
-   "thumb_q_ip_deg": 15.0
+   "thumb_q_ip_deg": 3.0
   },
   "sweep_thumb_open": {
    "thumb_q_opp_deg": -30.0,
@@ -158,7 +158,12 @@
   "pip_fork_slot_width_mm": 6.5,
   "pip_tongue_slot_side_clearance_mm": 0.25,
   "pip_fork_outer_width_mm": 14.0,
+  "pip_cheek_width_mm": 3.75,
   "pip_pin_length_mm": 14.0,
+  "middle_full_width_mm": 14.0,
+  "middle_full_width_start_z_from_pip_mm": 8.5,
+  "middle_full_width_end_offset_from_dip_mm": 10.0,
+  "middle_dip_fork_outer_width_mm": 10.2,
   "fork_cheek_width_mm": 1.85,
   "hinge_boss_radius_mm": 3.6,
   "ear_boss_radius_mm": 3.45,
@@ -168,6 +173,15 @@
   "pin_bore_radius_mm": 1.55,
   "link_width_mm": 6.9,
   "link_thickness_mm": 2.2,
+  "link2_x_offset_mm": 8.2,
+  "link2_outer_face_mm": 9.3,
+  "finger_pad_half_width_mm": 5.1,
+  "thumb_distal_length_mm": 24.2757,
+  "thumb_pad_face_center_local_mm": [
+   0.0,
+   6.8,
+   16.2757
+  ],
   "distal_tip_dome_radius_mm": {
    "index": 6.4,
    "middle": 6.5,
@@ -193,6 +207,8 @@
    "thumb": 1.3
   },
   "pad_perimeter_pocket_clearance_mm": 0.1,
+  "imr_pad_pocket_proximal_clearance_mm": 0.01,
+  "imr_pad_pocket_proximal_relief_mm": 1.2,
   "thumb_swivel_lug_journal_od_mm": 10.0,
   "thumb_pron_collar_od_mm": 14.0,
   "thumb_pron_collar_length_mm": 6.0,
@@ -223,8 +239,18 @@
    "actuator_red_accents": "Anodized 7075 Signal Red",
    "dark_gray_barrels_links": "Anodized 7075 Dark Gray",
    "pads": "Silicone Elastomer Gray",
-   "pins_rods": "17-4PH Steel Bright"
+   "pins_rods": "17-4PH Steel Bright",
+   "thumb_cmc_housing": "Anodized 7075 Dark Gray"
   }
+ },
+ "material_finish_audit": {
+  "thumb_cmc_housing": "Anodized 7075 Dark Gray",
+  "thumb_cmc_housing_required": "Anodized 7075 Dark Gray",
+  "thumb_pron_collar": "Anodized 7075 Signal Red",
+  "actuator_1_clevis": "Anodized 7075 Signal Red",
+  "actuator_1_collar": "Anodized 7075 Signal Red",
+  "actuator_1_nut": "Anodized 7075 Signal Red",
+  "pass": true
  },
  "interference_gate": {
   "sample_count": 11,
@@ -370,14 +396,14 @@
     "category": "pose",
     "name": "pose2_pinch",
     "params": {
-     "index_curl_deg": 55.75,
+     "index_curl_deg": 60.37926488,
      "middle_curl_deg": 20.0,
      "ring_curl_deg": 30.0,
      "pinky_curl_deg": 40.0,
-     "thumb_q_opp_deg": 13.66,
-     "thumb_q_swing_deg": 12.7,
+     "thumb_q_opp_deg": 15.061,
+     "thumb_q_swing_deg": -1.3584,
      "thumb_q_pron_deg": 0.0,
-     "thumb_q_ip_deg": -27.77
+     "thumb_q_ip_deg": 1.3584
     },
     "interference_count": 0,
     "checked_bodies": 67,
@@ -412,10 +438,10 @@
      "middle_curl_deg": 85.0,
      "ring_curl_deg": 85.0,
      "pinky_curl_deg": 85.0,
-     "thumb_q_opp_deg": -12.0,
+     "thumb_q_opp_deg": -30.0,
      "thumb_q_swing_deg": 0.0,
      "thumb_q_pron_deg": -90.0,
-     "thumb_q_ip_deg": 15.0
+     "thumb_q_ip_deg": 3.0
     },
     "interference_count": 0,
     "checked_bodies": 67,
@@ -431,10 +457,10 @@
      "middle_curl_deg": 35.0,
      "ring_curl_deg": 65.0,
      "pinky_curl_deg": 85.0,
-     "thumb_q_opp_deg": -12.0,
+     "thumb_q_opp_deg": -30.0,
      "thumb_q_swing_deg": 0.0,
      "thumb_q_pron_deg": -90.0,
-     "thumb_q_ip_deg": 15.0
+     "thumb_q_ip_deg": 3.0
     },
     "interference_count": 0,
     "checked_bodies": 67,
@@ -447,26 +473,26 @@
  "pose_masses": {
   "pose1_open": {
    "body_count": 67,
-   "total_volume_mm3": 167702.32,
-   "total_mass_g": 488.5873,
+   "total_volume_mm3": 167466.576,
+   "total_mass_g": 487.45,
    "palm_mass_g": 268.458
   },
   "pose2_pinch": {
    "body_count": 67,
-   "total_volume_mm3": 167730.207,
-   "total_mass_g": 488.6657,
+   "total_volume_mm3": 167471.304,
+   "total_mass_g": 487.4633,
    "palm_mass_g": 268.458
   },
   "pose3_closed_fist": {
    "body_count": 67,
-   "total_volume_mm3": 167678.878,
-   "total_mass_g": 488.5214,
+   "total_volume_mm3": 167443.133,
+   "total_mass_g": 487.3841,
    "palm_mass_g": 268.458
   },
   "pose4_thumbs_up": {
    "body_count": 67,
-   "total_volume_mm3": 167687.39,
-   "total_mass_g": 488.5453,
+   "total_volume_mm3": 167469.242,
+   "total_mass_g": 487.4575,
    "palm_mass_g": 268.458
   }
  },
@@ -476,70 +502,70 @@
   "thumb_cmc_housing": 12.273689,
   "thumb_cmc_yoke": 3.362906,
   "thumb_pins": 1.962804,
-  "actuator_1_housing": 6.03656,
+  "actuator_1_housing": 5.97533,
   "actuator_1_collar": 0.289053,
   "actuator_1_screw": 1.269345,
   "actuator_1_nut": 0.391682,
   "actuator_1_slider_rod": 2.011801,
   "actuator_1_jam_nut": 0.288506,
   "actuator_1_clevis": 0.444795,
-  "actuator_2_housing": 6.138965,
+  "actuator_2_housing": 6.077735,
   "actuator_2_collar": 0.289053,
   "actuator_2_screw": 1.266209,
   "actuator_2_nut": 0.391682,
   "actuator_2_slider_rod": 2.012448,
   "actuator_2_jam_nut": 0.288506,
   "actuator_2_clevis": 0.444795,
-  "actuator_3_housing": 5.826254,
+  "actuator_3_housing": 5.765024,
   "actuator_3_collar": 0.289053,
   "actuator_3_screw": 1.272482,
   "actuator_3_nut": 0.391682,
   "actuator_3_slider_rod": 2.010157,
   "actuator_3_jam_nut": 0.288506,
   "actuator_3_clevis": 0.444794,
-  "actuator_4_housing": 5.009827,
+  "actuator_4_housing": 4.673241,
   "actuator_4_collar": 0.289053,
-  "actuator_4_screw": 1.251523,
+  "actuator_4_screw": 1.134326,
   "actuator_4_nut": 0.391682,
-  "actuator_4_slider_rod": 1.847107,
+  "actuator_4_slider_rod": 1.989024,
   "actuator_4_jam_nut": 0.288506,
   "actuator_4_clevis": 0.444791,
   "index_proximal": 13.717194,
-  "index_middle": 6.796489,
-  "index_distal": 6.118137,
-  "index_pad": 0.462829,
+  "index_middle": 7.441148,
+  "index_distal": 5.973688,
+  "index_pad": 0.555364,
   "index_link1": 1.827091,
   "index_link2": 1.182272,
-  "index_pins": 3.499967,
+  "index_pins": 3.510994,
   "middle_proximal": 14.557709,
-  "middle_middle": 7.326242,
-  "middle_distal": 6.611736,
-  "middle_pad": 0.495067,
+  "middle_middle": 8.168171,
+  "middle_distal": 6.459214,
+  "middle_pad": 0.59477,
   "middle_link1": 1.93578,
   "middle_link2": 1.248937,
-  "middle_pins": 3.497486,
+  "middle_pins": 3.508513,
   "ring_proximal": 13.85726,
-  "ring_middle": 6.884782,
-  "ring_distal": 6.190039,
-  "ring_pad": 0.468326,
+  "ring_middle": 7.562319,
+  "ring_distal": 6.0442,
+  "ring_pad": 0.56207,
   "ring_link1": 1.845171,
   "ring_link2": 1.193383,
-  "ring_pins": 3.500518,
+  "ring_pins": 3.511545,
   "pinky_proximal": 11.477392,
-  "pinky_middle": 5.383754,
-  "pinky_distal": 4.784633,
-  "pinky_pad": 0.377525,
+  "pinky_middle": 5.502406,
+  "pinky_distal": 4.690595,
+  "pinky_pad": 0.451015,
   "pinky_link1": 1.540227,
   "pinky_link2": 1.004497,
-  "pinky_pins": 3.500242,
+  "pinky_pins": 3.511269,
   "thumb_swivel_lug": 2.82567,
   "thumb_pron_collar": 1.006245,
   "thumb_proximal": 9.677592,
-  "thumb_distal": 12.132679,
+  "thumb_distal": 9.341424,
   "thumb_pad": 0.430285,
   "thumb_link1": 1.468817
  },
- "total_mass_g": 488.5873,
+ "total_mass_g": 487.45,
  "pose_coordinates": {
   "pose1_open": {
    "parameters_deg": {
@@ -573,9 +599,9 @@
     -0.2587
    ],
    "thumb_pad_face_center_mm": [
-    -68.0861,
-    49.4675,
-    83.8023
+    -65.6308,
+    48.722,
+    78.6854
    ],
    "thumb_pad_normal": [
     0.8123,
@@ -585,44 +611,44 @@
   },
   "pose2_pinch": {
    "parameters_deg": {
-    "index_curl_deg": 55.75,
+    "index_curl_deg": 60.37926488,
     "middle_curl_deg": 20.0,
     "ring_curl_deg": 30.0,
     "pinky_curl_deg": 40.0,
-    "thumb_q_opp_deg": 13.66,
-    "thumb_q_swing_deg": 12.7,
+    "thumb_q_opp_deg": 15.061,
+    "thumb_q_swing_deg": -1.3584,
     "thumb_q_pron_deg": 0.0,
-    "thumb_q_ip_deg": -27.77
+    "thumb_q_ip_deg": 1.3584
    },
    "index_PIP_mm": [
     -29.25,
-    34.1878,
-    115.2776
+    35.9549,
+    112.4424
    ],
    "index_DIP_mm": [
     -29.25,
-    57.3466,
-    102.7713
+    56.5899,
+    96.1041
    ],
    "index_pad_face_center_mm": [
     -29.25,
-    53.9791,
-    87.2469
+    49.5899,
+    81.8441
    ],
    "index_pad_normal": [
     0.0,
-    -0.9707,
-    -0.2403
+    -1.0,
+    0.0
    ],
    "thumb_pad_face_center_mm": [
-    -29.2352,
-    49.4999,
-    87.7818
+    -29.2499,
+    45.5899,
+    81.8442
    ],
    "thumb_pad_normal": [
-    0.0614,
-    0.9656,
-    0.2526
+    0.0,
+    1.0,
+    0.0
    ]
   },
   "pose3_closed_fist": {
@@ -657,9 +683,9 @@
     0.9537
    ],
    "thumb_pad_face_center_mm": [
-    -4.9713,
-    53.467,
-    71.1346
+    -8.8576,
+    52.8087,
+    66.9835
    ],
    "thumb_pad_normal": [
     0.2474,
@@ -673,10 +699,10 @@
     "middle_curl_deg": 85.0,
     "ring_curl_deg": 85.0,
     "pinky_curl_deg": 85.0,
-    "thumb_q_opp_deg": -12.0,
+    "thumb_q_opp_deg": -30.0,
     "thumb_q_swing_deg": 0.0,
     "thumb_q_pron_deg": -90.0,
-    "thumb_q_ip_deg": 15.0
+    "thumb_q_ip_deg": 3.0
    },
    "index_PIP_mm": [
     -29.25,
@@ -699,98 +725,106 @@
     0.9537
    ],
    "thumb_pad_face_center_mm": [
-    -44.4784,
+    -65.5802,
     39.75,
-    88.2587
+    79.6926
    ],
    "thumb_pad_normal": [
-    0.9986,
+    0.891,
     0.0,
-    -0.0523
+    0.454
    ]
   }
  },
  "pose2_pad_metrics": {
-  "index_pad_to_thumb_pad_gap_mm": 3.995759,
+  "index_pad_to_thumb_pad_gap_mm": 3.999985,
   "contact_from": [
-   -32.03805380665187,
-   54.44074205756025,
-   85.3934371113428
+   -25.76431495397036,
+   49.58987867799011,
+   79.94413019461498
   ],
   "contact_to": [
-   -32.272643063201045,
-   50.5704261594106,
-   84.42818519423193
+   -25.764314954032997,
+   45.58989357250029,
+   79.94413019463119
   ],
-  "contact_x_alignment_mm": 0.2346,
-  "contact_z_alignment_mm": 0.9653,
-  "pad_normal_dot": -0.998026,
+  "contact_x_alignment_mm": 0.0,
+  "contact_z_alignment_mm": 0.0,
+  "pad_center_x_alignment_mm": 0.0001,
+  "pad_center_z_alignment_mm": 0.0,
+  "index_pad_face_center_analytic_mm": [
+   -29.25,
+   49.5899,
+   81.8441
+  ],
   "thumb_pad_face_center_analytic_mm": [
-   -29.2352,
-   49.4999,
-   87.7818
+   -29.2499,
+   45.5899,
+   81.8442
   ],
+  "pad_normal_dot": -1.0,
+  "angular_parallelism_error_deg": 0.0,
   "pass": true
  },
  "pose3_thumb_wrap": {
-  "min_clearance_mm": 1.9691,
+  "min_clearance_mm": 2.892,
   "min_clearance_pair": [
    "middle_distal",
    "thumb_pad"
   ],
   "min_to_index_middle_mm": 8.7223,
   "pair_clearances_mm": {
-   "middle_distal|thumb_pad": 1.9691,
-   "middle_link2|thumb_pad": 2.3154,
-   "index_link2|thumb_distal": 3.6458,
-   "middle_pins|thumb_pad": 3.8585,
-   "middle_middle|thumb_pad": 3.8736,
+   "middle_distal|thumb_pad": 2.892,
+   "index_link2|thumb_distal": 3.6261,
+   "middle_link2|thumb_pad": 3.6525,
+   "middle_middle|thumb_pad": 3.8685,
+   "index_link2|thumb_pad": 4.1261,
    "index_distal|thumb_distal": 4.262,
-   "middle_middle|thumb_distal": 4.7175,
-   "middle_link2|thumb_distal": 4.8479,
-   "middle_distal|thumb_distal": 5.2691,
-   "index_pins|thumb_distal": 5.5609,
+   "middle_pins|thumb_pad": 4.6051,
+   "middle_middle|thumb_distal": 4.7417,
+   "middle_distal|thumb_distal": 4.8821,
+   "middle_link2|thumb_distal": 5.0817,
+   "index_pins|thumb_distal": 5.5435,
+   "index_pins|thumb_pad": 5.6388,
    "index_distal|thumb_proximal": 5.7916,
-   "index_link2|thumb_proximal": 5.9764,
-   "middle_pins|thumb_distal": 6.7835,
+   "index_distal|thumb_pad": 5.9859,
+   "index_link2|thumb_proximal": 6.0019,
+   "middle_pins|thumb_distal": 6.8305,
    "index_pins|thumb_proximal": 7.7415,
-   "index_link2|thumb_pad": 8.0232,
    "index_middle|thumb_distal": 8.7223,
-   "index_pins|thumb_pad": 9.3394,
-   "index_distal|thumb_pad": 10.0672,
+   "index_middle|thumb_pad": 9.6367,
    "index_middle|thumb_proximal": 10.2276,
    "middle_distal|thumb_link1": 10.6972,
-   "middle_link2|thumb_link1": 11.066,
+   "middle_link2|thumb_link1": 11.0986,
    "middle_pins|thumb_link1": 12.613,
-   "index_middle|thumb_pad": 12.8411,
    "middle_middle|thumb_proximal": 13.6719,
    "middle_middle|thumb_link1": 14.235,
    "middle_distal|thumb_proximal": 14.2677,
    "middle_pins|thumb_proximal": 15.3299,
-   "index_link2|thumb_link1": 16.0452,
-   "index_pins|thumb_link1": 17.4771,
+   "index_link2|thumb_link1": 15.9769,
+   "index_pins|thumb_link1": 17.4097,
    "index_distal|thumb_link1": 17.5931,
-   "middle_proximal|thumb_distal": 17.6671,
-   "middle_pad|thumb_pad": 18.3662,
-   "middle_proximal|thumb_pad": 18.76,
-   "middle_pad|thumb_distal": 19.1886,
-   "middle_link2|thumb_proximal": 19.5536,
-   "index_pad|thumb_distal": 21.2547,
+   "middle_pad|thumb_pad": 18.174,
+   "middle_pad|thumb_distal": 19.2008,
+   "middle_link2|thumb_proximal": 19.625,
+   "index_pad|thumb_distal": 21.0992,
+   "middle_proximal|thumb_distal": 21.2664,
    "index_pad|thumb_proximal": 21.2705,
    "index_middle|thumb_link1": 21.3078,
-   "index_proximal|thumb_distal": 21.3852,
-   "index_proximal|thumb_pad": 21.8219,
-   "middle_pad|thumb_proximal": 23.0519,
+   "index_pad|thumb_pad": 21.3203,
+   "index_proximal|thumb_distal": 21.6661,
+   "index_proximal|thumb_pad": 22.4795,
+   "middle_proximal|thumb_pad": 22.5834,
+   "middle_pad|thumb_proximal": 22.6848,
    "middle_pad|thumb_link1": 23.7806,
-   "index_pad|thumb_pad": 24.0151,
-   "middle_link1|thumb_distal": 27.0297,
-   "middle_link1|thumb_pad": 28.7944,
-   "index_pad|thumb_link1": 29.2654,
+   "index_pad|thumb_link1": 28.831,
+   "middle_link1|thumb_distal": 29.3974,
    "index_proximal|thumb_proximal": 29.4735,
+   "middle_link1|thumb_pad": 31.3005,
    "middle_proximal|thumb_proximal": 34.4108,
-   "index_link1|thumb_distal": 35.9913,
+   "index_link1|thumb_distal": 36.0016,
    "middle_proximal|thumb_link1": 36.4305,
-   "index_link1|thumb_pad": 36.9411,
+   "index_link1|thumb_pad": 37.0383,
    "index_proximal|thumb_link1": 37.0874,
    "index_link1|thumb_proximal": 40.0146,
    "middle_link1|thumb_proximal": 40.9625,
@@ -805,14 +839,14 @@
   "pad_normal_y": -0.9657,
   "thumb_chain_x_span_mm": [
    -42.609,
-   2.294
+   -1.592
   ],
   "bridges_index_and_middle_x": true,
   "dorsal_outside_y_gap_mm": 0.6031,
   "bboxes": {
    "index_middle": {
     "max": [
-     -24.149999999999995,
+     -22.25,
      47.40207126935999,
      105.69253919351144
     ],
@@ -836,9 +870,9 @@
    },
    "middle_middle": {
     "max": [
-     -4.649999999999997,
+     -2.75,
      50.03483809276046,
-     109.92942457013616
+     109.92942457013615
     ],
     "min": [
      -17.500000000000004,
@@ -872,9 +906,9 @@
    },
    "thumb_distal": {
     "max": [
-     2.2941713297545245,
-     69.34657611950534,
-     80.6713160039011
+     -1.5920446814624623,
+     68.68826411793287,
+     76.52022969976689
     ],
     "min": [
      -26.264349681734434,
@@ -884,14 +918,14 @@
    },
    "thumb_pad": {
     "max": [
-     0.25711047780662444,
-     58.19389395597434,
-     77.1392430412438
+     -3.6291126876252275,
+     57.53558195440188,
+     72.9881582062824
     ],
     "min": [
-     -13.87559133532242,
-     51.811203197402335,
-     62.94672280306052
+     -17.761814500754273,
+     51.152891195829866,
+     58.795637968099136
     ]
    }
   },
@@ -900,33 +934,39 @@
    "index_middle",
    "thumb_distal"
   ],
-  "min_to_middle_middle_mm": 3.8736,
+  "min_to_middle_middle_mm": 3.8685,
   "min_to_middle_middle_pair": [
    "middle_middle",
    "thumb_pad"
   ],
-  "min_to_fingertips_mm": 1.9691,
+  "min_to_fingertips_mm": 2.892,
   "min_to_fingertips_pair": [
    "middle_distal",
    "thumb_pad"
   ],
-  "middle_phalanx_tuck_gap_mm": 3.8736,
+  "middle_phalanx_tuck_gap_mm": 3.8685,
   "middle_phalanx_tuck_in_2_to_4_mm": true,
   "index_middle_clear_ge_2mm": true,
   "middle_middle_clear_ge_2mm": true
  },
  "pose4_thumbs_up": {
-  "min_clearance_mm": 6.5206,
+  "min_clearance_mm": 19.9695,
   "min_clearance_pair": [
-   "index_link1",
-   "thumb_pad"
+   "index_distal",
+   "thumb_proximal"
   ],
   "pad_normal": [
-   0.9986,
+   0.891,
    0.0,
-   -0.0523
+   0.454
   ],
+  "pad_normal_x": 0.891,
   "pad_faces_plus_x": true,
+  "thumb_chain_min_x_mm": -80.1421,
+  "index_chain_min_x_mm": -37.0,
+  "radially_proud_mm": 43.1421,
+  "thumb_tip_z_max_mm": 83.8845,
+  "index_knuckle_z_max_mm": 105.6925,
   "pass": true
  },
  "pose1_open_pad_normal": [
@@ -945,37 +985,37 @@
    "index": {
     "distal_to_housing_mm": 8.4282,
     "distal_to_collar_mm": 8.3458,
-    "pad_to_housing_mm": 9.06,
-    "pad_to_collar_mm": 8.6714,
+    "pad_to_housing_mm": 9.0595,
+    "pad_to_collar_mm": 8.6709,
     "min_tip_to_barrel_mm": 8.3458,
     "pass": true
    },
    "middle": {
     "distal_to_housing_mm": 7.3345,
     "distal_to_collar_mm": 7.6092,
-    "pad_to_housing_mm": 7.4314,
-    "pad_to_collar_mm": 7.378,
+    "pad_to_housing_mm": 7.4308,
+    "pad_to_collar_mm": 7.3775,
     "min_tip_to_barrel_mm": 7.3345,
     "pass": true
    },
    "ring": {
     "distal_to_housing_mm": 8.7378,
     "distal_to_collar_mm": 8.6674,
-    "pad_to_housing_mm": 9.2543,
-    "pad_to_collar_mm": 8.8905,
+    "pad_to_housing_mm": 9.2537,
+    "pad_to_collar_mm": 8.89,
     "min_tip_to_barrel_mm": 8.6674,
     "pass": true
    },
    "pinky": {
-    "distal_to_housing_mm": 2.2779,
-    "distal_to_collar_mm": 2.217,
-    "pad_to_housing_mm": 4.0579,
-    "pad_to_collar_mm": 3.6625,
-    "min_tip_to_barrel_mm": 2.217,
+    "distal_to_housing_mm": 2.6771,
+    "distal_to_collar_mm": 2.3957,
+    "pad_to_housing_mm": 5.409,
+    "pad_to_collar_mm": 4.7425,
+    "min_tip_to_barrel_mm": 2.3957,
     "pass": true
    }
   },
-  "minimum_rounded_tip_to_barrel_mm": 2.217,
+  "minimum_rounded_tip_to_barrel_mm": 2.3957,
   "required_min_mm": 2.0,
   "pass": true
  },
@@ -986,9 +1026,9 @@
    85.0,
    85.0
   ],
-  "pinky_distal_to_dark_barrel_mm": 2.2779,
-  "pinky_pad_to_dark_barrel_mm": 4.0579,
-  "min_to_dark_barrel_mm": 2.217,
+  "pinky_distal_to_dark_barrel_mm": 2.6771,
+  "pinky_pad_to_dark_barrel_mm": 5.409,
+  "min_to_dark_barrel_mm": 2.3957,
   "target_dark_barrel_min_mm": 2.0,
   "pass": true
  },
@@ -1005,44 +1045,62 @@
   },
   "per_finger": {
    "index": {
-    "min_proximal_middle_clearance_mm": 0.05,
+    "min_proximal_middle_body_clearance_mm": 0.05,
     "tongue_width_mm": 6.0,
     "slot_width_mm": 6.5,
     "tongue_to_slot_side_clearance_mm": 0.25,
     "outer_fork_width_mm": 14.0,
     "pip_pin_length_mm": 14.0,
+    "middle_full_width_start_z_mm": 8.5,
+    "middle_full_width_end_offset_from_dip_mm": 10.0,
+    "outer_cheek_sweep_clearance_mm": 1.1748,
+    "coplanar_outer_cheek_overlap": false,
     "pass": true
    },
    "middle": {
-    "min_proximal_middle_clearance_mm": 0.05,
+    "min_proximal_middle_body_clearance_mm": 0.05,
     "tongue_width_mm": 6.0,
     "slot_width_mm": 6.5,
     "tongue_to_slot_side_clearance_mm": 0.25,
     "outer_fork_width_mm": 14.0,
     "pip_pin_length_mm": 14.0,
+    "middle_full_width_start_z_mm": 8.5,
+    "middle_full_width_end_offset_from_dip_mm": 10.0,
+    "outer_cheek_sweep_clearance_mm": 0.9273,
+    "coplanar_outer_cheek_overlap": false,
     "pass": true
    },
    "ring": {
-    "min_proximal_middle_clearance_mm": 0.05,
+    "min_proximal_middle_body_clearance_mm": 0.05,
     "tongue_width_mm": 6.0,
     "slot_width_mm": 6.5,
     "tongue_to_slot_side_clearance_mm": 0.25,
     "outer_fork_width_mm": 14.0,
     "pip_pin_length_mm": 14.0,
+    "middle_full_width_start_z_mm": 8.5,
+    "middle_full_width_end_offset_from_dip_mm": 10.0,
+    "outer_cheek_sweep_clearance_mm": 1.1335,
+    "coplanar_outer_cheek_overlap": false,
     "pass": true
    },
    "pinky": {
-    "min_proximal_middle_clearance_mm": 0.05,
+    "min_proximal_middle_body_clearance_mm": 0.05,
     "tongue_width_mm": 6.0,
     "slot_width_mm": 6.5,
     "tongue_to_slot_side_clearance_mm": 0.25,
     "outer_fork_width_mm": 14.0,
     "pip_pin_length_mm": 14.0,
+    "middle_full_width_start_z_mm": 8.5,
+    "middle_full_width_end_offset_from_dip_mm": 10.0,
+    "outer_cheek_sweep_clearance_mm": 1.8348,
+    "coplanar_outer_cheek_overlap": false,
     "pass": true
    }
   },
   "minimum_body_clearance_mm": 0.05,
-  "required_tongue_slot_side_clearance_mm": 0.2,
+  "required_tongue_slot_side_clearance_mm": 0.25,
+  "required_outer_cheek_sweep_clearance_mm": 0.5,
+  "zero_coplanar_outer_cheek_overlap": true,
   "pass": true
  },
  "bore_wall_thickness": {
@@ -1670,21 +1728,21 @@
     "L_85deg_mm": 51.936776,
     "stroke_mm": 17.430747,
     "s_motor_top_mm": 12.0,
-    "s_barrel_top_mm": 39.6,
+    "s_barrel_top_mm": 37.4,
     "slot_span_mm": [
-     12.1693,
-     38.6
+     9.9693,
+     36.4
     ],
     "screw_span_mm": [
      12.0,
-     35.6
+     33.4
     ],
-    "exposed_rod_at_5deg_mm": 19.2675,
-    "exposed_rod_min_over_rom_mm": 1.8368,
-    "exposed_rod_at_85deg_mm": 1.8368,
+    "exposed_rod_at_5deg_mm": 21.4675,
+    "exposed_rod_min_over_rom_mm": 4.0368,
+    "exposed_rod_at_85deg_mm": 4.0368,
     "exposed_rod_required_min_mm": 1.5,
     "exposed_rod_pass": true,
-    "screw_tip_to_closed_bore_end_min_mm": 8.8368,
+    "screw_tip_to_closed_bore_end_min_mm": 11.0368,
     "screw_tip_to_bore_required_min_mm": 1.0,
     "screw_tip_to_bore_pass": true,
     "nut_slot_margin_top_min_mm": 2.0,
@@ -1701,6 +1759,22 @@
   "requirement": "0.20 mm max protrusion beyond mating outer link/cheek/horn faces",
   "pin_count": 36,
   "max_protrusion_mm": 0.2,
+  "thumb_link1_upper_pin": {
+   "scope": "thumb",
+   "pin": "link1 E pin",
+   "span_x_local_mm": [
+    -10.65,
+    -6.85
+   ],
+   "mating_outer_faces_x_mm": [
+    -10.6,
+    -6.9
+   ],
+   "max_protrusion_mm": 0.05,
+   "max_allowed_mm": 0.2,
+   "pass": true,
+   "note": "0.05 mm proud of thumb_link1 outer face and ear outer face"
+  },
   "all_pass": true,
   "rows": [
    {
@@ -1784,11 +1858,11 @@
     "pin": "link2 B pin",
     "span_x_local_mm": [
      3.3,
-     9.2
+     9.3
     ],
     "mating_outer_faces_x_mm": [
      3.3,
-     9.2
+     9.3
     ],
     "max_protrusion_mm": 0.0,
     "max_allowed_mm": 0.2,
@@ -1799,11 +1873,11 @@
     "pin": "link2 E pin",
     "span_x_local_mm": [
      5.6,
-     9.2
+     9.3
     ],
     "mating_outer_faces_x_mm": [
      5.6,
-     9.2
+     9.3
     ],
     "max_protrusion_mm": 0.0,
     "max_allowed_mm": 0.2,
@@ -1906,11 +1980,11 @@
     "pin": "link2 B pin",
     "span_x_local_mm": [
      3.3,
-     9.2
+     9.3
     ],
     "mating_outer_faces_x_mm": [
      3.3,
-     9.2
+     9.3
     ],
     "max_protrusion_mm": 0.0,
     "max_allowed_mm": 0.2,
@@ -1921,11 +1995,11 @@
     "pin": "link2 E pin",
     "span_x_local_mm": [
      5.6,
-     9.2
+     9.3
     ],
     "mating_outer_faces_x_mm": [
      5.6,
-     9.2
+     9.3
     ],
     "max_protrusion_mm": 0.0,
     "max_allowed_mm": 0.2,
@@ -2027,11 +2101,11 @@
     "scope": "ring",
     "pin": "link2 B pin",
     "span_x_local_mm": [
-     -9.2,
+     -9.3,
      -3.3
     ],
     "mating_outer_faces_x_mm": [
-     -9.2,
+     -9.3,
      -3.3
     ],
     "max_protrusion_mm": 0.0,
@@ -2042,11 +2116,11 @@
     "scope": "ring",
     "pin": "link2 E pin",
     "span_x_local_mm": [
-     -9.2,
+     -9.3,
      -5.6
     ],
     "mating_outer_faces_x_mm": [
-     -9.2,
+     -9.3,
      -5.6
     ],
     "max_protrusion_mm": 0.0,
@@ -2149,11 +2223,11 @@
     "scope": "pinky",
     "pin": "link2 B pin",
     "span_x_local_mm": [
-     -9.2,
+     -9.3,
      -3.3
     ],
     "mating_outer_faces_x_mm": [
-     -9.2,
+     -9.3,
      -3.3
     ],
     "max_protrusion_mm": 0.0,
@@ -2164,11 +2238,11 @@
     "scope": "pinky",
     "pin": "link2 E pin",
     "span_x_local_mm": [
-     -9.2,
+     -9.3,
      -5.6
     ],
     "mating_outer_faces_x_mm": [
-     -9.2,
+     -9.3,
      -5.6
     ],
     "max_protrusion_mm": 0.0,
@@ -2241,17 +2315,17 @@
     "scope": "thumb",
     "pin": "link1 E pin",
     "span_x_local_mm": [
-     -10.6,
-     -6.9
+     -10.65,
+     -6.85
     ],
     "mating_outer_faces_x_mm": [
      -10.6,
      -6.9
     ],
-    "max_protrusion_mm": 0.0,
+    "max_protrusion_mm": 0.05,
     "max_allowed_mm": 0.2,
     "pass": true,
-    "note": "blind inner end flush arm face"
+    "note": "0.05 mm proud of thumb_link1 outer face and ear outer face"
    }
   ]
  },
@@ -2288,13 +2362,15 @@
   "all_interference_samples_zero_overlap": true,
   "pose2_exact_4mm_centered_parallel_pinch": true,
   "pose3_inward_fist_wrap": true,
-  "pose4_thumbs_up_clear_pad_plus_x": true,
+  "pose4_thumbs_up_radially_proud_clear": true,
   "tip_to_barrel_clearance_85deg_ge_2p0": true,
-  "pip_tongue_slot_and_cheek_clearance": true,
+  "pip_tongue_slot_and_outer_cheek_clearance": true,
   "all_360_bore_walls_ge_1p70": true,
   "pinky_pip_wall_mesh_check": true,
   "actuator_85deg_gates": true,
   "all_pin_shafts_flush_within_0p20": true,
+  "thumb_link1_upper_pin_flush": true,
+  "thumb_cmc_housing_dark_anodized": true,
   "locked_revC_untouched": true
  },
  "all_gates_pass": true

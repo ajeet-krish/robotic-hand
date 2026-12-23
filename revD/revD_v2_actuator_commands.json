@@ -317,11 +317,11 @@
    "params": {
     "name": "actuator_1_barrel_bore",
     "radius": 3.4,
-    "height": "29.05",
+    "height": "29.65",
     "base": [
      0.0,
      0.0,
-     16.5
+     15.9
     ],
     "axis": [
      0,
@@ -1219,11 +1219,11 @@
    "params": {
     "name": "actuator_2_barrel_bore",
     "radius": 3.4,
-    "height": "29",
+    "height": "29.6",
     "base": [
      0.0,
      0.0,
-     17.0
+     16.4
     ],
     "axis": [
      0,
@@ -2121,11 +2121,11 @@
    "params": {
     "name": "actuator_3_barrel_bore",
     "radius": 3.4,
-    "height": "29.1",
+    "height": "29.7",
     "base": [
      0.0,
      0.0,
-     15.5
+     14.9
     ],
     "axis": [
      0,
@@ -2987,7 +2987,7 @@
     "name": "actuator_4_housing_barrel_outer",
     "body_name": "a4_hsg_barrel_tmp",
     "radius": 5.0,
-    "height": "28.2",
+    "height": "26",
     "base": [
      0.0,
      0.0,
@@ -3023,11 +3023,11 @@
    "params": {
     "name": "actuator_4_barrel_bore",
     "radius": 3.4,
-    "height": "28.6",
+    "height": "27",
     "base": [
      0.0,
      0.0,
-     12.0
+     11.4
     ],
     "axis": [
      0,
@@ -3054,11 +3054,11 @@
     "sketch": "actuator_4_slot_sketch",
     "p0": [
      0.0,
-     -38.6
+     -36.4
     ],
     "p1": [
      0.0,
-     -12.169253
+     -9.969253
     ],
     "width": 3.2
    }
@@ -3089,7 +3089,7 @@
     "base": [
      0.0,
      0.0,
-     39.6
+     37.4
     ],
     "axis": [
      0,
@@ -3109,7 +3109,7 @@
     "base": [
      0.0,
      0.0,
-     40.4
+     38.199999999999996
     ],
     "axis": [
      0,
@@ -3129,7 +3129,7 @@
     "base": [
      0.0,
      0.0,
-     41.0
+     38.8
     ],
     "axis": [
      0,
@@ -3162,7 +3162,7 @@
     "base": [
      0.0,
      0.0,
-     39.4
+     37.199999999999996
     ],
     "axis": [
      0,
@@ -3181,7 +3181,7 @@
     "name": "actuator_4_screw_main",
     "body_name": "actuator_4_screw",
     "radius": 1.6,
-    "height": "23.6",
+    "height": "21.4",
     "base": [
      0.0,
      0.0,
@@ -3256,7 +3256,7 @@
      0,
      1
     ],
-    "count1": 22,
+    "count1": 20,
     "spacing1": "1 mm"
    }
   },
@@ -3270,7 +3270,7 @@
     "base": [
      0.0,
      0.0,
-     31.6
+     29.4
     ],
     "axis": [
      0,
@@ -3284,7 +3284,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": "32.1 mm",
+    "offset": "29.9 mm",
     "name": "actuator_4_key_sketch"
    }
   },
@@ -3346,7 +3346,7 @@
     "base": [
      0.0,
      0.0,
-     31.400000000000002
+     29.2
     ],
     "axis": [
      0,
@@ -3365,11 +3365,11 @@
     "name": "actuator_4_slider_rod_main",
     "body_name": "actuator_4_slider_rod",
     "radius": 2.35,
-    "height": "26.767524",
+    "height": "28.967524",
     "base": [
      0.0,
      0.0,
-     36.6
+     34.4
     ],
     "axis": [
      0,
@@ -3384,11 +3384,11 @@
    "params": {
     "name": "actuator_4_slider_rod_bore",
     "radius": 1.7,
-    "height": "25.167524",
+    "height": "27.367524",
     "base": [
      0.0,
      0.0,
-     36.5
+     34.3
     ],
     "axis": [
      0,

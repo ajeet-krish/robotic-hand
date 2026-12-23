@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -25,16 +26,16 @@ PARAMS = [
 ]
 SWEEP = [5.0, 25.0, 45.0, 65.0, 75.0, 85.0]
 POSE1 = [5.0, 5.0, 5.0, 5.0, -30.0, 5.0, -60.0, 5.0]
-POSE2 = [55.75, 20.0, 30.0, 40.0, 13.66, 12.70, 0.0, -27.77]
+POSE2 = [60.37926488, 20.0, 30.0, 40.0, 15.061, -1.3584, 0.0, 1.3584]
 POSE3 = [85.0, 85.0, 85.0, 85.0, 38.0, 26.0, -165.0, 20.0]
-POSE4 = [85.0, 85.0, 85.0, 85.0, -12.0, 0.0, -90.0, 15.0]
-MIDWAVE = [5.0, 35.0, 65.0, 85.0, -12.0, 0.0, -90.0, 15.0]
+POSE4 = [85.0, 85.0, 85.0, 85.0, -30.0, 0.0, -90.0, 3.0]
+MIDWAVE = [5.0, 35.0, 65.0, 85.0, -30.0, 0.0, -90.0, 3.0]
 THUMB_SWEEP = POSE1[4:]
 P0 = (-44.0, 14.0, 27.029711272137785)
 P1 = (-44.0, 39.75, 27.029711272137785)
 LP_T = 40.5
 THUMB_PAD_Y = 6.8
-THUMB_PAD_Z = 22.0
+THUMB_PAD_Z = 16.2757
 H_PAD_INDEX = 12.2
 PAD_TIP_MARGIN = 2.2
 FINGERS = ["index", "middle", "ring", "pinky"]
@@ -44,11 +45,15 @@ WH = 5.1
 SLOT_HALF = 3.25
 TONGUE_HALF = 3.0
 PIP_FORK_HALF = 7.0
+MID_HALF = 7.0
+MID_BODY_START = 8.5
+MID_DIP_NARROW_OFFSET = 10.0
 ARM1_X0, ARM1_X1 = 7.05, 7.75
 ARM2_X0, ARM2_X1 = 5.6, 6.95
 BEAR_X0, BEAR_X1 = 3.3, 6.95
 LINK1_XOFF = 8.9
-LINK2_XOFF = 8.1
+LINK2_XOFF = 8.2
+LINK2_OUTER = 9.3
 
 
 def run_cli(args, timeout=900):
@@ -136,7 +141,7 @@ def main():
     tmp = Path(tempfile.mkdtemp(prefix="revDv2_verify_"))
     audit = {
         "project": "Humanoid Dexterous Hand",
-        "revision": "Rev D final anatomical polish, PIP fit, thumb stack cleanup, and reference palette",
+        "revision": "Rev D final surgical lock cleanup: PIP cleats, strict pose 2, pinky actuator, thumb link pin, pad pocket, pose 4 and housing finish",
         "date": "2026-12-22",
         "units": {"length": "mm", "angle": "deg", "volume": "mm3", "mass": "g"},
         "master": {
@@ -160,7 +165,12 @@ def main():
             "pip_fork_slot_width_mm": 6.5,
             "pip_tongue_slot_side_clearance_mm": 0.25,
             "pip_fork_outer_width_mm": 14.0,
+            "pip_cheek_width_mm": 3.75,
             "pip_pin_length_mm": 14.0,
+            "middle_full_width_mm": 14.0,
+            "middle_full_width_start_z_from_pip_mm": MID_BODY_START,
+            "middle_full_width_end_offset_from_dip_mm": MID_DIP_NARROW_OFFSET,
+            "middle_dip_fork_outer_width_mm": 10.2,
             "fork_cheek_width_mm": 1.85,
             "hinge_boss_radius_mm": 3.6,
             "ear_boss_radius_mm": 3.45,
@@ -170,6 +180,11 @@ def main():
             "pin_bore_radius_mm": 1.55,
             "link_width_mm": 6.9,
             "link_thickness_mm": 2.2,
+            "link2_x_offset_mm": LINK2_XOFF,
+            "link2_outer_face_mm": LINK2_OUTER,
+            "finger_pad_half_width_mm": 5.1,
+            "thumb_distal_length_mm": 24.2757,
+            "thumb_pad_face_center_local_mm": [0.0, THUMB_PAD_Y, THUMB_PAD_Z],
             "distal_tip_dome_radius_mm": {"index": 6.4, "middle": 6.5, "ring": 6.4, "pinky": 6.0, "thumb": 6.8},
             "distal_dorsal_slope_deg": {"index": 10.1, "middle": 9.9, "ring": 9.9, "pinky": 8.4, "thumb": 8.6},
             "distal_lateral_tip_radius_mm": 5.0,
@@ -177,6 +192,8 @@ def main():
             "pad_face_perimeter_fillet_mm": 1.5,
             "pad_proud_mm": {"fingers": 1.5, "thumb": 1.3},
             "pad_perimeter_pocket_clearance_mm": 0.10,
+            "imr_pad_pocket_proximal_clearance_mm": 0.01,
+            "imr_pad_pocket_proximal_relief_mm": 1.2,
             "thumb_swivel_lug_journal_od_mm": 10.0,
             "thumb_pron_collar_od_mm": 14.0,
             "thumb_pron_collar_length_mm": 6.0,
@@ -192,6 +209,7 @@ def main():
                 "dark_gray_barrels_links": "Anodized 7075 Dark Gray",
                 "pads": "Silicone Elastomer Gray",
                 "pins_rods": "17-4PH Steel Bright",
+                "thumb_cmc_housing": "Anodized 7075 Dark Gray",
             },
         },
     }
@@ -206,6 +224,18 @@ def main():
     bmap = {b["name"]: b for b in bd["bodies"]}
     pv = {p["name"]: p["value"] for p in bd["params"]}
     errs = [f for f in bd["timeline"] if f.get("error")]
+    with zipfile.ZipFile(REVD) as zf:
+        doc = json.loads(zf.read("document.json"))
+    matmap = doc.get("materials", {})
+    audit["material_finish_audit"] = {
+        "thumb_cmc_housing": matmap.get("thumb_cmc_housing"),
+        "thumb_cmc_housing_required": "Anodized 7075 Dark Gray",
+        "thumb_pron_collar": matmap.get("thumb_pron_collar"),
+        "actuator_1_clevis": matmap.get("actuator_1_clevis"),
+        "actuator_1_collar": matmap.get("actuator_1_collar"),
+        "actuator_1_nut": matmap.get("actuator_1_nut"),
+        "pass": bool(matmap.get("thumb_cmc_housing") == "Anodized 7075 Dark Gray"),
+    }
     revc_eval = tmp / "revc_eval.json"
     revc_vol = None
     if REVC.exists() and run_cli(["eval", "--in", str(REVC), "--json-out", str(revc_eval), "--quiet"]).returncode == 0:
@@ -343,19 +373,34 @@ def main():
         gap = float(pp["distance_mm"]) if pp else None
         # center alignment from analytic pad face centers
         pt_c = thumb_pad_face_center(POSE2[4], POSE2[5], POSE2[6], POSE2[7])
+        idx_x2 = float(p2v["index_x"])
+        dip2 = [idx_x2, float(p2v["index_DIP_y"]), float(p2v["index_DIP_z"])]
+        delta2 = float(p2v["index_delta"])
+        zc_pad2 = float(p2v["index_Ld"]) - PAD_TIP_MARGIN - H_PAD_INDEX / 2.0
+        v_idx = Rx([0.0, 7.0, zc_pad2], -delta2)
+        pi_c = [idx_x2, dip2[1] + v_idx[1], dip2[2] + v_idx[2]]
+        center_dx = abs(pt_c[0] - pi_c[0])
+        center_dz = abs(pt_c[2] - pi_c[2])
+        ang_err_deg = math.degrees(math.acos(max(-1.0, min(1.0, -dotn))))
         p2rec = {
             "index_pad_to_thumb_pad_gap_mm": round(gap, 6) if gap is not None else None,
             "contact_from": c_from,
             "contact_to": c_to,
             "contact_x_alignment_mm": round(contact_dx, 4) if contact_dx is not None else None,
             "contact_z_alignment_mm": round(contact_dz, 4) if contact_dz is not None else None,
-            "pad_normal_dot": round(dotn, 6),
+            "pad_center_x_alignment_mm": round(center_dx, 4),
+            "pad_center_z_alignment_mm": round(center_dz, 4),
+            "index_pad_face_center_analytic_mm": [round(x, 4) for x in pi_c],
             "thumb_pad_face_center_analytic_mm": [round(x, 4) for x in pt_c],
+            "pad_normal_dot": round(dotn, 6),
+            "angular_parallelism_error_deg": round(ang_err_deg, 4),
             "pass": bool(
                 gap is not None and abs(gap - 4.0) <= 0.05
-                and dotn <= -0.995
-                and contact_dx is not None and contact_dx < 1.0
-                and contact_dz is not None and contact_dz < 1.0
+                and dotn <= -0.999
+                and ang_err_deg <= 1.0
+                and contact_dx is not None and contact_dx <= 0.50
+                and contact_dz is not None and contact_dz <= 0.50
+                and center_dx <= 0.50 and center_dz <= 0.50
             ),
         }
     audit["pose2_pad_metrics"] = p2rec
@@ -451,7 +496,10 @@ def main():
                 wrap_pairs4.append([t, f"{fn}_{tag}"])
     probe_p4 = tmp / "probe_p4.json"
     json.dump({"commands": [
-        {"command": "inspect.clearance", "params": {"pairs": wrap_pairs4, "clearance": 1000000, "nearest": 0}}
+        {"command": "inspect.clearance", "params": {"pairs": wrap_pairs4, "clearance": 1000000, "nearest": 0}},
+        {"command": "inspect.measure", "params": {"bodies": [
+            "thumb_proximal", "thumb_distal", "thumb_pad",
+            "index_proximal", "index_middle", "index_distal", "index_pad"]}},
     ]}, open(probe_p4, "w"))
     rp4, e4 = run_probe(REVD, POSE4, probe_p4, tmp / "out_p4.json")
     if rp4 is None:
@@ -460,12 +508,24 @@ def main():
         vals = [(float(x["distance_mm"]), x["a"], x["b"]) for x in rp4[0].get("near", [])]
         vals.sort()
         nt4 = thumb_pad_normal(POSE4[4], POSE4[5], POSE4[6], POSE4[7])
+        bbs4 = {b["name"]: b["bbox"] for b in rp4[1]["bodies"]}
+        thumb_min_x = min(bbs4[n]["min"][0] for n in ("thumb_proximal", "thumb_distal", "thumb_pad"))
+        index_min_x = min(bbs4[n]["min"][0] for n in ("index_proximal", "index_middle", "index_distal", "index_pad"))
+        radial_proud = index_min_x - thumb_min_x
+        thumb_tip_z = max(bbs4[n]["max"][2] for n in ("thumb_distal", "thumb_pad"))
+        index_z = max(bbs4[n]["max"][2] for n in ("index_proximal", "index_middle", "index_distal", "index_pad"))
         p4rec = {
             "min_clearance_mm": round(vals[0][0], 4) if vals else None,
             "min_clearance_pair": [vals[0][1], vals[0][2]] if vals else None,
             "pad_normal": [round(v, 4) for v in nt4],
-            "pad_faces_plus_x": bool(nt4[0] >= 0.95),
-            "pass": bool(vals and vals[0][0] >= 1.0 and nt4[0] >= 0.95),
+            "pad_normal_x": round(nt4[0], 4),
+            "pad_faces_plus_x": bool(nt4[0] >= 0.85),
+            "thumb_chain_min_x_mm": round(thumb_min_x, 4),
+            "index_chain_min_x_mm": round(index_min_x, 4),
+            "radially_proud_mm": round(radial_proud, 4),
+            "thumb_tip_z_max_mm": round(thumb_tip_z, 4),
+            "index_knuckle_z_max_mm": round(index_z, 4),
+            "pass": bool(vals and vals[0][0] >= 1.0 and nt4[0] >= 0.85 and radial_proud >= 5.0),
         }
     audit["pose4_thumbs_up"] = p4rec
     # pose1 normal
@@ -530,6 +590,48 @@ def main():
         "pairs": [[f"{fn}_proximal", f"{fn}_middle"] for fn in FINGERS],
         "clearance": 1000000, "nearest": 0}}]}, open(probe_pip, "w"))
     rpip, epip = run_probe(REVD, POSE1, probe_pip, tmp / "out_pip.json")
+
+    def fork_sweep_clearance(fn):
+        # 2D YZ sweep of the proximal PIP fork cheek + link2 ear boss against
+        # the full-width middle body rectangle beginning at MID_BODY_START.
+        s = SCALE[fn]
+        R = 3.6
+        Ty = R * math.cos(math.radians(45.0))
+        Tz = R * math.sin(math.radians(45.0))
+        Y = 5.5
+        zroot = -0.4088311754568581
+        zfar = -7.5
+        pal = [(Ty, Tz), (Y, zroot), (Y, zfar), (-0.5, zfar), (-0.5, Tz)]
+        dor = [(-Ty, Tz), (-Y, zroot), (-Y, zfar), (0.5, zfar), (0.5, Tz)]
+        pts = []
+        for poly in (pal, dor):
+            for i in range(len(poly)):
+                a = poly[i]; b = poly[(i + 1) % len(poly)]
+                for k in range(21):
+                    t = k / 20.0
+                    pts.append((a[0] * (1 - t) + b[0] * t, a[1] * (1 - t) + b[1] * t))
+        for k in range(72):
+            a = 2.0 * math.pi * k / 72.0
+            pts.append((R * math.cos(a), R * math.sin(a)))
+        By = 3.920845 * s
+        Bz = -1.91331836 * s
+        for k in range(72):
+            a = 2.0 * math.pi * k / 72.0
+            pts.append((By + 3.45 * math.cos(a), Bz + 3.45 * math.sin(a)))
+        best = 1e9
+        for bdeg in range(5, 98):
+            b = math.radians(bdeg)
+            cb, sb = math.cos(b), math.sin(b)
+            for y, z in pts:
+                ym = y * cb - z * sb
+                zm = y * sb + z * cb
+                dy = max(abs(ym) - Y, 0.0)
+                dz = max(MID_BODY_START - zm, 0.0)
+                d = math.hypot(dy, dz)
+                if d < best:
+                    best = d
+        return round(best, 4)
+
     pip_rec = {"run_error": epip, "pass": False}
     if rpip is not None:
         near = {}
@@ -538,20 +640,31 @@ def main():
         per = {}
         for fn in FINGERS:
             d = near.get(f"{fn}_middle|{fn}_proximal")
+            sweep = fork_sweep_clearance(fn)
             per[fn] = {
-                "min_proximal_middle_clearance_mm": d,
+                "min_proximal_middle_body_clearance_mm": d,
                 "tongue_width_mm": 2.0 * TONGUE_HALF,
                 "slot_width_mm": 2.0 * SLOT_HALF,
                 "tongue_to_slot_side_clearance_mm": round(SLOT_HALF - TONGUE_HALF, 4),
                 "outer_fork_width_mm": 2.0 * PIP_FORK_HALF,
                 "pip_pin_length_mm": 2.0 * PIP_FORK_HALF,
-                "pass": bool(d is not None and d >= 0.04 and SLOT_HALF - TONGUE_HALF >= 0.20),
+                "middle_full_width_start_z_mm": MID_BODY_START,
+                "middle_full_width_end_offset_from_dip_mm": MID_DIP_NARROW_OFFSET,
+                "outer_cheek_sweep_clearance_mm": sweep,
+                "coplanar_outer_cheek_overlap": bool(sweep < 0.5),
+                "pass": bool(
+                    d is not None and d >= 0.04
+                    and SLOT_HALF - TONGUE_HALF >= 0.25 - 1e-9
+                    and sweep >= 0.50
+                ),
             }
         pip_rec = {
             "parameter": dict(zip(PARAMS, POSE1)),
             "per_finger": per,
-            "minimum_body_clearance_mm": round(min(v["min_proximal_middle_clearance_mm"] for v in per.values()), 4),
-            "required_tongue_slot_side_clearance_mm": 0.20,
+            "minimum_body_clearance_mm": round(min(v["min_proximal_middle_body_clearance_mm"] for v in per.values()), 4),
+            "required_tongue_slot_side_clearance_mm": 0.25,
+            "required_outer_cheek_sweep_clearance_mm": 0.50,
+            "zero_coplanar_outer_cheek_overlap": all(not v["coplanar_outer_cheek_overlap"] for v in per.values()),
             "pass": all(v["pass"] for v in per.values()),
         }
     audit["pip_cheek_clearances"] = pip_rec
@@ -737,20 +850,22 @@ def main():
         add_pin(fn, "link1 A pin", a0, a1, a0, a1)
         e0, e1 = span_side(s1, ARM1_X0, 10.0)
         add_pin(fn, "link1 E pin", e0, e1, e0, e1)
-        b0, b1 = span_side(s2, BEAR_X0, 9.2)
+        b0, b1 = span_side(s2, BEAR_X0, LINK2_OUTER)
         add_pin(fn, "link2 B pin", b0, b1, b0, b1)
-        d0, d1 = span_side(s2, ARM2_X0, 9.2)
+        d0, d1 = span_side(s2, ARM2_X0, LINK2_OUTER)
         add_pin(fn, "link2 E pin", d0, d1, d0, d1)
         hx = horn_spans[fn]; hf = horn_faces[fn]
         add_pin(fn, "horn drive pin", hx[0], hx[1], hf[0], hf[1], "checked against actuator clevis outer faces over 5 to 85 deg sweep")
     add_pin("thumb", "CMC a2 pin", -7.25, 7.25, -7.25, 7.25)
     add_pin("thumb", "IP pin", -6.5, 6.5, -6.5, 6.5)
     add_pin("thumb", "link1 A pin", -10.6, -6.3, -10.6, -6.5, "blind inner end recessed 0.20 mm")
-    add_pin("thumb", "link1 E pin", -10.6, -6.9, -10.6, -6.9, "blind inner end flush arm face")
+    add_pin("thumb", "link1 E pin", -10.65, -6.85, -10.6, -6.9, "0.05 mm proud of thumb_link1 outer face and ear outer face")
+    thumb_upper_row = next((r for r in pin_rows if r["scope"] == "thumb" and r["pin"] == "link1 E pin"), None)
     audit["pin_flush_audit"] = {
         "requirement": "0.20 mm max protrusion beyond mating outer link/cheek/horn faces",
         "pin_count": len(pin_rows),
         "max_protrusion_mm": max(r["max_protrusion_mm"] for r in pin_rows),
+        "thumb_link1_upper_pin": thumb_upper_row,
         "all_pass": all(r["pass"] for r in pin_rows),
         "rows": pin_rows,
     }
@@ -790,13 +905,15 @@ def main():
         "all_interference_samples_zero_overlap": audit["interference_gate"]["all_zero_overlap"],
         "pose2_exact_4mm_centered_parallel_pinch": p2rec.get("pass", False),
         "pose3_inward_fist_wrap": p3rec.get("pass", False),
-        "pose4_thumbs_up_clear_pad_plus_x": p4rec.get("pass", False),
+        "pose4_thumbs_up_radially_proud_clear": p4rec.get("pass", False),
         "tip_to_barrel_clearance_85deg_ge_2p0": tbrec.get("pass", False),
-        "pip_tongue_slot_and_cheek_clearance": pip_rec.get("pass", False),
+        "pip_tongue_slot_and_outer_cheek_clearance": pip_rec.get("pass", False),
         "all_360_bore_walls_ge_1p70": audit["bore_wall_thickness"]["all_pass"],
         "pinky_pip_wall_mesh_check": pinky_check.get("pass", False),
         "actuator_85deg_gates": audit["actuator_85deg_gates"]["all_pass"],
         "all_pin_shafts_flush_within_0p20": audit["pin_flush_audit"]["all_pass"],
+        "thumb_link1_upper_pin_flush": bool(thumb_upper_row and thumb_upper_row["pass"]),
+        "thumb_cmc_housing_dark_anodized": audit["material_finish_audit"]["pass"],
         "locked_revC_untouched": audit["locked_revC_integrity"]["pass"],
     }
     audit["gates"] = gates

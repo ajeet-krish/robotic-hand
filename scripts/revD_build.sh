@@ -48,10 +48,10 @@ solidcraft-cli run --in dexterous_hand_revD.sc \
   --out "$ROOT/exports/revD/hand_revD_pose1_open.step" --quiet
 
 solidcraft-cli run --in dexterous_hand_revD.sc \
-  --param 'index_curl_deg=55.75 deg' --param 'middle_curl_deg=20 deg' \
+  --param 'index_curl_deg=60.37926488 deg' --param 'middle_curl_deg=20 deg' \
   --param 'ring_curl_deg=30 deg' --param 'pinky_curl_deg=40 deg' \
-  --param 'thumb_q_opp_deg=13.66 deg' --param 'thumb_q_swing_deg=12.70 deg' \
-  --param 'thumb_q_pron_deg=0 deg' --param 'thumb_q_ip_deg=-27.77 deg' \
+  --param 'thumb_q_opp_deg=15.061 deg' --param 'thumb_q_swing_deg=-1.3584 deg' \
+  --param 'thumb_q_pron_deg=0 deg' --param 'thumb_q_ip_deg=1.3584 deg' \
   --out "$ROOT/exports/revD/hand_revD_pose2_pinch.step" --quiet
 
 solidcraft-cli run --in dexterous_hand_revD.sc \
@@ -64,8 +64,8 @@ solidcraft-cli run --in dexterous_hand_revD.sc \
 solidcraft-cli run --in dexterous_hand_revD.sc \
   --param 'index_curl_deg=85 deg' --param 'middle_curl_deg=85 deg' \
   --param 'ring_curl_deg=85 deg' --param 'pinky_curl_deg=85 deg' \
-  --param 'thumb_q_opp_deg=-12 deg' --param 'thumb_q_swing_deg=0 deg' \
-  --param 'thumb_q_pron_deg=-90 deg' --param 'thumb_q_ip_deg=15 deg' \
+  --param 'thumb_q_opp_deg=-30 deg' --param 'thumb_q_swing_deg=0 deg' \
+  --param 'thumb_q_pron_deg=-90 deg' --param 'thumb_q_ip_deg=3 deg' \
   --out "$ROOT/exports/revD/hand_revD_pose4_thumbs_up.step" --quiet
 
 solidcraft-cli exec --in dexterous_hand_revD.sc file.export_step \
