@@ -38,7 +38,7 @@ There is no local build system. Model work happens in SolidCraft through the MCP
 - `revD/`: Rev D command batches produced and consumed by `scripts/revD_*.py`.
 - `build/revD_drawings/`: drawing build intermediates including `eval_pose*.json` read by `scripts/revD_mass_reconciliation.py`.
 - `scripts/`: Rev D build, verify, drawing, mass, render export, and render check scripts, plus `studio_base.py` and `revD_grip_solvers.py`.
-- `animation/`: Rev D 11.5 s stealth_red reel (`out/` mp4s, `scripts/render_hand_revD_video.py`, `scripts/kinematics_revD.py`, `assets/`). `animation/build/` is local scratch and gitignored.
+- `animation/`: Rev D 16.0 s stealth_red reel with 3-wave exploded finale (`out/` mp4s, `scripts/render_hand_revD_video.py`, `scripts/kinematics_revD.py`, `assets/`). `animation/build/` is local scratch and gitignored.
 - `render_hand_revD_stills.py`: headless Blender studio still pipeline for `renders/robotic_hand_revD_stealth_red/`.
 - `archive/`: gitignored local Rev C FEA sandbox, not part of the Rev D deliverable.
 

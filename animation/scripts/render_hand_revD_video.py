@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the prop-free 11.5-second (7-cut, seamless loop) Rev D stealth_red dexterity reel.
+"""Build the prop-free 16.0-second 60 fps (7 cuts + exploded finale) Rev D stealth_red dexterity reel.
 
 Features:
   - Locked Rev D geometry (dexterous_hand_revD.sc NOT modified; loads hand_revD_open.glb)
@@ -11,11 +11,15 @@ Features:
   - 2x seamless dark matte cyclorama (#12141a, roughness 0.75, spec IOR 0.10)
   - Palmar key softened 20% (9.8 -> 7.84 W) and a further 0.3 stop exposure trim (-1.00 -> -1.30)
     so satin titanium highlights stay crisp without clipping white
-  - Loop seam: frame 1 == frame 691 in exact Pose 1 Open, camera, and lighting
-  - Cut 1 snaps from Pose 1 Open to the 85 deg fist within 0.45 s
-  - Cut 4 OK pinch: index_pad to thumb_pad 0.887 mm clean kiss (zero overlap), 55 mm full-hand framing
-  - Cut 6 thumbs-up: palmar front-3/4 camera (-8 to -18 deg azimuth, 50 mm) for the clear radial thumb silhouette
-  - Continuous 10 to 12 deg camera orbits through Cuts 3, 4, 5, and 6 (smoothstep)
+  - 60 fps, 0-based frames 0..960; loop uses 0..959, frame 960 == frame 0 (1.5 s longer finale)
+  - Existing cuts 00:00.0 to 00:10.7 keep exact wall-clock timing and framing
+  - Loop seam: frame 0 == frame 960 in exact Pose 1 Open, camera, and lighting
+  - Finale: 10.7 to 11.5 crane out and +45 mm root levitation; 11.3 to 12.8 staggered 3-wave
+    exploded view; 12.8 to 13.8 hold with 12 deg orbit; 13.8 to 15.1 reverse-order reassembly
+    and root lowering; 15.1 to 16.0 settle to exact frame 0 Pose 1 Open camera and lighting
+  - Exploded view: compact 1:1 square finger fan, 40 pins along true cylinder-fit axes, thumb
+    stack radial separation, actuator stacks pulled palmar then telescoped in assembly order
+  - Rim/back-fill lights boost +20% smoothly with explode_t and fade back on reassembly
   - Motion blur OFF, DoF OFF on every cut, non-spinning coaxial lead screws (spin_screw=False)
   - Snappy servo curve f(t) = 1 - (1 - t)^3.5
 
@@ -49,9 +53,22 @@ import kinematics_revD as kin
 import revD_grip_solvers as grips
 
 FPS = 60
-DURATION = 11.5
-N_FRAMES = 691  # frame 1 (t=0.00) .. frame 691 (t=11.50); loop uses 1..690
+DURATION = 16.0
+N_FRAMES = 961  # frame 0 (t=0.00) .. frame 960 (t=16.00); loop uses 0..959
 SENSOR = 36.0
+
+# Finale beat sheet (seconds, 60 fps frames = seconds * 60)
+LEGACY_END = 10.7  # cut 7 ripple holds Pose 1 Open; existing cuts unchanged before this
+CRANE_END = 11.5
+T_EXPLODE_START = 11.3
+T_EXPLODE_END = 12.8
+T_HOLD_END = 13.8
+T_REASSEMBLY_END = 15.1
+ROOT_LIFT_MM = 45.0
+WAVE_EXP_STARTS = (11.30, 11.45, 11.55)  # waves 1, 2, 3
+WAVE_EXP_DUR = 1.25
+WAVE_REV_STARTS = (14.00, 13.90, 13.80)  # reverse order: wave 3 first, wave 1 last
+WAVE_REV_DUR = 1.10
 
 # Exact verified Rev D 8-DOF poses
 POSE1_OPEN = np.array([5.0, 5.0, 5.0, 5.0, -30.0, 5.0, -60.0, 5.0])
@@ -69,6 +86,15 @@ POSE_PEACE = np.array([5.0, 5.0, 85.0, 85.0, 34.0, 20.0, -150.0, 14.0])
 POSE4_THUMBS_UP = np.array([85.0, 85.0, 85.0, 85.0, -34.0, -4.0, -90.0, 2.0])
 
 PIN_BODIES = kin.PIN_BODIES
+ACTUATOR_PARTS = (
+    "housing",
+    "collar",
+    "screw",
+    "nut",
+    "slider_rod",
+    "jam_nut",
+    "clevis",
+)
 
 
 def hex_to_linear(hex_str: str):
@@ -89,6 +115,21 @@ def smoothstep(u: float) -> float:
     """Smooth symmetric 0..1 easing for continuous camera orbits."""
     u = max(0.0, min(1.0, float(u)))
     return u * u * (3.0 - 2.0 * u)
+
+
+def ease_in_out_cubic(u: float) -> float:
+    """Crisp ease-in-out for reverse snap reassembly."""
+    u = max(0.0, min(1.0, float(u)))
+    if u < 0.5:
+        return 4.0 * u * u * u
+    return 1.0 - ((-2.0 * u + 2.0) ** 3) / 2.0
+
+
+def ease_out_settle(u: float, tension: float = 0.65) -> float:
+    """Cubic ease-out with a subtle 1.5% overshoot and soft settle at u=1."""
+    u = max(0.0, min(1.0, float(u)))
+    x = u - 1.0
+    return 1.0 + (1.0 + tension) * x * x * x + tension * x * x
 
 
 def lerp(a, b, u: float):
@@ -128,8 +169,9 @@ def setup_scene(res: int = 720, samples: int = 48):
     sc.render.resolution_y = res
     sc.render.resolution_percentage = 100
     sc.render.fps = FPS
-    sc.frame_start = 1
-    sc.frame_end = N_FRAMES
+    sc.render.fps_base = 1.0
+    sc.frame_start = 0
+    sc.frame_end = N_FRAMES - 1
     sc.render.film_transparent = False
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGB"
@@ -489,6 +531,8 @@ def build_geometry(mats: dict):
     glb = read_glb(GEO / "hand_revD_open.glb")
     objects = {}
     pin_base_centroids = {}
+    pin_base_axes = {}
+    body_centers = {}
 
     for body, (V, T) in glb.items():
         mat = assign_stealth_red(body, mats)
@@ -502,6 +546,7 @@ def build_geometry(mats: dict):
                 )
             )
             pin_base_centroids[body] = [c["centroid"] for c in comps]
+            pin_base_axes[body] = [c["axis"].copy() for c in comps]
             for j, c in enumerate(comps):
                 comp_faces = c["faces"]
                 vid = np.unique(comp_faces.reshape(-1))
@@ -513,6 +558,7 @@ def build_geometry(mats: dict):
                 ob = add_mesh_object(name, subV, subT, mat)
                 objects[name] = {"ob": ob, "body": body, "kind": "pin", "pin_idx": j}
         else:
+            body_centers[body] = V.mean(axis=0).copy()
             ob = add_mesh_object(body, V * 0.001, T, mat)
             objects[body] = {"ob": ob, "body": body, "kind": "body"}
             if body in (
@@ -524,7 +570,238 @@ def build_geometry(mats: dict):
                 print(f"  MAT CHECK: {body:20s} -> {mat.name}")
 
     print(f"Built {len(objects)} hand mesh objects (61 rigid bodies + 40 pins)")
-    return objects, pin_base_centroids
+    return objects, pin_base_centroids, pin_base_axes, body_centers
+
+
+# ------------------------------------------------------------------ Exploded Finale Choreography
+
+
+def _norm3(v):
+    v = np.asarray(v, dtype=np.float64)
+    return v / max(1e-12, float(np.linalg.norm(v)))
+
+
+def eval_root_lift_mm(t: float) -> float:
+    """Whole-hand root levitation +45 mm off the deck during the explosion."""
+    if t < LEGACY_END:
+        return 0.0
+    if t <= CRANE_END:
+        return ROOT_LIFT_MM * smoothstep((t - LEGACY_END) / (CRANE_END - LEGACY_END))
+    if t <= T_HOLD_END:
+        return ROOT_LIFT_MM
+    if t <= T_REASSEMBLY_END:
+        return ROOT_LIFT_MM * (
+            1.0 - smoothstep((t - T_HOLD_END) / (T_REASSEMBLY_END - T_HOLD_END))
+        )
+    return 0.0
+
+
+def eval_explode_level(t: float) -> float:
+    """Master explode_t used for the rim/back-fill lighting boost."""
+    if t <= T_EXPLODE_START:
+        return 0.0
+    if t <= T_EXPLODE_END:
+        return smoothstep((t - T_EXPLODE_START) / (T_EXPLODE_END - T_EXPLODE_START))
+    if t <= T_HOLD_END:
+        return 1.0
+    if t <= T_REASSEMBLY_END:
+        return 1.0 - smoothstep((t - T_HOLD_END) / (T_REASSEMBLY_END - T_HOLD_END))
+    return 0.0
+
+
+def wave_factor(t: float, wave_idx: int) -> float:
+    """Per-wave offset scalar: 0 -> 1 (ease-out-settle), hold, then 1 -> 0 reverse."""
+    if t <= T_EXPLODE_START:
+        return 0.0
+    if t <= T_EXPLODE_END:
+        p = (t - WAVE_EXP_STARTS[wave_idx]) / WAVE_EXP_DUR
+        if p <= 0.0:
+            return 0.0
+        return ease_out_settle(p)
+    if t <= T_HOLD_END:
+        return 1.0
+    if t <= T_REASSEMBLY_END:
+        p = (t - WAVE_REV_STARTS[wave_idx]) / WAVE_REV_DUR
+        if p <= 0.0:
+            return 1.0
+        return 1.0 - ease_in_out_cubic(p)
+    return 0.0
+
+
+def actuator_factors(t: float):
+    """Wave 3 actuator stack: forward palmar pull completes before vertical telescope."""
+    if t <= T_EXPLODE_START:
+        return 0.0, 0.0
+    if t <= T_EXPLODE_END:
+        p = (t - WAVE_EXP_STARTS[2]) / WAVE_EXP_DUR
+        if p <= 0.0:
+            return 0.0, 0.0
+        p = max(0.0, min(1.0, p))
+        fwd = ease_out_settle(p)
+        stage = ease_out_settle(max(0.0, min(1.0, (p - 0.22) / 0.78)))
+        return fwd, stage
+    if t <= T_HOLD_END:
+        return 1.0, 1.0
+    if t <= T_REASSEMBLY_END:
+        p = (t - WAVE_REV_STARTS[2]) / WAVE_REV_DUR
+        if p <= 0.0:
+            return 1.0, 1.0
+        r = 1.0 - ease_in_out_cubic(p)
+        fwd = r
+        stage = smoothstep(max(0.0, min(1.0, (r - 0.15) / 0.85)))
+        return fwd, stage
+    return 0.0, 0.0
+
+
+def explosion_delta_mm(entry, t: float) -> np.ndarray:
+    if not entry:
+        return np.zeros(3, dtype=np.float64)
+    if entry["kind"] == "actuator":
+        fwd_f, stage_f = actuator_factors(t)
+        return entry["fwd"] * fwd_f + entry["stage"] * stage_f
+    vec = np.zeros(3, dtype=np.float64)
+    for wave_idx, delta in entry["terms"]:
+        vec = vec + delta * wave_factor(t, wave_idx)
+    return vec
+
+
+def build_explosion_plan(objects, body_centers, pin_base_centroids, pin_base_axes):
+    """Per-object additive explode deltas in CAD millimetres.
+
+    World position = Pose 1 Open position + root_lift + sum(ease(wave_t) * delta_vec).
+    Returns to exact 0.000 mm zero-drift parity at the end of reassembly.
+    """
+    plan = {}
+    fingers = ("index", "middle", "ring", "pinky")
+    # 35 to 45% narrower than the widescreen still fan (+/-155 / +/-52 mm).
+    fan_mm = {"index": -93.0, "middle": -31.2, "ring": 31.2, "pinky": 93.0}
+    phalanx_z_mm = {"proximal": 14.0, "middle": 36.0, "distal": 62.0, "pad": 86.0}
+    finger_delta = {}
+    finger_wave = {}
+    for f in fingers:
+        fx = np.array([fan_mm[f], 0.0, 0.0])
+        for part in ("proximal", "middle", "distal"):
+            d = fx + np.array([0.0, 0.0, phalanx_z_mm[part]])
+            finger_delta[f"{f}_{part}"] = d
+            finger_wave[f"{f}_{part}"] = 1
+            plan[f"{f}_{part}"] = {"kind": "simple", "terms": [(1, d)]}
+        d_pad = fx + np.array([0.0, 0.0, phalanx_z_mm["pad"]])
+        finger_delta[f"{f}_pad"] = d_pad
+        finger_wave[f"{f}_pad"] = 0
+        plan[f"{f}_pad"] = {"kind": "simple", "terms": [(0, d_pad)]}
+        c_prox = body_centers[f"{f}_proximal"]
+        for tag in ("link1", "link2"):
+            c = body_centers[f"{f}_{tag}"]
+            side = 1.0 if c[0] >= c_prox[0] else -1.0
+            d = fx + np.array([side * 22.0, 18.0, 20.0])
+            finger_delta[f"{f}_{tag}"] = d
+            finger_wave[f"{f}_{tag}"] = 0
+            plan[f"{f}_{tag}"] = {"kind": "simple", "terms": [(0, d)]}
+
+    # 3-DOF thumb stack separates radially/palmarly away from the palm frame.
+    thumb_dir = _norm3([-0.70, 0.70, 0.14])
+    thumb_side = _norm3([-0.60, -0.74, 0.30])
+    thumb_stage_mm = {
+        "thumb_cmc_housing": 10.0,
+        "thumb_swivel_lug": 26.0,
+        "thumb_cmc_yoke": 40.0,
+        "thumb_pron_collar": 55.0,
+        "thumb_link1": 70.0,
+        "thumb_proximal": 78.0,
+        "thumb_distal": 100.0,
+        "thumb_pad": 112.0,
+    }
+    thumb_delta = {}
+    for body, s in thumb_stage_mm.items():
+        d = thumb_dir * s
+        if body == "thumb_link1":
+            d = d + thumb_side * 22.0
+        thumb_delta[body] = d
+        if body == "thumb_pad":
+            # 5th silicone pad lifts +Z in Wave 1 and rides the thumb stack in Wave 2.
+            plan[body] = {
+                "kind": "simple",
+                "terms": [(0, np.array([0.0, 0.0, 24.0])), (1, d)],
+            }
+        else:
+            plan[body] = {"kind": "simple", "terms": [(1, d)]}
+
+    # Four actuator drive stacks: pull palmar (+Y), then telescope in physical order.
+    act_fwd_base = np.array([0.0, 105.0, 0.0])
+    act_z_stagger = {1: -18.0, 2: -6.0, 3: 6.0, 4: 18.0}
+    act_stage_mm = {
+        "housing": 0.0,
+        "screw": 36.0,
+        "nut": 46.0,
+        "collar": 54.0,
+        "slider_rod": 64.0,
+        "jam_nut": 75.0,
+        "clevis": 83.0,
+    }
+    act_host_delta = {}
+    for k in (1, 2, 3, 4):
+        h = body_centers[f"actuator_{k}_housing"]
+        cl = body_centers[f"actuator_{k}_clevis"]
+        u = _norm3(cl - h)
+        fwd = act_fwd_base + np.array([0.0, 0.0, act_z_stagger[k]])
+        act_host_delta[k] = fwd
+        for part in ACTUATOR_PARTS:
+            plan[f"actuator_{k}_{part}"] = {
+                "kind": "actuator",
+                "wave": 2,
+                "fwd": fwd,
+                "stage": u * act_stage_mm[part],
+            }
+
+    # All 40 dowel pins slide cleanly out along their true cylinder-fit axes.
+    for name, o in objects.items():
+        if o["kind"] != "pin":
+            continue
+        body = o["body"]
+        j = o["pin_idx"]
+        c = pin_base_centroids[body][j]
+        axis = pin_base_axes[body][j]
+        if body == "thumb_pins":
+            sign = 1.0 if float(np.dot(axis, thumb_dir)) >= 0.0 else -1.0
+            extract = axis * (sign * 22.0)
+            nearest = min(
+                thumb_delta.keys(),
+                key=lambda bb: float(np.linalg.norm(body_centers[bb] - c)),
+            )
+            plan[name] = {
+                "kind": "simple",
+                "terms": [(0, extract), (1, thumb_delta[nearest])],
+            }
+        elif body == "actuator_pins":
+            sign = 1.0 if c[0] >= 0.0 else -1.0
+            extract = axis * (sign * 24.0)
+            k = min(
+                (1, 2, 3, 4),
+                key=lambda kk: abs(body_centers[f"actuator_{kk}_housing"][0] - c[0]),
+            )
+            plan[name] = {
+                "kind": "simple",
+                "terms": [(0, extract), (2, act_host_delta[k])],
+            }
+        else:
+            f = body.replace("_pins", "")
+            sign = 1.0 if c[0] >= 0.0 else -1.0
+            extract = axis * (sign * 24.0)
+            cands = [
+                f"{f}_{p}"
+                for p in ("proximal", "middle", "distal", "pad", "link1", "link2")
+            ]
+            nearest = min(
+                cands, key=lambda bb: float(np.linalg.norm(body_centers[bb] - c))
+            )
+            plan[name] = {
+                "kind": "simple",
+                "terms": [
+                    (0, extract),
+                    (finger_wave[nearest], finger_delta[nearest]),
+                ],
+            }
+    return plan
 
 
 # ------------------------------------------------------------------ Seamless Dark Matte Cyclorama & Lights
@@ -703,12 +980,13 @@ def eval_pose_at_time(t: float) -> np.ndarray:
             )
     if t > 9.95:
         p[4:] = lerp(POSE4_THUMBS_UP[4:], POSE1_OPEN[4:], servo_ease((t - 9.95) / 0.45))
-    if t >= 11.20:
+    if t >= LEGACY_END:
         return POSE1_OPEN.copy()
     return p
 
 
-def eval_camera_at_time(t: float):
+def eval_legacy_camera_at_time(t: float):
+    """Exact previous 11.5 s camera timeline, preserved unchanged through t < 10.7 s."""
     C_HERO = np.array([-4.0, 18.0, 92.0])
     C_MACRO = np.array([-4.0, 12.0, 72.0])
     C_DORSAL = np.array([0.0, 12.0, 94.0])
@@ -797,7 +1075,49 @@ def eval_camera_at_time(t: float):
     )
 
 
-def bake_animation(sc, objects, pin_base_centroids):
+def eval_camera_at_time(t: float):
+    """10.7 s onward: crane out, 12 deg exploded orbit, crane in, exact frame 0 hero seam."""
+    if t < LEGACY_END:
+        return eval_legacy_camera_at_time(t)
+
+    C_HERO = np.array([-4.0, 18.0, 92.0])
+    C_EXP = np.array([-25.9, 41.6, 181.8])
+    az0, el0, dist0, tgt0, _lens0 = eval_legacy_camera_at_time(LEGACY_END)
+
+    # Beat 1 (10.7 - 11.5 s): crane back and up to the exploded-view framing, 50 mm.
+    if t < CRANE_END:
+        u = smoothstep((t - LEGACY_END) / (CRANE_END - LEGACY_END))
+        return (
+            lerp(float(az0), -30.0, u),
+            lerp(float(el0), 27.5, u),
+            lerp(float(dist0), 530.0, u),
+            lerp(np.asarray(tgt0), C_EXP, u),
+            50.0,
+        )
+
+    # Beat 2 (11.5 - 12.8 s): hold the wide elevated framing while the waves explode.
+    if t < T_EXPLODE_END:
+        return -30.0, 27.5, 530.0, C_EXP, 50.0
+
+    # Beat 3 (12.8 - 13.8 s): continuous 12 deg orbit across the exploded assembly.
+    if t < T_HOLD_END:
+        u = smoothstep((t - T_EXPLODE_END) / (T_HOLD_END - T_EXPLODE_END))
+        return lerp(-30.0, -18.0, u), 27.5, 530.0, C_EXP, 50.0
+
+    # Beat 4 + 5 (13.8 - 16.0 s): crane back in to the exact frame 0 hero transform.
+    if t >= DURATION:
+        return -22.0, 11.0, 355.0, C_HERO, 50.0
+    u = smoothstep((t - T_HOLD_END) / (DURATION - T_HOLD_END))
+    return (
+        lerp(-18.0, -22.0, u),
+        lerp(27.5, 11.0, u),
+        lerp(530.0, 355.0, u),
+        lerp(C_EXP, C_HERO, u),
+        50.0,
+    )
+
+
+def bake_animation(sc, objects, pin_base_centroids, explosion_plan):
     cam_data = bpy.data.cameras.new("Camera")
     cam_data.sensor_width = SENSOR
     # Locked: DoF OFF on every cut for razor-sharp mechanical detail
@@ -806,11 +1126,18 @@ def bake_animation(sc, objects, pin_base_centroids):
     sc.collection.objects.link(cam)
     sc.camera = cam
 
+    # Rim/back-fill boost tied to explode_t (exact nominal at loop seam).
+    light_names = ("Fill", "RimL_6500K", "RimR_6500K")
+    lights = {n: bpy.data.objects.get(n) for n in light_names}
+    light_base = {
+        n: float(ob.data.energy) for n, ob in lights.items() if ob is not None
+    }
+
     prev_cam_q = None
     prev_obj_q = {}
 
-    for f in range(1, N_FRAMES + 1):
-        t = (f - 1) / FPS
+    for f in range(0, N_FRAMES):
+        t = f / FPS
         az, el, dist, ctr, lens = eval_camera_at_time(t)
         pos, q_cam, _ = orbit_camera(az, el, dist, ctr)
         if prev_cam_q is not None and q_cam.dot(prev_cam_q) < 0:
@@ -824,6 +1151,14 @@ def bake_animation(sc, objects, pin_base_centroids):
         cam_data.lens = float(lens)
         cam_data.keyframe_insert("lens", frame=f)
 
+        explode_level = eval_explode_level(t)
+        for n, ob in lights.items():
+            if ob is None:
+                continue
+            ob.data.energy = light_base[n] * (1.0 + 0.20 * explode_level)
+            ob.data.keyframe_insert("energy", frame=f)
+
+        root_lift = eval_root_lift_mm(t)
         pose = eval_pose_at_time(t)
         body_M, pin_M = kin.solve_pose(pose, pin_base_centroids, spin_screw=False)
         for name, o in objects.items():
@@ -832,7 +1167,12 @@ def bake_animation(sc, objects, pin_base_centroids):
                 if o["kind"] == "pin"
                 else body_M[o["body"]]
             )
-            loc = Vector(M[:3, 3] * 0.001)
+            delta = explosion_delta_mm(explosion_plan.get(name), t)
+            loc = (
+                Vector(M[:3, 3] * 0.001)
+                + Vector(delta * 0.001)
+                + Vector((0.0, 0.0, root_lift * 0.001))
+            )
             q = quat_from_mat3(M[:3, :3])
             if name in prev_obj_q and q.dot(prev_obj_q[name]) < 0:
                 q.negate()
@@ -851,19 +1191,21 @@ def main():
     ap.add_argument(
         "--check-stills",
         action="store_true",
-        help="Render 4 key 720x720 48spp diagnostic stills",
+        help="Render 5 key 1080x1080 48spp diagnostic stills",
     )
     ap.add_argument(
         "--animatic",
         action="store_true",
-        help="Build blend for 720x720 48spp 690-frame animatic",
+        help="Build blend for 720x720 48spp 960-frame animatic",
     )
     ap.add_argument(
-        "--master", action="store_true", help="Build blend for 1080x1080 128spp master"
+        "--master",
+        action="store_true",
+        help="Build blend for 1080x1080 128spp 60 fps 16 s master",
     )
     args = ap.parse_args(argv)
 
-    res = 1080 if args.master else 720
+    res = 1080 if (args.master or args.check_stills) else 720
     samples = 128 if args.master else 48
     sc = setup_scene(res=res, samples=samples)
     mats = build_stealth_red_materials()
@@ -891,11 +1233,14 @@ def main():
             [t["body"] for t in bc["tangent_bodies"]],
         )
     )
-    objects, pin_base_centroids = build_geometry(mats)
-    bake_animation(sc, objects, pin_base_centroids)
+    objects, pin_base_centroids, pin_base_axes, body_centers = build_geometry(mats)
+    explosion_plan = build_explosion_plan(
+        objects, body_centers, pin_base_centroids, pin_base_axes
+    )
+    bake_animation(sc, objects, pin_base_centroids, explosion_plan)
 
     BUILD.mkdir(parents=True, exist_ok=True)
-    blend_out = BUILD / "hand_film_revD_11s_stealth_red.blend"
+    blend_out = BUILD / "hand_film_revD_16s_stealth_red.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_out))
     print(f"Saved {blend_out}")
 
@@ -904,21 +1249,25 @@ def main():
         check_dir.mkdir(parents=True, exist_ok=True)
         stills = [
             (
-                1,
-                check_dir / "check_00.00s_pose1_loop_start.png",
+                0,
+                check_dir / "check_00.00s_loop_start.png",
             ),  # exact Pose 1 Open + loop seam
             (
-                337,
-                check_dir / "check_05.60s_ok_pinch.png",
-            ),  # t=5.6 Cut 4 full OK, 0.887 mm pad kiss
+                720,
+                check_dir / "check_12.00s_mid_explosion.png",
+            ),  # mid-explosion staggered waves, zero floor clip
             (
-                529,
-                check_dir / "check_08.80s_thumbsup.png",
-            ),  # t=8.8 Cut 6 palmar-front thumbs-up
+                798,
+                check_dir / "check_13.30s_peak_explosion.png",
+            ),  # peak explosion, compact 1:1 framing
             (
-                691,
-                check_dir / "check_11.50s_loop_end.png",
-            ),  # t=11.5 exact match with 00:00.0
+                870,
+                check_dir / "check_14.50s_mid_reassembly.png",
+            ),  # actuators seating before pins/pads
+            (
+                960,
+                check_dir / "check_16.00s_loop_end.png",
+            ),  # exact match with 00:00.0
         ]
         for frame_no, out_path in stills:
             t0 = time.time()
