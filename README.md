@@ -1,12 +1,10 @@
-# Humanoid Dexterous Hand (Rev D)
+# Humanoid Dexterous Hand
 
 <p align="center">
   <video src="animation/out/dexterous_hand_revD_stealth_red_1x1_readme.mp4" width="540" controls loop muted playsinline></video>
-  <br/>
-  <em>Rev D 1:1 humanoid dexterity reel (1080x1080, 60 fps, 16.0 s seamless loop, silent): instant fist, 1-2-3-4 actuator count, dorsal index point, opposed OK pinch, peace sign, radial thumbs-up, finger ripple reset, staggered 3-wave exploded view finale, reverse reassembly, and Pose 1 Open loop close. Direct file: <a href="animation/out/dexterous_hand_revD_stealth_red_1x1_readme.mp4">readme.mp4</a> (3.7 MB) | <a href="animation/out/dexterous_hand_revD_stealth_red_1x1_master.mp4">master CRF 16</a> (7.5 MB).</em>
 </p>
 
-A right-handed five-finger dexterous robotic hand modeled as a parametric SolidCraft assembly (`dexterous_hand_revD.sc`, 67 closed bodies, locked at Pose 1 open) with four verified pose STEP exports (`exports/revD/`), a five-sheet ASME Y14.5-2018 Rev D drawing package, and a standalone CrucibleFEA structural, modal, and actuator-submodel verification study.
+A right-handed five-finger dexterous robotic hand modeled as a parametric SolidCraft assembly with four verified pose STEP exports (`exports/revD/`), a five-sheet ASME Y14.5-2018 Rev D drawing package, and a standalone CrucibleFEA structural, modal, and actuator-submodel verification study.
 
 > **Rev D locked release:** 67 bodies, 487.45 g locked BOM mass, Pose 1 open / Pose 2 4.0 mm parallel pinch / Pose 3 85 deg closed fist / Pose 4 thumbs-up. Locked Rev D CAD, STEP exports, drawings, and archive files were read-only throughout the FEA study.
 
@@ -23,20 +21,30 @@ A right-handed five-finger dexterous robotic hand modeled as a parametric SolidC
 
 ### Design Iteration History
 
-| Master / V2 (Dec 17) | Rev C (Dec 21) | Rev D (current, Dec 23) |
+| Master / V2 (Dec 17) | Rev C (Dec 21) | Rev C2 (Dec 23) |
 |---|---|---|
 | ![Master / V2](docs/iterations/1_master_v2_palmar_iso.png) | ![Rev C](docs/iterations/2_revC_palmar_iso.png) | ![Rev D](docs/iterations/3_revD_palmar_3q.png) |
 | 45 closed bodies. Square window-frame palm, internal actuator barrels, palmar-base thumb, three poses. | 65 closed bodies. Exposed slotted lead-screw micro-actuators, revised palm and thumb chain, fourth thumbs-up pose, first drawing package. | 67 closed bodies. Shortened slotted actuators, humanoid fist kinematics, rounded joints and fingertip domes, 8-DOF thumb with coaxial pronation swivel, 4.0 mm exact pinch, five-sheet ASME Y14.5 drawing package, 487.45 g BOM, CrucibleFEA verification study. |
 
-### Rev D Pose Gallery
+### Studio Renders
 
-| Pose 1 Open | Pose 2 4.0 mm Pinch |
-|---|---|
-| ![Pose 1 open](screenshots/revD_v2/pose1_open_palmar_3q.png) | ![Pose 2 pinch](screenshots/revD_v2/pose2_pinch_palmar_3q.png) |
-| **Pose 3 85 deg Fist** | **Pose 4 Thumbs-Up** |
-| ![Pose 3 fist](screenshots/revD_v2/pose3_fist_palmar_3q.png) | ![Pose 4 thumbs up](screenshots/revD_v2/pose4_thumbs_up_palmar_3q.png) |
+| Four-Pose Lineup (Open / 4.0 mm Pinch / 85 deg Fist / Thumbs-Up) |
+|---|
+| ![Rev D four-pose lineup](renders/robotic_hand_revD_stealth_red/07_four_pose_lineup.png) |
 
-### Rev D Drawing Package
+| Exploded Full Assembly (Dark) |
+|---|
+| ![Rev D exploded full assembly](renders/robotic_hand_revD_stealth_red/08_exploded_full_dark.png) |
+
+| Slotted Actuator Macro | Pinch Nut Macro | Thumb 3-DOF Stack Macro |
+|---|---|---|
+| ![Slotted actuator macro](renders/robotic_hand_revD_stealth_red/04_macro_slotted_actuators.png) | ![Pinch nut macro](renders/robotic_hand_revD_stealth_red/05_macro_pinch_nut.png) | ![Thumb 3-DOF stack macro](renders/robotic_hand_revD_stealth_red/06_macro_thumb_3dof_stack.png) |
+
+| Palm Frame | Index 4-Bar | Slotted Actuator Cutaway | Thumb 3-DOF Stack |
+|---|---|---|---|
+| ![Palm frame part render](renders/robotic_hand_revD_stealth_red/09_parts/part_palm_frame.png) | ![Index 4-bar part render](renders/robotic_hand_revD_stealth_red/09_parts/part_index_4bar_revD.png) | ![Slotted actuator cutaway part render](renders/robotic_hand_revD_stealth_red/09_parts/part_slotted_actuator_cutaway.png) | ![Thumb 3-DOF stack part render](renders/robotic_hand_revD_stealth_red/09_parts/part_thumb_3dof_stack.png) |
+
+### Engineering Drawings
 
 | Sheet 1 Assembly | Sheet 2 Palm Frame | Sheet 3 Index Finger |
 |---|---|---|

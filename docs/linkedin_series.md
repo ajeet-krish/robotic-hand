@@ -36,21 +36,19 @@ Post two times per week, on Tuesday and Thursday, for five weeks. If you want fa
 
 ## Part 1 of 10: The Hand
 
-**Visual idea:** Hero render of the open hand, or the short pose reel showing open, pinch, fist, and thumbs-up.
+**Visual idea:** Video of the hand assembly.
 
 **Post copy:**
 
-I built a robotic hand. Not a kit or a movie prop. It is a full CAD assembly with 67 parts that can open, pinch, close into a fist, and give a thumbs-up.
+I designed a 67-part robotic hand.
 
-The hand is right-handed and weighs about 487 grams, roughly a small water bottle. The frame and fingers are aluminum, the pins and screws are steel, and the fingertips have silicone pads for grip. Four small lead-screw actuators sit in the palm and drive the four fingers through a four-bar linkage. The thumb has its own multi-axis chain so it can rotate and oppose the fingers.
+It weighs 487 grams, roughly the same as a hardcover book. The goal was to handle everyday human hand motion: opening flat, pinching small objects, closing into a fist, and wrapping securely around a bar.
 
-I kept the actuators exposed on purpose. It looks more mechanical, but I can see how it moves and service a part without opening a sealed shell. The tradeoff is a slightly bulkier palm and more places for dust to get in.
+Four compact motorized screws sit inside the aluminum palm and push rigid linkages to curl the fingers. The thumb runs on its own joints to swing across and oppose them, with soft silicone pads at the fingertips for grip.
 
-This is a CAD and simulation-verified design, not a physically tested prototype yet.
+Right now, it's a complete 3D CAD assembly verified through FEA stress testing before machining any metal.
 
-What would you want a robot hand to do first?
-
-Next: how the hand changed across three revisions.
+Over the next few posts, I'll walk through how the design evolved, break down the palm and finger mechanics, and show how I stress-tested it against real-world forces.
 
 ## Part 2 of 10: The Design Process
 
