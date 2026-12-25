@@ -4,7 +4,7 @@
   <video src="animation/out/dexterous_hand_revD_stealth_red_1x1_readme.mp4" width="540" controls loop muted playsinline></video>
 </p>
 
-A right-handed five-finger dexterous robotic hand modeled as a parametric SolidCraft assembly with four verified pose STEP exports (`exports/revD/`), a five-sheet ASME Y14.5-2018 Rev D drawing package, and a standalone CrucibleFEA structural, modal, and actuator-submodel verification study.
+A right-handed five-finger dexterous robotic hand modeled as a parametric Fusion 360 assembly with four verified pose STEP exports (`exports/revD/`), a five-sheet ASME Y14.5-2018 Rev D drawing package, and a standalone CrucibleFEA structural, modal, and actuator-submodel verification study.
 
 > **Rev D locked release:** 67 bodies, 487.45 g locked BOM mass, Pose 1 open / Pose 2 4.0 mm parallel pinch / Pose 3 85 deg closed fist / Pose 4 thumbs-up. Locked Rev D CAD, STEP exports, drawings, and archive files were read-only throughout the FEA study.
 
